@@ -1,0 +1,49 @@
+.learner-stories {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: center;
+  background: var(--cream);
+  color: var(--g);
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem);
+  overflow: clip;
+}
+.learner-intro h2 {font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.065em; margin: 0; max-width: 9ch;}
+.learner-intro p {font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.55; max-width: 31ch; margin: 1rem 0;}
+.learner-intro dl {display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; margin: 1.5rem 0;}
+.learner-intro dl div {display: flex; flex-direction: column-reverse;}
+.learner-intro dd {font-size: clamp(1.45rem, 2.2vw, 2.15rem); font-weight: 800; letter-spacing: -.05em; margin: 0;}
+.learner-intro dt, .learner-card figcaption span {font-size: .875rem; color: var(--muted);}
+.learner-intro .textlink {text-decoration: underline; text-underline-offset: .35em;}
+.learner-panel {min-width: 0; position: relative;}
+.learner-panel .swiper {overflow: visible; clip-path: inset(-3rem -1rem -2rem -.75rem);}
+.learner-panel .swiper-slide {height: auto; display: flex; padding-top: 2.25rem;}
+.learner-card {
+  position: relative; margin: 0; width: 100%; align-self: stretch;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem;
+  padding: 3.25rem clamp(1.2rem, 3vw, 2.8rem) 1.8rem;
+  border-radius: 1.25rem; background: #fff;
+  box-shadow: 0 2px 5px #073b3909, 0 10px 24px #073b390c;
+}
+.learner-card img {position: absolute; left: 1.5rem; top: -2.25rem; width: 4.5rem; height: 4.5rem; border: 4px solid white; border-radius: 50%; object-fit: cover;}
+.learner-card blockquote {font-size: clamp(1.16rem, 2vw, 1.72rem); line-height: 1.42; letter-spacing: -.025em; margin: 0;}
+.learner-card figcaption {display: grid; gap: .15rem;}
+.learner-controls, .learner-pages, .learner-arrows {display: flex; align-items: center; flex-wrap: wrap;}
+.learner-controls {justify-content: space-between; gap: .3rem 1rem; margin-top: 1.5rem;}
+.learner-controls button {background: transparent; border: 0; color: var(--g); cursor: pointer; display: grid; place-items: center; padding: 0;}
+.learner-pages button {width: 1.5rem; height: 2.5rem;}
+.learner-pages button::after {content: ''; width: .4rem; height: .4rem; border-radius: 1rem; background: #829893;}
+.learner-pages button[aria-current]::after {width: 1.05rem; background: var(--g);}
+.learner-arrows {gap: .3rem;}
+.learner-arrows button {width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); border-radius: 50%;}
+.learner-arrows svg {width: 1rem;}
+.learner-controls button:focus-visible {outline: 2px solid var(--g); outline-offset: 1px;}
+.learner-status {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);}
+@media (min-width: 992px) {
+  .learner-stories {grid-template-columns: .9fr 1.1fr;}
+  .learner-panel .swiper {height: calc(var(--card-height, 16rem) + 2.25rem); clip-path: none;}
+  .learner-panel .swiper-slide {overflow: visible;}
+  .learner-panel .learner-card {height: 100%;}
+  .learner-panel .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) {visibility: hidden;}
+  .learner-panel .swiper-slide-next .learner-card {background: #e3eae2;}
+  .learner-controls {margin-top: 2rem;}
+}

@@ -1373,3 +1373,7 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
 }
 @media(max-width:420px){.mobileNavAccordion .mobileNavFold>summary{min-height:57px;font-size:.96rem}.mobileNavAccordion .mobileNavFeatured{font-size:.89rem!important}.mobileNavAccordion .mobileNavGroup a{font-size:.88rem!important}}
 @media(prefers-reduced-motion:reduce){.mobileNavAccordion .mobileNavFold>summary svg{transition:none}}
+
+@media (max-width: 360px) {
+  .statbar .animatedStat { flex-direction: column; gap: .15rem; }
+}

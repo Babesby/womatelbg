@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {evaluationVoices} from './evaluationVoices2026.js';
+import {evaluationVoices,canonicalCountry,voicePortrait,voicesMetrics} from './evaluationVoices2026.js';
 import {BubbleArtwork} from './BubbleArtwork.jsx';
 import {ArrowUpRight,ChevronLeft,ChevronRight,ChevronDown,Quote,ShieldCheck,X} from 'lucide-react';
 import './voices-impact.css';
@@ -8,7 +8,7 @@ import './voices-impact.css';
 // Source: WOMATE She Leads Africa Cohort 2 (2026) programme evaluation.
 // One explicitly labelled test row excluded; only "Yes" consent responses used.
 // The quotations below are verbatim excerpts; no email addresses or invented outcomes.
-export const voicesMetrics={responses:208,rating:'4.72/5',recommend:'98%'};
+export {voicesMetrics};
 export const participantVoices=[
  {name:'Mary Phale',country:'Malawi',theme:'Action',quote:'I came in as a passive climate receptor and I\'m going out as an active climate activist.',full:'The program has been engaging and insightful. I came in as a passive climate receptor and I\'m going out as an active climate activist. WOMATE has given me the knowledge and ways to drive positive climate change. I will start in my community and I hope to drive change across my country and Africa'},
  {name:'Leah Mwiba',profileSlug:'leah-mwiba-6037e27abb0f2dbf',avatarPath:'03cc2a39-fa2c-4f80-8fef-08b675538395/avatar.webp',country:'Malawi',theme:'Confidence',quote:'I feel much more confident and ready to take action in climate leadership now.',full:'Thank you so much for this amazing programme! Every session was very helpful, inspiring, and well-organized, and I feel much more confident and ready to take action in climate leadership now. A huge thank you to the entire WOMATE team for this wonderful opportunity and support!'},
@@ -22,7 +22,7 @@ export const participantVoices=[
 const themes=['All voices','Confidence','Knowledge','Action','Community','Leadership'];
 
 function Metric({value,label}){return <div className="vix-metric"><strong>{value}</strong><span>{label}</span></div>}
-function VoiceCard({voice,featured=false}){return <article className={'vix-card '+(featured?'vix-card-featured':'')}><div className="vix-card-top"><span>{voice.theme} · {voice.country}</span><Quote size={22} aria-hidden="true"/></div><blockquote>“{voice.quote}”</blockquote><div className="vix-card-person">{voice.avatarPath?<a href={'/talent/'+voice.profileSlug} className="vix-profilePhoto" aria-label={'View '+voice.name+' on Talent Discovery'}><img src={'https://bwnwhsvssgponrzvwlpt.supabase.co/storage/v1/object/public/canopy-profile-images/'+voice.avatarPath} alt={voice.name+' profile photograph'} loading="lazy" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.classList.add('vix-photo-unavailable')}}/><span aria-hidden="true">{voice.name.charAt(0)}</span></a>:<span className="vix-initial" aria-hidden="true">{voice.name.charAt(0)}</span>}<div><strong>{voice.name}</strong><small>She Leads Africa · Cohort 2, 2026</small></div></div></article>}
+function VoiceCard({voice,featured=false}){return <article className={'vix-card '+(featured?'vix-card-featured':'')}><div className="vix-card-top"><span>{voice.theme} · {voice.country}</span><Quote size={22} aria-hidden="true"/></div><blockquote>“{voice.quote}”</blockquote><div className="vix-card-person">{voice.avatarPath?<a href={'/talent/'+voice.profileSlug} className="vix-profilePhoto" aria-label={'View '+voice.name+' on Talent Discovery'}><img src={voicePortrait(voice)} alt={voice.name+' profile photograph'} loading="lazy" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.classList.add('vix-photo-unavailable')}}/><span aria-hidden="true">{voice.name.charAt(0)}</span></a>:<span className="vix-initial" aria-hidden="true">{voice.name.charAt(0)}</span>}<div><strong>{voice.name}</strong><small>She Leads Africa · Cohort 2, 2026</small></div></div></article>}
 export function VoicesProofStrip(){return <section className="vix-proof" aria-label="She Leads participant evaluation"><div className="vix-proof-intro"><span className="vix-overline">In their own words</span><strong>Women who learned. Women ready to lead.</strong></div><div className="vix-proof-metrics"><Metric value={voicesMetrics.rating} label="Average quality rating"/><Metric value={voicesMetrics.recommend} label="Would recommend"/><Metric value="208" label="Evaluation responses"/></div><a href="/voices-impact" className="vix-proof-link">Read participant voices <ArrowUpRight size={18}/></a></section>}
 export function VoicesShowcase(){
  const [theme,setTheme]=useState('All voices');
@@ -69,8 +69,6 @@ export function VoicesDrawer(){
  </div>,document.body);
 }
 
-const countryMap={ghana:'Ghana',ghanaian:'Ghana',malawi:'Malawi',malawian:'Malawi',kenya:'Kenya',kenyan:'Kenya',uganda:'Uganda',ugandan:'Uganda',zambia:'Zambia',zambian:'Zambia',rwanda:'Rwanda',rwandan:'Rwanda',nigeria:'Nigeria',nigerian:'Nigeria',tanzania:'Tanzania',tanzanian:'Tanzania',zimbabwe:'Zimbabwe',zimbabwean:'Zimbabwe',gambia:'The Gambia',gambian:'The Gambia','the gambia':'The Gambia',benin:'Benin',beninese:'Benin',morocco:'Morocco',moroccan:'Morocco',somalia:'Somalia',somali:'Somalia',ethiopia:'Ethiopia',ethiopian:'Ethiopia','south africa':'South Africa','south african':'South Africa',botswana:'Botswana',motswana:'Botswana',burundi:'Burundi',burundian:'Burundi',cameroon:'Cameroon',cameroonian:'Cameroon',madagascar:'Madagascar',malagasy:'Madagascar',lesotho:'Lesotho',mosotho:'Lesotho','sierra leone':'Sierra Leone','sierra leonean':'Sierra Leone',sierraleonean:'Sierra Leone',sudan:'Sudan',sudanese:'Sudan'};
-const canonicalCountry=value=>{const key=String(value||'').trim().replace(/\s+/g,' ').toLowerCase();return countryMap[key]||(key?key.replace(/\b\w/g,c=>c.toUpperCase()):'Not specified')};
 const avatarByName=new Map(participantVoices.filter(v=>v.avatarPath).map(v=>[v.name.toLowerCase(),v]));
 function AnimatedStatistic({value,label,format}){
  const [display,setDisplay]=useState(format==='rating'?'0.00/5':format==='percent'?'0%':'0');
@@ -87,7 +85,7 @@ function AnimatedStatistic({value,label,format}){
 function BubbleAvatar({voice,large=false}){
  const linked=voice.avatarPath?voice:avatarByName.get(voice.name.toLowerCase());
  const [broken,setBroken]=useState(false);
- if(linked?.avatarPath&&!broken)return <a className={'vix-profilePhoto'+(large?' vix-profilePhotoLarge':'')} href={'/talent/'+linked.profileSlug} aria-label={'View '+voice.name+' public Talent Discovery profile'}><img loading="lazy" alt="" src={'https://bwnwhsvssgponrzvwlpt.supabase.co/storage/v1/object/public/canopy-profile-images/'+linked.avatarPath} onError={()=>setBroken(true)}/><span aria-hidden="true">{voice.name.charAt(0).toUpperCase()}</span></a>;
+ if(linked?.avatarPath&&!broken)return <a className={'vix-profilePhoto'+(large?' vix-profilePhotoLarge':'')} href={'/talent/'+linked.profileSlug} aria-label={'View '+voice.name+' public Talent Discovery profile'}><img loading="lazy" alt="" src={voicePortrait(linked)} onError={()=>setBroken(true)}/><span aria-hidden="true">{voice.name.charAt(0).toUpperCase()}</span></a>;
  return <span className="vix-initial" aria-hidden="true">{voice.name.charAt(0).toUpperCase()}</span>;
 }
 function VoiceBubble({voice,i,onRead}){
