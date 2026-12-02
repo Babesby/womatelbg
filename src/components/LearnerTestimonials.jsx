@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {ChevronLeft, ChevronRight, Pause, Play} from 'lucide-react';
+import {ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Pause, Play} from 'lucide-react';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import {EffectCreative} from 'swiper/modules';
 import 'swiper/css';
@@ -21,7 +21,7 @@ const stories = Array.from(selection).flatMap(([name, index]) => {
 const stack = {
   perspective: false,
   prev: {translate: [0, '-24%', 0], opacity: 0, scale: 0.97},
-  next: {translate: [0, 22, 0], opacity: 1, scale: 0.94},
+  next: {translate: ['var(--stack-right)', 'var(--stack-down)', 0], opacity: 1, scale: 1},
 };
 
 function useMedia(query) {
@@ -94,7 +94,7 @@ export default function LearnerTestimonials() {
       onFocusCapture={() => setFocused(true)} onBlurCapture={event => setFocused(event.currentTarget.contains(event.relatedTarget))}>
       <Swiper key={desktop ? 'stack' : 'rail'} modules={[EffectCreative]} direction={desktop ? 'vertical' : 'horizontal'}
         effect={desktop ? 'creative' : 'slide'} creativeEffect={stack} slidesPerView={desktop ? 1 : 1.15}
-        spaceBetween={desktop ? 0 : 16} speed={reduced ? 0 : 500} loop initialSlide={active}
+        spaceBetween={desktop ? 0 : 16} speed={reduced ? 0 : 500} loop loopAdditionalSlides={desktop ? 1 : 0} initialSlide={active}
         onSwiper={setSwiper} onSlideChange={instance => setActive(instance.realIndex)}
         onTouchStart={() => setPaused(true)}>
         {stories.map(({voice, excerpt}, index) => <SwiperSlide key={voice.profileSlug} aria-hidden={index !== active}>
@@ -113,8 +113,10 @@ export default function LearnerTestimonials() {
         <div className="learner-arrows">
           {!reduced && <button type="button" aria-label={paused ? 'Resume automatic rotation' : 'Pause automatic rotation'}
             onClick={() => setPaused(!paused)}>{paused ? <Play/> : <Pause/>}</button>}
-          <button type="button" aria-label="Previous learner story" onClick={() => {setPaused(true); swiper.slidePrev();}}><ChevronLeft/></button>
-          <button type="button" aria-label="Next learner story" onClick={() => {setPaused(true); swiper.slideNext();}}><ChevronRight/></button>
+          <div className="learner-direction">
+          <button type="button" aria-label="Previous learner story" onClick={() => {setPaused(true); swiper.slidePrev();}}>{desktop ? <ChevronUp/> : <ChevronLeft/>}</button>
+          <button type="button" aria-label="Next learner story" onClick={() => {setPaused(true); swiper.slideNext();}}>{desktop ? <ChevronDown/> : <ChevronRight/>}</button>
+          </div>
         </div>
       </div>
       <span className="learner-status" aria-live={paused || focused ? 'polite' : 'off'}>{stories[active]?.voice.name}, story {active + 1} of {stories.length}</span>

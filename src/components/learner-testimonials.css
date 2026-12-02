@@ -33,17 +33,40 @@
 .learner-pages button {width: 1.5rem; height: 2.5rem;}
 .learner-pages button::after {content: ''; width: .4rem; height: .4rem; border-radius: 1rem; background: #829893;}
 .learner-pages button[aria-current]::after {width: 1.05rem; background: var(--g);}
+.learner-direction {display: flex; gap: .3rem;}
 .learner-arrows {gap: .3rem;}
 .learner-arrows button {width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); border-radius: 50%;}
 .learner-arrows svg {width: 1rem;}
 .learner-controls button:focus-visible {outline: 2px solid var(--g); outline-offset: 1px;}
 .learner-status {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);}
 @media (min-width: 992px) {
-  .learner-stories {grid-template-columns: .9fr 1.1fr;}
+  .learner-stories {grid-template-columns: .9fr 1.1fr; overflow: visible;}
+  .learner-panel {
+    --stack-right: 22px;
+    --stack-down: 80px;
+    padding-right: calc(var(--stack-right) + 3.5rem);
+  }
   .learner-panel .swiper {height: calc(var(--card-height, 16rem) + 2.25rem); clip-path: none;}
   .learner-panel .swiper-slide {overflow: visible;}
-  .learner-panel .learner-card {height: 100%;}
+  .learner-panel .learner-card {
+    height: 100%;
+    padding-bottom: 1rem;
+    transition: background-color .5s, box-shadow .5s;
+  }
   .learner-panel .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) {visibility: hidden;}
-  .learner-panel .swiper-slide-next .learner-card {background: #e3eae2;}
-  .learner-controls {margin-top: 2rem;}
+  .learner-panel .swiper-slide-next .learner-card {
+    background: #e3eae2;
+    box-shadow: inset 0 0 0 1px var(--line), 0 3px 10px #073b3909;
+  }
+  .learner-controls {margin-top: calc(var(--stack-down) + 1rem);}
+  .learner-direction {
+    position: absolute;
+    right: 0;
+    top: calc((var(--card-height, 16rem) + var(--stack-down)) / 2 + 2.25rem);
+    transform: translateY(-50%);
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learner-panel .learner-card {transition: none;}
 }
