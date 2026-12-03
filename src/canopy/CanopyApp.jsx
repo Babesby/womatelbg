@@ -1102,7 +1102,16 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation-2027'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Canopy2027AdminWorkspace viewer={viewer} cohort={selectedAdminCohort} view="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation-2026')content=<CanopyAdminClosing viewer={viewer} area="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/inactivity-2026')content=<CanopyAdminClosing viewer={viewer} area="inactivity"/>;
- else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/credentials')content=<CanopyCredentialAdmin viewer={viewer}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/credentials'){
+   const credentialCohort=selectedAdminCohort?.cohort_key;
+   if(credentialCohort===LEGACY_CANOPY_COHORT){
+     content=<CanopyCredentialAdmin viewer={viewer}/>;
+   }else if(['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(credentialCohort)){
+     content=<Canopy2027AdminWorkspace key={credentialCohort+'-registry'} viewer={viewer} cohort={selectedAdminCohort} view="registry"/>;
+   }else{
+     content=<CanopyAdminCohortSafeHold cohort={selectedAdminCohort} section="Graduate registry"/>;
+   }
+ }
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/alumni-checkins')content=<CanopyAlumniAdmin viewer={viewer}/>;
  else if(manager&&path==='/canopy/manage/missions')content=<CanopyMissionAdmin viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohort={selectedAdminCohort}/>;
  else if(manager&&path==='/canopy/manage/opportunities')content=<CanopyOpportunityAdmin viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohort={selectedAdminCohort}/>;
