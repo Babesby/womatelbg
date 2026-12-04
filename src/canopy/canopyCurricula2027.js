@@ -106,12 +106,10 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
           "id": "01.1",
           "title": "Asia is not one climate story",
           "body": [
-            "Asia includes megacities, small islands, mountain communities, river deltas, drylands and agricultural regions. Climate risk differs across and within countries.",
-            "Avoid using one regional statistic as though it describes everyone. Start with place, livelihoods and local systems.",
-            "Learning objective: distinguish climate patterns from individual weather events and identify the local conditions that shape risk.",
-            "Consider a hypothetical comparison between a Himalayan hillside settlement, a densely built South Asian city and a Southeast Asian river delta. Heavy rainfall may trigger slope instability in one place, overwhelm drainage in another and coincide with high river levels in a third. The same broad hazard does not imply the same response.",
-            "Define hazard as the potentially damaging event, exposure as the people and assets in its path, and vulnerability as their susceptibility to harm. Adaptive capacity describes resources and abilities that help people prepare and recover. A risk portrait should describe each separately rather than combine them into an unexplained risk score.",
-            "Practice: choose one neighbourhood or livelihood. Write a weather observation, a longer-term climate question and one source that could help investigate it. Identify which claim you cannot yet make."
+            "When you begin working on climate issues in Asia, you will encounter a region that defies a single explanation. The Himalayan foothills, the Mekong Delta and the densely built neighbourhoods of Dhaka experience different combinations of environmental pressure, economic opportunity and institutional capacity. A shared exposure to intense rainfall does not produce identical consequences.",
+            "To understand these differences, distinguish the weather you experience today from climate, the long-term statistical patterns and variability of atmospheric conditions. Human-induced greenhouse gas emissions are changing those patterns, but an individual flood or hot day cannot establish the size or cause of a long-term trend by itself. You need observations over time and, where appropriate, attribution research.",
+            "Imagine advising three local authorities after unusually intense rainfall. In a hillside settlement, instability threatens roads and homes; in a city, impermeable surfaces and inadequate drainage disrupt services; in a delta, river flooding and salinity threaten livelihoods. The physical hazard matters, yet the distribution of people and assets determines exposure, while their susceptibility to harm and capacity to cope shape vulnerability.",
+            "As your analysis develops, you will discover that a climate problem is rarely exclusively environmental. Housing, labour, income, public investment and access to information can determine whose losses are greatest. The IPCC's assessment of Asia describes regional risks alongside substantial variations in adaptive capacity. Your challenge as a climate leader is to interpret that evidence in context rather than substitute a regional average for local knowledge."
           ],
           "keyIdea": "Regional learning should recognise diversity before drawing comparisons.",
           "check": {
@@ -123,18 +121,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 0,
             "explanation": "Place-specific analysis prevents overgeneralisation while still allowing regional learning."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "01.2",
           "title": "Heat, water and food systems",
           "body": [
-            "Extreme heat can affect health, labour, schools, transport and energy demand. Water insecurity may involve scarcity, flooding, contamination or unreliable access. Food systems connect climate to farming, fisheries, storage, markets and household costs.",
-            "Look for connections rather than treating each risk as isolated. A heat event can affect power supply, water demand and food safety at the same time.",
-            "Learning objective: trace cascading effects of heat and water stress through health, livelihoods and food systems.",
-            "Illustrative scenario: during a prolonged hot period, outdoor workers need more rest and water, electricity demand rises, and a market without reliable refrigeration may lose perishable food. If water access is interrupted, protective measures that assume abundant clean water become less useful.",
-            "Draw a chain from the initial hazard through an affected service to a household or livelihood consequence. Distinguish direct impacts from indirect ones and note where the chain depends on assumptions.",
-            "Compare two possible responses, such as adjusted work schedules and improved water access. Ask which risk each addresses, who can access it, and whether it transfers a burden elsewhere."
+            "If you have ever experienced a heatwave, you may remember the discomfort first. As a climate practitioner, however, you need to look beyond the thermometer. High temperatures alter working conditions, electricity demand, water consumption and the safety of food supply chains. The consequences become clearer when you follow the connections among these systems.",
+            "Consider a market operating through a prolonged hot spell. Outdoor vendors may need more rest while earning less income. Refrigeration becomes increasingly important at precisely the time that electricity demand rises. If clean water is scarce, advice about hydration becomes difficult to follow. These interactions illustrate cascading risk: disruption in one system can amplify vulnerability in another.",
+            "Water security, similarly, concerns more than rainfall totals. The timing of rainfall, storage infrastructure, water quality, pricing and distribution influence who can reliably access water. Agricultural losses can travel through markets into household budgets, making climate adaptation a matter of economic as well as environmental policy.",
+            "You can now distinguish an intervention aimed at the initial hazard from one addressing the pathways through which harm occurs. Shaded working areas reduce exposure; reliable water and cooling services strengthen coping capacity; social protection can help households absorb income shocks. A systems perspective helps you identify combinations of measures rather than expect one intervention to resolve every consequence."
           ],
           "keyIdea": "Climate risks interact through systems people depend on every day.",
           "check": {
@@ -146,18 +143,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 1,
             "explanation": "System links reveal cascading effects and where practical interventions may matter."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "01.3",
           "title": "Urban, rural and coastal exposure",
           "body": [
-            "Dense cities can concentrate heat, flood exposure and infrastructure pressure. Rural communities may face crop, water, ecosystem and market risks. Coastal settlements can face sea-level rise, erosion, salinity and storms.",
-            "Do not assume one category is automatically more vulnerable. Examine housing, income, services, ecosystems and ability to adapt.",
-            "Learning objective: compare exposure and adaptive capacity in urban, rural and coastal settings.",
-            "In an illustrative coastal delta, salinity can affect drinking water and crops while flooding disrupts travel. Inland farming communities may instead face uncertain rainfall and irrigation constraints. Dense urban settlements can experience heat exposure where shade, ventilation and affordable cooling are limited.",
-            "Do not rank these settings using hazard alone. Consider who lives and works there, access to warnings, savings, secure housing, health services, transport and environmental buffers. An intervention suited to one setting may not fit another.",
-            "Practice: construct a three-column comparison of hazard, exposure and vulnerability for two places. Add an existing coping mechanism and a practical question for further investigation."
+            "As you move from regional patterns to individual places, you begin to see how development choices influence climate risk. Cities concentrate people, buildings and economic activity, while rural livelihoods often depend directly on water, soil and ecosystems. Coastal settlements face particular combinations of sea-level rise, storm surges and salinity, but their capacity to adapt varies considerably.",
+            "In a dense urban neighbourhood, the absence of trees and ventilation can intensify heat exposure. Yet a rural household with unreliable irrigation and limited access to markets may face severe livelihood risk from the same period of heat and drought. Neither population can be ranked as universally more vulnerable without examining the actual circumstances.",
+            "Imagine comparing an urban heat intervention with a coastal adaptation project. You would need to understand who owns the land, how people earn their livelihoods, which public services function reliably and how hazards change over time. Early-warning systems, secure housing, savings and local knowledge can be important sources of adaptive capacity.",
+            "A useful distinction is between reducing exposure and reducing vulnerability. Relocating a facility outside a floodplain may reduce exposure, while improving its drainage and emergency arrangements may reduce vulnerability. The options can involve competing rights, costs and livelihood consequences. Your role is to make those trade-offs visible before recommending action."
           ],
           "keyIdea": "Exposure is shaped by where people live and the systems they rely on.",
           "check": {
@@ -169,18 +165,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 2,
             "explanation": "Context determines how climate risks translate into lived consequences."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "01.4",
           "title": "Evidence from local to regional",
           "body": [
-            "Combine local observations with credible national meteorological agencies, government data, peer-reviewed studies and reputable regional or international sources.",
-            "Check the geography and time period before using a statistic. Evidence from another country may offer a comparison, but it is not proof of your local condition.",
-            "Learning objective: evaluate whether evidence is appropriate for a local climate claim.",
-            "The IPCC Asia chapter is useful for understanding regional patterns and uncertainty. A national meteorological service may provide historical observations, while a municipal flood map can help investigate neighbourhood exposure. Each source answers a different question.",
-            "A credible claim records the geographic boundary, observation period, definition of the measure, source and limitations. A single interview documents experience, not population prevalence; a climate projection is conditional on assumptions, not an exact prediction of next year's weather.",
-            "Practice: prepare an evidence log with claim, source, date, location and limitation. Write one sentence separating what you observed from what your evidence supports."
+            "A compelling climate story can inspire an audience, but your credibility depends on the quality of its evidence. As you prepare your first professional climate brief, you need to establish exactly what each source can support. An interview describes a person's experience; a meteorological record documents measured conditions; a model projection describes possible future conditions under particular assumptions.",
+            "Start with a question whose geographical and temporal boundaries are clear. If you are investigating heat exposure among outdoor workers in one city, a continent-wide statistic may explain why the issue deserves attention, but it cannot establish local working conditions. Local observations, national meteorological records and relevant research can be combined to build a more defensible account.",
+            "You should also distinguish observation from inference. A photograph of a flooded street documents flooding at a particular moment. It does not, by itself, demonstrate that climate change caused the flood or that a proposed drainage project would prevent future damage. Establishing those relationships requires additional evidence about rainfall, infrastructure and the proposed intervention.",
+            "Your first module culminates in a risk portrait that brings together the hazard, exposed people and assets, vulnerability and credible evidence. The strength of your work lies not in the certainty of your language but in the transparency of your reasoning. When evidence is incomplete, identifying the gap is a professional contribution rather than a failure."
           ],
           "keyIdea": "Evidence should match the location and claim you are making.",
           "check": {
@@ -192,9 +187,11 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 0,
             "explanation": "Regional evidence can frame a problem, but local claims need appropriately local support."
-          }
+          },
+          "minutes": 12
         }
-      ]
+      ],
+      "framingQuestion": "How can you understand climate risk without losing the complexity of place?"
     },
     {
       "id": "02",
@@ -218,12 +215,10 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
           "id": "02.1",
           "title": "Gender, work and unpaid care",
           "body": [
-            "Climate stress can increase time spent collecting water, caring for family members, managing food shortages or recovering from disasters. Paid work can also become more dangerous under heat, flood or poor air quality.",
-            "Ask who absorbs extra work when systems fail and whether an adaptation reduces or shifts that burden.",
-            "Learning objective: identify how an adaptation changes paid work, unpaid care and control over resources.",
-            "Illustrative scenario: a new community water point reduces travel distance but operates only during hours when caregivers are occupied. A household benefit on paper may coexist with lost income or added responsibilities for particular family members.",
-            "Use an intersectional analysis: ask how gender interacts with age, disability, employment, income, migration status and household responsibilities. Do not assume every woman experiences the same constraints or lacks agency.",
-            "Practice: compare a proposed intervention before and after implementation using time, safety, income and decision-making indicators. Ask who gains and who might bear a new cost."
+            "You may already know that climate impacts are unequal. The deeper question is how social arrangements produce those inequalities. Gender influences access to resources, responsibilities, mobility and decision-making, and it interacts with income, age, disability and employment. This means that women cannot be treated as a single category with identical experiences.",
+            "Consider a household responding to intermittent water supply. The loss of a reliable service can translate into additional travel, waiting and care responsibilities. If the extra hours fall disproportionately on someone already managing paid employment and unpaid care, the disruption has consequences for income, education and wellbeing that a water-volume indicator alone will not capture.",
+            "A gender-responsive analysis also recognises agency. Women organise savings groups, lead research, manage enterprises and contribute knowledge about livelihoods and local environments. You cannot design equitable adaptation by describing women only as beneficiaries while excluding their expertise from decisions.",
+            "As you compare responses, examine the distribution of benefits and burdens. A technically effective intervention may still reproduce inequality if its operating hours, financing requirements or governance exclude people who need it. Climate justice requires you to investigate not only what improves, but whose situation improves and who has the power to influence that outcome."
           ],
           "keyIdea": "Gender-responsive adaptation pays attention to both paid and unpaid work.",
           "check": {
@@ -235,18 +230,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 1,
             "explanation": "An intervention can look efficient while quietly shifting more work onto people with less power."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "02.2",
           "title": "Mobility, migration and safety",
           "body": [
-            "Climate risks can affect how people move for work, education, safety or survival. Migration may be temporary, seasonal, planned or forced by interacting pressures.",
-            "Avoid describing migrants as a single vulnerable group. Examine legal status, income, networks, gender, safety and access to services.",
-            "Learning objective: distinguish mobility as an adaptation option from involuntary displacement and assess associated safeguards.",
-            "Imagine a household in a flood-prone agricultural area whose members consider seasonal work in another district. Their decision may involve crop losses, wages, family networks, debt, education and access to housing. Climate stress is one possible influence rather than a complete explanation.",
-            "Assess access to documents, safe accommodation, health services, employment protections and social support. People unable to move may also face significant risk. Avoid treating relocation as a universal solution.",
-            "Practice: compare staying, temporary mobility and relocation for a hypothetical household. Identify uncertainties and what support would be necessary for a genuinely informed choice."
+            "Movement has long been part of how people respond to changes in economic and environmental conditions. When you encounter a story about climate migration, resist the temptation to attribute every movement to a single climatic cause. Employment, debt, family networks, land access, safety and public policy can interact with environmental pressure.",
+            "Imagine a farming household considering seasonal employment in a nearby city after several difficult harvests. Migration may diversify income and reduce financial vulnerability. It may also create new risks through insecure employment, expensive housing or separation from care networks. A household unable to move may face an entirely different set of constraints.",
+            "Your analysis should distinguish planned mobility, temporary displacement and involuntary relocation. These are not interchangeable experiences. Rights, informed choice, access to documentation and adequate services matter when evaluating each response. Remaining in place can be a preference, a viable strategy or a consequence of limited options.",
+            "A responsible climate leader asks what would make each option safer and genuinely voluntary. You will find that the most useful questions concern the conditions under which people move, stay or return, rather than assuming that movement itself represents either success or failure."
           ],
           "keyIdea": "Mobility can be an adaptation strategy as well as a source of new risk.",
           "check": {
@@ -258,18 +252,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 2,
             "explanation": "Mobility decisions usually reflect several interacting pressures and opportunities."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "02.3",
           "title": "Health, heat and clean air",
           "body": [
-            "Heat, air pollution, vector-borne disease and disaster disruption can affect health differently across age, occupation, housing and access to care.",
-            "Health adaptation can include early warning, shaded work practices, cooling access, cleaner transport, public information and stronger services.",
-            "Learning objective: design health protection for people with different exposure and access to services.",
-            "Consider a hypothetical heat alert in a city where outdoor vendors, delivery workers, older residents and people with chronic conditions have different needs. A warning delivered only through smartphones or advice to purchase private cooling may miss people who need support most.",
-            "Distinguish climate-related heat from other environmental health hazards such as particulate air pollution. They can interact but require evidence and measures appropriate to each hazard.",
-            "Practice: propose a layered response combining accessible warning messages, practical workplace protections and referral information from local health authorities. Identify who would maintain each measure and how access would be assessed."
+            "Climate change is also a public health challenge. When you examine extreme heat, you are examining the interaction between environmental conditions and the human body's ability to regulate temperature. Exposure varies with occupation, housing and access to cooling, while health status, age and access to care influence vulnerability.",
+            "An outdoor worker may be unable to avoid the hottest hours without losing income. An older resident may live in a poorly ventilated home. A warning distributed only through a mobile application may never reach someone without connectivity. Each example shows why the availability of health advice is different from the ability to act on it.",
+            "Heat, particulate air pollution and climate-sensitive infectious diseases require distinct forms of evidence and protection. Although environmental pressures can interact, attributing every health outcome to climate change obscures the specific pathways you need to address. Effective public health adaptation combines credible information, protective infrastructure and accessible services.",
+            "As you design a response, consider a combination of workplace arrangements, public shade, warning systems and guidance from health authorities. The quality of your proposal depends on whether the people most exposed can actually use it, not simply whether the proposed technology is available."
           ],
           "keyIdea": "Health resilience requires attention to exposure, access and feasible protective action.",
           "check": {
@@ -281,18 +274,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 0,
             "explanation": "Equitable adaptation must work for people with different incomes, jobs and housing conditions."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "02.4",
           "title": "Finance-ready adaptation thinking",
           "body": [
-            "A fundable adaptation idea needs a defined risk, affected population, plausible action, evidence, delivery plan, safeguards, budget logic and way to monitor results.",
-            "Funding language should not replace community logic. Start with the problem and people, then show how resources would support a responsible response.",
-            "Learning objective: develop a defensible adaptation concept with realistic costs and safeguards.",
-            "Suppose a local association proposes shaded waiting areas and drinking-water access for an exposed market. Describe the exposure and affected groups, obtain site permission, estimate installation and maintenance costs, and identify who would manage the facilities.",
-            "A simple logic chain connects resources to activities, outputs and outcomes. Installing shade is an output; improved access to shade is a plausible immediate outcome. Health improvement requires appropriate evidence and cannot simply be assumed.",
-            "Practice: compare two adaptation options using cost, accessibility, maintenance, risk reduction and unintended impacts. Explain your preferred option and a limitation of the comparison."
+            "A promising adaptation idea becomes more persuasive when you can explain how it will work, what it costs and who will sustain it. Climate finance is not an alternative to a credible community problem statement. It is a means of financing a response whose benefits, risks and implementation requirements have been considered.",
+            "Suppose a market association wants to introduce shaded waiting areas and drinking-water facilities. A funding proposal should establish why heat exposure matters, who uses the market, what permissions are required and how installation and maintenance will be financed. It should also consider whether proposed facilities are accessible and fairly located.",
+            "As you build your case, distinguish activities, outputs and outcomes. Purchasing shade structures is an activity, the installed structures are outputs, and increased access to shade is an immediate outcome. A reduction in heat-related illness would require further evidence. These distinctions help you avoid overstating what your project achieves.",
+            "Your adaptation plan should therefore compare plausible options, make assumptions explicit and explain why the preferred approach offers a responsible use of resources. The ability to connect local needs, realistic costs and safeguards is a valuable professional skill whether you later work in policy, research, enterprise or community development."
           ],
           "keyIdea": "Finance readiness begins with a credible adaptation case, not a grant template.",
           "check": {
@@ -304,9 +296,11 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 1,
             "explanation": "Funders need to understand why the action is needed, how it will work and how risks will be managed."
-          }
+          },
+          "minutes": 12
         }
-      ]
+      ],
+      "framingQuestion": "Whose resilience improves when adaptation succeeds?"
     },
     {
       "id": "03",
@@ -330,12 +324,10 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
           "id": "03.1",
           "title": "Innovation is more than technology",
           "body": [
-            "A climate innovation can be a service, financing model, community practice, policy process, business model or technology.",
-            "The test is whether it improves a climate-related outcome in a way people can use, maintain and govern responsibly.",
-            "Learning objective: evaluate innovation against local needs, feasibility and accountability.",
-            "An illustrative agricultural district could respond to uncertain irrigation through a shared scheduling agreement, repaired canals, low-cost monitoring or a new digital service. Innovation may be institutional or social rather than technological.",
-            "Compare the options using effectiveness, cost, local skills, accessibility, maintenance, ownership and unintended effects. A pilot should test a clearly stated uncertainty before a larger investment.",
-            "Practice: identify a locally relevant solution and its non-technical alternative. Explain why one might be more suitable and which evidence would change your decision."
+            "Innovation in climate action is frequently associated with sophisticated technology. As you enter this module, broaden that understanding. A better financing arrangement, a more inclusive public service or a new way of coordinating water use can be innovative when it solves a problem more effectively than existing approaches.",
+            "Consider agricultural communities facing unreliable irrigation. Sensors might improve information, but a revised water-sharing agreement or repairs to existing infrastructure might address the underlying constraint more directly. The question is not which option looks most advanced; it is which mechanism produces a credible improvement under local conditions.",
+            "Evaluate innovation through evidence, feasibility, accessibility, maintenance and ownership. A promising prototype may fail if spare parts are unavailable, local skills are absent or operating costs exclude intended users. A modest pilot can help establish whether assumptions about behaviour, reliability or costs hold in practice.",
+            "You will develop stronger professional judgement by comparing alternatives before selecting a preferred solution. In climate leadership, innovation is ultimately a relationship between a problem, a proposed mechanism and the people and institutions capable of making it work."
           ],
           "keyIdea": "Innovation should be judged by usefulness and fit, not novelty alone.",
           "check": {
@@ -347,18 +339,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 2,
             "explanation": "Novelty matters less than whether an approach creates useful, responsible improvement."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "03.2",
           "title": "Green mobility in Asian cities and towns",
           "body": [
-            "Mobility solutions can include public transport, safe walking and cycling, electrification, shared mobility, logistics efficiency and land-use changes.",
-            "Evaluate infrastructure, electricity mix, affordability, safety, disability access, maintenance and who benefits.",
-            "Learning objective: distinguish transport-system emissions from accessibility and evaluate both together.",
-            "Imagine a town considering cleaner buses, improved pedestrian access and electric private vehicles. The options may affect emissions, journey cost, congestion, safety and access differently. Electrification's lifecycle impacts also depend on power supply and vehicle production.",
-            "Evaluate who can afford the service, whether routes reach workplaces and schools, and whether stops are accessible and safe. Compare alternatives using the same boundaries rather than tailpipe emissions alone.",
-            "Practice: sketch a short journey and identify a barrier to lower-carbon travel. Propose one feasible change, one responsible institution and a measurable indicator."
+            "Transport is a useful example of why climate solutions must be examined as systems. Your daily journey may depend on public transport, walking, a motorcycle or a private vehicle. These choices are shaped by affordability, land use, safety and the availability of reliable services, not simply individual environmental preferences.",
+            "Electrifying vehicles can reduce tailpipe emissions, but the broader climate implications depend partly on electricity generation and manufacturing. Replacing every private car with an electric car does not automatically solve congestion, road danger or unequal access. Improving collective transport and safe walking routes can address different dimensions of the same problem.",
+            "Imagine advising an Asian town that wants to improve mobility while reducing emissions. You would need to compare service coverage, journey times, affordability, accessibility and maintenance alongside environmental effects. A transport corridor that serves high-income commuters but bypasses lower-income settlements may deliver benefits unevenly.",
+            "By analysing the full journey rather than the vehicle alone, you can identify interventions that combine climate mitigation with access to education, employment and essential services. That is the difference between evaluating a product and evaluating a public system."
           ],
           "keyIdea": "Low-carbon mobility must work as a transport system, not just a vehicle choice.",
           "check": {
@@ -370,18 +361,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 0,
             "explanation": "Mobility emissions and access are shaped by the whole transport system."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "03.3",
           "title": "Food, agriculture and nature-based solutions",
           "body": [
-            "Climate-resilient agriculture, fisheries, mangrove restoration, urban greening and watershed protection can support adaptation and mitigation when ecological and community conditions fit.",
-            "Nature-based does not automatically mean harmless. Check land rights, biodiversity, maintenance, livelihoods and long-term stewardship.",
-            "Learning objective: assess climate-smart food systems and nature-based solutions without overlooking ecology and rights.",
-            "Illustrative delta scenario: farmers consider changes in crop varieties, drainage and water-sharing while nearby communities explore coastal habitat restoration. A solution that benefits one livelihood could alter water availability or access for another.",
-            "Climate-smart agriculture considers productivity, adaptation and mitigation where feasible; these objectives can involve trade-offs. Ecosystem restoration should examine hydrology, native species, land tenure, livelihood access and ongoing stewardship rather than count seedlings alone.",
-            "Practice: compare a farm-level adaptation and an ecosystem-based intervention. Identify expected benefits, possible harms, responsible actors and evidence of success beyond installation."
+            "Food systems connect the climate to everyday life through production, storage, transport, markets and consumption. When you examine agricultural adaptation, you need to understand not only crop performance but also water access, land tenure, livelihoods and the economic conditions under which farmers make decisions.",
+            "Climate-smart agriculture considers productivity, adaptation and mitigation where feasible. These goals can reinforce one another, but trade-offs remain. A new irrigation system may improve reliability while increasing energy use or competition for water. A crop variety may perform well under certain conditions but create costs or market risks elsewhere.",
+            "Nature-based solutions require equally careful reasoning. Mangrove restoration can support coastal ecosystems and adaptation where hydrology and ecological conditions are suitable. Planting seedlings without addressing site suitability, land rights or long-term stewardship can fail to deliver the intended benefits.",
+            "As you compare a farm-level response with an ecosystem-based approach, investigate how the intervention changes environmental processes and who will maintain it. Your strongest evidence will describe survival, functioning, access or livelihood outcomes rather than simply count activities completed."
           ],
           "keyIdea": "Nature-based solutions need ecological evidence and social safeguards.",
           "check": {
@@ -393,18 +383,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 1,
             "explanation": "Restoration succeeds when ecological conditions and local stewardship are both addressed."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "03.4",
           "title": "Digital and AI tools with judgement",
           "body": [
-            "Digital mapping, messaging, sensing and AI can support climate work, but tools can reproduce poor data, exclude low-connectivity users or create privacy risks.",
-            "Use technology to support judgement, not replace it. Verify outputs and keep a non-digital path where possible.",
-            "Learning objective: use digital tools responsibly and recognise limits in data coverage and automated interpretation.",
-            "A community flood map may combine satellite imagery, public records and voluntary local observations. Areas with fewer reports may reflect limited connectivity rather than lower risk. AI-generated explanations can also invent sources or misinterpret the geography.",
-            "Collect only information needed for the stated purpose. Avoid publishing identifiable household locations or sensitive photographs without appropriate permission. Confirm claims against original sources and provide an offline or low-bandwidth alternative.",
-            "Practice: design a verification checklist for a climate map or AI-assisted message. Include source provenance, date, geographic coverage, uncertainty, privacy and a human review step."
+            "Digital technology can expand the evidence available to climate practitioners. Satellite imagery, community reporting, sensors and AI-assisted analysis can help you understand environmental patterns and communicate findings. Their usefulness, however, depends on the quality and coverage of the underlying data.",
+            "Imagine developing a flood map using citizen reports. A district with very few reports may appear less affected, although poor connectivity or limited participation could explain the difference. Missing data are not the same as evidence that a hazard is absent. The map must be interpreted in relation to how observations were collected.",
+            "AI presents similar challenges. A generated summary can be fluent while containing invented references or incorrect geographical assumptions. You remain responsible for checking important claims against original evidence, protecting personal information and distinguishing automated suggestions from verified professional judgement.",
+            "When designing a digital climate intervention, consider who cannot use the technology and how they can participate through alternative channels. Responsible innovation requires verification, privacy and meaningful human oversight. Your technical skill becomes more valuable when it is accompanied by an understanding of these limitations."
           ],
           "keyIdea": "Responsible digital climate work includes verification, inclusion and privacy.",
           "check": {
@@ -416,9 +405,11 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 2,
             "explanation": "Technology is useful when verification and responsibility remain with people."
-          }
+          },
+          "minutes": 12
         }
-      ]
+      ],
+      "framingQuestion": "How can you evaluate solutions beyond their promise?"
     },
     {
       "id": "04",
@@ -442,12 +433,10 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
           "id": "04.1",
           "title": "Multi-level climate governance",
           "body": [
-            "Climate decisions may sit across city, provincial, state, national and regional institutions. Responsibilities can overlap, especially for water, land, energy, transport and disaster risk.",
-            "Trace the decision you care about rather than assuming the national ministry controls every outcome.",
-            "Learning objective: connect a community concern to the institution and decision process that can address it.",
-            "Consider a hypothetical flood-prone market. Drainage maintenance may sit with a municipal authority, land-use approval with a planning body and flood warnings with a disaster agency. Exact mandates differ across jurisdictions and must be verified locally.",
-            "Distinguish national climate commitments from implementation authority. An NDC describes a country's contribution under the Paris Agreement; national adaptation planning helps organise adaptation priorities. Neither automatically identifies the office responsible for a specific local service.",
-            "Practice: map one decision, its formal decision-maker, affected people, implementation partners and an entry point for engagement. Mark unverified responsibilities as questions."
+            "Knowing what should change is not the same as knowing who can change it. As you move into governance, you will learn to connect your climate evidence to the institutions responsible for decisions. Climate outcomes emerge through the interaction of national policies, local authorities, public services, businesses and community organisations.",
+            "Consider a market repeatedly affected by flooding. Drain maintenance, land-use planning, emergency warnings and infrastructure investment may fall under different institutions. Sending the same request to every authority does not establish responsibility. You need to identify the specific decision, legal or operational mandate and implementation process in your own context.",
+            "At national level, nationally determined contributions communicate countries' climate commitments under the Paris Agreement, while national adaptation planning helps organise priorities and responses. These frameworks provide important direction, but a national commitment does not necessarily identify the local office responsible for a particular service.",
+            "A useful governance analysis traces the path from commitment to implementation. You may discover that a problem involves coordination, financing or enforcement rather than the absence of policy. Identifying the actual decision point enables you to make a recommendation that someone has the authority to act upon."
           ],
           "keyIdea": "Effective advocacy targets the level of government or institution that can actually act.",
           "check": {
@@ -459,18 +448,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 0,
             "explanation": "A targeted ask depends on understanding where authority and implementation actually sit."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "04.2",
           "title": "Climate finance from community need to investment",
           "body": [
-            "Climate finance can come from public budgets, development finance, grants, philanthropy, businesses and blended mechanisms. Different sources expect different evidence and risk management.",
-            "A community need should not be distorted simply to fit a funding call. Build a credible case first, then identify financing that fits.",
-            "Learning objective: distinguish financing mechanisms and evaluate whether funding fits the proposed action.",
-            "A hypothetical local resilience project might need a grant for initial equipment, a public operating budget for recurring maintenance or a partnership for training. Borrowed finance introduces repayment obligations and may be unsuitable where benefits do not generate revenue.",
-            "Build a transparent budget with quantities, unit costs, recurring expenses, permissions and a responsible owner. Explain who benefits, who pays and how maintenance continues after initial funding ends.",
-            "Practice: prepare a small illustrative budget and compare two possible funding routes. State which assumptions need confirmation and avoid presenting an unapproved funding opportunity as guaranteed."
+            "Climate finance brings together the environmental case for action and the practical question of how resources are mobilised. You will encounter public budgets, grants, development finance, private investment and partnerships. These mechanisms serve different purposes and create different obligations.",
+            "A community project may need initial funding for equipment but a recurring operating budget for maintenance. Borrowed finance creates repayment obligations and may not suit an intervention without a reliable revenue stream. A grant may be suitable for a pilot but provide no guarantee of long-term support.",
+            "To make an informed financing decision, examine the project's costs, benefits, risks and institutional ownership. A budget should reflect realistic quantities, unit costs and ongoing expenses. It should also clarify who bears financial risk and how benefits reach the intended population.",
+            "As your career develops, you may be asked to write funding proposals or evaluate investments. The essential discipline is to start from a justified climate need, establish a feasible response and then identify a financing mechanism that fits. Funding opportunities should not determine the problem you claim to solve."
           ],
           "keyIdea": "Finance is a means to deliver a justified climate action, not the starting purpose.",
           "check": {
@@ -482,18 +470,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 1,
             "explanation": "Funding choices should follow a well-defined problem and responsible delivery plan."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "04.3",
           "title": "Evidence-based policy advocacy",
           "body": [
-            "Policy influence can include consultation responses, briefs, public hearings, coalitions, community evidence and direct engagement.",
-            "Use respectful, verifiable claims and understand the policy window: budget cycles, planning periods, elections, consultations or implementation reviews.",
-            "Learning objective: prepare a focused recommendation and exchange lessons across regions without copying context-dependent solutions.",
-            "Imagine peers in an Asian coastal district and an African coastal community comparing flooding and livelihood disruption. Both can discuss warning access, drainage and community participation, but local land rights, government mandates and hazard patterns may differ.",
-            "Use a reciprocal exchange: share one locally grounded observation, invite the other participant's interpretation, identify a transferable principle and describe one adaptation needed before using it elsewhere. Do not claim that a proposed partnership or field activity has already occurred.",
-            "Practice: write a brief naming the responsible institution, evidence, proposed action, implementation window and one cross-regional learning question. Explain how community feedback could change the recommendation."
+            "Evidence gains public value when it informs decisions. As a climate advocate, you need to translate your analysis into a recommendation that is specific enough to implement and evaluate. A general call for more climate action may express urgency without identifying what should happen next.",
+            "Suppose you have documented recurrent flooding around a market. A credible policy brief would identify the responsible institution, summarise the evidence, explain whose livelihoods are affected and recommend a specific action within a realistic planning or budget window. Your recommendation should remain proportionate to what the evidence establishes.",
+            "Cross-regional learning can strengthen this process. If peers in an African coastal community have confronted a similar problem, you can compare principles such as inclusive warning access or participatory drainage planning. Differences in institutions, geography and rights mean that an intervention cannot simply be transferred unchanged.",
+            "Your advocacy becomes more effective when you combine technical reasoning with respectful engagement. Identify where decisions are made, invite affected people to challenge your assumptions and create a mechanism for evaluating implementation. This turns an expression of concern into an accountable public proposal."
           ],
           "keyIdea": "Timing and specificity make advocacy more actionable.",
           "check": {
@@ -505,18 +492,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 2,
             "explanation": "Effective advocacy connects evidence, decision authority and timing."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "04.4",
           "title": "Communicating across languages and audiences",
           "body": [
-            "Asia’s linguistic diversity means climate communication may need translation, local terminology and different formats for different audiences.",
-            "Translation is not only replacing words. Test whether examples, metaphors, technical terms and calls to action make sense in context.",
-            "Learning objective: communicate an evidence-based public request across languages, literacy levels and community contexts.",
-            "A flood-warning message may need a plain-language version, a local-language recording and a visual format. Test whether the audience understands the location, action, timing and source; avoid assuming that translation alone ensures accessibility.",
-            "For an Africa–Asia learning exchange, invite peers to explain the local meaning of technical terms and compare what their audiences need. Obtain permission before sharing identifiable stories or images, and do not equate participation with endorsement.",
-            "Practice: write a concise public message with one verified claim, one practical action and its source. Ask a competent speaker or intended reader to review meaning where possible; document unresolved uncertainties."
+            "A climate message can be scientifically accurate and still fail its audience. As you work across Asia's diverse languages and cultures, you must consider what people understand, trust and are able to do. Communication is not simply translating a technical statement into another language.",
+            "Imagine distributing a flood warning to communities with different levels of literacy and connectivity. The message needs to make the location, timing, practical action and source clear. A spoken announcement, visual guide or community network may reach people whom a written digital message does not.",
+            "Professional communication preserves uncertainty without overwhelming the audience. Explain what is known, what remains uncertain and why a particular action is recommended. Review translations with competent speakers and test whether the intended meaning survives in local use.",
+            "This discipline also applies to public storytelling. Obtain permission before sharing identifiable experiences, recognise the context of community accounts and avoid using dramatic imagery to imply unsupported claims. Your credibility depends as much on the integrity of your communication as on its reach."
           ],
           "keyIdea": "Accessible communication adapts meaning without sacrificing accuracy.",
           "check": {
@@ -528,9 +514,11 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 0,
             "explanation": "Review and audience testing help preserve meaning and reduce confusion."
-          }
+          },
+          "minutes": 12
         }
-      ]
+      ],
+      "framingQuestion": "Where does your evidence meet the authority to act?"
     },
     {
       "id": "05",
@@ -553,12 +541,10 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
           "id": "05.1",
           "title": "Lead with cultural humility",
           "body": [
-            "Regional programmes create opportunities to learn across countries, but comparison can become shallow when one context is treated as the model for another.",
-            "Ask before assuming. Name what is transferable, what depends on institutions or culture, and what you still need to understand.",
-            "Learning objective: evaluate whether a climate solution can transfer across regions.",
-            "Consider a hypothetical Asian delta and African coastal community comparing flood warnings. The principle of accessible warning may transfer, while language, infrastructure and institutions require local adaptation.",
-            "Use a transfer checklist: problem, mechanism, enabling conditions, affected people, risks and evidence. Invite local partners to challenge assumptions.",
-            "Practice: select a case from another region and explain what you would retain, adapt or reject, with reasons and a question for partners."
+            "As you approach the end of this programme, consider what it means to lead across borders. You have encountered climate problems that share broad characteristics but differ in their social, economic and institutional conditions. Cross-regional learning becomes valuable when you recognise those differences rather than flatten them.",
+            "A coastal community in Asia and one in Africa may both prioritise accessible flood warnings. The underlying principle can travel between contexts, but language, communication infrastructure, local authority and settlement patterns influence its implementation. Understanding why an intervention works is more useful than copying its visible form.",
+            "Cultural humility involves recognising the limits of your own knowledge and inviting other people to interpret their circumstances. It does not require abandoning your expertise. It requires using that expertise in dialogue with local knowledge and remaining open to evidence that challenges your assumptions.",
+            "When you participate in professional exchanges, distinguish transferable mechanisms from context-dependent arrangements. A well-founded collaboration respects the knowledge of each partner, acknowledges contributions and develops questions that neither could answer as effectively alone."
           ],
           "keyIdea": "Cross-regional leadership requires curiosity without flattening differences.",
           "check": {
@@ -570,18 +556,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 1,
             "explanation": "Transfer learning works when principles are separated from context-specific assumptions."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "05.2",
           "title": "Build networks with purpose",
           "body": [
-            "A useful professional network is not the largest contact list. It includes people who can exchange knowledge, challenge your thinking, open collaboration and support accountability.",
-            "Approach relationships with reciprocity: be clear about what you are asking and what you can contribute.",
-            "Learning objective: develop purposeful, reciprocal professional connections.",
-            "Map three relationships: a technical practitioner, a person connected to the community and someone who understands implementation or policy. Identify what each can teach and what you can offer.",
-            "A respectful request states the topic, specific question and reasonable time commitment. Respect refusals and obtain permission before sharing contact details.",
-            "Practice: draft one outreach message, set a follow-up date and name a learning question. A draft is not evidence of an existing partnership."
+            "Your professional network is not defined by the number of people who recognise your name. It is defined by the quality of relationships through which you exchange knowledge, develop skills and contribute to meaningful work. You can begin building those relationships long before you hold a formal leadership position.",
+            "Think about the climate problem you have investigated during this programme. A researcher might help you interpret evidence, a community organiser might clarify practical constraints and a public-sector practitioner might explain implementation. Each relationship serves a different learning purpose, and you may also offer useful observations or research in return.",
+            "A thoughtful professional approach makes your request specific and proportionate. Explain why someone's experience is relevant, what you hope to learn and how much time you are requesting. Respect their boundaries, credit their contributions and follow through on any commitment you make.",
+            "Reciprocity is particularly important in cross-regional networks. Instead of assuming that mentorship is a one-way transfer of expertise, consider how peers can challenge each other's assumptions and share methods. The most durable networks are built through consistent, respectful contribution."
           ],
           "keyIdea": "Networking is stronger when it is purposeful and reciprocal.",
           "check": {
@@ -593,18 +578,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 2,
             "explanation": "Specific, respectful requests make professional relationships easier to begin."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "05.3",
           "title": "Create a credible climate portfolio",
           "body": [
-            "Your portfolio should show evidence of thinking and action: reviewed briefs, project designs, communication work, research, presentations or documented community contributions.",
-            "State what you personally did, what was collaborative and what result was actually observed.",
-            "Learning objective: create an evidence-based professional portfolio.",
-            "Organise each entry around context, personal role, method, artifact, feedback and limitations. Distinguish a proposal from implementation and verified outcomes.",
-            "Credit collaborators and sources, protect interview data and obtain permission before publishing photographs or private feedback. Use redacted or reviewer-only documents where appropriate.",
-            "Practice: prepare one portfolio entry showing personal contribution, evidence and one improvement prompted by feedback."
+            "The assignments you have developed across this programme are more than course requirements. They are opportunities to demonstrate how you reason, communicate and approach complex climate problems. Your professional portfolio should make that competence visible through evidence rather than broad claims.",
+            "A strong portfolio entry explains the problem, your role, your method, the resulting artifact and the feedback or limitations that informed your next step. If you designed an adaptation proposal but have not implemented it, describe it as a proposal. If you contributed to a team project, explain your own contribution and acknowledge collaborators.",
+            "You should also distinguish outputs from outcomes. A completed policy brief demonstrates a professional capability; it does not establish that policy changed. Evidence of implementation or impact must be supported separately. This distinction protects your credibility when applying for opportunities, partnerships or further study.",
+            "Before sharing your work, consider consent, confidentiality and attribution. Remove unnecessary identifying details and do not publish private feedback without permission. A carefully documented portfolio communicates not only your skills but also the professional judgement with which you exercise them."
           ],
           "keyIdea": "Credibility comes from evidence and accurate attribution.",
           "check": {
@@ -616,18 +600,17 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 0,
             "explanation": "Specific scope and honest status make professional evidence more trustworthy."
-          }
+          },
+          "minutes": 12
         },
         {
           "id": "05.4",
           "title": "Turn five weeks into a longer pathway",
           "body": [
-            "Programmes end; leadership practice should continue. Decide what you will deepen, who will hold you accountable and what evidence you want to create next.",
-            "A 90-day plan should be ambitious enough to matter and small enough to execute alongside work, study and care responsibilities.",
-            "Learning objective: prepare a realistic 90-day leadership plan.",
-            "Days 1–30: refine a problem and seek feedback. Days 31–60: prepare or test a bounded action with permission. Days 61–90: review evidence and decide whether to adapt, continue or stop.",
-            "Identify one skill, a local relationship, a cross-regional learning connection and a tangible output. Include a fallback if resources or availability change.",
-            "Practice: create a 30/60/90-day table with actions, evidence, resources and review dates. Define success through verifiable progress."
+            "Your final module invites you to move from learning to sustained professional practice. Over the past five modules you have examined climate risk, unequal vulnerability, innovation, governance and leadership. These capabilities become more valuable when you apply them to a specific problem over time.",
+            "A ninety-day pathway offers a practical horizon. In the first thirty days, you can refine a problem and identify evidence gaps. In the next thirty, you can develop or test a feasible response with appropriate partners and permissions. In the final thirty, you can review results, document limitations and decide whether to continue, adapt or stop.",
+            "Your plan should connect one issue to a skill you want to strengthen, a local relationship, a cross-regional learning connection and a concrete professional output. Review points make it possible to adjust when resources, time or circumstances change. Ambition without a workable sequence is difficult to sustain.",
+            "You do not need to wait for a title or a perfect funding opportunity to practise climate leadership. The habits you have developed—careful evidence, inclusive reasoning, collaboration and accountability—can guide the work you undertake next. Your progress will be demonstrated by what you learn, contribute and can responsibly substantiate."
           ],
           "keyIdea": "Sustainable leadership plans connect action, learning, relationships and review.",
           "check": {
@@ -639,10 +622,12 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             ],
             "answer": 1,
             "explanation": "Concrete actions and checkpoints create a pathway you can actually follow."
-          }
+          },
+          "minutes": 12
         }
       ],
-      "learningObjective": "Practise cross-regional leadership, build a credible portfolio and plan an accountable 90-day pathway."
+      "learningObjective": "Practise cross-regional leadership, build a credible portfolio and plan an accountable 90-day pathway.",
+      "framingQuestion": "How will you turn climate knowledge into a sustained professional contribution?"
     }
   ]
 }

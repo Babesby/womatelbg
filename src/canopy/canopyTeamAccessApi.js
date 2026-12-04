@@ -55,3 +55,5 @@ export async function getCohortStaffAssignments(session){
 }
 
 export const getCohortStaffRegister=(session,cohort)=>rpc(session,'womate_2027_staff_register',{p_cohort:cohort});
+
+export const getCohortStaffRecords=(session,cohort,module)=>rpc(session,'womate_27_staff_records',{p_cohort:cohort,p_module:module});
