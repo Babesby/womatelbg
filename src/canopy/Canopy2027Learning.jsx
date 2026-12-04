@@ -99,7 +99,7 @@ function ModuleVideo({video,moduleId}){
 function ModuleIntroduction({cohort,module}){
  const src=moduleIntroVideos[cohort.cohortKey]?.[module.id];
  let video=null;try{const u=new URL(src);if(u.protocol==='https:'&&u.hostname==='share.synthesia.io'&&u.pathname.startsWith('/embeds/videos/'))video=u.href}catch{}
- return <section className="c27-intro"><div><span className="c27-editorial-label">YOUR MODULE BRIEFING</span><h2>{module.title}</h2></div>{cohort.cohortKey==='she-leads-asia-c1-2027'&&<AsiaArt key={module.id} asset={asiaModuleArt[module.id]} eager/>}{video&&<ModuleVideo key={video} video={video} moduleId={module.id}/>}</section>;
+ return <section className="c27-intro"><div><span className="c27-editorial-label">YOUR MODULE BRIEFING</span><h2>{module.title}</h2></div>{video&&<ModuleVideo key={video} video={video} moduleId={module.id}/>} {cohort.cohortKey==='she-leads-asia-c1-2027'&&<AsiaArt key={module.id} asset={asiaModuleArt[module.id]} eager/>}</section>;
 }
 const visualStages=[
  {title:'Understand climate risk',nodes:['Hazard','Exposure','Vulnerability'],caption:'Connect the climate hazard to the people, livelihoods and systems exposed to it.'},
@@ -151,7 +151,7 @@ function LessonReadAloud({lesson}){
   setStatus('playing');next(0);
  }
  if(!supported)return <p className="c27-listen-note">Read aloud is unavailable in this browser.</p>;
- return <div className="c27-listen-controls" aria-label="Lesson audio"><button type="button" className="canopyReadAloud" onClick={()=>{if(status==='playing'){window.speechSynthesis.pause();setStatus('paused')}else if(status==='paused'){window.speechSynthesis.resume();setStatus('playing')}else listen()}}>{status==='playing'?<Pause size={17}/>:status==='paused'?<Play size={17}/>:<Volume2 size={18}/>}<span>{status==='playing'?'Pause':status==='paused'?'Resume':'Listen'}</span></button>{status!=='idle'&&<button type="button" className="canopyReadAloud" onClick={stop}><Square size={15}/> Stop</button>}<span className="c27-listen-note">Read aloud · female voice</span>{error&&<span role="status">{error}</span>}</div>
+ return <div className="c27-listen-controls" aria-label="Lesson audio"><button type="button" className="canopyReadAloud" onClick={()=>{if(status==='playing'){window.speechSynthesis.pause();setStatus('paused')}else if(status==='paused'){window.speechSynthesis.resume();setStatus('playing')}else listen()}}>{status==='playing'?<Pause size={17}/>:status==='paused'?<Play size={17}/>:<Volume2 size={18}/>}<span>{status==='playing'?'Pause':status==='paused'?'Resume':'Listen'}</span></button>{status!=='idle'&&<button type="button" className="canopyReadAloud" onClick={stop}><Square size={15}/> Stop</button>}{error&&<span role="status">{error}</span>}</div>
 }
 function Lesson({cohort,module,lessonId,data,reload,tester,session}){
  const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState('');
