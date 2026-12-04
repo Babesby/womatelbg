@@ -1,4 +1,4 @@
-import React,{useMemo,useRef,useState} from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Sparkles} from 'lucide-react';
 
 const causes=[
@@ -132,9 +132,11 @@ function drawTexture(ctx,w,h,type,color){
 }
 function loadImage(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=src})}
 
-export default function CanopyCanvas(){
+export default function CanopyCanvas({viewer,cohortKey,tester=false}){
   const initial={cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'canopy',texture:'contour',buttonShape:'Pill',graphic:'none',graphicLayout:'Smart fit',message:''};
-  const[form,setForm]=useState(initial);const[note,setNote]=useState('');const lastSuggested=useRef('');
+  const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
+  const[form,setForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
+  useEffect(()=>{if(draftKey)try{sessionStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const lastSuggested=useRef('');
   const palette=palettes.find(x=>x.id===form.palette)||palettes[0];
   const selectedGraphic=canvasGraphics.find(x=>x.id===form.graphic)||canvasGraphics[0];
   const dims=useMemo(()=>form.format==='Square post'?[1200,1200]:[1080,1350],[form.format]);
@@ -162,10 +164,10 @@ export default function CanopyCanvas(){
     c.toBlob(resolve,'image/png',.95);
   });
   async function download(){
-    setNote('Preparing your graphic…');try{const blob=await makeBlob();if(!blob)throw new Error('The graphic could not be prepared.');const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`canopycanvas-${form.cause.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1200);setNote('Graphic downloaded. Upload it to your own Google Drive, set access to “Anyone with the link”, then paste that Drive link into your assignment.')}catch(e){setNote(e?.message||'Unable to download the graphic. Try again.')}
+    setNote('Preparing your graphic…');try{const blob=await makeBlob();if(!blob)throw new Error('The graphic could not be prepared.');const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`canopycanvas-${form.cause.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1200);setNote('Graphic downloaded. Upload it to your own Google Drive, grant viewing access to the authorised WOMATE reviewer, then paste the link into your assignment.')}catch(e){setNote(e?.message||'Unable to download the graphic. Try again.')}
   }
 
-  return <section className="cc-page"><div className="cc-head"><span className="cc-kicker">CANOPYCANVAS</span><h1>Build a climate campaign graphic.</h1><p>Shape the message, choose the visual direction, then download.</p></div>
+  return <section className="cc-page"><div className="cc-head"><span className="cc-kicker">CANOPYCANVAS</span><h1>Build a climate campaign graphic.</h1><p>Shape your message and download your campaign graphic.</p></div>
     <div className="cc-grid cc-grid-upgraded"><div className="cc-form">
       <div className="cc-core-fields">
         <label>Cause<select value={form.cause} onChange={e=>choose('cause',e.target.value)}>{causes.map(x=><option key={x}>{x}</option>)}</select></label>

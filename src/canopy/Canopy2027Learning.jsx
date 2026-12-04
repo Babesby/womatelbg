@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles} from 'lucide-react';
 import {CanopyLessonActivity} from './CanopyExperience';
+import CanopyCanvas from './CanopyCanvas';
 import Canopy2027Graduation from './Canopy2027Graduation';
 import Canopy2027Mission from './Canopy2027Mission';
 import {Canopy2027Help} from './Canopy2027Support';
@@ -208,7 +209,9 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  }
  if(section==='course')return <Course cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
  if(section==='resources')return <Resources2027 cohortKey={cohortKey} modules={modules}/>;
- if(section==='schedule')return <Canopy2027ScheduleLearner cohortKey={cohortKey} schedule={data.schedule||{}}/>;
+ if(section==='schedule')return <Canopy2027ScheduleLearner cohortKey={cohortKey} schedule={data.schedule||{}} attendance={data.attendance||[]}/>;
+ if(section==='canvas')return <CanopyCanvas viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
+ if(section==='opportunities'||section==='funding')return <LockedArea title={section==='funding'?'Funding & paid work':'Opportunities'} copy="Cohort-specific eligibility and applications are being prepared. Historical programme eligibility is not used here."/>;
  if(section==='assignments')return <Assignments cohort={cohort} modules={modules} data={data} reload={load} tester={tester} session={viewer?.session}/>;
  if(section==='progress')return <Progress modules={modules} data={data} done={done}/>;
  if(section==='portfolio')return <Canopy2027Portfolio viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
