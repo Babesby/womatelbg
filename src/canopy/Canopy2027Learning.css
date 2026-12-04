@@ -105,3 +105,5 @@
 .c27-premium .c27-cascade-step{border-inline-start:3px solid #57a98b;padding:.75rem 1rem;background:#659c8312;border-radius:0 10px 10px 0}
 
 .c27-listen-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}.c27-listen-controls .canopyReadAloud{display:inline-flex;align-items:center;gap:.45rem}.c27-listen-note{font-size:.78rem;opacity:.75}.c27-optional-activity{margin:1.25rem 0;border:1px solid #78928b55;border-radius:12px;padding:1rem}.c27-optional-activity summary{font-weight:600;cursor:pointer}.c27-practical-instructions{font-size:.92rem;line-height:1.6;margin-top:.8rem}.ca-threefold .canopySecondary{margin-top:.65rem}
+
+.c27-asia-art{margin:1.25rem auto;width:100%;max-width:920px;overflow:hidden;border-radius:14px}.c27-asia-art img{display:block;width:100%;height:auto;object-fit:contain}.c27-intro .c27-asia-art{grid-column:1/-1;margin:.75rem 0 0}

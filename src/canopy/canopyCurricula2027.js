@@ -93,7 +93,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
       "assignment": {
         "title": "Local climate risk portrait",
         "prompt": "Choose one climate-related issue in your community. Speak with at least three affected people, identify hazard, exposure and vulnerability, use one credible country or regional evidence source, and explain which parts of the problem are specific to your place.",
-        "practical": "Create one visual awareness graphic about a specific local climate risk. Show the affected audience, a defensible evidence-based message and one realistic action. Avoid misleading images or unsupported claims.",
+        "practical": "Create one visual awareness graphic about a specific local climate risk. Show the affected audience, an evidence-based message and one realistic action.",
         "reviewGuide": [
           "Clarity and relevance of the problem",
           "Traceable evidence and honest limitations",
@@ -101,7 +101,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
           "Personal contribution and actionable next steps"
         ],
         "practicalTitle": "Climate Detective · CanopyCanvas campaign",
-        "practicalInstructions": "Use CanopyCanvas or a design tool. Export PNG or PDF, upload to Google Drive or another reviewer-accessible service, and paste a viewable HTTPS link. Credit your sources.",
+        "practicalInstructions": "Use CanopyCanvas or a design tool. Export PNG or PDF, upload to Google Drive or another reviewer-accessible service, and paste a viewable HTTPS link.",
         "practicalHref": "/canopy/canvas",
         "practicalActionLabel": "Open CanopyCanvas",
         "practicalLinkLabel": "Campaign graphic link"
