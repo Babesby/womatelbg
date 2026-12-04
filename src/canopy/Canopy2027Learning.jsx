@@ -66,7 +66,7 @@ function Course({cohort,modules,data,done,tester}){
 
 // Module introductions accept only official Synthesia embed URLs. No empty player is rendered.
 const moduleIntroVideos=Object.freeze({
- 'she-leads-asia-c1-2027':{},
+ 'she-leads-asia-c1-2027':{'01':'https://share.synthesia.io/embeds/videos/4f4e302b-7a6c-4c75-bcf9-608fdb707c71'},
  'she-leads-climate-c3-2027':{}
 });
 const asiaModuleArt={'01':['module-01','Climate risks across Asian landscapes'],'02':['module-02','Women leading inclusive climate resilience'],'03':['module-03','Sustainable innovation across Asian communities'],'04':['module-04','Collaborative climate governance and finance'],'05':['module-05','Asian women building climate leadership pathways']};
