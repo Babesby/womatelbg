@@ -66,16 +66,32 @@ function Course({cohort,modules,data,done,tester}){
 
 // Module introductions accept only official Synthesia embed URLs. No empty player is rendered.
 const moduleIntroVideos=Object.freeze({
- 'she-leads-asia-c1-2027':{'01':'https://share.synthesia.io/embeds/videos/4f4e302b-7a6c-4c75-bcf9-608fdb707c71','02':'https://share.synthesia.io/embeds/videos/76321ee1-a255-4043-ad25-1ed707e2ed23'},
+ 'she-leads-asia-c1-2027':{'01':'https://share.synthesia.io/embeds/videos/4f4e302b-7a6c-4c75-bcf9-608fdb707c71','02':'https://share.synthesia.io/embeds/videos/76321ee1-a255-4043-ad25-1ed707e2ed23','03':'https://share.synthesia.io/embeds/videos/779ba109-50cd-430d-a55d-a630286e4ca2'},
  'she-leads-climate-c3-2027':{}
 });
 const asiaModuleArt={'01':['module-01','Climate risks across Asian landscapes'],'02':['module-02','Women leading inclusive climate resilience'],'03':['module-03','Sustainable innovation across Asian communities'],'04':['module-04','Collaborative climate governance and finance'],'05':['module-05','Asian women building climate leadership pathways']};
 const asiaLessonArt={'01.1':[['rain','One rainfall event, three different local impacts'],['weather','Weather today and climate patterns over time'],['risk','Hazard, exposure and vulnerability']],'01.3':[['landscapes','Urban, rural and coastal livelihoods']],'01.4':[['evidence','Investigating climate risk through local evidence']]};
 function AsiaArt({asset,eager=false}){const [failed,setFailed]=useState(false);if(!asset||failed)return null;return <figure className="c27-asia-art"><img src={'/assets/canopy/asia/'+asset[0]+'.webp'} alt={asset[1]} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/></figure>}
+function ModuleVideo({video,moduleId}){
+ const [mic,setMic]=useState(''),[checking,setChecking]=useState(false),[revision,setRevision]=useState(0);
+ async function enableMicrophone(){
+  setChecking(true);setMic('');
+  try{
+   if(!navigator.mediaDevices?.getUserMedia)throw new Error('unsupported');
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   stream.getTracks().forEach(track=>track.stop());
+   setMic('Microphone access granted to Canopy. If the player asks again, select Allow inside the player.');
+   setRevision(n=>n+1);
+  }catch(e){
+   setMic(e.name==='NotAllowedError'||e.name==='PermissionDeniedError'?'Microphone blocked. Select the site controls icon beside the address bar, open site permissions, set Microphone to Allow, then try again. If necessary, also allow access on Synthesia.':'Microphone unavailable. Check your browser and device settings, or open the introduction directly in Synthesia.');
+  }finally{setChecking(false)}
+ }
+ return <div className="c27-video-block"><div className="c27-video-permissions" style={{display:'flex',gap:12,flexWrap:'wrap',alignItems:'center',marginTop:16}}><button type="button" className="canopySecondary" onClick={enableMicrophone} disabled={checking}>{checking?'Checking microphone…':'Enable microphone'}</button><a href={video} target="_blank" rel="noopener noreferrer" style={{color:'#fff'}}>Open in Synthesia ↗</a></div><p style={{color:'#e2eee9',fontSize:13}}>If the player requests microphone access, select Enable microphone. The introduction is optional; you can continue reading without it.</p>{mic&&<p role="status" style={{color:'#e2eee9',fontSize:13}}>{mic}</p>}<div className="c27-video"><iframe key={revision} title={'Module '+moduleId+' introduction'} src={video} loading="lazy" allow="encrypted-media; fullscreen; microphone; screen-wake-lock; autoplay" allowFullScreen/></div></div>;
+}
 function ModuleIntroduction({cohort,module}){
  const src=moduleIntroVideos[cohort.cohortKey]?.[module.id];
  let video=null;try{const u=new URL(src);if(u.protocol==='https:'&&u.hostname==='share.synthesia.io'&&u.pathname.startsWith('/embeds/videos/'))video=u.href}catch{}
- return <section className="c27-intro"><div><span className="c27-editorial-label">YOUR MODULE BRIEFING</span><h2>{module.title}</h2><p>{module.learningObjective||module.summary}</p><div className="c27-intro-meta"><span><BookOpen size={16}/> {module.lessons.length} lessons</span><span><ClipboardCheck size={16}/> Knowledge check</span></div></div>{cohort.cohortKey==='she-leads-asia-c1-2027'&&<AsiaArt key={module.id} asset={asiaModuleArt[module.id]} eager/>}{video&&<div className="c27-video"><iframe title={'Module '+module.id+' introduction'} src={video} loading="lazy" allow="autoplay; fullscreen" allowFullScreen/></div>}</section>;
+ return <section className="c27-intro"><div><span className="c27-editorial-label">YOUR MODULE BRIEFING</span><h2>{module.title}</h2></div>{cohort.cohortKey==='she-leads-asia-c1-2027'&&<AsiaArt key={module.id} asset={asiaModuleArt[module.id]} eager/>}{video&&<ModuleVideo key={video} video={video} moduleId={module.id}/>}</section>;
 }
 const visualStages=[
  {title:'Understand climate risk',nodes:['Hazard','Exposure','Vulnerability'],caption:'Connect the climate hazard to the people, livelihoods and systems exposed to it.'},

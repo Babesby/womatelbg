@@ -209,13 +209,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "**Who can access it?** Schedules help formal workers whose employers cooperate, but a daily-wage labourer paid by the hour may lose income. Public water points help everyone nearby, but only if they are close, working and open to all, including women, who may face restrictions on moving through public spaces.",
             "**Does it transfer a burden elsewhere?** Evening work may shift the burden onto families, childcare and safety after dark. Backup power for pumps may raise fuel costs, depending on the source of power.",
             "Neither option is universally \"right.\" The skill is asking these questions *before* choosing.",
-            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise.",
-            "### 8. Warm-up for the Truth / Myth challenge",
-            "For each statement, check three things:",
-            "- Does it treat one risk as isolated? That's a red flag.\n- Does it use absolutes like \"always\" or \"never\"?\n- Does it confuse direct and indirect effects?",
-            "Quick practice:",
-            "1. *\"A heatwave in Jacobabad would only affect people's health.\"* **Myth.** It reaches work, power, water and food too.\n2. *\"Water insecurity always means there isn't enough water.\"* **Myth.** It can also mean flooding, contamination or unreliable access.\n3. *\"A water cut caused by a power failure during a heatwave is an indirect impact.\"* **Truth.** The heat acted through the electricity system.",
-            "When you're ready, start the challenge below."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Climate risks interact through the systems people depend on every day. Study the connections between heat, water and food, because that's where surprises, and solutions, tend to hide.",
           "check": {
@@ -461,10 +455,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "Use the following comparison to think through the fictional household's choices. These are possible pathways, not forecasts about Nasima and Imran.",
             "| Pathway | Possible benefit | Possible new risk | Enabling condition |\n| --- | --- | --- | --- |\n| Remain in the village | Preserve land, schooling and community ties | Continued livelihood losses | Viable local adaptation and income support |\n| Seasonal migration | Diversify household income | Separation and additional care work | Safe employment and shared care arrangements |\n| Move together | Access new livelihoods and services | Housing costs and disrupted networks | Affordable housing, documentation and accessible services |",
             "You cannot select the strongest option until you know more about the family's priorities. That uncertainty is part of the analysis, not a problem to conceal.",
-            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise.",
-            "### 8. Prepare for your mobility challenge",
-            "As you approach the word search and knowledge check, consider the relationship between mobility, migration, safety, rights, care and risk. These terms belong together because decisions about movement are also decisions about resources, responsibilities and opportunity.",
-            "Your aim is not to decide that people should always move or always stay. It is to understand what would make their options safer, more informed and more genuinely voluntary."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Mobility can strengthen resilience or create new vulnerability. Judge the conditions under which people move, stay or return, not movement alone.",
           "check": {
