@@ -4,7 +4,7 @@ import {ChevronDown,FolderKanban,UsersRound} from 'lucide-react';
 export const LEGACY_CANOPY_COHORT='she-leads-climate-c2-2026';
 
 export function CanopyAdminCohortBar({cohorts=[],value,onChange}){
-  const selected=cohorts.find(x=>x.cohort_key===value)||cohorts[0]||null;
+  const selected=cohorts.find(x=>x.cohort_key===value)||null;
   return <section className="canopyAdminCohortBar" aria-label="Admin cohort context">
     <div className="canopyAdminCohortIdentity">
       <span><FolderKanban size={17}/> MANAGING COHORT</span>
@@ -14,7 +14,8 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange}){
     <label className="canopyAdminCohortSelect">
       <span>Switch cohort</span>
       <div>
-        <select value={selected?.cohort_key||value||''} onChange={e=>onChange?.(e.target.value)} disabled={!cohorts.length}>
+        <select value={selected?.cohort_key||''} onChange={e=>onChange?.(e.target.value)} disabled={!cohorts.length}>
+          {!selected&&<option value="" disabled>Select a cohort</option>}
           {cohorts.map(c=><option key={c.cohort_key} value={c.cohort_key}>{c.display_name}</option>)}
         </select>
         <ChevronDown size={17}/>

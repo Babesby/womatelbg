@@ -117,7 +117,7 @@ function Auth({mode='login'}){
          await activateTeamAccess({access_token:data.access_token},form.team_code);
          sessionStorage.removeItem('canopy_team_access_code_pending');
          feedback('Account created and team access activated. Opening your WOMATE workspace…','success');
-       }else feedback('Account created and signed in. Canopy learning access opens from 20 September 2026.','success');
+       }else feedback('Account created and signed in. Learning access follows your assigned programme schedule.','success');
        go(pendingAdmissionPath())
      }else if(data?.possible_existing_account){
        feedback('An account may already exist for this email. Try signing in, or use “Resend confirmation” if the account is still unconfirmed.','warning')
@@ -195,6 +195,15 @@ const manager=canManageCanopy(viewer);
  if(!adminIsLegacy&&viewer?.profile?.role==='admin')managerItems.splice(1,0,['/canopy/manage/admissions','Applications & selection',FileText]);
  if(viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/selection-codes','Selection codes',Award],['/canopy/manage/courses','Courses & Expert QA',BookOpen],['/canopy/manage/graduate-placements','Graduate placements',BriefcaseBusiness]);
  if(viewer?.profile?.role==='admin'&&adminIsLegacy)managerItems.push(['/canopy/manage/asia-interest','Asia 2027 Interest',Globe2],['/canopy/manage/rollover-2027','2027 rollover',UsersRound]);
+ if(viewer?.profile?.role==='admin'&&!adminIsLegacy){
+   const historicalPaths=new Set(['/canopy/manage/graduation-2026','/canopy/manage/inactivity-2026','/canopy/manage/alumni-checkins']);
+   for(let i=managerItems.length-1;i>=0;i--){
+     if(historicalPaths.has(managerItems[i][0]))managerItems.splice(i,1);
+   }
+   if(selectedAdminKey==='she-leads-asia-c1-2027'&&!managerItems.some(([p])=>p==='/canopy/manage/asia-interest')){
+     managerItems.push(['/canopy/manage/asia-interest','Asia 2027 Interest',Globe2]);
+   }
+ }
  const staffRole=viewer?.staffAccess?.role;
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
  const items=manager?managerItems:(tester?[...learnerItems,['/canopy/test/cohort-preview','Explore 2027 cohorts',Globe2],['/canopy/test/admin-workspace','Preview 2027 admin',ClipboardCheck],['/canopy/test/graduate-opportunities','Preview graduate opportunities',BriefcaseBusiness],['/canopy/test/celebration-2026','Preview 2026 celebration',GraduationCap],['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
@@ -1022,7 +1031,7 @@ export default function CanopyApp({path:appPath}){
     if(manager){try{setSnapshot(await getManagerSnapshot(v.session))}catch(err){console.error('Canopy manager snapshot failed:',err);setSnapshot(previous=>({...((previous?.profiles?.length||previous?.submissions?.length)?previous:{profiles:[],enrollments:[],progress:[],submissions:[],actions:[],certificates:[],withdrawals:[],spotlight:{nominations:[],weekly:[],recognition_assets:[],media_queue:[]}}),dataError:String(err?.message||err)}))}if(staffAccess?.role==='programme_manager'){try{setStaffDashboard(await getStaffDashboard(v.session))}catch(err){console.error('Canopy programme dashboard failed:',err);setStaffDashboard({role:'programme_manager',module_id:null,counts:{},recent_submissions:[],spotlights:[]})}}}else setSnapshot(null)
    }
  }catch(err){if(isCurrent()){console.error('Canopy viewer load failed:',err);setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null)}}finally{if(isCurrent())setLoading(false)}};
- const loadAdminCohorts=async()=>{if(viewer?.profile?.role!=='admin')return[];try{const rows=await getAdminCohortCatalog(viewer.session);const list=Array.isArray(rows)?rows:[];setAdminCohorts(list);const current=list.find(x=>x.cohort_key===adminCohortKey);if(!current&&list.length){const fallback=list.find(x=>x.cohort_key===LEGACY_CANOPY_COHORT)||list[0];setAdminCohortKey(fallback.cohort_key);localStorage.setItem('canopy_admin_cohort_key',fallback.cohort_key)}return list}catch(err){console.error('Canopy admin cohort catalog failed:',err);return[]}};
+ const loadAdminCohorts=async()=>{if(viewer?.profile?.role!=='admin')return[];try{const rows=await getAdminCohortCatalog(viewer.session);const list=Array.isArray(rows)?rows:[];setAdminCohorts(list);const current=list.find(x=>x.cohort_key===adminCohortKey);return list}catch(err){console.error('Canopy admin cohort catalog failed:',err);return[]}};
  useEffect(()=>{let live=true;if(viewer?.profile?.role!=='admin'){setAdminCohorts([]);return()=>{live=false}};(async()=>{if(live)await loadAdminCohorts()})();return()=>{live=false}},[viewer?.session?.access_token,viewer?.profile?.role]);
  const selectAdminCohort=key=>{setAdminCohortKey(key);localStorage.setItem('canopy_admin_cohort_key',key)};
  // Only load the full dataset on sign-in/session changes, not on every Admin tab or route.
@@ -1071,14 +1080,18 @@ if(__womatePreviewPath||__womateStaffWorkspacePath||__womateLiveProgrammeManager
 const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(viewer);const staffRole=viewer?.staffAccess?.role;const tester=isCanopyTester(viewer);const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
  if(manager&&!path.startsWith('/canopy/manage')&&!path.startsWith('/canopy/courses/')&&!['/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to="/canopy/manage"/>
  if(operational){const home=staffRole==='programme_operations'?'/canopy/operations':staffRole==='module_coordinator'?'/canopy/coordinator':'/canopy/fellow';if(![home,'/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to={home}/>} 
- const selectedAdminCohort=viewer?.profile?.role==='admin'?(adminCohorts.find(x=>x.cohort_key===adminCohortKey)||adminCohorts.find(x=>x.cohort_key===LEGACY_CANOPY_COHORT)||adminCohorts[0]||null):null;
+ const selectedAdminCohort=viewer?.profile?.role==='admin'?(adminCohorts.find(x=>x.cohort_key===adminCohortKey)||null):null;
  const scopedAdminSnapshot=viewer?.profile?.role==='admin'?scopeAdminSnapshotByCohort(snapshot,selectedAdminCohort):snapshot;
  const testerCohortKey=tester?getCanopyTesterCohort():'2026';
  const testerRuntimeCohort=tester&&isPost2026RuntimeCohort(testerCohortKey)?{cohort_key:testerCohortKey,membership_status:'active'}:null;
  const learnerRuntimeCohort=!tester&&!manager&&!operational&&isPost2026RuntimeCohort(viewer?.runtimeCohort?.cohort_key)?viewer.runtimeCohort:null;
  const runtimeCohort=testerRuntimeCohort||learnerRuntimeCohort;
  const active=tester||viewer.enrollments?.some(e=>e.status==='active')||Boolean(learnerRuntimeCohort?.membership_status==='active');let content;
- if(!manager&&!operational&&path==='/canopy/onboarding'){
+ if(manager&&viewer?.profile?.role==='admin'&&path.startsWith('/canopy/manage')&&!selectedAdminCohort){
+    content=<main className="canopyManager canopyCohortEmpty"><h1>Select a programme cohort.</h1><p>Canopy will not display historical records while the selected cohort is unresolved.</p><button type="button" className="canopyPrimary" onClick={()=>loadAdminCohorts()}>Reload available cohorts</button></main>;
+  } else if(manager&&viewer?.profile?.role==='admin'&&selectedAdminCohort?.cohort_key!==LEGACY_CANOPY_COHORT&&['/canopy/manage/graduation-2026','/canopy/manage/inactivity-2026','/canopy/manage/alumni-checkins'].includes(path)){
+    content=<main className="canopyManager canopyCohortEmpty"><h1>Historical programme workspace</h1><p>Switch to Africa Cohort 2 to open this historical management area. These records are not displayed under the selected 2027 cohort.</p></main>;
+  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
     content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
   } else if(tester&&path==='/canopy/test/mission-closed'){
     content=<CanopyMissionClosedPreview/>;
@@ -1099,7 +1112,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(tester&&path==='/canopy/test/admin-workspace')content=<CanopyTesterAdminPreview viewer={viewer} cohortKey={testerCohortKey}/>;
  else if(tester&&path==='/canopy/test/cohort-preview')content=<CanopyTester2027Preview viewer={viewer}/>;
  else if(tester&&path==='/canopy/test/cohort-workspace')content=<CanopyTesterRuntimeRouter viewer={viewer}/>;
- else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation-2027'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Canopy2027AdminWorkspace viewer={viewer} cohort={selectedAdminCohort} view="graduation"/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation-2027'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort} view="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation-2026')content=<CanopyAdminClosing viewer={viewer} area="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/inactivity-2026')content=<CanopyAdminClosing viewer={viewer} area="inactivity"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/credentials'){
@@ -1119,13 +1132,13 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&path==='/canopy/manage/talent')content=<CanopyTalentAdmin viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohort={selectedAdminCohort}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/talent-collaborations')content=<main className="canopyManager"><div className="canopyPageHead"><span className="canopyEyebrow">TALENT MANAGEMENT · COLLABORATIONS</span><h1>Requests, partners & safety</h1><p>Review activity, verify requesters, manage commercial terms and resolve safety reports without reading unrelated private messages.</p></div><CanopyCollaborationOversight session={viewer.session}/></main>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/talent-finance')content=<main className="canopyManager"><div className="canopyPageHead"><span className="canopyEyebrow">TALENT MANAGEMENT · FINANCE</span><h1>Deals, invoices & revenue</h1><p>Review agreed collaboration fees, mutually confirmed completion and payment records. Live payment collection remains disabled.</p></div><CanopyTalentFinance session={viewer.session}/></main>;
- else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/admissions'&&selectedAdminCohort?.cohort_year>=2027)content=<CanopyAdmissionsAdmin viewer={viewer} cohort={selectedAdminCohort}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/admissions'&&selectedAdminCohort?.cohort_year>=2027)content=<CanopyAdmissionsAdmin key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduate-placements')content=<CanopyGraduatePlacementAdmin viewer={viewer}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/asia-interest')content=<CanopyAsiaInterestAdmin viewer={viewer}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/rollover-2027')content=<CanopyRolloverAdmin viewer={viewer}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path.startsWith('/canopy/courses/'))content=<CanopyCourses viewer={viewer} path={path}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/courses')content=<CanopyCourses viewer={viewer} path={path}/>;
- else if(manager&&viewer?.profile?.role==='admin'&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(selectedAdminCohort?.cohort_key)&&['/canopy/manage','/canopy/manage/schedule-2027','/canopy/manage/credentials','/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates','/canopy/manage/reports','/canopy/manage/communications','/canopy/manage/reminders','/canopy/manage/complaints','/canopy/manage/inactivity-2027'].includes(path))content=<Canopy2027AdminWorkspace viewer={viewer} cohort={selectedAdminCohort} view={path==='/canopy/manage'?'overview':path==='/canopy/manage/inactivity-2027'?'inactivity':path==='/canopy/manage/schedule-2027'?'schedule':path==='/canopy/manage/credentials'?'registry':path.split('/').pop()}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(selectedAdminCohort?.cohort_key)&&['/canopy/manage','/canopy/manage/schedule-2027','/canopy/manage/credentials','/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates','/canopy/manage/reports','/canopy/manage/communications','/canopy/manage/reminders','/canopy/manage/complaints','/canopy/manage/inactivity-2027'].includes(path))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort} view={path==='/canopy/manage'?'overview':path==='/canopy/manage/inactivity-2027'?'inactivity':path==='/canopy/manage/schedule-2027'?'schedule':path==='/canopy/manage/credentials'?'registry':path.split('/').pop()}/>;
  else if(manager&&path.startsWith('/canopy/manage')){const sub=path.split('/').pop();const view=path==='/canopy/manage'?'overview':sub;content=view==='selection-codes'?<CanopySelectionCodes session={viewer.session} cohort={selectedAdminCohort}/>:<ManagerOperations snapshot={scopedAdminSnapshot} session={viewer.session} onReload={async()=>{await load();await loadAdminCohorts?.()}} viewer={viewer} cohort={selectedAdminCohort} view={view}/>}
  else if(operational&&['/canopy/operations','/canopy/coordinator','/canopy/fellow'].includes(path))content=<CanopyStaffDashboard viewer={viewer} access={viewer.staffAccess} data={staffDashboard} onReload={async()=>{try{setStaffDashboard(await getStaffDashboard(viewer.session))}catch(err){console.error(err)}}}/>;
  else if(path==='/canopy/classroom')content=tester?<TesterDashboard viewer={viewer} progress={progress} submissions={submissions}/>:<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;
