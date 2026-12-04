@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles} from 'lucide-react';
 import {CanopyLessonActivity} from './CanopyExperience';
 import Canopy2027Graduation from './Canopy2027Graduation';
@@ -9,7 +9,7 @@ import Canopy2027Portfolio from './Canopy2027Portfolio';
 import {getCanopy2027LessonActivity,getCanopy2027LessonSources} from './canopyCurriculumSources2027';
 import {getCanopy2027Curriculum} from './canopyCurricula2027';
 import {canopyPost2026Runtime} from './canopyCohortRuntime2027';
-import {getCohortWorkspace,completeCohortLesson,getCohortAssignmentDrafts,saveCohortAssignmentDraft,submitCohortAssignmentV2} from './canopyLearningApi';
+import {getCohortWorkspace,completeCohortLesson,getCohortAssignmentDrafts,saveCohortAssignmentDraft,submitCohortAssignmentV2,savePracticeQuiz,getPracticeQuizzes} from './canopyLearningApi';
 import {primeCanopyFeedbackAudio,playCanopyCorrectSound,playCanopyErrorSound} from './canopyFeedbackAudio';
 import './Canopy2027Learning.css';
 
@@ -28,8 +28,8 @@ function Waiting({cohort,data}){
 function Home({cohort,modules,data,done,tester}){
  const completed=done.size,total=modules.reduce((n,m)=>n+m.lessons.length,0),pct=total?Math.round(completed/total*100):0;
  const open=new Set(tester?modules.map(m=>m.id):(data.open_modules||[]));
- const current=[...modules].filter(m=>open.has(m.id)).at(-1)||null;
- const next=current?.lessons.find(l=>!done.has(l.id))||current?.lessons[0]||null;
+ const available=modules.filter(m=>open.has(m.id));const current=available.find(m=>m.lessons.some(l=>!done.has(l.id)))||available.at(-1)||null;
+ const next=current?.lessons.find(l=>!done.has(l.id))||null;
  const submission=current?(data.submissions||[]).filter(s=>s.module_id===current.id).sort((a,b)=>b.attempt-a.attempt)[0]:null;
  const session=current?data.schedule?.live_sessions?.[current.id]:null;
  const speakerAt=current?data.schedule?.speaker_unlock_dates?.[current.id]:null;
@@ -76,11 +76,11 @@ function Lesson({cohort,module,lessonId,data,reload,tester,session}){
  return <main className="canopyLesson"><div className="canopyLessonCrumb"><button onClick={()=>go('/canopy/course/she-leads')}><ArrowLeft/> Course</button><span>Module {module.id}</span></div><div className="canopyLessonLayout"><aside><span>{module.id}</span><h2>{module.title}</h2><div>{module.lessons.map((l,i)=><button key={l.id} className={l.id===lesson.id?'active':''} onClick={()=>go(`/canopy/course/she-leads/${module.id}/${l.id}`)}><span>{done.has(l.id)?<Check/>:i+1}</span><b>{l.title}</b></button>)}<button className="quiz" onClick={()=>go(`/canopy/course/she-leads/${module.id}/quiz`)}><ClipboardCheck/><b>Knowledge check</b></button></div></aside><article><header className="canopyLessonHeader"><div><small>WEEK {Number(module.id)}</small><h1>{lesson.title}</h1></div></header><div className="canopyLessonBody">{lesson.body.map((p,i)=><p key={i}>{p}</p>)}<div className="canopyTakeaway"><Leaf/><div><span>KEY TAKEAWAY</span><p>{lesson.keyIdea}</p></div></div><CanopyLessonActivity moduleId={module.id} lessonId={lesson.id} activityOverride={activity}/>{sources.length>0&&<section className="cx-lesson-sources"><header><span>GO DEEPER</span><h3>Read, watch & explore.</h3><p>Curated sources behind this module. Use them to deepen the lesson, compare perspectives and explore current cases.</p></header><div>{sources.map((source,i)=><a key={source.url+i} href={source.url} target="_blank" rel="noopener noreferrer"><small>{source.type}</small><strong>{source.title}</strong><span>{source.author}</span>{source.note&&<p>{source.note}</p>}<ExternalLink size={14}/></a>)}</div></section>}</div><footer><button className="canopySecondary" disabled={!prev} onClick={()=>prev&&go(`/canopy/course/she-leads/${module.id}/${prev.id}`)}><ArrowLeft/> Previous</button><div className="c27-completionAction">{saveError&&<p role="alert" className="canopyFormMsg error">{saveError}</p>}<button className="canopyPrimary" type="button" disabled={tester||saving||done.has(lesson.id)} onClick={complete}>{saving?'Saving…':done.has(lesson.id)?'Completed':tester?'Tester · read only':'Mark complete'} {next?<ArrowRight/>:<Check/>}</button></div></footer></article></div></main>;
 }
 
-function Quiz({module}){
- const [answers,setAnswers]=useState({}),[result,setResult]=useState(null);
+function Quiz({module,cohortKey,viewer,tester,saved,onSaved}){
+ const [answers,setAnswers]=useState({}),[result,setResult]=useState(saved||null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const questions=module.lessons.map(l=>l.check);
- const submit=e=>{e.preventDefault();primeCanopyFeedbackAudio();let score=0;questions.forEach((q,i)=>{if(Number(answers[i])===q.answer)score++});setResult({score,total:questions.length});if(score===questions.length)playCanopyCorrectSound();else playCanopyErrorSound()};
- return <main className="canopyQuiz"><button className="canopyBack" onClick={()=>go(`/canopy/course/she-leads/${module.id}/${module.lessons.at(-1).id}`)}><ArrowLeft/> Back to module</button><section><span className="canopyEyebrow">MODULE {module.id} · KNOWLEDGE CHECK</span><h1>{module.title}</h1><p>Check your understanding. You can review the module and try again.</p><form onSubmit={submit}>{questions.map((q,i)=><fieldset key={i}><legend>{i+1}. {q.question}</legend>{q.options.map((o,j)=><label key={o}><input type="radio" name={`q${i}`} value={j} checked={String(answers[i])===String(j)} onChange={e=>setAnswers({...answers,[i]:e.target.value})}/><span>{o}</span></label>)}</fieldset>)}<button className="canopyPrimary" disabled={Object.keys(answers).length!==questions.length}>Check answers</button></form>{result&&<div className="canopyQuizResult"><strong>{result.score}/{result.total}</strong><div><h3>{result.score===result.total?'Strong work.':'Keep building the foundation.'}</h3><p>{result.score===result.total?'You answered every question correctly.':'Review any concepts you missed, then try again when ready.'}</p><button className="canopyTextBtn" onClick={()=>go('/canopy/assignments')}>Go to assignments <ArrowRight/></button></div></div>}</section></main>;
+ const submit=async e=>{e.preventDefault();if(busy)return;setError('');primeCanopyFeedbackAudio();let score=0;questions.forEach((q,i)=>{if(Number(answers[i])===q.answer)score++});const next={score,total:questions.length};setBusy(true);try{if(!tester){await savePracticeQuiz(cohortKey,module.id,score,questions.length,viewer.session);onSaved?.({...next,module_id:module.id});}setResult(next);if(score===questions.length)playCanopyCorrectSound();else playCanopyErrorSound()}catch(e){setError(e.message||'Could not save practice result. Try again.')}finally{setBusy(false)}};
+ return <main className="canopyQuiz"><button className="canopyBack" onClick={()=>go(`/canopy/course/she-leads/${module.id}/${module.lessons.at(-1).id}`)}><ArrowLeft/> Back to module</button><section><span className="canopyEyebrow">MODULE {module.id} · KNOWLEDGE CHECK</span><h1>{module.title}</h1><p>Check your understanding. You can review the module and try again.</p><form onSubmit={submit}>{questions.map((q,i)=><fieldset key={i}><legend>{i+1}. {q.question}</legend>{q.options.map((o,j)=><label key={o}><input type="radio" name={`q${i}`} value={j} checked={String(answers[i])===String(j)} onChange={e=>setAnswers({...answers,[i]:e.target.value})}/><span>{o}</span></label>)}</fieldset>)}<button className="canopyPrimary" disabled={busy||Object.keys(answers).length!==questions.length}>{busy?'Saving…':'Check answers'}</button></form>{error&&<p role="alert">{error}</p>}{tester&&<p>Tester practice only. Results are not saved.</p>}{result&&<div className="canopyQuizResult"><strong>{result.score}/{result.total}</strong><div><h3>{result.score===result.total?'Strong work.':'Keep building the foundation.'}</h3><p>{result.score===result.total?'You answered every question correctly.':'Review any concepts you missed, then try again when ready.'}</p><button className="canopyTextBtn" onClick={()=>go('/canopy/assignments')}>Go to assignments <ArrowRight/></button></div></div>}</section></main>;
 }
 
 // Exact Cohort 2 module-result celebration sequence, not an invented 2027 set.
@@ -94,15 +94,15 @@ const C2_CELEBRATION_GIFS=[
 const cohortResultCelebrationGif=id=>C2_CELEBRATION_GIFS[((Number(id)||1)-1)%C2_CELEBRATION_GIFS.length];
 
 function Assignments({cohort,modules,data,reload,tester,session}){
- const [drafts,setDrafts]=useState({}),[busy,setBusy]=useState(''),[message,setMessage]=useState('');
+ const dirty=useRef(new Set());const [drafts,setDrafts]=useState({}),[busy,setBusy]=useState(''),[message,setMessage]=useState('');
  const open=new Set(tester?modules.map(m=>m.id):(data.open_modules||[])),releases=data?.schedule?.module_release_dates||{};
  const speakerDates=data?.schedule?.speaker_unlock_dates||{},dueDates=data?.schedule?.assignment_due_dates||{};
  useEffect(()=>{
-  setDrafts(Object.fromEntries((data.drafts||[]).map(d=>[d.module_id,{paragraph_response:d.paragraph_response||'',evidence_url:d.evidence_url||'',speaker_url:d.speaker_url||''}])));
+  setDrafts(old=>({...Object.fromEntries((data.drafts||[]).map(d=>[d.module_id,{paragraph_response:d.paragraph_response||'',evidence_url:d.evidence_url||'',speaker_url:d.speaker_url||''}])),...Object.fromEntries(Object.entries(old).filter(([id])=>dirty.current.has(id)))}));
  },[cohort.cohortKey,data.drafts]);
  const latest=id=>(data.submissions||[]).filter(s=>s.module_id===id).sort((a,b)=>b.attempt-a.attempt)[0];
  const draftOf=id=>drafts[id]||{paragraph_response:'',evidence_url:'',speaker_url:''};
- const change=(id,field,value)=>setDrafts(old=>({...old,[id]:{...(old[id]||{}),[field]:value}}));
+ const change=(id,field,value)=>{dirty.current.add(id);setDrafts(old=>({...old,[id]:{...(old[id]||{}),[field]:value}}))};
  const wordCount=id=>String(draftOf(id).paragraph_response||'').trim().split(/\s+/).filter(Boolean).length;
  const validUrl=x=>{try{const url=new URL(String(x||''));return url.protocol==='https:'}catch{return false}};
  const save=async m=>{
@@ -126,7 +126,7 @@ function Assignments({cohort,modules,data,reload,tester,session}){
    if(!unlocked&&!tester)return <article className="ca-card" key={m.id}><div className="ca-card-head"><div><small>MODULE {m.id}</small><h2>{m.assignment.title}</h2></div><div className="ca-dates"><span>Opens {fmt(releases[m.id])}</span><strong>Locked</strong></div></div><p className="ca-locked">This assignment opens with Module {Number(m.id)}.</p></article>;
    const approved=sub?.status==='approved'||sub?.status==='completed';
    const revision=sub?.status==='needs_revision'||sub?.status==='revision_required';
-   const canWrite=!tester&&(!sub||revision),speakerScheduled=Boolean(speakerDates[m.id]&&dueDates[m.id]);
+   const canWrite=!tester&&(!sub||(revision&&sub.attempt<3)),speakerScheduled=Boolean(speakerDates[m.id]&&dueDates[m.id]);
    const ready=canWrite&&wordCount(m.id)>=80&&validUrl(d.evidence_url)&&validUrl(d.speaker_url)&&speakerScheduled;
    return <article className="ca-card" key={m.id}>
     <div className="ca-card-head"><div><small>MODULE {m.id}</small><h2>{m.assignment.title}</h2></div><div className="ca-dates"><span>Week {Number(m.id)}</span>{sub&&<strong>Attempt {sub.attempt} of 3</strong>}</div></div>
@@ -170,7 +170,7 @@ function Assignments({cohort,modules,data,reload,tester,session}){
 function Progress({modules,data,done}){
  const completed=done.size,total=modules.reduce((n,m)=>n+m.lessons.length,0),pct=total?Math.round(completed/total*100):0;
  const submitted=new Set((data.submissions||[]).map(s=>s.module_id));
- return <main className="canopyProgressPage"><div className="canopyPageHead"><span className="canopyEyebrow">YOUR LEARNING RECORD</span><h1>Progress</h1></div><section className="canopyProgressHero"><div><strong>{pct}%</strong><span>lesson completion</span></div><div><strong>{completed}/{total}</strong><span>lessons</span></div><div><strong>{submitted.size}/{modules.length}</strong><span>assignments submitted</span></div></section><Journey modules={modules} done={done}/><section className="canopyProgressModules">{modules.map(m=>{const n=m.lessons.filter(l=>done.has(l.id)).length,mp=Math.round(n/m.lessons.length*100);return <article key={m.id}><span>{m.id}</span><div><h3>{m.title}</h3><div className="canopyLine"><span style={{width:`${mp}%`}}/></div><small>{n}/{m.lessons.length} lessons · {submitted.has(m.id)?'assignment submitted':'assignment pending'}</small></div><strong>{mp}%</strong></article>})}</section></main>;
+ return <main className="canopyProgressPage"><div className="canopyPageHead"><span className="canopyEyebrow">YOUR LEARNING RECORD</span><h1>Progress</h1></div><section className="canopyProgressHero"><div><strong>{pct}%</strong><span>lesson completion</span></div><div><strong>{completed}/{total}</strong><span>lessons</span></div><div><strong>{submitted.size}/{modules.length}</strong><span>assignments submitted</span></div></section><Journey modules={modules} done={done}/><section className="canopyProgressModules">{modules.map(m=>{const n=m.lessons.filter(l=>done.has(l.id)).length,mp=Math.round(n/m.lessons.length*100);return <article key={m.id}><span>{m.id}</span><div><h3>{m.title}</h3><div className="canopyLine"><span style={{width:`${mp}%`}}/></div><small>{n}/{m.lessons.length} lessons · {submitted.has(m.id)?'assignment submitted':'assignment pending'}{data.quizzes?.find(q=>q.module_id===m.id)?' · Practice quiz '+data.quizzes.find(q=>q.module_id===m.id).score+'/'+data.quizzes.find(q=>q.module_id===m.id).total:''}</small></div><strong>{mp}%</strong></article>})}</section></main>;
 }
 
 function Impact({modules,data,done}){
@@ -191,18 +191,20 @@ function Certificate({data}){
 
 export default function Canopy2027Learning({viewer,cohortKey,section='overview',path='/canopy/classroom',tester=false}){
  const cohort=getCanopy2027Curriculum(cohortKey),modules=cohort?.modules||[];
- const [data,setData]=useState({lessons:[],submissions:[],attendance:[],open_modules:[],schedule:{}}),[error,setError]=useState('');
- const load=async()=>{if(tester){setData(d=>({...d,programme_open:true,open_modules:modules.map(m=>m.id)}));return}try{const [workspace,drafts]=await Promise.all([getCohortWorkspace(cohortKey,viewer.session),getCohortAssignmentDrafts(cohortKey,viewer.session)]);setData({...workspace,drafts});setError('')}catch(e){setError(e.message)}};
- useEffect(()=>{load()},[cohortKey,viewer?.session?.access_token,tester]);
- const done=useMemo(()=>new Set(data.lessons||[]),[data.lessons]);
+ const [data,setData]=useState(null),[error,setError]=useState('');const sequence=useRef(0);
+ const load=async()=>{const id=++sequence.current;if(tester){setData({lessons:[],submissions:[],attendance:[],schedule:{},drafts:[],quizzes:[],programme_open:true,open_modules:modules.map(m=>m.id)});return}try{const [workspace,drafts,quizzes]=await Promise.all([getCohortWorkspace(cohortKey,viewer.session),getCohortAssignmentDrafts(cohortKey,viewer.session),getPracticeQuizzes(cohortKey,viewer.session)]);if(id!==sequence.current)return;setData({...workspace,drafts,quizzes});setError('')}catch(e){if(id===sequence.current)setError(e.message)}};
+ useEffect(()=>{load();return()=>{sequence.current++}},[cohortKey,viewer?.session?.access_token,tester]);
+ const done=useMemo(()=>new Set(data?.lessons||[]),[data?.lessons]);
  if(!cohort)return null;
- if(error)return <main className="canopyDashboard"><section className="canopyLockedState"><ShieldCheck/><div><h2>Canopy could not load this cohort.</h2><p>{error}</p></div></section></main>;
+ if(error)return <main className="canopyDashboard"><section className="canopyLockedState"><ShieldCheck/><div><h2>Canopy could not load this cohort.</h2><p>{error}</p><button className="canopySecondary" onClick={load}>Retry</button></div></section></main>;
+ if(!data)return <main className="canopyDashboard" role="status"><section className="canopyLockedState"><BookOpen/><div><h2>Loading your cohort workspace…</h2><p>Retrieving your learning records.</p></div></section></main>;
  if(!tester&&data.programme_open===false)return <Waiting cohort={cohort} data={data}/>;
  const match=path.match(/^\/canopy\/course\/she-leads\/([^/]+)\/([^/]+)$/);
  if(match){
    const module=modules.find(m=>m.id===match[1]);
    if(!module)return <LockedArea title="Module not found." copy="Return to the course and choose an available module." icon={BookOpen}/>;
-   return match[2]==='quiz'?<Quiz module={module}/>:<Lesson cohort={cohort} module={module} lessonId={match[2]} data={data} reload={load} tester={tester} session={viewer?.session}/>;
+   if(!tester&&!data.open_modules?.includes(module.id))return <LockedArea title="Module not yet open" copy="This module opens on your cohort schedule."/>;
+   return match[2]==='quiz'?<Quiz key={module.id} module={module} cohortKey={cohortKey} viewer={viewer} tester={tester} saved={data.quizzes?.find(q=>q.module_id===module.id)} onSaved={q=>setData(d=>({...d,quizzes:[...(d.quizzes||[]).filter(x=>x.module_id!==q.module_id),q]}))}/>:<Lesson key={module.id+':'+match[2]} cohort={cohort} module={module} lessonId={match[2]} data={data} reload={load} tester={tester} session={viewer?.session}/>;
  }
  if(section==='course')return <Course cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
  if(section==='resources')return <Resources2027 cohortKey={cohortKey} modules={modules}/>;

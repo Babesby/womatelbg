@@ -66,7 +66,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
      {opensOn&&<p><strong>Opens</strong><span>{opensOn}</span></p>}
      {closesOn&&<p><strong>Closes</strong><span>{closesOn}</span></p>}
     </div>
-    <p className="sla-panelNote">Free programme · {schedule?.seatCapacity||1000} places · All dates UTC</p><RecruitmentClock phase={phase} seconds={seconds}/>
+    <p className="sla-panelNote">Free programme · All dates UTC</p><RecruitmentClock phase={phase} seconds={seconds}/>
    </aside>
 
    <section className="sla-formCard">

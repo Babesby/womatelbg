@@ -67,3 +67,6 @@ export const get2027Inactivity=(cohort,days,s)=>rpc('canopy_27_admin_inactivity'
 
 export const get2027ModuleSchedule=(cohort,s)=>rpc('canopy_27_module_schedule',{p_cohort:cohort},s);
 export const publish2027ModuleSchedule=(cohort,module,data,s)=>rpc('canopy_27_admin_publish_module_schedule',{p_cohort:cohort,p_module:module,p_live:data.live,p_speaker_unlock:data.unlock,p_due:data.due,p_speaker_name:data.speaker,p_speaker_role:data.role||'',p_live_url:data.url,p_poster:data.poster||null,p_grace:data.grace||null},s);
+
+export const savePracticeQuiz=(cohort,module,score,total,s)=>rpc('canopy_27_save_practice_quiz',{p_cohort:cohort,p_module:module,p_score:score,p_total:total},s);
+export const getPracticeQuizzes=(cohort,s)=>rpc('canopy_27_my_practice_quizzes',{p_cohort:cohort},s);
