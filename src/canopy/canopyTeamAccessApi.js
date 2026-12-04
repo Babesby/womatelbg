@@ -53,3 +53,5 @@ export async function getCohortStaffAssignments(session){
  if(!res.ok)throw new Error('Unable to load cohort staff access.');
  return res.json();
 }
+
+export const getCohortStaffRegister=(session,cohort)=>rpc(session,'womate_2027_staff_register',{p_cohort:cohort});
