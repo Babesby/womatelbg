@@ -90,3 +90,16 @@
 @media(prefers-reduced-motion:no-preference){.c27-concept-node{animation:c27-enter .45s ease-out both}.c27-concept-node:nth-child(3){animation-delay:.08s}.c27-concept-node:nth-child(5){animation-delay:.16s}@keyframes c27-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
 
 .c27-staffOperations{display:grid;gap:1.5rem}.c27-staffOperations section{border:1px solid #78928b55;border-radius:14px;padding:1.25rem;overflow-x:auto}.c27-staffOperations article{border-top:1px solid #78928b55;padding:1rem 0}.c27-staffOperations label{display:grid;gap:.4rem;margin:.75rem 0}.c27-staffOperations input,.c27-staffOperations select,.c27-staffOperations textarea{max-width:100%;padding:.65rem;border:1px solid #78928b88;border-radius:8px;background:transparent;color:inherit}.c27-staffOperations textarea{min-height:100px}.c27-staffOperations button{margin:.25rem;padding:.6rem .9rem;border-radius:8px;border:1px solid #78928b88}.c27-staffOperations button:disabled{opacity:.5}.c27-staffOperations table{width:100%;border-collapse:collapse}.c27-staffOperations td,.c27-staffOperations th{padding:.7rem;text-align:left;border-bottom:1px solid #78928b44}
+
+/* Structured editorial teaching content. */
+.c27-premium .c27-rich-heading{font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:1.25;letter-spacing:-.025em;margin:2.6rem 0 1rem;padding-top:1.35rem;border-top:1px solid #78928b44}
+.c27-premium .c27-rich-subheading{font-size:1.15rem;margin:1.8rem 0 .75rem;line-height:1.35}
+.c27-premium .c27-rich-list{max-width:76ch;padding-inline-start:1.6rem;margin:1rem 0 1.5rem;line-height:1.75}
+.c27-premium .c27-rich-list li{padding-inline-start:.25rem;margin:.6rem 0}
+.c27-rich-table-wrap{overflow-x:auto;margin:1.5rem 0;border:1px solid #78928b66;border-radius:12px}
+.c27-rich-table{border-collapse:collapse;width:100%;min-width:400px;text-align:left}
+.c27-rich-table th,.c27-rich-table td{padding:.9rem;min-width:85px;border-bottom:1px solid #78928b44;border-inline-end:1px solid #78928b44}
+.c27-rich-table th{font-size:.85rem;background:#659c831a;font-weight:700}
+.c27-rich-table td{height:3rem}
+.c27-rich-table tr:last-child td{border-bottom:0}
+.c27-premium .c27-cascade-step{border-inline-start:3px solid #57a98b;padding:.75rem 1rem;background:#659c8312;border-radius:0 10px 10px 0}
