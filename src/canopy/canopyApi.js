@@ -76,6 +76,8 @@ export async function consumeAuthCallback(){
   return {type,session};
 }
 export async function refreshSession(session){
+  const stored=getStoredSession();
+  if(session?.user?.id&&stored?.user?.id===session.user.id&&stored.access_token&&stored.expires_at>Date.now()/1000+90)session=stored;
   if(!session?.refresh_token||!canopyConfigured)return session;
   if(session.expires_at&&Date.now()/1000 < session.expires_at-90)return session;
 
@@ -508,21 +510,29 @@ export async function getUnreadNotificationCount(session){
 }
 export async function markAllNotificationsRead(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
-  return rest(`canopy_notifications?user_id=eq.${s.user.id}&read_at=is.null`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{read_at:new Date().toISOString()}});
+  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&read_at=is.null`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{read_at:new Date().toISOString()}});
+  window.dispatchEvent(new Event('canopy:notifications-changed'));
+  return result;
 }
 export async function markNotificationRead(session,id){
   const s=await refreshSession(session||getStoredSession());
-  return rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{read_at:new Date().toISOString()}});
+  const result=await rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{read_at:new Date().toISOString()}});
+  window.dispatchEvent(new Event('canopy:notifications-changed'));
+  return result;
 }
 export async function clearNotification(session,id){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   const now=new Date().toISOString();
-  return rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{cleared_at:now,read_at:now}});
+  const result=await rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{cleared_at:now,read_at:now}});
+  window.dispatchEvent(new Event('canopy:notifications-changed'));
+  return result;
 }
 export async function clearAllNotifications(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   const now=new Date().toISOString();
-  return rest(`canopy_notifications?user_id=eq.${s.user.id}&cleared_at=is.null`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{cleared_at:now,read_at:now}});
+  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&cleared_at=is.null`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{cleared_at:now,read_at:now}});
+  window.dispatchEvent(new Event('canopy:notifications-changed'));
+  return result;
 }
 export async function issueCanopyCertificate(session,{userId,driveUrl}){
   const s=await refreshSession(session||getStoredSession());

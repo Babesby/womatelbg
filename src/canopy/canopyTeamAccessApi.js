@@ -1,3 +1,4 @@
+import {refreshSession} from './canopyApi';
 const SUPABASE_URL=(import.meta.env.VITE_SUPABASE_URL||import.meta.env.VITE_CANOPY_SUPABASE_URL||'').replace(/\/$/,'');
 const SUPABASE_ANON_KEY=import.meta.env.VITE_SUPABASE_ANON_KEY||import.meta.env.VITE_CANOPY_SUPABASE_ANON_KEY||'';
 
@@ -8,6 +9,7 @@ function headers(session){
  return {'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${session.access_token}`};
 }
 async function rpc(session,name,payload={}){
+ session=await refreshSession(session);
  const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`,{method:'POST',headers:headers(session),body:JSON.stringify(payload)});
  const text=await res.text();
  let data=null;try{data=text?JSON.parse(text):null}catch{data=text}
@@ -20,6 +22,7 @@ export async function getStaffAccess(session){return first(await rpc(session,'ca
 export async function activateTeamAccess(session,code){
  const value=String(code||'').trim();
  if(!value)throw new Error('Enter your WOMATE Team Access Code.');
+ if(value.toUpperCase().startsWith('W27-'))return first(await rpc(session,'womate_2027_activate_staff_code',{p_code:value}));
  return first(await rpc(session,'canopy_activate_team_access',{p_code:value}));
 }
 export async function createTeamAccessCode(session,{role,moduleId=null,expiresAt=null}){
@@ -38,4 +41,15 @@ export async function nominateCanopySpotlight(session,{submissionId,category,not
 }
 export async function updateCanopySpotlightStatus(session,{nominationId,status}){
  return first(await rpc(session,'canopy_update_spotlight_status',{p_nomination_id:nominationId,p_status:status}));
+}
+
+export const createCohortStaffCode=(session,payload)=>rpc(session,'womate_2027_create_staff_code',payload);
+export const revokeCohortStaffCode=(session,id)=>rpc(session,'womate_2027_revoke_staff_code',{p_id:id});
+export const getCohortStaffDashboard=(session,cohort)=>rpc(session,'womate_2027_staff_dashboard',{p_cohort:cohort});
+export const deactivateCohortStaff=(session,id)=>rpc(session,'womate_2027_deactivate_staff',{p_assignment:id});
+export async function getCohortStaffAssignments(session){
+ session=await refreshSession(session);
+ const res=await fetch(SUPABASE_URL+'/rest/v1/canopy_cohort_staff_assignments?select=id,cohort_key,staff_role,module_id,status&user_id=eq.'+encodeURIComponent(session.user.id)+'&status=eq.active',{headers:headers(session)});
+ if(!res.ok)throw new Error('Unable to load cohort staff access.');
+ return res.json();
 }

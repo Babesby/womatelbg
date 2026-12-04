@@ -28,6 +28,8 @@ import CanopyFundingHub,{CanopyFundingAdmin} from './CanopyFundingHub';
 import CanopySelectionCodes from './CanopySelectionCodes';
 import {CanopyRolloverOffer,CanopyRolloverAdmin} from './CanopyRollover2027';
 import {activateTeamAccess,getStaffAccess,getStaffDashboard} from './canopyTeamAccessApi';
+import {CohortStaffAdmin,CohortStaffWorkspace} from './CanopyCohortStaff';
+import {getCohortStaffAssignments} from './canopyTeamAccessApi';
 import {CanopyAdminRolePreview,CanopyTeamAccessAdmin,CanopyTeamActivation,CanopyStaffDashboard,teamRoleLabel} from './CanopyTeamAccess';
 import {CANOPY_ASSIGNMENT_SCHEDULE,CANOPY_ACCESS_DATE} from './canopySchedule';
 import CanopyStaffWorkspace from './CanopyStaffWorkspace';
@@ -256,8 +258,11 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null}){
  useEffect(()=>{
   let live=true;
   let loading=false;
-  async function run(){
+  let lastRequest=0;
+  async function run(event){
    if(!live||loading||document.visibilityState!=='visible')return;
+   if(event?.type!=='canopy:notifications-changed'&&Date.now()-lastRequest<30000)return;
+   lastRequest=Date.now();
    loading=true;
    try{
     const count=await getUnreadNotificationCount(viewer?.session);
@@ -265,12 +270,14 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null}){
    }catch{}finally{loading=false;}
   }
   run();
-  const timer=window.setInterval(run,60000);
+  const timer=window.setInterval(run,180000);
+  window.addEventListener('canopy:notifications-changed',run);
   window.addEventListener('focus',run);
   document.addEventListener('visibilitychange',run);
   return()=>{
    live=false;
    window.clearInterval(timer);
+   window.removeEventListener('canopy:notifications-changed',run);
    window.removeEventListener('focus',run);
    document.removeEventListener('visibilitychange',run);
   };
@@ -1022,7 +1029,10 @@ export default function CanopyApp({path:appPath}){
    if(v?.profile?.role==='learner'&&v?.withdrawal?.active){sessionStorage.setItem('canopy_withdrawn_notice','Your access to this Canopy cohort has been withdrawn by WOMATE. Your learning record is retained, but you cannot enter the participant workspace. Contact WOMATE Admin if you believe this is an error.');await signOut();window.location.replace('/canopy/login');return}
    let staffAccess=null;try{staffAccess=await getStaffAccess(v.session)}catch(err){console.warn('Canopy staff access lookup failed:',err)}
    if(!isCurrent())return;
-   const withAccess={...v,staffAccess};setViewer(withAccess);
+   let cohortStaff=[];try{cohortStaff=await getCohortStaffAssignments(v.session)}catch(err){console.warn('Cohort staff access lookup failed:',err)}
+   if(!isCurrent())return;
+   const withAccess={...v,staffAccess,cohortStaff};setViewer(withAccess);
+   if(cohortStaff.length&&!staffAccess&&!canManageCanopy(withAccess)){setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);return;}
    const manager=canManageCanopy(withAccess);const operational=isCanopyOperationsStaff(withAccess);
    if(operational){setProgress([]);setSubmissions([]);setSnapshot(null);try{setStaffDashboard(await getStaffDashboard(v.session))}catch(err){console.error('Canopy staff dashboard failed:',err);setStaffDashboard({role:staffAccess?.role,module_id:staffAccess?.module_id,counts:{},recent_submissions:[],spotlights:[],dataError:String(err?.message||err)})}}
    else{
@@ -1055,6 +1065,7 @@ export default function CanopyApp({path:appPath}){
  if(authRoute)return <><Auth mode={path.endsWith('signup')?'signup':'login'}/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(loading)return <div className="canopyLoading"><Leaf/><span>Opening Canopy…</span></div>;
  if(!viewer)return <CanopyRedirect to="/canopy/login"/>
+ if(viewer.cohortStaff?.length&&!viewer.staffAccess&&!canManageCanopy(viewer))return <CohortStaffWorkspace viewer={viewer} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
  
 /* WOMATE_PROGRAMME_MANAGER_LIVE_ROUTER_DEEP_FIX_20260921 */
 const __womatePreviewPath=
@@ -1105,7 +1116,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
   content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={runtimeCohort.cohort_key} membershipStatus={runtimeCohort.membership_status||'active'} path={path} tester={Boolean(testerRuntimeCohort)}/>;
  } else
  if(path==='/canopy/team-access')content=<CanopyTeamActivation viewer={viewer} onActivated={()=>{setLoading(true);load().then(()=>window.location.assign('/canopy/classroom'))}}/>;
- else if(manager&&path==='/canopy/manage/team-access')content=legacyAdmin?<CanopyTeamAccessAdmin viewer={viewer}/>:<ManagerOperations snapshot={scopedAdminSnapshot} session={viewer.session} onReload={async()=>{await load();await loadAdminCohorts?.()}} viewer={viewer} cohort={selectedAdminCohort} view="overview"/>;
+ else if(manager&&path==='/canopy/manage/team-access')content=selectedAdminCohort?.cohort_key&&isPost2026RuntimeCohort(selectedAdminCohort.cohort_key)?<CohortStaffAdmin key={selectedAdminCohort.cohort_key} viewer={viewer} cohort={selectedAdminCohort}/>:legacyAdmin?<CanopyTeamAccessAdmin viewer={viewer}/>:<ManagerOperations snapshot={scopedAdminSnapshot} session={viewer.session} onReload={async()=>{await load();await loadAdminCohorts?.()}} viewer={viewer} cohort={selectedAdminCohort} view="overview"/>;
  else if(manager&&path==='/canopy/manage/role-preview')content=legacyAdmin?<CanopyAdminRolePreview viewer={viewer}/>:<ManagerOperations snapshot={scopedAdminSnapshot} session={viewer.session} onReload={async()=>{await load();await loadAdminCohorts?.()}} viewer={viewer} cohort={selectedAdminCohort} view="overview"/>;
 
  else if(tester&&path==='/canopy/test/graduate-opportunities')content=<CanopyGraduateOpportunities viewer={viewer} tester/>;
