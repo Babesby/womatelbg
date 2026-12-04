@@ -167,3 +167,5 @@
  .sla-statusForm{margin-top:22px;gap:14px}
 }
 @media(max-width:360px){.sla-statusWrap{padding:20px 15px}.sla-statusIntro h2{font-size:1.65rem}}
+
+.sla-panelNote{font-size:12px;line-height:1.5;color:#fff;margin:14px 0}.sla-closedMessage button{min-height:44px;padding:10px 16px;border:1px solid #b6cfc2;background:#fff;color:#073b39;border-radius:8px;font-weight:700;cursor:pointer}.sla-page :focus-visible{outline:3px solid #278568;outline-offset:3px}.sla-declarations a{color:inherit;text-decoration:underline}.sla-formCard input,.sla-formCard textarea,.sla-formCard select{max-width:100%;min-width:0}.sla-programmePanel .sia-recruitClock strong{font-size:20px}.sla-programmePanel .sia-recruitClock small{font-size:9px}.sla-programmePanel .sia-recruitClock p{color:#fff}
