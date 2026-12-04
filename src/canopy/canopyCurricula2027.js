@@ -93,13 +93,18 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
       "assignment": {
         "title": "Local climate risk portrait",
         "prompt": "Choose one climate-related issue in your community. Speak with at least three affected people, identify hazard, exposure and vulnerability, use one credible country or regional evidence source, and explain which parts of the problem are specific to your place.",
-        "practical": "Prepare a one-page risk portrait with hazard, exposure and vulnerability table, dated source log and limitations. Use safe, voluntary and anonymised evidence.",
+        "practical": "Create one visual awareness graphic about a specific local climate risk. Show the affected audience, a defensible evidence-based message and one realistic action. Avoid misleading images or unsupported claims.",
         "reviewGuide": [
           "Clarity and relevance of the problem",
           "Traceable evidence and honest limitations",
           "Feasibility, inclusion and safeguards",
           "Personal contribution and actionable next steps"
-        ]
+        ],
+        "practicalTitle": "Climate Detective · CanopyCanvas campaign",
+        "practicalInstructions": "Use CanopyCanvas or a design tool. Export PNG or PDF, upload to Google Drive or another reviewer-accessible service, and paste a viewable HTTPS link. Credit your sources.",
+        "practicalHref": "/canopy/canvas",
+        "practicalActionLabel": "Open CanopyCanvas",
+        "practicalLinkLabel": "Campaign graphic link"
       },
       "lessons": [
         {
@@ -132,10 +137,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "In the **crowded city**, the same rain overwhelms drains and floods streets. The hazard works through drainage failure.",
             "In the **river delta**, the rain arrives just as the river is already high, so water has nowhere to go. The hazard works through timing and overlapping water sources.",
             "One broad hazard, three completely different mechanisms, and therefore three different responses. A slope-stabilising solution is no help in the delta, and a drainage upgrade alone won't necessarily stop a landslide. This is why understanding the local picture comes before recommending anything.",
-            "### 5. Your practice task",
-            "Now it's your turn. Choose **one neighbourhood or one livelihood.** It could be a market trader in your city, rice farmers in a nearby district, or the street where you grew up. Then write three things:",
-            "1. **A weather observation.** Something specific you can describe, such as \"Last July, the road outside the market flooded for two days.\"\n2. **A longer-term climate question.** For example, \"Are heavy rain events here becoming more frequent over the past thirty years?\"\n3. **One source that could help investigate it.** This might be a national meteorological service, a university study, local government records or interviews with long-time residents.",
-            "Then add the most important step: **name one claim you cannot yet make.** Maybe you can't yet say the flooding is getting worse, because you only have one year of observations. Knowing what you *don't* know yet is the mark of a careful thinker, not a weak one."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Recognise diversity before you draw comparisons. Climate risk in Asia is not one story. It's thousands of local stories, and your job is to learn to read each one properly before you start comparing them.",
           "check": {
@@ -149,7 +151,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Place-specific analysis prevents overgeneralisation while still allowing regional learning."
           },
           "minutes": 15,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "01.2",
@@ -206,9 +209,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "**Who can access it?** Schedules help formal workers whose employers cooperate, but a daily-wage labourer paid by the hour may lose income. Public water points help everyone nearby, but only if they are close, working and open to all, including women, who may face restrictions on moving through public spaces.",
             "**Does it transfer a burden elsewhere?** Evening work may shift the burden onto families, childcare and safety after dark. Backup power for pumps may raise fuel costs, depending on the source of power.",
             "Neither option is universally \"right.\" The skill is asking these questions *before* choosing.",
-            "### 7. Your practice task",
-            "Build a chain for Jacobabad or another place you know.",
-            "1. Start with a **hazard**.\n2. Move through **one affected service** (power, water, transport, storage).\n3. End at a **household or livelihood consequence**.\n4. Label each step **direct** or **indirect**.\n5. Write **one assumption** the chain depends on, and how you'd check it.",
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise.",
             "### 8. Warm-up for the Truth / Myth challenge",
             "For each statement, check three things:",
             "- Does it treat one risk as isolated? That's a red flag.\n- Does it use absolutes like \"always\" or \"never\"?\n- Does it confuse direct and indirect effects?",
@@ -228,7 +229,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "System links reveal cascading effects and where practical interventions may matter."
           },
           "minutes": 20,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": true
         },
         {
           "id": "01.3",
@@ -274,12 +276,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "This has a practical consequence. A solution that works in one setting can fail in another.",
             "- Planting trees and building shaded public spaces helps a hot city, but does little for salty drinking water in a delta.\n- Better canal scheduling helps inland farmers, but does nothing for a coastal village facing surges.\n- Raised shelters help in a cyclone zone, but they don't fix a city's blocked drains.",
             "The lesson is simple. Start by understanding the local problem, then choose the response. Don't pick a famous solution and go looking for somewhere to apply it.",
-            "### 7. Your practice task",
-            "Build a **three-column comparison** for two places. Choose any two, for example a city neighbourhood and a farming village, or Karachi and the Indus delta.",
-            "| Place | Hazard | Exposure | Vulnerability |\n| --- | --- | --- | --- |\n| Place 1 | | | |\n| Place 2 | | | |",
-            "Then add two more things for each place:",
-            "1. **One existing coping mechanism.** What do people already do to manage the risk? Examples include storing water, shifting planting dates, using mosques or schools as shelters, or relying on neighbours for support.\n2. **One practical question for further investigation.** Something you could actually research, such as \"How many households in this neighbourhood have access to a working flood warning?\"",
-            "Keep each cell specific. \"Flooding\" is a weak entry. \"Street flooding during heavy monsoon rain, where drains are blocked with waste\" is a stronger one if the drainage condition has been verified."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Exposure is shaped by where people live and the systems they rely on. Hazard tells you what might happen. Exposure and vulnerability tell you who will be hurt, and why.",
           "check": {
@@ -293,7 +290,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Context determines how climate risks translate into lived consequences."
           },
           "minutes": 18,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "01.4",
@@ -348,7 +346,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Regional evidence can frame a problem, but local claims need appropriately local support."
           },
           "minutes": 15,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         }
       ],
       "framingQuestion": "How can you understand climate risk without losing the complexity of place?"
@@ -362,13 +361,18 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
       "assignment": {
         "title": "Gender-responsive resilience plan",
         "prompt": "Map one climate impact and identify how gender, care responsibilities, work, migration, disability, age or income shape people’s ability to respond. Compare two adaptation options and explain safeguards, participation and maintenance.",
-        "practical": "Create a two-option adaptation comparison matrix covering beneficiaries, care burdens, safeguards, maintenance and a justified recommendation.",
+        "practical": "Create a 30–60 second narrated slideshow using 4–7 images or slides. Tell a story about a gender-and-climate justice issue, showing paid work, unpaid care and women's agency rather than portraying women only as victims.",
         "reviewGuide": [
           "Clarity and relevance of the problem",
           "Traceable evidence and honest limitations",
           "Feasibility, inclusion and safeguards",
           "Personal contribution and actionable next steps"
-        ]
+        ],
+        "practicalTitle": "Invisible Work · AI voice picture story",
+        "practicalInstructions": "Write a short narration, use an AI voice or your own voice, and assemble the slides in Canva or another video editor. Use fictional, licensed or consented imagery; disclose AI-generated material. Export MP4 and share a reviewer-accessible HTTPS link. A captioned, text-led slideshow is accepted if voice tools are inaccessible.",
+        "practicalHref": null,
+        "practicalActionLabel": null,
+        "practicalLinkLabel": "Picture-story video link"
       },
       "lessons": [
         {
@@ -404,11 +408,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "**01 Listen.** Ask the affected people before designing anything. Talk separately to different groups where appropriate, since a woman may speak differently in a mixed meeting than in a private conversation. Choose times and places that don't clash with their work or care duties.",
             "**02 Compare.** Look at the options side by side. For each, ask who gains time, safety or income, and who takes on new tasks or costs. Compare what life looks like before and after.",
             "**03 Safeguard.** Build in protections against harm. That might mean opening hours that fit caregivers' routines, lighting and safe routes to a water point, childcare at training sessions, or a way for people to raise complaints without fear.",
-            "### 6. Your practice task",
-            "Choose a real or imagined intervention, such as a water point, a cooling centre, early warning by mobile phone, or a new irrigation scheme. Compare it **before and after** using four indicators:",
-            "| Indicator | Before | After | Who gains? | Who might bear a new cost? |\n| --- | --- | --- | --- | --- |\n| Time (hours spent on water, care, travel) | | | | |\n| Safety (risk on the way, at the site, at work) | | | | |\n| Income (paid hours kept or lost) | | | | |\n| Decision-making (who has a say in use and rules) | | | | |",
-            "Keep entries specific. \"Women benefit\" is weak. \"Women with young children lose morning income because the tap opens at 9 a.m.\" is strong if supported by your observations, or clearly labelled as a hypothetical outcome.",
-            "Before you attempt the Quick Decision challenge, remember the distinction between the qualities of a solution and its effects on people's lives. Technology may look impressive, but an adaptation must be judged by what actually changes for the people using it."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Gender-responsive adaptation pays attention to both paid and unpaid work. If a project only counts what people are paid for, it will miss where much of the real effort goes.",
           "check": {
@@ -422,7 +422,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "An intervention can look efficient while quietly shifting more work onto people with less power."
           },
           "minutes": 16,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "02.2",
@@ -460,10 +461,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "Use the following comparison to think through the fictional household's choices. These are possible pathways, not forecasts about Nasima and Imran.",
             "| Pathway | Possible benefit | Possible new risk | Enabling condition |\n| --- | --- | --- | --- |\n| Remain in the village | Preserve land, schooling and community ties | Continued livelihood losses | Viable local adaptation and income support |\n| Seasonal migration | Diversify household income | Separation and additional care work | Safe employment and shared care arrangements |\n| Move together | Access new livelihoods and services | Housing costs and disrupted networks | Affordable housing, documentation and accessible services |",
             "You cannot select the strongest option until you know more about the family's priorities. That uncertainty is part of the analysis, not a problem to conceal.",
-            "### 7. Your practice task",
-            "Choose a hypothetical household facing recurring floods, declining agricultural income or another climate-related pressure. You may use the Bangladesh example, or construct a scenario from a place you know.",
-            "1. Describe the climate pressure and at least two other factors influencing the household's decision.\n2. Compare remaining, temporary migration and longer-term relocation.\n3. Identify who would carry additional care responsibilities under each option.\n4. Name one safeguard for each pathway and one piece of evidence you would need before recommending it.",
-            "Do not collect sensitive information from displaced people or make assumptions about someone's migration status. Use public evidence or voluntary, anonymised accounts where appropriate.",
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise.",
             "### 8. Prepare for your mobility challenge",
             "As you approach the word search and knowledge check, consider the relationship between mobility, migration, safety, rights, care and risk. These terms belong together because decisions about movement are also decisions about resources, responsibilities and opportunity.",
             "Your aim is not to decide that people should always move or always stay. It is to understand what would make their options safer, more informed and more genuinely voluntary."
@@ -480,7 +478,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Mobility decisions usually reflect several interacting pressures and opportunities."
           },
           "minutes": 18,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": true
         },
         {
           "id": "02.3",
@@ -524,10 +523,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "Suppose a municipality installs five cooling facilities. The project team announces success because all five are open. But you discover that most open during working hours, some lack accessible entrances, and residents in the hottest neighbourhood cannot easily travel to them.",
             "Five facilities is a useful output indicator. It does not measure equitable use.",
             "A better evaluation would examine distance, opening hours, accessibility, user feedback and which populations actually receive protection. If you intend to measure changes in illness, you will need suitable health evidence and careful consideration of other influences.",
-            "### 8. Your practice task",
-            "Design a heat-health response for one hypothetical urban neighbourhood, agricultural community or campus.",
-            "1. Identify three groups with different patterns of exposure or access.\n2. Explain one barrier that prevents each group from acting on a heat warning.\n3. Propose two complementary protective measures and identify who would deliver them.\n4. Choose one measurable indicator of access and one evidence gap.",
-            "Use current advice from the relevant health authorities for any public safety message you develop. Your role is to connect the evidence, services and social conditions that determine whether protection reaches people."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Health resilience depends on whether people can actually use protective measures. Design for different patterns of exposure, access and capacity.",
           "check": {
@@ -541,7 +537,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Equitable adaptation must work for people with different incomes, jobs and housing conditions."
           },
           "minutes": 18,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "02.4",
@@ -608,7 +605,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Funders need to understand why the action is needed, how it will work and how risks will be managed."
           },
           "minutes": 20,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         }
       ],
       "framingQuestion": "Whose resilience improves when adaptation succeeds?"
@@ -622,13 +620,18 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
       "assignment": {
         "title": "Responsible solution comparison",
         "prompt": "Compare two locally relevant climate solutions. Assess evidence, readiness, affordability, maintenance, inclusion, environmental trade-offs, local skills, regulation and who would own the solution after a pilot.",
-        "practical": "Create a solution comparison sheet covering evidence, costs, accessibility, environmental trade-offs, ownership and a pilot indicator.",
+        "practical": "Work with another learner to record a 2–3 minute audio debate comparing two feasible responses to one climate problem. Argue contrasting positions, respond to each other, and conclude with practical common ground.",
         "reviewGuide": [
           "Clarity and relevance of the problem",
           "Traceable evidence and honest limitations",
           "Feasibility, inclusion and safeguards",
           "Personal contribution and actionable next steps"
-        ]
+        ],
+        "practicalTitle": "Innovation Face-Off · Climate Voice-Off",
+        "practicalInstructions": "Record about 45 seconds each for opening positions, 20 seconds each for rebuttals and 20 seconds for common ground. Use a phone recorder or combine voice notes in a free editor. Export MP3, M4A or MP4. Both partners may submit the same accessible HTTPS link from their own accounts; credit both with consent. If no partner is available, record both positions yourself and explicitly label it a solo debate.",
+        "practicalHref": null,
+        "practicalActionLabel": null,
+        "practicalLinkLabel": "Innovation debate audio link"
       },
       "lessons": [
         {
@@ -672,12 +675,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "**03 Delivery.** Only then ask how the chosen option will actually be delivered, maintained and owned.",
             "Notice the order. Technology often shows up at the *start* of a conversation (\"we have this great tool, where can we use it?\"). Good practice runs the other way: problem first, then options, then choice.",
             "Go back to the canal. With this sequence you would first gather evidence on where and when water runs short, then compare sensors, repairs, a new sharing rule and perhaps a combination, and finally pick based on cost, feasibility and who can run it. You might well end up using sensors, but because they answered a specific gap, not because they looked impressive.",
-            "### 6. Your practice task",
-            "Choose a real or imagined climate problem, such as unreliable irrigation, urban heat, coastal flooding or unsafe drinking water. Then:",
-            "1. **State the problem** in one specific sentence, with a place.\n2. **List three different options**, and make sure at least one is *not* a new technology (for example, a rule change, a financing scheme or a repair).\n3. **Score each option** on the five tests: evidence, feasibility, accessibility, maintenance and ownership. A simple strong, medium or weak will do.\n4. **Name one assumption** you'd test in a pilot, and how you'd test it.",
-            "Here is a comparison template. Record the reasoning behind each judgement rather than treating the ratings as measured facts.",
-            "| Option | Evidence | Feasibility | Accessibility | Maintenance | Ownership |\n| --- | --- | --- | --- | --- | --- |\n| Option A | | | | | |\n| Option B | | | | | |\n| Option C | | | | | |",
-            "When you finish, identify one weakness that could change your preferred option. The point of comparison is to discover something, not to justify a decision you have already made."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Innovation should be judged by usefulness and fit, not novelty alone. In climate work, innovation is a relationship between a problem, a mechanism that could solve it, and the people and institutions able to make it work. If any of those three is missing, the idea isn't ready yet.",
           "check": {
@@ -691,7 +689,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Novelty matters less than whether an approach creates useful, responsible improvement."
           },
           "minutes": 16,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": true
         },
         {
           "id": "03.2",
@@ -735,11 +734,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "Transport mitigation and adaptation can therefore meet in the same design. Shade, drainage, safe crossings and reliable services may help people continue using efficient transport under changing conditions.",
             "But each feature has its own practical requirements. Shade structures need maintenance. Drainage must not divert flooding onto neighbouring properties. Infrastructure should be designed around the needs of different users, not only people who can travel easily in ideal conditions.",
             "As a climate practitioner, you should ask not only whether a solution reduces emissions, but whether it remains usable when environmental conditions become more difficult.",
-            "### 7. Your practice task",
-            "Choose one journey you know well: from home to university, a market, a workplace or a clinic.",
-            "1. Draw the journey as a sequence of stages, including walking, waiting and any transfers.\n2. Identify one barrier that prevents people from using a lower-emission or more accessible mode.\n3. Compare two responses using evidence, feasibility, accessibility, maintenance and ownership.\n4. Explain who might benefit and who could still be excluded.\n5. Choose one indicator, such as journey reliability, affordable access, ridership or emissions per passenger-kilometre, and describe what data you need to measure it.",
-            "Do not collect identifying travel histories without permission. You can use a fictional journey, your own experience or published transport information.",
-            "The purpose is to move from thinking about the vehicle to thinking about the system that makes a journey possible."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Low-carbon mobility must work as a transport system, not just a vehicle choice. Evaluate emissions alongside accessibility, affordability, safety and reliable journeys.",
           "check": {
@@ -753,7 +748,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Mobility emissions and access are shaped by the whole transport system."
           },
           "minutes": 18,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "03.3",
@@ -798,11 +794,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "For an agricultural trial, you might examine crop performance, input costs, water use and farmers' ability to continue the practice. For restoration, you might monitor survival, natural regeneration, habitat conditions and changes in access or livelihoods.",
             "The indicators must match the intended outcome. If you claim improved coastal protection, seedling counts are not enough. If you claim improved food security, production data alone may not explain affordability or household access.",
             "Plan the monitoring before implementation, so you know what evidence will inform the next decision.",
-            "### 8. Your practice task",
-            "Choose a food-system or coastal challenge relevant to an Asian community you know or can investigate through public sources.",
-            "1. Describe the constraint and identify the people or livelihoods affected.\n2. Compare one agricultural or food-system response with one ecosystem-based or other locally relevant response.\n3. Assess likely benefits, costs, ecological suitability, access and maintenance.\n4. Identify a possible unintended consequence and an appropriate safeguard.\n5. Propose two indicators that demonstrate functioning or access rather than simply recording activities.",
-            "Label any fictional examples and untested assumptions. Use the dedicated Resources page to deepen your understanding of climate-smart agriculture and regional climate solutions.",
-            "A successful project is not necessarily the one with the largest visible intervention. It is the one whose mechanism, evidence and stewardship support the intended outcome."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Nature-based solutions need ecological evidence and social safeguards. Measure functioning, sustained livelihoods and stewardship, not just activities completed.",
           "check": {
@@ -816,7 +808,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Restoration succeeds when ecological conditions and local stewardship are both addressed."
           },
           "minutes": 19,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "03.4",
@@ -889,7 +882,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Technology is useful when verification and responsibility remain with people."
           },
           "minutes": 20,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         }
       ],
       "framingQuestion": "How can you evaluate solutions beyond their promise?"
@@ -903,13 +897,18 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
       "assignment": {
         "title": "Policy and finance influence brief",
         "prompt": "Choose one climate-related decision or financing barrier. Map the responsible institution and influencers, use two credible sources, identify affected groups, and prepare one specific recommendation plus a short public-facing explanation.",
-        "practical": "Create a decision map and one-page policy brief with two traceable sources, a specific recommendation and an Africa–Asia learning question.",
+        "practical": "Imagine you have the authority to introduce one justified climate-related rule. Turn it into a memorable public campaign visual: a billboard, street banner, transport advertisement or other contextual mock-up. Keep the rule specific, inclusive and appropriate to the institution.",
         "reviewGuide": [
           "Clarity and relevance of the problem",
           "Traceable evidence and honest limitations",
           "Feasibility, inclusion and safeguards",
           "Personal contribution and actionable next steps"
-        ]
+        ],
+        "practicalTitle": "If I Could Change One Rule · Policy visual",
+        "practicalInstructions": "Use Canva, CanopyCanvas or an AI image tool. Label fictional mock-ups and AI-generated imagery; do not impersonate a real authority. Export PNG or PDF and provide a viewable HTTPS link.",
+        "practicalHref": "/canopy/canvas",
+        "practicalActionLabel": "Open CanopyCanvas",
+        "practicalLinkLabel": "Policy campaign visual link"
       },
       "lessons": [
         {
@@ -962,10 +961,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "Practical ways to discover who is responsible:",
             "- **Read the plans.** Look at the city's development or disaster plan, and the national adaptation plan, for who is named.\n- **Check the legal mandate.** Local government acts and municipal rules often list duties.\n- **Ask the front line.** Ward officers, engineers, utility staff and elected local representatives may know exactly who handles what.\n- **Ask the community.** Long-time residents often know who has come, who has promised and what work has taken place.\n- **Follow the money.** Local budget documents can reveal which office holds funds for drainage, warnings or maintenance.",
             "Be ready to be redirected once or twice. That isn't failure. Each answer narrows the search, and you should write down who said what. Verify important claims through the available official documents and do not publish private contact information or identifiable interview material without appropriate permission.",
-            "### 8. Your practice task",
-            "Choose a climate problem in a place you know, such as a flooded market, an unreliable water supply or a heat-exposed neighbourhood. Then complete this table.",
-            "| Question | Your answer |\n| --- | --- |\n| What is the specific problem and where? | |\n| What evidence supports it? | |\n| Which decision would change it? | |\n| Which institution has the legal or operational mandate? | |\n| Is the gap coordination, financing, enforcement or something else? | |\n| What measurable next step would you ask for, and by when? | |\n| How would you check it was done? | |",
-            "If you can't yet answer a row, that's fine. Write down how you'd find out. Knowing what you still need to learn is part of the work."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Effective advocacy targets the level of government or institution that can actually act. Strong evidence is the starting point. A named decision-maker and a measurable next step are what turn it into change.",
           "check": {
@@ -979,7 +975,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "A targeted ask depends on understanding where authority and implementation actually sit."
           },
           "minutes": 18,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": true
         },
         {
           "id": "04.2",
@@ -1028,12 +1025,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "Return to the adaptation matrix from Module 02. Assess who benefits, who bears the costs and who influences the rules.",
             "A financing mechanism is not neutral simply because its accounts balance. You must consider affordability, unequal access, environmental consequences and the people responsible if income falls short or expenses rise.",
             "Appropriate safeguards might include transparent pricing, accessible complaints procedures, public support for essential services or carefully designed assistance for households unable to pay. What is appropriate depends on the evidence and legal context.",
-            "### 8. Your practice task",
-            "Choose a climate intervention you developed in an earlier module, or use Nadia's market example.",
-            "1. State the risk, affected population and proposed action in two or three sentences.\n2. Separate initial investment from recurring costs, identifying which estimates require verification.\n3. Compare two plausible financing mechanisms and explain their obligations.\n4. Identify the organisation with authority to seek and manage the finance.\n5. Explain who would bear the costs and financial risks, and propose one safeguard.\n6. Name one result that would demonstrate responsible use of the resources.",
-            "Use the following template to organise the decision.",
-            "| Financing question | Your answer |\n| --- | --- |\n| Verified problem and beneficiaries | |\n| Initial costs and assumptions | |\n| Recurring costs and responsible owner | |\n| Preferred financing mechanism | |\n| Alternative and reason for comparison | |\n| Affordability or other safeguard | |\n| Evidence of a useful outcome | |",
-            "You are not expected to secure funding during this lesson. You are expected to understand what makes a funding request coherent, credible and accountable. A grant application is a document. A finance case is the reasoning behind it."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Finance is a means to deliver a justified climate action, not the starting purpose. Match the mechanism to the need, the obligations and the long-term costs.",
           "check": {
@@ -1047,7 +1039,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Funding choices should follow a well-defined problem and responsible delivery plan."
           },
           "minutes": 19,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "04.3",
@@ -1107,12 +1100,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "These distinctions matter because announcements can be confused with implementation and implementation can be confused with impact.",
             "A responsible follow-up plan could identify an official completion record, a reasonable review date and an appropriate way for affected traders to report concerns. It should acknowledge any remaining risks rather than declare the market permanently safe.",
             "Engagement should be lawful, respectful and attentive to the safety and consent of participants. Avoid exposing private personal information or making unsupported accusations about individuals.",
-            "### 8. Your practice task",
-            "Prepare a one-page policy brief for a climate decision in a place you know. You may develop the problem from Lesson 04.1.",
-            "1. Identify the issue, affected groups and decision-making institution.\n2. Use two traceable sources and explain what each supports.\n3. Describe the current decision process or the information you still need about it.\n4. Compare two feasible responses and make one specific recommendation.\n5. Identify an indicator and a way to follow up on implementation.\n6. Write one Africa–Asia learning question that could help you improve the proposal.",
-            "| Part of the brief | Planning question |\n| --- | --- |\n| Problem | What needs to change, and for whom? |\n| Evidence | What can I substantiate? |\n| Decision | Who has authority and when is the decision considered? |\n| Recommendation | What action do I propose, and why? |\n| Accountability | How can implementation be checked? |\n| Cross-regional learning | What principle or method would I like to compare? |",
-            "When you finish, read your recommendation aloud. Could the intended reader tell exactly what you are asking them to consider? Could they identify the evidence supporting it? If not, revise the brief.",
-            "The objective is not to sound influential. It is to make a useful contribution to a real decision."
+            "Consider how the concepts in this lesson apply to the week's assignment. You do not need to submit a separate practice exercise."
           ],
           "keyIdea": "Timing and specificity make advocacy more actionable. Connect credible evidence to the right decision-maker, a feasible recommendation and a way to check implementation.",
           "check": {
@@ -1126,7 +1114,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Effective advocacy connects evidence, decision authority and timing."
           },
           "minutes": 19,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "04.4",
@@ -1208,7 +1197,8 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "explanation": "Review and audience testing help preserve meaning and reduce confusion."
           },
           "minutes": 20,
-          "richBody": true
+          "richBody": true,
+          "optionalActivity": false
         }
       ],
       "framingQuestion": "Where does your evidence meet the authority to act?"
@@ -1221,25 +1211,59 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
       "assignment": {
         "title": "90-day climate leadership pathway",
         "prompt": "Create a 90-day plan naming one climate issue you will continue working on, one local relationship, one regional or cross-border learning connection, one professional output, one skill to strengthen and three accountability checkpoints.",
-        "practical": "Prepare a 30/60/90-day plan and one portfolio entry with relationships, skills, checkpoints, evidence and fallback options.",
+        "practical": "Create a visual leadership board or 60–90 second personal video pitch showing your chosen climate issue, professional direction, skills, relationships, one intended output and your 30/60/90-day checkpoints.",
         "reviewGuide": [
           "Clarity and relevance of the problem",
           "Traceable evidence and honest limitations",
           "Feasibility, inclusion and safeguards",
           "Personal contribution and actionable next steps"
-        ]
+        ],
+        "practicalTitle": "My Next 90 Days · Leadership vision board or video pitch",
+        "practicalInstructions": "Use a design tool or your phone. Export PNG, PDF or MP4, then share a reviewer-accessible HTTPS link. Use images you have permission to share and avoid including private contact details. Clearly distinguish goals from completed achievements.",
+        "practicalHref": null,
+        "practicalActionLabel": null,
+        "practicalLinkLabel": "Leadership board or video pitch link"
       },
       "lessons": [
         {
           "id": "05.1",
           "title": "Lead with cultural humility",
           "body": [
-            "As you approach the end of this programme, consider what it means to lead across borders. You have encountered climate problems that share broad characteristics but differ in their social, economic and institutional conditions. Cross-regional learning becomes valuable when you recognise those differences rather than flatten them.",
-            "A coastal community in Asia and one in Africa may both prioritise accessible flood warnings. The underlying principle can travel between contexts, but language, communication infrastructure, local authority and settlement patterns influence its implementation. Understanding why an intervention works is more useful than copying its visible form.",
-            "Cultural humility involves recognising the limits of your own knowledge and inviting other people to interpret their circumstances. It does not require abandoning your expertise. It requires using that expertise in dialogue with local knowledge and remaining open to evidence that challenges your assumptions.",
-            "When you participate in professional exchanges, distinguish transferable mechanisms from context-dependent arrangements. A well-founded collaboration respects the knowledge of each partner, acknowledges contributions and develops questions that neither could answer as effectively alone."
+            "You've spent four weeks learning to read risk, weigh evidence, notice who carries the burden and find the right door for action. This final module asks something different. Not \"what do you know?\" but \"how do you carry what you know into rooms where you are not the local expert?\"",
+            "### 1. Two coasts, one good idea",
+            "Picture two coastal communities. One is a fishing settlement on the Bay of Bengal. The other is a village on the coast of East Africa. Both face coastal storms and surges, and both have learned that an accessible warning can save lives.",
+            "A well-meaning project team that succeeded in the Bay of Bengal flies to East Africa and says, \"We'll install the same system: sirens on poles, plus SMS alerts in one language.\"",
+            "Within a year, the sirens are rarely heard over the surf, many households don't own a phone, and the alerts are in a language some elders don't read. The system technically exists. It just doesn't reach people.",
+            "What went wrong? The team copied the **visible form** of the solution, the sirens and the texts, without understanding **why it worked**. In the Bay of Bengal, the real engine was a network of trained volunteers who walked through neighbourhoods with megaphones and knew the households. The principle, a warning people can hear, understand and trust, was transferable. The hardware was not necessarily transferable unchanged.",
+            "(Both communities and the project are illustrative.)",
+            "### 2. Principle versus form",
+            "A **transferable mechanism** is the underlying reason something works. It may travel between places.",
+            "A **context-dependent arrangement** is the specific shape that mechanism took in one setting. It usually cannot be copied without examining the new context.",
+            "| Issue | Transferable mechanism | Context-dependent arrangement |\n| --- | --- | --- |\n| Warnings | Timely alerts people understand and trust | Sirens, SMS, language, volunteer networks |\n| Water sharing | Fair, predictable rules that users agree to | A committee, rotation calendar, customary rights |\n| Cooling | Reduce exposure for those who cannot avoid heat | Cooling centres, shaded markets, work schedules |",
+            "Ask of any success story: *Why did this work there?* If your answer is \"because of the technology,\" dig deeper. It is often the relationships, legal setting, funding, trust or community practices.",
+            "### 3. What cultural humility means",
+            "Cultural humility is often confused with politeness or with \"being sensitive.\" It is more demanding than that.",
+            "It means **recognising the limits of your own knowledge** and **inviting other people to interpret their own circumstances**. You are not the narrator of someone else's life.",
+            "It does not mean abandoning your expertise or pretending you know nothing. A hydrologist who stays silent about what the river data show is not being humble, only unhelpful. Humility means offering your expertise in dialogue with local knowledge, and staying open to evidence that challenges your assumptions.",
+            "- **Arrogance:** \"I know how this works. Here's the plan.\"\n- **False modesty:** \"Who am I to say anything?\"\n- **Humility:** \"Here's what I've seen and what the evidence suggests. How does that match what you know? What am I missing?\"",
+            "The third is the one that creates space for better decisions.",
+            "### 4. Habits you can practise",
+            "**Ask before you assume.** Open with questions such as \"How do people here usually get warnings?\" rather than \"Here's what you should do.\"",
+            "**Let people interpret their own situation.** If a community describes flooding as a problem of land rights and you hear it as a drainage problem, take that seriously. They may be seeing something you can't.",
+            "**Check your vocabulary.** Terms like \"vulnerable\" or \"beneficiary\" can quietly reduce people to their problems. Describe people by what they do and know, not only by what they lack.",
+            "**Name your own context.** Say where your experience comes from and what its limits are. \"My experience is mostly urban South Asia\" is honest and helps others judge how far to trust your comparisons.",
+            "**Credit contributions.** When an idea came from a community member, a local colleague or an earlier study, acknowledge it with appropriate consent and attribution.",
+            "**Stay open to being wrong.** When evidence challenges your assumption, treat that as useful, not threatening.",
+            "### 5. Questions neither side could answer alone",
+            "The most valuable cross-regional exchanges don't involve one side teaching and the other listening. They generate questions neither partner could answer as effectively alone.",
+            "A coastal planner from Asia and a coastal planner from Africa might ask together which warning channels older people trust, how volunteers remain supported after funding ends, and what happens when the mobile network goes down.",
+            "Each partner holds part of the answer. Neither could settle it from their own region alone. That is reciprocal learning, and it's what turns a visit or webinar into collaboration.",
+            "### 6. A test you can use",
+            "When you encounter an idea from elsewhere, identify the principle, the conditions that made it work, whether those conditions exist locally and what you would need to adapt or test first.",
+            "Notice the two ways to fail. You can copy blindly and ignore context, or reject everything because \"it's different here.\" Both avoid the real work, which is learning from the idea while adapting it.",
+            "Consider one solution you have encountered in this programme. What would you need to learn from someone in another region before proposing it there? Carry that question into your next professional conversation."
           ],
-          "keyIdea": "Cross-regional leadership requires curiosity without flattening differences.",
+          "keyIdea": "Cross-regional leadership requires curiosity without flattening differences. Carry the principle across borders, but let each place decide what it looks like on the ground.",
           "check": {
             "question": "What is the best way to use a case study from another country?",
             "options": [
@@ -1250,16 +1274,47 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "answer": 1,
             "explanation": "Transfer learning works when principles are separated from context-specific assumptions."
           },
-          "minutes": 12
+          "minutes": 16,
+          "richBody": true,
+          "optionalActivity": true
         },
         {
           "id": "05.2",
           "title": "Build networks with purpose",
           "body": [
-            "Your professional network is not defined by the number of people who recognise your name. It is defined by the quality of relationships through which you exchange knowledge, develop skills and contribute to meaningful work. You can begin building those relationships long before you hold a formal leadership position.",
-            "Think about the climate problem you have investigated during this programme. A researcher might help you interpret evidence, a community organiser might clarify practical constraints and a public-sector practitioner might explain implementation. Each relationship serves a different learning purpose, and you may also offer useful observations or research in return.",
-            "A thoughtful professional approach makes your request specific and proportionate. Explain why someone's experience is relevant, what you hope to learn and how much time you are requesting. Respect their boundaries, credit their contributions and follow through on any commitment you make.",
-            "Reciprocity is particularly important in cross-regional networks. Instead of assuming that mentorship is a one-way transfer of expertise, consider how peers can challenge each other's assumptions and share methods. The most durable networks are built through consistent, respectful contribution."
+            "A few years from now, you may find yourself at a climate conference surrounded by people whose work you admire. You may also find yourself sitting beside one of them on a bus, or exchanging ideas with a classmate in an online programme.",
+            "Which of those encounters will become a meaningful professional relationship?",
+            "The answer depends less on where you met than on what you do with the opportunity.",
+            "### 1. The message that never gets answered",
+            "Imagine Farah, a fictional recent graduate in Malaysia, researching urban heat. She finds a practitioner whose work is relevant and writes: \"Hello, I am passionate about climate change. Please mentor me.\"",
+            "The recipient has dozens of requests, a demanding job and no clear idea what Farah needs. There is nothing wrong with her ambition, but the message creates a large and undefined obligation.",
+            "Farah tries a different approach. She explains that she is comparing approaches to shaded public transport stops, refers to a specific piece of the practitioner's work, and asks whether they would be willing to answer two short questions. She offers to share the summary when it is complete.",
+            "The second message does not guarantee a reply. It does something more important: it makes the exchange understandable and proportionate.",
+            "### 2. Build relationships around a purpose",
+            "A professional network is not a collection of impressive names. It is a set of relationships through which people can learn, collaborate and contribute.",
+            "Think of the issue you examined in Module 01. A researcher might help you understand an evidence gap. A community practitioner might explain a delivery constraint. An engineer might identify a technical limitation. A finance specialist might help you understand how costs are assessed.",
+            "You do not need all these people to become your mentors. Sometimes a single useful conversation is enough. Sometimes a peer working on a related issue becomes a long-term collaborator.",
+            "Begin with what you are trying to understand rather than the prestige of the person you hope to meet.",
+            "### 3. What makes an exchange reciprocal?",
+            "You may feel that as a student or recent graduate you have nothing to offer an experienced professional. That is rarely the full picture.",
+            "Perhaps you can prepare a concise summary of public evidence, offer feedback on how a resource reads to younger audiences, or share a perspective from a place the other person has not studied. You might simply follow through on a promised update and acknowledge the advice that helped you.",
+            "Reciprocity is not a demand that every conversation produce equal immediate benefits. It is a recognition that relationships should not treat one person merely as a source of opportunities.",
+            "Return to cultural humility. An African colleague is not simply someone who can explain Africa to you. An Asian colleague is not simply a representative of Asia. Each has a particular context, professional expertise and interests.",
+            "### 4. A message with a clear purpose",
+            "Here is a fictional example of professional outreach.",
+            "\"Hello. I read your discussion of heat exposure at public transport stops and found the distinction between shade and service access particularly useful. I am preparing a local heat-risk brief through WOMATE. If you have time, I would appreciate your perspective on two questions about assessing access and maintenance. I would be happy to send you the resulting summary. No worries if your schedule does not permit it.\"",
+            "Notice the structure. Farah explains why she is writing, what she is working on, what she is asking for and what she can offer. She leaves room for the recipient to decline.",
+            "You do not need to copy this wording. You need to understand why the request is easier to evaluate than an indefinite invitation to become someone's mentor.",
+            "### 5. What happens after someone replies?",
+            "Suppose the practitioner agrees to a short conversation. Prepare your questions before the meeting. Read relevant public material so that you do not spend the entire discussion asking for information you could have found independently.",
+            "During the conversation, listen closely enough to ask a useful follow-up question. Do not record or share private remarks without permission. If someone provides an introduction, respect the boundaries of that introduction.",
+            "Afterward, thank them and follow through on anything you promised. When your work is ready, explain how their contribution informed it, without implying they endorsed conclusions they have not reviewed.",
+            "These small behaviours communicate reliability. Reliability is one of the most valuable professional qualities you can develop.",
+            "### 6. Networks should expand your thinking",
+            "A network made entirely of people who agree with you may feel comfortable, but it can leave your assumptions unchallenged.",
+            "Seek different disciplines, career stages and contexts. A local government officer and a community organiser may interpret the same adaptation project differently. A climate scientist and a transport planner may focus on different kinds of evidence.",
+            "A thoughtful collaboration does not require everyone to agree. It requires clarity about the question, respect for contributions and a willingness to learn from disagreement.",
+            "As you prepare for your final assignment, identify one local relationship and one cross-regional learning connection that serve a real purpose in your next ninety days. You do not need to contact anyone for this lesson. Begin by understanding what a meaningful exchange would involve."
           ],
           "keyIdea": "Networking is stronger when it is purposeful and reciprocal.",
           "check": {
@@ -1272,16 +1327,59 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "answer": 2,
             "explanation": "Specific, respectful requests make professional relationships easier to begin."
           },
-          "minutes": 12
+          "minutes": 15,
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "05.3",
           "title": "Create a credible climate portfolio",
           "body": [
-            "The assignments you have developed across this programme are more than course requirements. They are opportunities to demonstrate how you reason, communicate and approach complex climate problems. Your professional portfolio should make that competence visible through evidence rather than broad claims.",
-            "A strong portfolio entry explains the problem, your role, your method, the resulting artifact and the feedback or limitations that informed your next step. If you designed an adaptation proposal but have not implemented it, describe it as a proposal. If you contributed to a team project, explain your own contribution and acknowledge collaborators.",
-            "You should also distinguish outputs from outcomes. A completed policy brief demonstrates a professional capability; it does not establish that policy changed. Evidence of implementation or impact must be supported separately. This distinction protects your credibility when applying for opportunities, partnerships or further study.",
-            "Before sharing your work, consider consent, confidentiality and attribution. Remove unnecessary identifying details and do not publish private feedback without permission. A carefully documented portfolio communicates not only your skills but also the professional judgement with which you exercise them."
+            "Imagine applying for your first climate-related role. The application asks you to demonstrate your ability to analyse environmental risks, communicate evidence and work with diverse stakeholders.",
+            "You have completed this programme. You have written briefs, explored adaptation and compared innovations. How will you show what you can actually do?",
+            "This is where a portfolio becomes useful.",
+            "### 1. The difference between a claim and evidence",
+            "Consider two fictional applicants.",
+            "The first writes: \"I am a passionate climate leader committed to transforming communities.\"",
+            "The second explains that she developed a local heat-risk portrait, compared two adaptation responses using an evidence-based framework and produced a public communication visual. She describes the sources used, the limitations of her work and how she would improve it.",
+            "The second applicant has not necessarily achieved more. She has made her work easier to understand and evaluate.",
+            "A portfolio is not a collection of attractive images or certificates. It is a curated record of capabilities supported by evidence.",
+            "### 2. Revisit the work you have already done",
+            "Over the past four modules you have developed different kinds of professional material.",
+            "Your climate-risk portrait shows whether you can define a problem and distinguish hazard, exposure and vulnerability.",
+            "Your gender-responsive adaptation work shows whether you can recognise unequal effects and design with safeguards.",
+            "Your responsible innovation comparison shows whether you can evaluate competing mechanisms and implementation constraints.",
+            "Your governance and finance brief shows whether you can connect evidence to an actionable decision.",
+            "These are different capabilities. Rather than presenting everything in chronological order, choose the work that best demonstrates the competence relevant to the opportunity you seek.",
+            "### 3. Tell the story of one piece of work",
+            "A strong portfolio entry answers five questions.",
+            "**Context.** What was the problem and where did your work take place?",
+            "**Contribution.** What did you personally do? If it was collaborative, what was your specific responsibility?",
+            "**Method.** How did you investigate the issue, compare alternatives or develop the output?",
+            "**Evidence.** What did you produce, and what can someone examine?",
+            "**Reflection.** What did you learn, what remains uncertain and what would you do differently?",
+            "Consider a fictional graduate who developed a policy brief on flooding in a local market. Her entry might explain that she reviewed public information, mapped the responsible institution and developed a proposed maintenance recommendation. The brief was prepared as a course assignment; the municipality has not adopted it.",
+            "That last sentence strengthens the entry. It clearly distinguishes her demonstrated work from an outcome she cannot claim.",
+            "### 4. Outputs are not impact",
+            "You encountered this distinction in earlier modules. It matters just as much when describing your own career.",
+            "| What you produced | What you can substantiate | What requires additional evidence |\n| --- | --- | --- |\n| Adaptation proposal | Designed and compared feasible options | The proposal reduced community vulnerability |\n| Audio debate | Evaluated arguments and responded to a peer | Changed public opinion |\n| Policy visual | Communicated a specific policy recommendation | The recommendation was adopted |\n| Leadership plan | Defined actions and checkpoints | Completed the planned actions |",
+            "An impressive-looking campaign does not establish how many people changed their behaviour. A recommendation does not establish that a decision-maker implemented it.",
+            "You can be proud of a well-developed proposal without claiming it has already transformed lives.",
+            "### 5. Give credit and protect the people behind your work",
+            "Suppose your innovation debate was produced with another WOMATE participant. Include their contribution with appropriate agreement. Do not present their research, voice or editing as entirely your own.",
+            "If a community member contributed an account of their experience, consider whether your permission to use it for a course assignment also covers publication in a public portfolio. These are different contexts.",
+            "Remove unnecessary identifying details. Avoid posting private feedback or records without permission. If AI helped generate an image, narration or draft, disclose that contribution where relevant and retain responsibility for the accuracy of the finished work.",
+            "Professional integrity includes how you obtain, attribute and share evidence.",
+            "### 6. Choose evidence for the opportunity",
+            "Imagine three different opportunities: a postgraduate research programme, a community adaptation role and a communications internship.",
+            "The research programme may value your evidence log and the way you handle uncertainty. The community role may value your analysis of participation, safeguards and delivery. The communications internship may value your ability to translate a complex issue into an accessible message.",
+            "The same portfolio can support each application, but the selection and framing of work may differ.",
+            "Do not try to become every kind of climate professional at once. Use your evidence to identify what you do well and which capabilities you want to strengthen.",
+            "### 7. Make your progress visible over time",
+            "A portfolio should change as your work develops. A proposal may later become a pilot. A draft may be revised after feedback. An unanswered research question may become the focus of further study.",
+            "Keep a dated record of meaningful changes and distinguish your initial ideas from later evidence. You do not need a sophisticated website to begin. A carefully organised collection of work with clear descriptions can be enough.",
+            "As you approach the final assignment, choose one artefact from this programme that demonstrates a capability you want to carry into your next professional opportunity. Explain it honestly, credit the people who contributed and identify what the work does not yet demonstrate.",
+            "That is the foundation of a credible climate portfolio."
           ],
           "keyIdea": "Credibility comes from evidence and accurate attribution.",
           "check": {
@@ -1294,16 +1392,58 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "answer": 0,
             "explanation": "Specific scope and honest status make professional evidence more trustworthy."
           },
-          "minutes": 12
+          "minutes": 16,
+          "richBody": true,
+          "optionalActivity": false
         },
         {
           "id": "05.4",
           "title": "Turn five weeks into a longer pathway",
           "body": [
-            "Your final module invites you to move from learning to sustained professional practice. Over the past five modules you have examined climate risk, unequal vulnerability, innovation, governance and leadership. These capabilities become more valuable when you apply them to a specific problem over time.",
-            "A ninety-day pathway offers a practical horizon. In the first thirty days, you can refine a problem and identify evidence gaps. In the next thirty, you can develop or test a feasible response with appropriate partners and permissions. In the final thirty, you can review results, document limitations and decide whether to continue, adapt or stop.",
-            "Your plan should connect one issue to a skill you want to strengthen, a local relationship, a cross-regional learning connection and a concrete professional output. Review points make it possible to adjust when resources, time or circumstances change. Ambition without a workable sequence is difficult to sustain.",
-            "You do not need to wait for a title or a perfect funding opportunity to practise climate leadership. The habits you have developed—careful evidence, inclusive reasoning, collaboration and accountability—can guide the work you undertake next. Your progress will be demonstrated by what you learn, contribute and can responsibly substantiate."
+            "Five weeks ago, you began by imagining three places experiencing the same heavy rain. You learned that climate risks differ because people live within different landscapes, livelihoods and systems.",
+            "Since then, you have examined unequal burdens, mobility, health, innovation, finance, institutions and public communication. You have also considered what it means to learn across cultures without assuming you are the expert in every room.",
+            "Now comes the question that a certificate alone cannot answer: what happens next?",
+            "### 1. A goal that is too large to begin",
+            "Imagine Siti, a fictional graduate in Indonesia, finishing a climate mentorship programme. She wants to become an international climate leader, publish research, build a professional network and contribute to her community.",
+            "These are meaningful ambitions, but on Monday morning she does not know what to do first.",
+            "Siti decides to narrow her focus. During the next ninety days, she wants to understand one local heat-related issue, strengthen her ability to communicate evidence and develop one credible professional output.",
+            "Her larger ambition has not disappeared. She has given it a starting point.",
+            "### 2. Choose an issue you can work on responsibly",
+            "You do not need to solve a national climate problem in three months. Choose an issue where a realistic contribution is possible with your time, skills and resources.",
+            "You might investigate barriers to shaded transport access around a campus, compare public information about water reliability, review a local adaptation plan or develop an accessible explanation of a documented climate risk.",
+            "Define the scope. If you have no permission to conduct fieldwork or access private records, use appropriate public information and clearly identify what you cannot establish.",
+            "A feasible project is not necessarily a small ambition. It is a disciplined choice about what you can responsibly achieve now.",
+            "### 3. Thirty days: understand",
+            "During the first thirty days, establish what you know and what you still need to learn.",
+            "Return to your evidence habits from Module 01. Define the issue, locate credible sources and identify the relevant institutions or people who understand the context.",
+            "Siti might review public heat data, investigate how students reach transport stops and identify what information would be necessary to compare shade options. She could seek appropriate advice from a campus professional without claiming that she represents the university.",
+            "Her checkpoint is not \"become an expert.\" It is a defined evidence summary with a clear question and documented limitations.",
+            "### 4. Sixty days: develop",
+            "During the next thirty days, use the evidence to develop something that can be examined.",
+            "Depending on your issue, this could be a policy brief, a comparison of adaptation options, an accessible communication resource or a small pilot plan. Revisit the five innovation tests and the safeguards from earlier modules.",
+            "If your work involves other people or real-world interventions, obtain the appropriate permissions and support before implementation. A proposed pilot and an implemented pilot are different achievements.",
+            "Siti might compare two approaches to improving access to shade and ask a relevant practitioner to review her reasoning. She could also seek a peer perspective from another region on how similar questions have been investigated there.",
+            "Her checkpoint is a draft output and a documented revision informed by suitable feedback, where feedback is available.",
+            "### 5. Ninety days: review and contribute",
+            "During the final thirty days, examine what you have actually achieved.",
+            "Did you produce the intended output? Did you improve the skill you selected? Did your evidence change your original recommendation? Were there barriers that prevented a planned activity?",
+            "A review is not a ceremony in which every goal must be declared successful. It is an opportunity to decide whether to continue, adapt or stop.",
+            "Siti might complete a portfolio entry explaining her comparison, the feedback she received and the limitations of her recommendations. If a potential partner is unavailable, she can document that constraint and identify an appropriate alternative rather than invent a successful collaboration.",
+            "### 6. Build a pathway, not a wish list",
+            "A useful ninety-day plan connects several elements.",
+            "| Element | A useful planning question |\n| --- | --- |\n| Climate issue | What specific problem will I continue investigating? |\n| Skill | What capability will I deliberately strengthen? |\n| Local relationship | Whose contextual knowledge or expertise is relevant? |\n| Cross-regional connection | What could we learn from one another? |\n| Professional output | What evidence of my work will exist? |\n| Checkpoints | What will I review at days 30, 60 and 90? |\n| Alternative | How will I adapt if access, time or resources change? |",
+            "These elements should support one another. A networking goal should relate to the work you want to develop. A skill should help you produce a more credible output. A checkpoint should tell you whether your next decision makes sense.",
+            "Do not fill the plan with activities solely because they sound impressive.",
+            "### 7. Leadership is also a way of working",
+            "You may not yet have a job title that includes the word climate. You may not control a large budget or sit on an international committee.",
+            "You can still practise leadership by distinguishing evidence from assumption, making room for people whose perspectives are overlooked, acknowledging uncertainty and following through on commitments.",
+            "You can be ambitious without exaggerating your achievements. You can learn from another region without copying it uncritically. You can contribute professional expertise while respecting the knowledge and rights of others.",
+            "These habits are not separate from technical competence. They are what make technical competence useful in the world.",
+            "### 8. Your final assignment",
+            "Your final ninety-day leadership pathway is the place to bring together your issue, relationships, skills, output and accountability checkpoints.",
+            "For the creative component, turn that direction into a visual leadership board or a short personal video pitch. Show a future you can begin building, not simply a collection of inspirational images. Explain the concrete steps that connect your current capabilities to your intended contribution.",
+            "Your assignments from earlier modules can help you choose a credible starting point. You do not need to repeat them here.",
+            "The programme ends, but the work does not. Your next chapter will be shaped by the quality of the questions you ask, the relationships you build, the evidence you produce and the commitments you keep."
           ],
           "keyIdea": "Sustainable leadership plans connect action, learning, relationships and review.",
           "check": {
@@ -1316,7 +1456,9 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
             "answer": 1,
             "explanation": "Concrete actions and checkpoints create a pathway you can actually follow."
           },
-          "minutes": 12
+          "minutes": 17,
+          "richBody": true,
+          "optionalActivity": false
         }
       ],
       "learningObjective": "Practise cross-regional leadership, build a credible portfolio and plan an accountable 90-day pathway.",

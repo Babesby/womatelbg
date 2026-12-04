@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles,Volume2,Square,Pause,Play} from 'lucide-react';
 import {CanopyLessonActivity} from './CanopyExperience';
 import CanopyCanvas from './CanopyCanvas';
 import Canopy2027Graduation from './Canopy2027Graduation';
@@ -107,6 +107,25 @@ function RichLessonBlock({text}){
  return <p className={value.startsWith('**↓')?'c27-cascade-step':''}>{lessonInline(value)}</p>;
 }
 
+function LessonReadAloud({lesson}){
+ const [status,setStatus]=useState('idle'),[error,setError]=useState('');
+ const run=useRef(0),utterance=useRef(null);
+ const supported=typeof window!=='undefined'&&'speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance==='function';
+ useEffect(()=>()=>{run.current++;if(supported)window.speechSynthesis.cancel();utterance.current=null},[lesson.id,supported]);
+ function stop(){run.current++;window.speechSynthesis.cancel();utterance.current=null;setStatus('idle')}
+ function listen(){
+  if(!supported)return;
+  stop();setError('');
+  const clean=t=>String(t).replace(/^#{1,6}\s+/gm,'').replace(/^\|.*$/gm,line=>/^\|[\s|:-]+\|$/.test(line)?'':line.split('|').map(x=>x.trim()).filter(Boolean).join('. ')).replace(/\*+/g,'').replace(/^[-•]\s+/gm,'');
+  const parts=[lesson.title,...lesson.body,'Key takeaway. '+lesson.keyIdea].flatMap(t=>clean(t).split(/(?<=[.!?])\s+|\n+/)).filter(t=>t.trim());
+  const chunks=[];for(const part of parts){if(part.length>350){chunks.push(...part.match(/.{1,300}(?:\s|$)|.{1,300}/g)||[part]);continue}const last=chunks.length-1;if(last>=0&&chunks[last].length+part.length<320)chunks[last]+=' '+part;else chunks.push(part)}
+  const token=run.current;const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==='en-GB'&&v.localService)||voices.find(v=>v.lang==='en-US'&&v.localService)||voices.find(v=>v.lang.startsWith('en')&&v.localService)||voices.find(v=>v.lang.startsWith('en'));
+  function next(i){if(token!==run.current)return;if(i>=chunks.length){utterance.current=null;setStatus('idle');return}const u=new window.SpeechSynthesisUtterance(chunks[i]);utterance.current=u;u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;u.rate=.95;u.onend=()=>next(i+1);u.onerror=e=>{if(token!==run.current)return;utterance.current=null;setStatus('idle');setError('Audio playback stopped. Select Listen to try again.')};window.speechSynthesis.speak(u)}
+  setStatus('playing');next(0);
+ }
+ if(!supported)return <p className="c27-listen-note">Read aloud is unavailable in this browser.</p>;
+ return <div className="c27-listen-controls" aria-label="Lesson audio"><button type="button" className="canopyReadAloud" onClick={()=>{if(status==='playing'){window.speechSynthesis.pause();setStatus('paused')}else if(status==='paused'){window.speechSynthesis.resume();setStatus('playing')}else listen()}}>{status==='playing'?<Pause size={17}/>:status==='paused'?<Play size={17}/>:<Volume2 size={18}/>}<span>{status==='playing'?'Pause':status==='paused'?'Resume':'Listen'}</span></button>{status!=='idle'&&<button type="button" className="canopyReadAloud" onClick={stop}><Square size={15}/> Stop</button>}<span className="c27-listen-note">Read aloud · device voice</span>{error&&<span role="status">{error}</span>}</div>
+}
 function Lesson({cohort,module,lessonId,data,reload,tester,session}){
  const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState('');
  const done=new Set(data.lessons||[]);
@@ -117,7 +136,7 @@ function Lesson({cohort,module,lessonId,data,reload,tester,session}){
  const next=module.lessons[index+1],prev=module.lessons[index-1];
  const activity=getCanopy2027LessonActivity(cohort.cohortKey,lesson);
  const complete=async()=>{if(tester||saving)return;if(done.has(lesson.id)){go(next?`/canopy/course/she-leads/${module.id}/${next.id}`:`/canopy/course/she-leads/${module.id}/quiz`);return;}setSaveError('');setSaving(true);try{await completeCohortLesson(cohort.cohortKey,lesson.id,session);await reload();if(next)go(`/canopy/course/she-leads/${module.id}/${next.id}`);else go(`/canopy/course/she-leads/${module.id}/quiz`)}catch(e){setSaveError(e?.message||'Progress could not be saved. Please try again.')}finally{setSaving(false)}};
- return <main className="canopyLesson c27-premium"><div className="canopyLessonCrumb"><button onClick={()=>go('/canopy/course/she-leads')}><ArrowLeft/> Course</button><span>Module {module.id}</span></div><div className="canopyLessonLayout"><aside><span>{module.id}</span><h2>{module.title}</h2><div>{module.lessons.map((l,i)=><button key={l.id} className={l.id===lesson.id?'active':''} onClick={()=>go(`/canopy/course/she-leads/${module.id}/${l.id}`)}><span>{done.has(l.id)?<Check/>:i+1}</span><b>{l.title}</b></button>)}<button className="quiz" onClick={()=>go(`/canopy/course/she-leads/${module.id}/quiz`)}><ClipboardCheck/><b>Knowledge check</b></button></div></aside><article><header className="canopyLessonHeader"><div><small>WEEK {Number(module.id)}</small><h1>{lesson.title}</h1></div></header><div className="canopyLessonBody">{index===0&&<ModuleIntroduction cohort={cohort} module={module}/>}<div className="c27-reading-progress" aria-label={'Lesson '+(index+1)+' of '+module.lessons.length}><span style={{width:((index+1)/module.lessons.length*100)+'%'}}/></div>{lesson.body.map((p,i)=><React.Fragment key={i}>{lesson.richBody?<RichLessonBlock text={p}/>:<p className={p.startsWith("Practice:")?"c27-practice":p.startsWith("Learning objective:")?"c27-objective":""}>{p}</p>}{index===0&&((!lesson.richBody&&i===1)||(lesson.richBody&&p.startsWith('### 3. The three building blocks')))&&<ConceptDiagram module={module}/>}</React.Fragment>)}<div className="canopyTakeaway"><Leaf/><div><span>KEY TAKEAWAY</span><p>{lesson.keyIdea}</p></div></div><CanopyLessonActivity moduleId={module.id} lessonId={lesson.id} activityOverride={activity}/></div><footer><button className="canopySecondary" disabled={!prev} onClick={()=>prev&&go(`/canopy/course/she-leads/${module.id}/${prev.id}`)}><ArrowLeft/> Previous</button><div className="c27-completionAction">{saveError&&<p role="alert" className="canopyFormMsg error">{saveError}</p>}<button className="canopyPrimary" type="button" disabled={tester||saving} onClick={complete}>{saving?'Saving…':done.has(lesson.id)?'Continue':tester?'Tester · read only':'Mark complete'} {next?<ArrowRight/>:<Check/>}</button></div></footer></article></div></main>;
+ return <main className="canopyLesson c27-premium"><div className="canopyLessonCrumb"><button onClick={()=>go('/canopy/course/she-leads')}><ArrowLeft/> Course</button><span>Module {module.id}</span></div><div className="canopyLessonLayout"><aside><span>{module.id}</span><h2>{module.title}</h2><div>{module.lessons.map((l,i)=><button key={l.id} className={l.id===lesson.id?'active':''} onClick={()=>go(`/canopy/course/she-leads/${module.id}/${l.id}`)}><span>{done.has(l.id)?<Check/>:i+1}</span><b>{l.title}</b></button>)}<button className="quiz" onClick={()=>go(`/canopy/course/she-leads/${module.id}/quiz`)}><ClipboardCheck/><b>Knowledge check</b></button></div></aside><article><header className="canopyLessonHeader"><div><small>WEEK {Number(module.id)}</small><h1>{lesson.title}</h1></div>{cohort.cohortKey==='she-leads-asia-c1-2027'&&<LessonReadAloud key={lesson.id} lesson={lesson}/>}</header><div className="canopyLessonBody">{index===0&&<ModuleIntroduction cohort={cohort} module={module}/>}<div className="c27-reading-progress" aria-label={'Lesson '+(index+1)+' of '+module.lessons.length}><span style={{width:((index+1)/module.lessons.length*100)+'%'}}/></div>{lesson.body.map((p,i)=><React.Fragment key={i}>{lesson.richBody?<RichLessonBlock text={p}/>:<p className={p.startsWith("Practice:")?"c27-practice":p.startsWith("Learning objective:")?"c27-objective":""}>{p}</p>}{index===0&&((!lesson.richBody&&i===1)||(lesson.richBody&&p.startsWith('### 3. The three building blocks')))&&<ConceptDiagram module={module}/>}</React.Fragment>)}<div className="canopyTakeaway"><Leaf/><div><span>KEY TAKEAWAY</span><p>{lesson.keyIdea}</p></div></div>{cohort.cohortKey!=='she-leads-asia-c1-2027'?<CanopyLessonActivity moduleId={module.id} lessonId={lesson.id} activityOverride={activity}/>:lesson.optionalActivity&&<details className="c27-optional-activity"><summary>Optional learning challenge</summary><CanopyLessonActivity moduleId={module.id} lessonId={lesson.id} activityOverride={activity}/></details>}</div><footer><button className="canopySecondary" disabled={!prev} onClick={()=>prev&&go(`/canopy/course/she-leads/${module.id}/${prev.id}`)}><ArrowLeft/> Previous</button><div className="c27-completionAction">{saveError&&<p role="alert" className="canopyFormMsg error">{saveError}</p>}<button className="canopyPrimary" type="button" disabled={tester||saving} onClick={complete}>{saving?'Saving…':done.has(lesson.id)?'Continue':tester?'Tester · read only':'Mark complete'} {next?<ArrowRight/>:<Check/>}</button></div></footer></article></div></main>;
 }
 
 function Quiz({module,cohortKey,viewer,tester,saved,onSaved}){
@@ -176,7 +195,7 @@ function Assignments({cohort,modules,data,reload,tester,session}){
     <div className="ca-card-head"><div><small>MODULE {m.id}</small><h2>{m.assignment.title}</h2></div><div className="ca-dates"><span>Week {Number(m.id)}</span>{sub&&<strong>Attempt {sub.attempt} of 3</strong>}</div></div>
     <div className="ca-threefold">
      <div><b>01</b><h3>Paragraph response</h3><p>{m.assignment.prompt}</p></div>
-     <div><b>02</b><h3>Practical challenge</h3><p>{m.assignment.practical||'Complete your module-specific applied task. Keep evidence of your work and share it using a viewable HTTPS file or project link.'}</p></div>
+     <div><b>02</b><h3>{m.assignment.practicalTitle||'Practical challenge'}</h3><p>{m.assignment.practical||'Complete your module-specific applied task. Keep evidence of your work and share it using a viewable HTTPS file or project link.'}</p>{m.assignment.practicalInstructions&&<p className="c27-practical-instructions">{m.assignment.practicalInstructions}</p>}{m.assignment.practicalHref&&<button type="button" className="canopySecondary" onClick={()=>go(m.assignment.practicalHref)}>{m.assignment.practicalActionLabel||'Open activity'}</button>}</div>
      <div><b>03</b><h3>Speaker challenge</h3><p>Follow the challenge set by the approved speaker for this module. Share a viewable link to the required work after WOMATE publishes the instructions.</p></div>
     </div>
     {m.assignment.reviewGuide&&<details className="ca-feedback"><summary>Submission quality checklist</summary><ul>{m.assignment.reviewGuide.map(item=><li key={item}>{item}</li>)}</ul><p>Use this guidance to review your work. Official assessment rules remain unchanged.</p></details>}
@@ -191,7 +210,7 @@ function Assignments({cohort,modules,data,reload,tester,session}){
      <label>Part 01 · Paragraph response <span>{wordCount(m.id)} words</span>
        <textarea rows="8" value={d.paragraph_response||''} disabled={tester} onChange={e=>change(m.id,'paragraph_response',e.target.value)} placeholder="Write your response to this week's approved module prompt…"/>
      </label>
-     <label>Part 02 · Practical evidence link
+     <label>Part 02 · {m.assignment.practicalLinkLabel||'Practical evidence link'}
        <input type="url" value={d.evidence_url||''} disabled={tester} onChange={e=>change(m.id,'evidence_url',e.target.value)} placeholder="https://drive.google.com/…"/>
      </label>
      <label>Part 03 · Speaker challenge link
