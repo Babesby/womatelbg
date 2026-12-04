@@ -58,25 +58,18 @@ export const CANOPY_2027_SOURCE_LIBRARY={
 };
 
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-function makeWordSearch(words){
+function makeWordSearch(words,title='Find the climate words.'){
  const size=12,grid=Array.from({length:size},()=>Array(size).fill('')),placements={};
- const clean=words.map(w=>String(w).toUpperCase().replace(/[^A-Z]/g,'')).filter(Boolean).slice(0,6);
+ const clean=[...new Set(words.map(w=>String(w).toUpperCase().replace(/[^A-Z]/g,'')).filter(w=>w.length>1&&w.length<=size))].slice(0,6);
+ // Place in different rows first, then fill unused cells deterministically.
+ // No letter can overwrite another word; reverse selection remains supported by the player.
  clean.forEach((word,index)=>{
-  const row=(index*2)%size;
-  const horizontal=index%2===0;
-  if(horizontal){
-   const col=Math.min((index*3)%5,size-word.length);
-   for(let i=0;i<word.length;i++)grid[row][col+i]=word[i];
-   placements[word]=[row,col,row,col+word.length-1];
-  }else{
-   const col=(index*2+1)%size;
-   const start=Math.min((index*2)%5,size-word.length);
-   for(let i=0;i<word.length;i++)grid[start+i][col]=word[i];
-   placements[word]=[start,col,start+word.length-1,col];
-  }
+  const row=index*2, col=(index*7+3)%(size-word.length+1);
+  for(let n=0;n<word.length;n++)grid[row][col+n]=word[n];
+  placements[word]=[row,col,row,col+word.length-1];
  });
- for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!grid[r][c])grid[r][c]=alphabet[(r*7+c*11)%alphabet.length];
- return {type:'word-search',eyebrow:'BRAIN TEASER',title:'Find the climate words.',words:clean,grid:grid.map(r=>r.join('')),placements};
+ for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!grid[r][c])grid[r][c]=alphabet[(r*17+c*11+r*c*3)%alphabet.length];
+ return {type:'word-search',eyebrow:'BRAIN TEASER',title,words:clean,grid:grid.map(r=>r.join('')),placements};
 }
 
 const wordSearchLessons={
@@ -84,7 +77,7 @@ const wordSearchLessons={
   '01.4':['EVIDENCE','CLIMATE','RISK','DATA','TREND','LOCAL'],
   '02.2':['MOBILITY','MIGRATION','SAFETY','RIGHTS','CARE','RISK'],
   '03.1':['INNOVATE','SYSTEM','LOCAL','VALUE','DESIGN','CLIMATE'],
-  '04.1':['POLICY','GOVERN','RULES','PARIS','NDC','ACTION'],
+  '04.1':['POLICY','BUDGET','DATA','GOVERN','RULES','NDC'],
   '05.2':['NETWORK','SKILL','MENTOR','PEERS','CAREER','LEARN']
  },
  'she-leads-climate-c3-2027':{
@@ -102,8 +95,7 @@ export function getCanopy2027LessonSources(cohortKey,moduleId){
 
 export function getCanopy2027LessonActivity(cohortKey,lesson){
  const special=wordSearchLessons?.[cohortKey]?.[lesson?.id];
- if(special&&cohortKey==='she-leads-asia-c1-2027'){const grid=makeWordSearch(special);const valid=Object.entries(grid.placements).every(([word,[r,c,er,ec]])=>Array.from({length:word.length},(_,i)=>grid.grid[r+(er===r?0:i)]?.[c+(ec===c?0:i)]).join('')===word);if(valid)return grid;}
- else if(special)return makeWordSearch(special);
+ if(special){const titles={'01':'Climate evidence word search.','02':'Climate justice word search.','03':'Innovation word search.','04':'Policy word search.','05':'Leadership word search.'};return makeWordSearch(special,titles[lesson.id.slice(0,2)]);}
  const q=lesson?.check;
  if(!q)return null;
  const truthMyth=lesson.id.endsWith('.2')||lesson.id.endsWith('.4');
