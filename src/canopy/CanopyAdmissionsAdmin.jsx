@@ -33,7 +33,7 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
  const [rows,setRows]=useState([]),[state,setState]=useState(null),[analytics,setAnalytics]=useState(null),[mail,setMail]=useState(null),[mailStatus,setMailStatus]=useState(null);
  const [filter,setFilter]=useState('all'),[q,setQ]=useState(''),[busy,setBusy]=useState(''),[msg,setMsg]=useState(''),[drafts,setDrafts]=useState({}),[rubrics,setRubrics]=useState({});
  const [windowForm,setWindowForm]=useState({opens:'',closes:''});
- const key=cohort?.cohort_key||'';
+ const key=cohort?.cohort_key||'';const admissionsEnabled=Boolean(state?.admissions_enabled??state?.is_open);
 
  const load=async()=>{
   if(!key)return;
@@ -44,7 +44,7 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
     getAdmissionsMailStatus(viewer.session)
    ]);
    setRows(Array.isArray(apps)?apps:[]);setState(st);setAnalytics(an);setMail(mq);setMailStatus(ms);
-   setWindowForm({opens:st?.application_opens_at?new Date(st.application_opens_at).toISOString().slice(0,16):'',closes:st?.application_closes_at?new Date(st.application_closes_at).toISOString().slice(0,16):''});
+   setWindowForm({opens:st?.application_opens_at?new Date(st.application_opens_at).toISOString().slice(0,19):'',closes:st?.application_closes_at?new Date(st.application_closes_at).toISOString().slice(0,19):''});
   }catch(e){setMsg(e.message)}
  };
  useEffect(()=>{load()},[key,viewer?.session?.access_token]);
@@ -62,7 +62,7 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
  const saveRubric=async x=>{setBusy('rubric:'+x.id);setMsg('');try{await scoreCohortApplication(x.id,rubric(x),draft(x).private_note,viewer.session);setMsg('Rubric saved. Total score: '+rubricTotal(x)+'/100.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const save=async x=>{const d=draft(x);setBusy(x.id);setMsg('');try{const r=await reviewCohortApplication(x.id,d.status,d.score,d.private_note,d.public_note,null,viewer.session);setMsg(r?.offer_code?'Selected. Offer code generated and queued for WOMATE Gmail delivery.':'Admissions decision saved and communication queued.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const promote=async x=>{setBusy('promote:'+x.id);setMsg('');try{await promoteWaitlistedApplication(x.id,'A place has become available and WOMATE is pleased to offer you admission.',null,viewer.session);setMsg('Waitlisted applicant promoted. Offer email queued.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
- const toggle=async open=>{setBusy('window');setMsg('');try{await setCohortAdmissions(key,open,windowForm.opens?new Date(windowForm.opens).toISOString():null,windowForm.closes?new Date(windowForm.closes).toISOString():null,viewer.session);setMsg(open?'Applications opened.':'Applications closed.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
+ const toggle=async open=>{setBusy('window');setMsg('');try{await setCohortAdmissions(key,open,windowForm.opens?new Date(windowForm.opens+'Z').toISOString():null,windowForm.closes?new Date(windowForm.closes+'Z').toISOString():null,viewer.session);setMsg(open?'Scheduled admissions enabled.':'Admissions paused.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const expire=async()=>{setBusy('expire');try{const r=await expireCohortOffers(key,viewer.session);setMsg((r?.expired||0)+' expired offer(s) released.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const updateMail=async enabled=>{if(enabled&&!window.confirm('Confirm the WOMATE test email has arrived in womatead@gmail.com. This enables unattended admissions sending every five minutes. Continue?'))return;setBusy('mail');setMsg('');try{const next=await setAdmissionsMailEnabled(enabled,viewer.session);setMailStatus(next);setMsg(enabled?'Mail worker and scheduler activated.':'Mail worker and scheduler paused.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const reminders=async()=>{setBusy('reminders');try{const r=await queueAdmissionsReminders(key,viewer.session);setMsg((r?.offer_reminders||0)+' offer reminder(s) and '+(r?.onboarding_reminders||0)+' onboarding reminder(s) queued.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
@@ -80,11 +80,11 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
 
   <section className="canopyReviewWorkspace">
    <div className="canopyReviewToolbar">
-    <div className="canopyReviewToolbarLead"><span>APPLICATION WINDOW</span><strong>{state?.is_open?'Open':'Closed'}</strong></div>
+    <div className="canopyReviewToolbarLead"><span>APPLICATION WINDOW</span><strong>{state?.is_open?'Open':admissionsEnabled?'Enabled · outside application window':'Paused'}</strong></div>
     <div className="canopyAdminReviewFind">
-     <label><span>Opens</span><input type="datetime-local" value={windowForm.opens} onChange={e=>setWindowForm(x=>({...x,opens:e.target.value}))}/></label>
-     <label><span>Closes</span><input type="datetime-local" value={windowForm.closes} onChange={e=>setWindowForm(x=>({...x,closes:e.target.value}))}/></label>
-     <button className={state?.is_open?'canopyDangerButton':'canopyPrimary'} disabled={busy==='window'} onClick={()=>toggle(!state?.is_open)}>{state?.is_open?'Close applications':'Open applications'}</button>
+     <label><span>Opens (UTC)</span><input type="datetime-local" step="1" value={windowForm.opens} onChange={e=>setWindowForm(x=>({...x,opens:e.target.value}))}/></label>
+     <label><span>Closes (UTC)</span><input type="datetime-local" step="1" value={windowForm.closes} onChange={e=>setWindowForm(x=>({...x,closes:e.target.value}))}/></label>
+     <button className={admissionsEnabled?'canopyDangerButton':'canopyPrimary'} disabled={!state||Boolean(busy)} onClick={()=>toggle(!admissionsEnabled)}>{admissionsEnabled?'Pause admissions':'Enable scheduled admissions'}</button>
     </div>
     <div className="canopyAdmissionsTimeline">
      <span><Clock3/> Decision {state?.decision_date||'—'}</span>
