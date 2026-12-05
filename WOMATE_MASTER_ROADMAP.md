@@ -277,3 +277,29 @@ Africa Cohort 3 dates remain as approved; verify against authoritative cohort co
 Target one consolidated production deployment for each of 07, 08 technical work, 09 and 10, subject to launch gates and urgent verified defects. Do not deploy each batch. At every release record changed files, migration versions, commit, deployment status, acceptance results, remaining blockers and any manual approvals. Update this register as evidence becomes available; an unchecked acceptance item does not necessarily mean code does not exist.
 
 **Next action: Release 07.1–07.10, integrating relevant corrections from 01–06.** Releases 11–13 are deferred until the core programme is ready.
+
+
+## Mandatory interactive learning standard — 04.6 / 07.4 / 08.1–08.2 / 10.1 / 10.6
+
+Every module must include at least one leadership or climate word search, one Connect the Concepts matching game, one Myth Busters activity and one Climate Crush game. Retain existing knowledge checks and other useful brain teasers. These practice games must not create unnecessary barriers to progression or graduation.
+
+### 04.6 implementation requirements
+- Word search: module-specific vocabulary, first/last letter selection, horizontal/vertical/diagonal placements, correct-word highlighting, progress counter and replay; avoid predictable layouts.
+- Concept matching: retain the existing reusable matching component, shuffle meanings, give immediate feedback, show completion and allow replay.
+- Myth Busters: module-specific true/false or myth/fact statements, explanatory feedback, academic review and replay.
+- Climate Crush: original climate-themed match-three game within lessons, using the six supplied transparent illustrations (water conservation, tree planting, electric mobility, solar energy, wind energy and recycling), not emoji substitutes. Optimise assets for web delivery, use adjacent swaps, matches of three or more, falling replacement tiles, chain reactions, score, limited moves, mission targets, replay and dead-board recovery. Use original WOMATE presentation, not copied Candy Crush branding. No paid dependencies, mandatory timers or monetisation.
+
+| Module | Word search vocabulary | Climate Crush mission |
+|---|---|---|
+| 01 Climate Risk | Hazard, Exposure, Risk, Flood, Heat, Resilience | Protect vulnerable communities |
+| 02 Gender-Responsive Resilience | Equity, Gender, Care, Access, Voice, Inclusion | Build inclusive communities |
+| 03 Climate Solutions | Solar, Energy, Reuse, Repair, Restore, Innovation | Clean energy and sustainable innovation |
+| 04 Governance and Finance | Policy, Budget, Grant, Finance, Mandate, Justice | Mobilise climate resources |
+| 05 Leadership and Careers | Network, Skill, Mentor, Peers, Career, Learn | Build your leadership network |
+
+### Related release acceptance
+- 07.4: premium WOMATE game interfaces, responsive touch and keyboard controls, accessible labels and non-colour-only feedback, reduced-motion support, lightweight animations and mobile performance.
+- 08.1–08.2: academically review word lists, matching pairs, myth/fact explanations and climate missions for each module; align with learning objectives and regional context.
+- 10.1 and 10.6: test all five modules, valid/invalid interactions, replay, completion, mobile/tablet/desktop, keyboard accessibility and regression against the 2026 experience.
+
+Status: requirements approved; implementation, asset upload, build and production acceptance still require verification. Consolidate related changes into one production commit/deployment; do not deploy individual games separately. Update this register only against actual evidence.
