@@ -46,7 +46,7 @@ export const getCohortMissionGroups=(cohort,s)=>rpc('canopy_admin_cohort_mission
 export const getCohortFundingCalls=(cohort,s)=>rpc('canopy_admin_cohort_funding_calls',{p_cohort_key:cohort},s);
 
 export const get2027Graduation=(cohort,s)=>rpc('canopy_27_graduation_view',{p_cohort:cohort},s);
-export const save2027GraduationReflection=(cohort,name,note,s)=>rpc('canopy_27_graduation_reflect',{p_cohort:cohort,p_name:name,p_reflection:note},s);
+export const save2027GraduationReflection=(cohort,name,note,s)=>rpc('canopy_27_graduation_reflect',{p_cohort:cohort,p_name:name,p_reflection:note,p_consent:true},s);
 export const get2027AdminGraduationReflections=(cohort,s)=>rpc('canopy_27_admin_graduation_reflections',{p_cohort:cohort},s);
 export const moderate2027GraduationReflection=(cohort,user,state,s)=>rpc('canopy_27_admin_moderate_graduation_reflection',{p_cohort:cohort,p_user:user,p_state:state},s);
 
@@ -70,3 +70,6 @@ export const publish2027ModuleSchedule=(cohort,module,data,s)=>rpc('canopy_27_ad
 
 export const savePracticeQuiz=(cohort,module,score,total,s)=>rpc('canopy_27_save_practice_quiz',{p_cohort:cohort,p_module:module,p_score:score,p_total:total},s);
 export const getPracticeQuizzes=(cohort,s)=>rpc('canopy_27_my_practice_quizzes',{p_cohort:cohort},s);
+
+export const getMyGraduationReflection=(cohort,s)=>rpc('canopy_27_my_reflection',{p_cohort:cohort},s);
+export const withdrawGraduationReflection=(cohort,s)=>rpc('canopy_27_withdraw_reflection',{p_cohort:cohort},s);

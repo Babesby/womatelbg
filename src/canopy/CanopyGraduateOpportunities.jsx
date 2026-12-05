@@ -28,7 +28,7 @@ export function GraduateOpportunitiesNotice({viewer,onOpen=()=>go('/canopy/gradu
   <section className="cgo-modal" role="dialog" aria-modal="true" aria-labelledby="cgo-modal-title">
    <button className="cgo-close" type="button" aria-label="Close graduate opportunities notice" onClick={close}><X size={18}/></button>
    <span className="cgo-kicker">WOMATE · AFTER GRADUATION</span><h2 id="cgo-modal-title">Your climate journey continues.</h2>
-   <p>We are connecting verified WOMATE graduates with organisations seeking remote interns, volunteers and project support. <strong>Beyond the Science (BTS Ghana)</strong> is our first participating host.</p>
+   <p>We are connecting verified WOMATE graduates with organisations seeking remote interns, volunteers and project support. Partner availability depends on region and confirmed host needs.</p>
    <p>Tell us your interests and skills. WOMATE will review every profile before sharing any suitable, consented details with an organisation.</p>
    <div className="cgo-actions"><button type="button" className="cgo-primary" onClick={()=>{close();onOpen()}}>Explore graduate opportunities <ArrowRight size={17}/></button><button type="button" onClick={close}>Maybe later</button></div>
    <small>Applications express interest; they do not guarantee an offer. There is no application fee.</small>
@@ -45,7 +45,7 @@ export default function CanopyGraduateOpportunities({viewer,tester=false}){
   try{const x=await applyGraduatePlacement(viewer.session,form);if(!x?.ok)throw new Error('Application not confirmed');setSuccess('Your interest has been submitted. WOMATE will review your details and contact you when a suitable host has a defined opportunity.');setEligibility({eligible:true,applied:true,state:'submitted'})}
   catch(e){setError(e?.message||'Could not submit interest')}finally{setBusy(false)}
  };
- return <main className="cgo-page"><div className="cgo-hero"><span>WOMATE · GRADUATE NETWORK</span><h1>Keep growing. Keep creating change.</h1><p>Remote climate-focused internships, volunteering and project opportunities curated for WOMATE graduates.</p><div className="cgo-heroTag"><HeartHandshake size={16}/> Beyond the Science · Ghana · Initial host partner</div></div>
+ return <main className="cgo-page"><div className="cgo-hero"><span>WOMATE · GRADUATE NETWORK</span><h1>Keep growing. Keep creating change.</h1><p>Remote climate-focused internships, volunteering and project opportunities curated for WOMATE graduates.</p><div className="cgo-heroTag"><HeartHandshake size={16}/> Regional and international opportunities · Subject to host availability</div></div>
  {tester&&<p className="cgo-test"><ShieldCheck size={16}/> Canopy Tester · Full form preview. Your actions cannot create a real application or referral.</p>}
  {!eligibility&&!error&&<div className="cgo-state">Confirming your graduate eligibility…</div>}
  {eligibility&&!eligibility.eligible&&!tester&&<div className="cgo-state"><h2>For verified WOMATE graduates</h2><p>This opportunity is only for participants who have graduated. If your graduate record is missing, contact WOMATE support.</p></div>}

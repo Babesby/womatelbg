@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {Award,Check,GraduationCap,Heart,LockKeyhole,ShieldCheck,Send,RefreshCw} from 'lucide-react';
 import {PortraitStudio,GraduationDanceWelcome} from './CanopyGraduationPortal';
-import {get2027Graduation,save2027GraduationReflection} from './canopyLearningApi';
+import {get2027Graduation,save2027GraduationReflection,getMyGraduationReflection,withdrawGraduationReflection} from './canopyLearningApi';
 import {canopyPost2026Runtime} from './canopyCohortRuntime2027';
 import {getCanopy2027Curriculum} from './canopyCurricula2027';
 import {createPortal} from 'react-dom';
@@ -12,6 +12,7 @@ export default function Canopy2027Graduation({viewer,cohortKey,tester=false,data
  const runtime=canopyPost2026Runtime(cohortKey),curriculum=getCanopy2027Curriculum(cohortKey);
  const [info,setInfo]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(!tester),[danceOpen,setDanceOpen]=useState(false),[now,setNow]=useState(Date.now());
  const [reflection,setReflection]=useState(''),[busy,setBusy]=useState(false),[showNote,setShowNote]=useState(false),[success,setSuccess]=useState('');
+ const [consent,setConsent]=useState(false),[mine,setMine]=useState({});
  const [displayName,setDisplayName]=useState(viewer?.profile?.full_name||'');
  const cohortLabel=cohortKey==='she-leads-asia-c1-2027'?'ASIA COHORT 1 · CLASS OF 2027':'AFRICA COHORT 3 · CLASS OF 2027';
  const date=info?.graduation_date||workspace?.schedule?.graduation_date||runtime?.graduationDate||'2027-12-31';
@@ -29,11 +30,12 @@ export default function Canopy2027Graduation({viewer,cohortKey,tester=false,data
   const key='womate-grad-dance-'+cohortKey+'-'+viewer?.user?.id;
   try{if(localStorage.getItem(key))return;localStorage.setItem(key,'seen');setDanceOpen(true)}catch{}
  },[eligible,tester,cohortKey,viewer?.user?.id]);
+ useEffect(()=>{if(tester||!eligible)return;let active=true;getMyGraduationReflection(cohortKey,viewer.session).then(x=>{if(active){setMine(x);setReflection(x.reflection||'');setConsent(Boolean(x.consent));if(x.display_name)setDisplayName(x.display_name)}}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[eligible,tester,cohortKey,viewer?.session?.access_token]);
  const lessons=(workspace.lessons||[]).length;
  const reviewed=new Set((workspace.submissions||[]).filter(s=>s.status==='approved').map(s=>s.module_id)).size;
  const attendance=(workspace.attendance||[]).length;
  const progress=[['LEARNING',lessons,info?.requirements?.lessons??20],['APPROVED ASSIGNMENTS',reviewed,info?.requirements?.assignments??5],['LIVE SESSIONS',attendance,info?.requirements?.attendance??5]];
- const send=async e=>{e.preventDefault();if(tester||!eligible)return;setBusy(true);setSuccess('');setError('');try{await save2027GraduationReflection(cohortKey,displayName,reflection,viewer.session);setSuccess('Your reflection was saved and is awaiting WOMATE review before appearing on the graduation wall.');setReflection('');setShowNote(false)}catch(e){setError(e.message)}finally{setBusy(false)}};
+ const send=async e=>{e.preventDefault();if(tester||!eligible||!consent)return;setBusy(true);setSuccess('');setError('');try{await save2027GraduationReflection(cohortKey,displayName,reflection,viewer.session);setSuccess('Your reflection was saved and is awaiting WOMATE review before appearing on the graduation wall.');setMine(await getMyGraduationReflection(cohortKey,viewer.session));setInfo(await get2027Graduation(cohortKey,viewer.session));setShowNote(false)}catch(e){setError(e.message)}finally{setBusy(false)}};
  if(!runtime||!curriculum)return <main className="cgrad-page"><p>Programme unavailable.</p></main>;
  return <main className="cgrad-page cgrad-2027">
   {danceOpen&&createPortal(<GraduationDanceWelcome tester={tester} cohortLabel={cohortLabel} onClose={()=>setDanceOpen(false)}/>,document.body)}
@@ -45,7 +47,7 @@ export default function Canopy2027Graduation({viewer,cohortKey,tester=false,data
     <section className="cgrad-main-layout cgrad-main-layout-certificate"><aside className="cgrad-aside">{videoUrl?<div className="cgrad-video-frame"><iframe loading="lazy" src={videoUrl} title={'WOMATE '+cohortLabel+' graduation message'} allow="fullscreen; picture-in-picture"/></div>:<div className="cgrad-video-coming"><strong>A message from WOMATE</strong><p>The official {cohortLabel} graduation film will appear here after WOMATE publishes it.</p></div>}<div className="cgrad-certificate"><Award size={23}/><div className="cgrad-certificate-content"><strong>Your official graduation certificate</strong>{info?.certificate_url?<a href={info.certificate_url} target="_blank" rel="noopener noreferrer">Open / download certificate ↗</a>:<span>{tester?'The verified certificate will appear here when issued.':'Certificate link not yet available.'}</span>}</div></div></aside></section>
     <section className="cgrad-voices"><span className="cgrad-kicker">YOUR GRADUATION MOMENT</span><h2>Celebrate your achievement</h2><button type="button" className="canopySecondary" onClick={()=>setDanceOpen(true)}>Replay celebration</button>{info?.credential_code&&<p>Credential ID: <strong>{info.credential_code}</strong> · <a href={'/verify?id='+encodeURIComponent(info.credential_code)}>Verify credential</a></p>}</section><PortraitStudio key={cohortKey} graduateName={viewer?.profile?.full_name||'WOMATE Graduate'} cohortLabel={cohortLabel}/>
     <section className="cgrad-voices"><div className="cgrad-voices-head"><div><span className="cgrad-kicker">THE WOMEN BEHIND THE JOURNEY</span><h2>Our voices. Our next chapter.</h2></div><button type="button" onClick={()=>setShowNote(s=>!s)} aria-expanded={showNote}><Heart size={16}/> {showNote?'Close':'Leave your note'}</button></div>
-    {success&&<p role="status">{success}</p>}{showNote&&<form className="cgrad-reflection-form" onSubmit={send}><label>Display name<input required minLength={2} maxLength={100} value={displayName} onChange={e=>setDisplayName(e.target.value)}/></label><label>Your reflection<textarea required minLength={30} maxLength={1200} value={reflection} onChange={e=>setReflection(e.target.value)}/></label><button type="submit" disabled={tester||busy||reflection.length<30}><Send size={16}/>{tester?'Tester · no submissions':busy?'Saving…':'Share my reflection'}</button></form>}
+    {mine.state&&<p role="status">Your reflection: {mine.consent?mine.state:'withdrawn'}. {mine.consent&&<button type="button" disabled={busy||tester} onClick={async()=>{setBusy(true);try{await withdrawGraduationReflection(cohortKey,viewer.session);setMine(await getMyGraduationReflection(cohortKey,viewer.session));setInfo(await get2027Graduation(cohortKey,viewer.session));setConsent(false)}catch(e){setError(e.message)}finally{setBusy(false)}}}>Withdraw publication consent</button>}</p>}{success&&<p role="status">{success}</p>}{showNote&&<form className="cgrad-reflection-form" onSubmit={send}><label>Display name<input required minLength={2} maxLength={100} value={displayName} onChange={e=>setDisplayName(e.target.value)}/></label><label>Your reflection<textarea required minLength={30} maxLength={1200} value={reflection} onChange={e=>setReflection(e.target.value)}/></label><label><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/> I consent to my display name and reflection appearing on my cohort’s graduation wall after moderation.</label><button type="submit" disabled={tester||busy||!consent||reflection.length<30}><Send size={16}/>{tester?'Tester · no submissions':busy?'Saving…':'Share my reflection'}</button></form>}
     <div className="cgrad-reflection-list">{(info?.reflections||[]).length?(info.reflections||[]).slice(0,100).map((r,i)=><blockquote key={i}><p>“{r.reflection}”</p><footer>{r.display_name}</footer></blockquote>):<p className="cgrad-no-reflections">Graduation reflections will appear here after WOMATE review.</p>}</div></section>
    </>}
   </div>
