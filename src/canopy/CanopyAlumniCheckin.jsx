@@ -5,7 +5,7 @@ import AlumniNetwork from './CanopyAlumniNetwork';
 import {getGraduateEligibility} from './canopyApi';
 const BASE=(import.meta.env.VITE_CANOPY_SUPABASE_URL||'').replace(/\/$/,'');
 const KEY=import.meta.env.VITE_CANOPY_SUPABASE_ANON_KEY||'';
-const CHOICES=['New opportunity or achievement','Started or contributed to climate-related work','Published research or an article','Gained new skills or qualifications','No major change yet'];
+const CHOICES=['New opportunity or achievement','Started or contributed to climate-related work','Published research or an article','Gained new skills or qualifications','Secured employment or an internship','Took on a leadership role','Launched a community or climate project','No major change yet'];
 export default function CanopyAlumniCheckin({viewer,tester=false}){
  const [eligible,setEligible]=useState(tester?true:null),[eligibilityError,setEligibilityError]=useState('');
  useEffect(()=>{if(tester)return;let live=true;getGraduateEligibility(viewer.session).then(v=>{if(live)setEligible(v===true)}).catch(e=>{if(live){setEligible(false);setEligibilityError(e?.message||'Could not verify graduate status')}});return()=>{live=false}},[viewer?.session?.access_token,tester]);

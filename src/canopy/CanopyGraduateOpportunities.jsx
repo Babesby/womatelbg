@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {ArrowRight,BriefcaseBusiness,CheckCircle2,ExternalLink,HeartHandshake,X,ShieldCheck} from 'lucide-react';
 import {getGraduatePlacementOpportunity,applyGraduatePlacement} from './canopyApi';
 import './canopyGraduateOpportunities.css';
+import {RegionalAlumniOpportunities} from './CanopyAlumniOperations';
 
 export const GRADUATE_TRACKS=['Climate advocacy & campaigns','Social media & digital communications','Marketing & partnerships','Research & policy support','Programme coordination','Community engagement','Design & multimedia','Data, technology & reporting','Climate education'];
 export const GRADUATE_TYPES=['Remote internship','Remote volunteering','Project-based assignment'];
@@ -50,6 +51,7 @@ export default function CanopyGraduateOpportunities({viewer,tester=false}){
  {!eligibility&&!error&&<div className="cgo-state">Confirming your graduate eligibility…</div>}
  {eligibility&&!eligibility.eligible&&!tester&&<div className="cgo-state"><h2>For verified WOMATE graduates</h2><p>This opportunity is only for participants who have graduated. If your graduate record is missing, contact WOMATE support.</p></div>}
  {eligibility?.applied&&!tester&&<div className="cgo-state"><CheckCircle2 size={28}/><h2>Interest recorded</h2><p>{success||'Your application is on file. WOMATE will review it and contact you when a relevant opportunity is available.'}</p><p>Status: <strong>{eligibility.state||'submitted'}</strong></p></div>}
+ {eligibility?.eligible&&!tester&&<RegionalAlumniOpportunities viewer={viewer}/>}
  {(eligibility?.eligible||tester)&&(!eligibility?.applied||tester)&&<form className="cgo-form" onSubmit={submit}>
   <div><small>YOUR EXPRESSION OF INTEREST</small><h2>Tell us where you could contribute.</h2><p>We will shortlist based on a host's needs, availability and consent, then contact you before making introductions.</p></div>
   <div className="cgo-fields"><label>Full name<input required minLength={2} maxLength={160} value={form.full_name} onChange={e=>update('full_name',e.target.value)}/></label>

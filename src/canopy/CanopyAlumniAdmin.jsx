@@ -2,15 +2,17 @@ import React,{useEffect,useMemo,useState}from'react';
 import{CalendarDays,ExternalLink,Search,UsersRound,UserRoundCheck,UserRoundX,Heart}from'lucide-react';
 import{getAdminAlumniCheckins}from'./canopyApi';
 import'./CanopyAlumniAdmin.css';
+import {AlumniOperations} from './CanopyAlumniOperations';
 
 const fmt=v=>v?new Date(v).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
 
 export default function CanopyAlumniAdmin({viewer}){
- const[data,setData]=useState(null),[query,setQuery]=useState(''),[scope,setScope]=useState('all'),[period,setPeriod]=useState('all'),[msg,setMsg]=useState('');
+ const[data,setData]=useState(null),[query,setQuery]=useState(''),[scope,setScope]=useState('all'),[cohort,setCohort]=useState('all'),[period,setPeriod]=useState('all'),[msg,setMsg]=useState('');
  const load=async()=>{try{setData(await getAdminAlumniCheckins(viewer.session));setMsg('')}catch(e){setMsg(e.message)}};
  useEffect(()=>{load()},[viewer?.session?.access_token]);
 
  const rows=useMemo(()=>{let a=[...(data?.rows||[])];
+  if(cohort!=='all')a=a.filter(x=>(x.cohorts||[]).includes(cohort));
   if(scope==='checked')a=a.filter(x=>x.checked_in);
   if(scope==='missing')a=a.filter(x=>!x.checked_in);
   if(scope==='stories')a=a.filter(x=>x.share_story);
@@ -18,7 +20,7 @@ export default function CanopyAlumniAdmin({viewer}){
   const q=query.trim().toLowerCase();
   if(q)a=a.filter(x=>[x.full_name,x.email,x.country,x.period,...(x.achievements||[])].some(v=>String(v||'').toLowerCase().includes(q)));
   return a;
- },[data,query,scope,period]);
+ },[data,query,scope,period,cohort]);
 
  if(!data)return <main className="caa-page"><p>Loading alumni check-ins…</p></main>;
 
@@ -39,7 +41,7 @@ export default function CanopyAlumniAdmin({viewer}){
     <label className="caa-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search graduate, email, country or update"/></label>
     <select value={scope} onChange={e=>setScope(e.target.value)}><option value="all">All graduates</option><option value="checked">Checked in</option><option value="missing">Not checked in</option><option value="stories">Story follow-up allowed</option></select>
     <select value={period} onChange={e=>setPeriod(e.target.value)}><option value="all">All periods</option>{(data.periods||[]).map(p=><option key={p} value={p}>{p}</option>)}</select>
-    <button type="button" onClick={load}>Refresh</button>
+    <select value={cohort} onChange={e=>setCohort(e.target.value)}><option value="all">All cohorts</option><option value="she-leads-climate-c2-2026">Africa 2026</option><option value="she-leads-asia-c1-2027">Asia 2027</option><option value="she-leads-climate-c3-2027">Africa 2027</option></select><button type="button" onClick={load}>Refresh</button>
    </div>
 
    {msg&&<p className="canopyFormMsg">{msg}</p>}
@@ -60,5 +62,6 @@ export default function CanopyAlumniAdmin({viewer}){
 
    {!rows.length&&<div className="caa-empty">No alumni records match this view.</div>}
   </section>
+ <AlumniOperations viewer={viewer}/>
  </main>;
 }
