@@ -1,0 +1,279 @@
+# WOMATE & CANOPY — Master Development Roadmap (Releases 01–13)
+
+**Baseline: 5 December 2026.** This is the project continuity register. The immediate focus is She Leads Asia Cohort 1, 2027, while preserving Africa Cohort 2, 2026 and Africa Cohort 3, 2027. Releases 11–13 are future proposals, not launch commitments.
+
+> Public-repository edition: confidential enrolment targets, detailed vulnerability inventories, private operational data, account identifiers and credentials are deliberately excluded. Keep the internal handoff and security test evidence in restricted storage.
+
+## Permanent engineering and programme rules
+
+- Preserve historical records and working 2026 functionality; use 2026 Canopy as the design and functionality benchmark.
+- Maintain strict learner, staff, module and cohort isolation. Correct critical confirmed security defects immediately.
+- No paid services, subscription upgrades or spending-protection changes without explicit approval. Optimise database, storage, egress, scheduled jobs and hosting usage.
+- Inspect existing code before modifying it; avoid rebuilding working features, unrelated changes and unnecessary dependencies.
+- Implement all related batches, validate, consolidate into one commit and one production deployment per release wherever feasible. Do not push each small change to main. Use non-deploying development workflows where possible.
+- Never expose secrets, private keys, service-role credentials, learner records or confidential enrolment targets. Do not stage all untracked local files indiscriminately.
+- Distinguish planned, implemented, committed, deployed, acceptance-tested and fully completed. Never fabricate test results. Record commit, migration, deployment and test evidence.
+- Preserve official programme dates unless explicitly changed. Do not publish communications, partner claims or campaign assets without approval.
+- Deliver technical, academic, creative, operational and manual preparation, not just code.
+- Do not introduce expansion features at the expense of launch readiness. Human academic and administrative judgement remains authoritative.
+
+## Release status at baseline
+
+| Release | Focus | Status |
+|---|---|---|
+| 01 | Admissions, recruitment and security | Implemented foundation; revisit and acceptance-test |
+| 02 | Onboarding and participant experience | Implemented foundation; revisit and acceptance-test |
+| 03 | Learning workspace and assessments | Implemented foundation; revisit and acceptance-test |
+| 04 | Asian curriculum and interactive learning | Implemented foundation; academic, visual and functional review |
+| 05 | Staff operations and multimedia | Deployed previously; acceptance pending |
+| 06 | Graduation, credentials and alumni | Development addressed; final deployment and acceptance require verification |
+| 07 | UI/UX quality and 2026 parity | Next |
+| 08 | Academic, creative, recruitment and operational readiness | Pending |
+| 09 | Cybersecurity, privacy and intellectual property | Partial; comprehensive hardening pending |
+| 10 | Production acceptance and launch | Pending |
+| 11 | Global programme expansion and institutional infrastructure | Future proposal |
+| 12 | Career development, partnerships and financial sustainability | Future proposal |
+| 13 | Responsible AI, research and global impact intelligence | Future proposal |
+
+## Releases 01–06 — Revisit and close outstanding acceptance
+
+The numbered items below are closure work packages, not a claim that the original implementation batches have been renamed or are unimplemented. Preserve existing features and correct only verified defects.
+
+### Release 01 — Admissions, recruitment and security
+- [ ] 01.1 Expression of interest and acknowledgement.
+- [ ] 01.2 Application forms, eligibility and consent.
+- [ ] 01.3 Duplicate prevention and applicant identity verification.
+- [ ] 01.4 Assessment, scoring and reviewer permissions.
+- [ ] 01.5 Selection, rejection and waitlisting.
+- [ ] 01.6 Selection scratch cards and secure codes.
+- [ ] 01.7 Offer acceptance, expiry and reminders.
+- [ ] 01.8 Email delivery, retries, deduplication and notifications.
+- [ ] 01.9 Capacity enforcement and cohort isolation; keep internal capacity confidential.
+- [ ] 01.10 Full authorised real-account admissions journey.
+Distinguish expression of interest, application, acceptance and enrolment.
+
+### Release 02 — Onboarding and participant experience
+- [ ] 02.1 Account creation and sign-in.
+- [ ] 02.2 Email verification.
+- [ ] 02.3 Password recovery.
+- [ ] 02.4 Secure admissions-to-account linking.
+- [ ] 02.5 Profile completion.
+- [ ] 02.6 Participant agreement and privacy consent.
+- [ ] 02.7 Country, timezone and learning goals.
+- [ ] 02.8 Welcome and countdown.
+- [ ] 02.9 Correct cohort activation and access restrictions.
+- [ ] 02.10 Desktop/mobile onboarding acceptance.
+
+### Release 03 — Learning workspace and assessments
+- [ ] 03.1 Lesson access and persistent progress.
+- [ ] 03.2 Module release conditions and access restrictions.
+- [ ] 03.3 Quiz answers, scoring and persistence.
+- [ ] 03.4 Assignment drafts and recovery.
+- [ ] 03.5 Submission and acknowledgement.
+- [ ] 03.6 CanopyCanvas saving, recovery and integration.
+- [ ] 03.7 Opportunities and funding eligibility.
+- [ ] 03.8 Attendance and timezone accuracy.
+- [ ] 03.9 Grading, feedback, revisions and notifications.
+- [ ] 03.10 End-to-end learning and assessment regression.
+Verify lesson and quiz completion, draft, submission, assigned coordinator receipt, grading, notification, revision, approved portfolio entry, mission/attendance evidence and graduation eligibility.
+
+### Release 04 — Asian curriculum and interactive learning
+The existing five-module, twenty-lesson foundation includes thirteen educational illustrations, five embedded module welcome videos, brain teasers, matching games, knowledge checks, read-aloud, practical assignments and CanopyCanvas integration according to the handoff. Playback and academic acceptance are not yet established. Do not rewrite unnecessarily or restore removed external microphone controls.
+- [ ] 04.1 Scientific accuracy of twenty lessons.
+- [ ] 04.2 Asian case studies and regional representation.
+- [ ] 04.3 References, citations and external links.
+- [ ] 04.4 Asian women climate leadership examples.
+- [ ] 04.5 Learning outcomes.
+- [ ] 04.6 Knowledge checks, brain teasers and matching games.
+- [ ] 04.7 Illustrations, SVG frameworks and infographics.
+- [ ] 04.8 Five embedded video playback tests.
+- [ ] 04.9 Female read-aloud, Listen/Pause/Resume/Stop and browser compatibility.
+- [ ] 04.10 Independent academic review and approval.
+
+### Release 05 — Staff operations and programme delivery
+- [ ] 05.1 Asia programme manager dashboard.
+- [ ] 05.2 Operations staff permissions.
+- [ ] 05.3 Module coordinator restrictions.
+- [ ] 05.4 Learning fellow workspace.
+- [ ] 05.5 Guest speaker management.
+- [ ] 05.6 Live schedules and attendance.
+- [ ] 05.7 Grading, feedback and moderation.
+- [ ] 05.8 Staff-to-learner communications.
+- [ ] 05.9 Reporting and monitoring.
+- [ ] 05.10 Staff invitations, access revocation and authorised account testing.
+Confirm staff can only access assigned cohorts, modules and records.
+
+### Release 06 — Graduation, certificates and alumni
+- [ ] 06.1 Graduation eligibility using authorised test records.
+- [ ] 06.2 Actual certificate issuance, downloads and revocation.
+- [ ] 06.3 Printed credential ID, QR and public verification.
+- [ ] 06.4 Graduation celebration and video playback.
+- [ ] 06.5 Portrait Studio generation and export.
+- [ ] 06.6 Graduate reflections: consent, moderation, status, revision, resubmission, withdrawal, cohort wall and notifications.
+- [ ] 06.7 Automatic alumni eligibility: valid registered credential, approval, release date, active membership, revocation and historical graduate access; retain learning and portfolio access.
+- [ ] 06.8 Voluntary alumni directory, profile visibility, skills, interests, country/cohort, mentorship requests, consent-based introductions and administrative oversight. No private contact details exposed.
+- [ ] 06.9 Regional/global partner opportunities, consented placement, quarterly check-ins, evidence, employment, leadership, research, climate projects and aggregate impact reporting.
+- [ ] 06.10 Deployment confirmation, authenticated security and historical cohort regression.
+Development was consolidated through commit cbf5a693735432b3e431c3900ebb6fb8781470c6. Prior commits 4b93ef7be67707104db81aafc138ebaae3121da3 and ba58c6eb05580df193a33256889a9de6b5d36453 reported successful deployments. Latest deployment was pending at last recorded check; reverify. Initial database checks found no historical graduate eligibility regression, but real-account workflows, certificate revocation/issuance, introductions and full security acceptance remain outstanding. Do not create a separate production deployment solely to close documentation; consolidate verified corrections into the next relevant release.
+
+## Release 07 — UI/UX and 2026 design parity
+
+- [ ] 07.1 Authentication, registration, verification, recovery, onboarding.
+- [ ] 07.2 Dashboard, sidebar, navigation, welcome and countdown.
+- [ ] 07.3 Learning journey, course/module/lesson interfaces.
+- [ ] 07.4 Quizzes, brain teasers, games and read-aloud.
+- [ ] 07.5 Assignment drafts, submissions, grading, feedback and revisions.
+- [ ] 07.6 CanopyCanvas, portfolio and Climate Missions.
+- [ ] 07.7 Weekly schedules, live sessions, attendance and resources.
+- [ ] 07.8 Talent Discovery, opportunities, funding and Ask Canopy.
+- [ ] 07.9 Notifications, support, complaints, profile and settings.
+- [ ] 07.10 Mobile, tablet, desktop, accessibility, themes and visual regression.
+
+Compare actual 2026 and 2027 screens side by side. Retain typography, colour, buttons, icons, navigation, premium editorial layout, spacing, hierarchy, illustrations, animations, and interaction quality. Check loading, empty, error and success states, keyboard navigation, screen readers, contrast, light/dark modes, correct dates and timezones. Remove dead controls, unfinished placeholders, unnecessary helper text, duplicate fetching and incorrectly inherited content. Optimise images, caching, layout stability and browser compatibility.
+
+Public website review: homepage, Asia landing page, expression of interest, application portal, applicant status, selection scratch card, acceptance, selected participant showcase with consent, FAQs, contact/support, leadership profiles, testimonials, certificate verification, SEO and social previews. Fold relevant earlier release fixes into this release. Target one production deployment.
+
+## Release 08 — Academic, creative, recruitment and operational readiness
+
+- [ ] 08.1 Final academic review and regionalisation.
+- [ ] 08.2 Assessment rubrics, sample submissions and academic quality.
+- [ ] 08.3 Participant and facilitator handbooks.
+- [ ] 08.4 Public recruitment landing pages and application experience.
+- [ ] 08.5 Flagship campaign identity, flyers and digital assets.
+- [ ] 08.6 Recruitment communications and campaign calendar.
+- [ ] 08.7 Partnerships, university outreach and country recruitment.
+- [ ] 08.8 Staff appointments, orientation and role preparation.
+- [ ] 08.9 Speaker confirmations, live session schedules and materials.
+- [ ] 08.10 Programme rehearsal and academic/operational acceptance.
+
+### Academic content
+Active curriculum: five modules, four lessons each, not the older six-module draft.
+1. Climate Risk Across Asian Communities.
+2. Gender-Responsive Resilience and Adaptation.
+3. Regional Climate Solutions and Responsible Innovation.
+4. Governance, Finance and Public Influence.
+5. Cross-Regional Leadership and Professional Pathways.
+
+Review every lesson, reference, external link, regional example, scientific claim, learning objective, assessment and answer key. Ensure diverse Asian regional representation and Asian women leadership examples. Finalise five practical assignments, marking rubrics, excellent sample submissions, feedback templates, worksheets, Climate Mission instructions, participant/facilitator/coordinator/fellow handbooks, speaker briefings, presentation materials, video playback and independent academic approval.
+
+### Creative asset register
+Produce finished WOMATE-branded assets, not reference images:
+- Pre-launch: coming soon, save the date, expression-of-interest campaign.
+- Recruitment: flagship flyer, applications open, eligibility, benefits, how to apply, FAQs, tips, application launch video.
+- Outreach: country-targeted graphics, university/partner kits, ambassador cards, institutional announcements.
+- Countdown: 30, 14, 7, 3 days, 24 hours, final call and applications closed.
+- Selection: selected, waitlisted and unsuccessful messages, personalised cards, welcome and onboarding.
+- Team: programme manager, coordinators, fellows, assessors, guest speaker announcements.
+- Learning: five module covers, session posters, assignment reminders, Climate Missions, participant spotlights and milestones.
+- Graduation: countdown, invitation, agenda, personalised graduate cards, certificate artwork and recognition.
+- Post-programme: alumni announcements, opportunities, impact report, testimonials and achievements.
+
+Design direction: premium international editorial identity; strict grid, generous margins, authentic colours, refined typography, intentional negative space, culturally appropriate imagery. Avoid stock-template appearance.
+
+### Communications and recruitment
+Prepare and test interest acknowledgement, application receipt, incomplete application follow-up, selection/waitlist/rejection, offer acceptance and deadlines, account activation, welcome/orientation, module releases, live sessions, assignments, grading/revision, attendance, inactivity/support, graduation, certificate and alumni follow-up. Verify domain authentication, SPF/DKIM/DMARC, bounce/retry handling, deduplication, timezones and inbox receipt. Capacity-plan email throughput; do not assume selection email batches can be delivered instantly. No campaign sends without approval.
+Prepare recruitment calendar across relevant social channels, media release, information sessions, institutional outreach and country-specific partnerships. Track recruitment and support enquiries.
+
+### Manual responsibilities
+Appoint programme manager, operations team, five coordinators, fellows, speakers, assessors, support staff, regional partnerships lead, communications and graduation teams. Confirm session times, meeting links, webinar capacity, recording and attendance procedures, assessment deadlines, workload and marking calibration, escalation policies, regional outreach, policy consent, academic approvals, creative approvals and ceremony. Plan workload as participants × five assignments × average marking minutes / 60; include revisions and administration. Confirm actual capacity privately.
+Only technical changes need a production deployment; asset and handbook preparation does not.
+
+## Release 09 — Cybersecurity, privacy and intellectual property
+
+- [ ] 09.1 Authorised vulnerability and attack-surface assessment.
+- [ ] 09.2 Anti-scraping, automated bots and abuse prevention.
+- [ ] 09.3 Protected curriculum and intellectual property.
+- [ ] 09.4 API authentication, rate limiting and input validation.
+- [ ] 09.5 RLS, privileged functions and cohort isolation.
+- [ ] 09.6 MFA, account takeover prevention and session security.
+- [ ] 09.7 Staff/administrator permissions and audit logging.
+- [ ] 09.8 Private storage, uploads and personal information protection.
+- [ ] 09.9 Monitoring, backups and incident response.
+- [ ] 09.10 Authorised penetration testing, remediation and deployment.
+
+### Security acceptance register
+- Authentication: admin MFA where feasible, staff account protection, email verification, password recovery, session expiry/revocation, account takeover, invitation codes, infrastructure access.
+- Database/API: audit exposed privileged functions, fixed search paths, grants, RLS, views, ownership, cross-cohort and cross-module permissions, direct object access, privilege escalation, admissions, assessments, grading, exports, injection and rate limiting.
+- Storage/privacy: bucket policies, private photos and assignments, documents, Drive sharing, expiring links, reviewer notes, Talent Discovery and alumni consent, retention, deletion, data transfer and privacy notices.
+- Web/IP: authenticated delivery for protected materials, release enforcement, prevent anonymous bulk extraction, spam/bot controls, CAPTCHA where appropriate, CSP/security headers, XSS, malicious uploads, dependency review. Preserve legitimate SEO for public content. Do not rely on right-click blocking or robots.txt. No system can be guaranteed impossible to copy or hack.
+- Infrastructure: repository access, secrets, service-role keys, administrator logs, unusual access monitoring, backups, restoration, breach response and independent authorised testing.
+- Review security advisor findings individually; a warning is not automatically an exploitable vulnerability. Detailed findings and evidence must remain private.
+- Review organisation-wide quotas, database, storage, egress, authentication, Realtime, edge functions, scheduled jobs, other projects, billing reset and service interruption contingency. Stay within approved Free Plan budget; no plan changes without approval.
+
+## Release 10 — Production acceptance and launch
+- [ ] 10.1 Full participant journey.
+- [ ] 10.2 Admin/staff journey.
+- [ ] 10.3 Assignment submission, grading and revision.
+- [ ] 10.4 Graduation, certificates and alumni.
+- [ ] 10.5 Cross-cohort and historical regression.
+- [ ] 10.6 Mobile, accessibility and visual acceptance.
+- [ ] 10.7 Performance and infrastructure optimisation.
+- [ ] 10.8 Backup, recovery and restoration.
+- [ ] 10.9 Administrator manuals and operational documentation.
+- [ ] 10.10 Final launch approval and consolidated deployment.
+
+Test anonymous, applicant, unsuccessful, waitlisted, accepted, two distinct Asia learners, historical Africa learner, Africa 2027 learner, manager, module coordinator, fellow, administrator, verified graduate, unverified graduate and revoked credential holder using authorised accounts and controlled test data. Verify positive and negative access checks without altering genuine graduate records.
+Document master administration, admissions, programme management, coordinator, fellow, learner, speaker, assessment, graduation, alumni, incident response, backup/recovery and launch-day procedures.
+Launch gates: technical, security, visual, academic, creative, operational and infrastructure readiness. Separate application launch from programme activation and eventual graduation acceptance.
+
+## Release 11 — Global programme expansion and institutional infrastructure (future)
+- [ ] 11.1 Centralised programme/cohort creation engine.
+- [ ] 11.2 Regional and country configuration.
+- [ ] 11.3 Reusable curriculum management.
+- [ ] 11.4 Multilingual learning and communications.
+- [ ] 11.5 Regional chapters and country representatives.
+- [ ] 11.6 University and institutional partnership portals.
+- [ ] 11.7 Specialist courses and masterclasses.
+- [ ] 11.8 International faculty and expert directory.
+- [ ] 11.9 Institutional governance and regional reporting.
+- [ ] 11.10 Global scalability, security and deployment.
+Goal: enable authorised administrators to launch new programmes without extensive code rewriting, preserving isolation; potential future regions subject to approval.
+
+## Release 12 — Careers, partnerships and financial sustainability (future)
+- [ ] 12.1 Advanced Talent Discovery.
+- [ ] 12.2 Verified portfolios and skills.
+- [ ] 12.3 Employer/partner portal.
+- [ ] 12.4 Internship, employment and volunteering marketplace.
+- [ ] 12.5 Research collaboration and professional project matching.
+- [ ] 12.6 Advanced mentorship and networking.
+- [ ] 12.7 Scholarships, grants and funding.
+- [ ] 12.8 Sponsorship, donations and institutional funding management.
+- [ ] 12.9 Sustainable revenue models and financial reporting.
+- [ ] 12.10 Partner verification, privacy, security and deployment.
+Potential models: sponsorship, institutional training, research partnerships, optional premium masterclasses, employer partnerships, grants/donations, sponsored scholarships, consulting and sponsored research. All commercial models require separate approval; do not automatically monetise the core mentorship programme.
+
+## Release 13 — Responsible AI, research and global impact intelligence (future)
+- [ ] 13.1 Advanced Ask Canopy.
+- [ ] 13.2 Curriculum-grounded AI knowledge infrastructure.
+- [ ] 13.3 Personalised learning recommendations.
+- [ ] 13.4 AI-supported assessment and feedback assistance.
+- [ ] 13.5 Climate research and knowledge repository.
+- [ ] 13.6 Collaborative research and publications.
+- [ ] 13.7 Global women climate leadership observatory.
+- [ ] 13.8 Longitudinal graduate impact.
+- [ ] 13.9 Institutional impact intelligence and annual reporting.
+- [ ] 13.10 AI governance, responsible technology and security validation.
+Potential capabilities: Canopy Research Hub, WOMATE Global Climate Leadership Observatory, Canopy Intelligent Learning and Impact Intelligence. Use consented and aggregated information where appropriate. AI must not independently decide admissions, graduation or other consequential learner outcomes.
+
+## Schedule and release gates
+
+Proposed preparation targets (not changes to official programme dates):
+- 5–11 Dec 2026: Release 06 confirmation, infrastructure and critical security.
+- 12–18 Dec: Release 07 and prior release corrections; recruitment UI.
+- 19–24 Dec: Release 08 recruitment assets and communications.
+- 25–28 Dec: Release 09 recruitment security gate and rehearsal.
+- 29–31 Dec: application launch acceptance.
+- 1 Jan–15 Feb 2027: application window; recruitment, support and screening.
+- Jan–Feb: academic, staff, speaker and learning readiness.
+- 22 Feb: admissions decisions; acceptance and welcome preparation.
+- 1 Mar: programme opens; onboarding deadline 7 Mar.
+- Modules 1–5: 8, 15, 22, 29 Mar and 5 Apr.
+- 12 Apr: graduation and subsequent alumni engagement.
+
+Africa Cohort 3 dates remain as approved; verify against authoritative cohort configuration before making changes.
+
+## Deployment and continuity
+
+Target one consolidated production deployment for each of 07, 08 technical work, 09 and 10, subject to launch gates and urgent verified defects. Do not deploy each batch. At every release record changed files, migration versions, commit, deployment status, acceptance results, remaining blockers and any manual approvals. Update this register as evidence becomes available; an unchecked acceptance item does not necessarily mean code does not exist.
+
+**Next action: Release 07.1–07.10, integrating relevant corrections from 01–06.** Releases 11–13 are deferred until the core programme is ready.
