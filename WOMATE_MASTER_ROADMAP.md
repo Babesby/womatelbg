@@ -307,3 +307,7 @@ Status: requirements approved; implementation, asset upload, build and productio
 ### 04.6 implementation record
 
 Source integration: all five Asia modules have word search (lesson 1), Myth Busters (lesson 2), existing concept matching (lesson 3), and Climate Crush (lesson 4). Original supplied six-image sprite optimised for web. Browser and academic acceptance remain tracked under 07/08/10. Deployment status must be verified separately.
+
+## Release 07.1–07.5 implementation record
+
+First UI/UX pass: authentication validation and recovery feedback, onboarding step indicator, accessible navigation, workspace identity isolation, progress and takeaway presentation, shuffled matching, quiz retry, assignment input bounds and deadline feedback, and server-side assignment validation. Full browser comparison, real-account acceptance, remaining earlier-release checks and Release 07.6–07.10 remain open. 04.6 Vercel deployment previously verified successful.
