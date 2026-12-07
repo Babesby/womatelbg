@@ -314,3 +314,6 @@ First UI/UX pass: authentication validation and recovery feedback, onboarding st
 
 ## Release 07.6–07.10 implementation record
 Canvas export recovery, portfolio count accuracy, Mission loading/error and submission controls, schedule navigation and safe links, private support retries, notification filtering and safe navigation, Ask Canopy game guidance, profile cohort status, responsive and accessibility refinements. Mission/support server validation hardened. Opportunity and funding application parity, Talent Discovery cohort eligibility and real-account visual acceptance remain outstanding; do not reuse historical eligibility. Previous 07.1–07.5 deployment verified successful.
+
+## Release 07 closure correction
+2027 opportunity and funding matching uses active membership, approved modules within the listing cohort and verified individual Mission evidence. Spotlight-required calls remain ineligible until a cohort-specific Spotlight workflow exists. Catalogues display own application status and feedback and support managed applications and external funding review requests. Talent module counts use the maximum completed modules within a single cohort, not pooled progress. Authenticated browser acceptance, full Talent Discovery and reviewer regression, and visual comparison remain open. No new paid dependencies.
