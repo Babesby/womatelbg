@@ -3,6 +3,7 @@ import {getMyGraduationFeedback2026,getCanopyTesterFeedback2026Status} from './c
 import './canopyGraduationFeedback.css';
 import {Helmet}from'react-helmet-async';
 import CanopyAssignmentsV2 from './CanopyAssignmentsV2';
+import {Spotlight2027Admin} from './Spotlight2027';
 import CanopyCanvas from './CanopyCanvas';
 import CanopyNotifications from './CanopyNotifications';
 import CanopyCertificate from './CanopyCertificate';
@@ -1151,6 +1152,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&viewer?.profile?.role==='admin'&&path.startsWith('/canopy/courses/'))content=<CanopyCourses viewer={viewer} path={path}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/courses')content=<CanopyCourses viewer={viewer} path={path}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(selectedAdminCohort?.cohort_key)&&['/canopy/manage','/canopy/manage/schedule-2027','/canopy/manage/credentials','/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates','/canopy/manage/reports','/canopy/manage/communications','/canopy/manage/reminders','/canopy/manage/complaints','/canopy/manage/inactivity-2027'].includes(path))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort} view={path==='/canopy/manage'?'overview':path==='/canopy/manage/inactivity-2027'?'inactivity':path==='/canopy/manage/schedule-2027'?'schedule':path==='/canopy/manage/credentials'?'registry':path.split('/').pop()}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/spotlight'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Spotlight2027Admin key={selectedAdminCohort.cohort_key} viewer={viewer} cohortKey={selectedAdminCohort.cohort_key}/>;
  else if(manager&&path.startsWith('/canopy/manage')){const sub=path.split('/').pop();const view=path==='/canopy/manage'?'overview':sub;content=view==='selection-codes'?<CanopySelectionCodes session={viewer.session} cohort={selectedAdminCohort}/>:<ManagerOperations snapshot={scopedAdminSnapshot} session={viewer.session} onReload={async()=>{await load();await loadAdminCohorts?.()}} viewer={viewer} cohort={selectedAdminCohort} view={view}/>}
  else if(operational&&['/canopy/operations','/canopy/coordinator','/canopy/fellow'].includes(path))content=<CanopyStaffDashboard viewer={viewer} access={viewer.staffAccess} data={staffDashboard} onReload={async()=>{try{setStaffDashboard(await getStaffDashboard(viewer.session))}catch(err){console.error(err)}}}/>;
  else if(path==='/canopy/classroom')content=tester?<TesterDashboard viewer={viewer} progress={progress} submissions={submissions}/>:<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;

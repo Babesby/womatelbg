@@ -2,6 +2,8 @@ import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles,Volume2,Square,Pause,Play} from 'lucide-react';
 import {CanopyLessonActivity} from './CanopyExperience';
 import CanopyModuleGames from './CanopyModuleGames';
+import {MySpotlight2027} from './Spotlight2027';
+import {asiaRubrics,asiaReviewNotes} from './asiaAcademic08';
 import CanopyCanvas from './CanopyCanvas';
 import Canopy2027Graduation from './Canopy2027Graduation';
 import Canopy2027Mission from './Canopy2027Mission';
@@ -226,7 +228,7 @@ function Assignments({cohort,modules,data,reload,tester,session}){
      <div><b>02</b><h3>{m.assignment.practicalTitle||'Practical challenge'}</h3><p>{m.assignment.practical||'Complete your module-specific applied task. Keep evidence of your work and share it using a viewable HTTPS file or project link.'}</p>{m.assignment.practicalInstructions&&<p className="c27-practical-instructions">{m.assignment.practicalInstructions}</p>}{m.assignment.practicalHref&&<button type="button" className="canopySecondary" onClick={()=>go(m.assignment.practicalHref)}>{m.assignment.practicalActionLabel||'Open activity'}</button>}</div>
      <div><b>03</b><h3>Speaker challenge</h3><p>Follow the challenge set by the approved speaker for this module. Share a viewable link to the required work after WOMATE publishes the instructions.</p></div>
     </div>
-    {m.assignment.reviewGuide&&<details className="ca-feedback"><summary>Submission quality checklist</summary><ul>{m.assignment.reviewGuide.map(item=><li key={item}>{item}</li>)}</ul><p>Use this guidance to review your work. Official assessment rules remain unchanged.</p></details>}
+    {cohort.cohortKey==='she-leads-asia-c1-2027'&&asiaRubrics[m.id]&&<details className="ca-feedback"><summary>Formative assessment rubric and fictional sample</summary><p>Proposed 100-point guide for learning; official grading policy remains unchanged until approved.</p>{asiaRubrics[m.id].criteria.map(c=><p key={c.name}><strong>{c.name} · {c.points} points</strong><br/>{c.guide}</p>)}<p>{asiaRubrics[m.id].example}</p></details>}{m.assignment.reviewGuide&&<details className="ca-feedback"><summary>Submission quality checklist</summary><ul>{m.assignment.reviewGuide.map(item=><li key={item}>{item}</li>)}</ul><p>Use this guidance to review your work. Official assessment rules remain unchanged.</p></details>}
     {sub&&!approved&&<div className="ca-status"><div><span>Status</span><strong>{String(sub.status||'submitted').replaceAll('_',' ')}</strong></div>{sub.score!=null&&<div><span>Score</span><strong>{sub.score}/100</strong></div>}{sub.feedback&&<div className="ca-feedback"><span>Reviewer remarks</span><strong>{sub.feedback}</strong></div>}</div>}
     {approved&&sub.score!=null&&<section className="ca-archive-row ca-result-card" aria-label={'Module '+m.id+' reviewed result'}>
      <div className="ca-archive-title ca-result-title"><small>MODULE {m.id}</small><h2>{m.title}</h2><span className="ca-result-ready">Your result is ready</span></div>
@@ -270,7 +272,7 @@ function Impact({modules,data,done}){
 }
 
 function Resources2027({cohortKey,modules}){
- return <main className="canopyResources"><div className="canopyPageHead"><span className="canopyEyebrow">WOMATE · 2027 REGIONAL RESOURCES</span><h1>Learning resources.</h1><p>Regional reading and sources selected for your own modules.</p></div>{modules.map(m=><section key={m.id} className="c27-resourceSection"><h2>Module {m.id} · {m.title}</h2><div className="c27-resourcesGrid">{getCanopy2027LessonSources(cohortKey,m.id).map((r,i)=><article key={i}><small>{r.type||'Learning resource'}</small><h3>{r.title}</h3><p>{r.note||r.author||''}</p><a href={r.url} rel="noopener noreferrer" target="_blank">Open resource <ExternalLink size={14}/></a></article>)}</div></section>)}</main>;
+ return <main className="canopyResources"><div className="canopyPageHead"><span className="canopyEyebrow">WOMATE · 2027 REGIONAL RESOURCES</span><h1>Learning resources.</h1><p>Regional reading and sources selected for your own modules.</p></div>{cohortKey==='she-leads-asia-c1-2027'&&<section className="ca-card"><h2>Participant guide and academic materials</h2><p>Read the programme guide and formative assessment examples.</p><a href="/assets/canopy/asia/participant-handbook.html" target="_blank" rel="noopener noreferrer">Participant handbook</a><p><a href="/assets/canopy/asia/academic-review.html" target="_blank" rel="noopener noreferrer">Academic review and assessment guide (draft)</a></p></section>}{modules.map(m=><section key={m.id} className="c27-resourceSection"><h2>Module {m.id} · {m.title}</h2><div className="c27-resourcesGrid">{getCanopy2027LessonSources(cohortKey,m.id).map((r,i)=><article key={i}><small>{r.type||'Learning resource'}</small><h3>{r.title}</h3><p>{r.note||r.author||''}</p><a href={r.url} rel="noopener noreferrer" target="_blank">Open resource <ExternalLink size={14}/></a></article>)}</div></section>)}</main>;
 }
 function LockedArea({title,copy,icon:Icon=Lock}){
  return <main className="canopyCoursePage"><section className="canopyCourseHero"><div><span className="canopyEyebrow">SHE LEADS CLIMATE MENTORSHIP</span><h1>{title}</h1></div></section><section className="canopyLockedState"><Icon/><div><h2>{title}</h2><p>{copy}</p></div></section></main>;
@@ -305,7 +307,7 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  if(section==='opportunities'||section==='funding')return <LockedArea title={section==='funding'?'Funding & paid work':'Opportunities'} copy="Cohort-specific eligibility and applications are being prepared. Historical programme eligibility is not used here."/>;
  if(section==='assignments')return <Assignments key={scope} cohort={cohort} modules={modules} data={data} reload={load} tester={tester} session={viewer?.session}/>;
  if(section==='progress')return <Progress modules={modules} data={data} done={done}/>;
- if(section==='portfolio')return <Canopy2027Portfolio key={scope} viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
+ if(section==='portfolio')return <><Canopy2027Portfolio key={scope} viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/><MySpotlight2027 session={viewer?.session} cohortKey={cohortKey} tester={tester}/></>;
  if(section==='missions')return <Canopy2027Mission key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='help')return <Canopy2027Help key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='graduation')return <Canopy2027Graduation viewer={viewer} cohortKey={cohortKey} tester={tester} data={data}/>;
