@@ -1,4 +1,4 @@
-# WOMATE & CANOPY — Master Development Roadmap (Releases 01–13)
+# WOMATE & CANOPY — Master Development Roadmap (Releases 01–14)
 
 **Baseline: 5 December 2026.** This is the project continuity register. The immediate focus is She Leads Asia Cohort 1, 2027, while preserving Africa Cohort 2, 2026 and Africa Cohort 3, 2027. Releases 11–13 are future proposals, not launch commitments.
 
@@ -254,6 +254,23 @@ Potential models: sponsorship, institutional training, research partnerships, op
 - [ ] 13.9 Institutional impact intelligence and annual reporting.
 - [ ] 13.10 AI governance, responsible technology and security validation.
 Potential capabilities: Canopy Research Hub, WOMATE Global Climate Leadership Observatory, Canopy Intelligent Learning and Impact Intelligence. Use consented and aggregated information where appropriate. AI must not independently decide admissions, graduation or other consequential learner outcomes.
+
+## Release 14 — Consolidated testing, regression and final acceptance
+
+Release 14 is the master register for ALL outstanding testing and acceptance work from Releases 01–13, including tests deferred from earlier implementation passes. Earlier release checkboxes and references remain for traceability; they are not marked complete merely because implementation was deployed. Unfinished functionality (including cohort-specific Spotlight) remains development work in its original release. Release 14 verifies that functionality once implemented. Critical security checks, deployment smoke checks and pre-launch readiness gates must still pass before affected functionality goes live; do not postpone those gates until after launch.
+
+- [ ] 14.1 Admissions, recruitment, authentication and onboarding (01–02): applications, duplicate prevention, selection codes, offer acceptance/expiry, email verification, password recovery, Google sign-in, membership activation, role assignment, onboarding and notification delivery. Test valid, invalid, expired and repeated requests.
+- [ ] 14.2 Learning and assessments (03–04): all 20 Asia lessons, five modules, lesson unlocks, progress, direct URLs, quizzes, saved scores, assignments, draft persistence, submission attempts, deadlines, revisions, grading and feedback; verify curriculum and academic accuracy, Key Takeaways, Brain Teasers, word searches, concept matching, Myth Busters, Climate Crush, replay, game accessibility and all embedded videos/read-aloud.
+- [ ] 14.3 Staff operations and programme delivery (05): authorised real-account testing for administrator, programme manager, coordinator, learning fellow, learner and tester; staff invitations/revocation, permissions, cohort scopes, grading, attendance, scheduling, communications, reports and support.
+- [ ] 14.4 Graduation and alumni (06): genuine eligibility and ineligibility cases, issuance/revocation, print and QR verification, consent-based reflections, alumni access, directory, mentorship, regional opportunities and impact reporting. Validate privacy and historical credential continuity.
+- [ ] 14.5 UI/UX and programme parity (07): side-by-side Africa Cohort 2 2026 versus Asia 2027 screen comparison; mobile, tablet and desktop; light/dark themes, keyboard, screen reader, contrast, focus, reduced motion, responsive layouts; CanopyCanvas export/drafts, portfolio, Climate Missions, schedules, Talent Discovery, Spotlight (after implementation), opportunity/funding submissions, administrator review, notifications, profile, Ask Canopy and support. Validate actual accounts and error/retry states.
+- [ ] 14.6 Academic, creative, recruitment and operational acceptance (08): academic review, rubrics, sample submissions, game banks, handbooks, public pages, recruitment links, campaign assets, email delivery, staff and speaker rehearsal, operational readiness sign-off.
+- [ ] 14.7 Cybersecurity and privacy (09): authorised security regression, authentication/session checks, role and cohort isolation, ownership, database RLS/RPC/storage permissions, anonymous access denial, input validation, privacy/consent, abuse prevention and remediation. Run targeted checks before deployment as well as consolidated acceptance; no destructive production tests.
+- [ ] 14.8 Production launch and historical regression (10): real-account end-to-end testing, 2026 record and credential preservation, cross-cohort negative tests, deployment/build/smoke checks, performance, free-tier resource consumption, backups and recovery, error handling and launch readiness. These are mandatory pre-launch gates, even when tracked here.
+- [ ] 14.9 Future capability acceptance (11–13): regional and global programme configuration, multilingual curriculum, university/partner roles, faculty governance, career and employer workflows, talent portfolios, grants, sponsorship, financial workflows, responsible AI grounding, privacy, assessment assistance, research, reporting and impact intelligence. Test only implemented features; record deferred functionality separately.
+- [ ] 14.10 Consolidated final QA and sign-off: maintain a test matrix by release/batch, role, cohort, device and scenario; record expected/actual results, evidence, commit/deployment, defects, severity, owner and retest outcome. Run automated tests where available and authenticated browser/manual acceptance where required. No fabricated passes; unresolved blockers stay open. Consolidate corrections into minimal commits/deployments, preserve 2026, remain within free-tier constraints, and require explicit acceptance before marking Release 14 complete.
+
+Testing register status: planned; no new tests are claimed as executed by this documentation change. Previously verified deployments remain verified. Production acceptance and critical security gates are not waived by consolidating tracking here.
 
 ## Schedule and release gates
 
