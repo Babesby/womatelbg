@@ -311,3 +311,6 @@ Source integration: all five Asia modules have word search (lesson 1), Myth Bust
 ## Release 07.1–07.5 implementation record
 
 First UI/UX pass: authentication validation and recovery feedback, onboarding step indicator, accessible navigation, workspace identity isolation, progress and takeaway presentation, shuffled matching, quiz retry, assignment input bounds and deadline feedback, and server-side assignment validation. Full browser comparison, real-account acceptance, remaining earlier-release checks and Release 07.6–07.10 remain open. 04.6 Vercel deployment previously verified successful.
+
+## Release 07.6–07.10 implementation record
+Canvas export recovery, portfolio count accuracy, Mission loading/error and submission controls, schedule navigation and safe links, private support retries, notification filtering and safe navigation, Ask Canopy game guidance, profile cohort status, responsive and accessibility refinements. Mission/support server validation hardened. Opportunity and funding application parity, Talent Discovery cohort eligibility and real-account visual acceptance remain outstanding; do not reuse historical eligibility. Previous 07.1–07.5 deployment verified successful.

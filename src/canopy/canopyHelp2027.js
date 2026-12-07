@@ -10,6 +10,8 @@ export function matchCanopy2027HelpQuestion(query,cohortKey){
  const q=take(query),region=runtime.region||cohort.region;
  const detail=(title,answer,route='/canopy/classroom',actionLabel='Open Canopy')=>({title,answer,route,actionLabel});
  const entries=cohort.modules.map((m,i)=>'Module '+(i+1)+' — '+m.title+': '+date(runtime.moduleReleaseDates[m.id])).join('\n');
+ if(/climate crush|word search|myth buster|matching game/.test(q))return detail('Learning games','Each Asia module includes practice activities. Game points are for practice, not academic grades. Open your module lessons to play.','/canopy/course/she-leads','Open course');
+ if(/canvas|campaign graphic/.test(q))return detail('CanopyCanvas','Create your climate campaign graphic, download it, and share evidence only with authorised reviewers.','/canopy/canvas','Open CanopyCanvas');
  if(/selection|selected|scratch|card|code|offer|admission|accept/.test(q))
   return detail('Your selection and acceptance',
    'An official WOMATE selection email provides your private selection card. Reveal its code, then use your application email and code to create your personalised “I Have Been Selected” graphic. Scratching does not accept the offer: you must separately choose Accept my offer before the personal seven-day deadline. A Canopy login alone does not confirm selection.',

@@ -301,13 +301,13 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  if(section==='course')return <Course cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
  if(section==='resources')return <Resources2027 cohortKey={cohortKey} modules={modules}/>;
  if(section==='schedule')return <Canopy2027ScheduleLearner cohortKey={cohortKey} schedule={data.schedule||{}} attendance={data.attendance||[]}/>;
- if(section==='canvas')return <CanopyCanvas viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
+ if(section==='canvas')return <CanopyCanvas key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='opportunities'||section==='funding')return <LockedArea title={section==='funding'?'Funding & paid work':'Opportunities'} copy="Cohort-specific eligibility and applications are being prepared. Historical programme eligibility is not used here."/>;
  if(section==='assignments')return <Assignments key={scope} cohort={cohort} modules={modules} data={data} reload={load} tester={tester} session={viewer?.session}/>;
  if(section==='progress')return <Progress modules={modules} data={data} done={done}/>;
- if(section==='portfolio')return <Canopy2027Portfolio viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
- if(section==='missions')return <Canopy2027Mission viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
- if(section==='help')return <Canopy2027Help viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
+ if(section==='portfolio')return <Canopy2027Portfolio key={scope} viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
+ if(section==='missions')return <Canopy2027Mission key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
+ if(section==='help')return <Canopy2027Help key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='graduation')return <Canopy2027Graduation viewer={viewer} cohortKey={cohortKey} tester={tester} data={data}/>;
  if(section==='certificate')return <Certificate data={data}/>;
  return <Home cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;

@@ -1,6 +1,7 @@
 import React from 'react';
 import Canopy2027DraftPreview from './Canopy2027DraftPreview';
 import Canopy2027Learning from './Canopy2027Learning';
+import CohortOpportunityCatalog from './CohortOpportunityCatalog';
 import {ArrowLeft,BookOpen,CalendarDays,CheckCircle2,CreditCard,FileText,Globe2,GraduationCap,LockKeyhole,Radio,ShieldCheck,Sparkles,UsersRound} from 'lucide-react';
 import {canopyPost2026Runtime,CANOPY_POST_2026_RUNTIMES} from './canopyCohortRuntime2027';
 
@@ -68,6 +69,7 @@ export default function CanopyCohortParticipantRuntime({viewer,cohortKey,path='/
   if(!runtime)return null;
   if(!tester&&membershipStatus!=='active')return <main className="canopyDashboard canopyCohortRuntime"><section className="canopyRuntimePlaceholder c27-waiting"><ShieldCheck/><span className="canopyEyebrow">SHE LEADS CLIMATE MENTORSHIP · {runtime.region.toUpperCase()} · 2027</span><h2>Waiting for enrolment.</h2><p>You have been placed in {runtime.fullName}. Your Canopy learning workspace will open after WOMATE activates your cohort enrolment.</p><div className="canopyRuntimeGate"><LockKeyhole/><div><b>Your place is recorded</b><span>There is nothing you need to unlock yourself. WOMATE will activate access when enrolment opens for your cohort.</span></div></div>{runtime.programmeOpenDate&&<p className="c27-preview">Programme access is scheduled from {new Date(runtime.programmeOpenDate+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}.</p>}</section></main>;
   const view=path.includes('/assignments')?'assignments':path.includes('/progress')?'progress':path.includes('/certificate')?'certificate':path.includes('/graduation')?'graduation':path.includes('/course')?'course':path.includes('/schedule')?'schedule':path.includes('/portfolio')?'portfolio':path==='/canopy/opportunities'?'missions':path.includes('/opportunity-board')?'opportunities':path.includes('/funding')?'funding':path.includes('/talent')?'talent':path.includes('/resources')?'resources':path.includes('/canvas')?'canvas':path.includes('/notifications')?'notifications':path.includes('/help')?'help':path.includes('/profile')?'profile':'overview';
+  if(['opportunities','funding'].includes(view)&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(cohortKey))return <CohortOpportunityCatalog key={cohortKey+':'+view+':'+viewer?.user?.id} viewer={viewer} cohortKey={cohortKey} kind={view} tester={tester}/>;
   if(cohortKey==='she-leads-climate-c3-2027'||cohortKey==='she-leads-asia-c1-2027')return <Canopy2027Learning key={cohortKey+':'+(viewer?.user?.id||'')+':'+tester} viewer={viewer} cohortKey={cohortKey} section={view} path={path} tester={tester}/>;
   return <main className="canopyDashboard canopyCohortRuntime">
     {tester&&<button type="button" className="canopySecondary canopyRuntimeBack" onClick={()=>go('/canopy/test/cohort-preview')}><ArrowLeft/> Back to cohort previews</button>}

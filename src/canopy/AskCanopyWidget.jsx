@@ -11,7 +11,7 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
   const[question,setQuestion]=useState('');
   const[messages,setMessages]=useState([firstMessage]);
   const transcriptRef=useRef(null);
-  useEffect(()=>{setMessages([firstMessage])},[cohortKey]);
+  useEffect(()=>{setMessages([firstMessage]);setQuestion('')},[cohortKey]);
 
   useEffect(()=>{if(open)transcriptRef.current?.scrollTo({top:transcriptRef.current.scrollHeight,behavior:'smooth'})},[messages,open]);
 
@@ -55,7 +55,7 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
 }
 
   function ask(raw){
-    const text=String(raw||'').trim();
+    const text=String(raw||'').trim().slice(0,1000);
     if(!text)return;
     const result=['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(cohortKey)?matchCanopy2027HelpQuestion(text,cohortKey):matchCanopyHelpQuestion(text);
     setMessages(current=>[...current.slice(-7),{role:'user',text},{role:'assistant',title:result.title,text:result.answer,route:result.route,actionLabel:result.actionLabel}]);
@@ -63,7 +63,7 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
   }
 
   return <div className={`askCanopyWidget ${open?'isOpen':''}`}>
-    {open&&<section className="askCanopyPanel" aria-label="Ask Canopy help assistant">
+    {open&&<section id="ask-canopy-panel" className="askCanopyPanel" aria-label="Ask Canopy help assistant">
       <header className="askCanopyHead">
         <div className="askCanopyAvatar" aria-hidden="true"><img src="/assets/canopy/canopy-help-avatar.webp" alt="" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}}/></div>
         <div><small>WOMATE · CANOPY</small><strong>Ask Canopy</strong><em>Verified programme guide</em></div>
@@ -83,12 +83,12 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
       </div>
 
       <form className="askCanopyAsk" onSubmit={e=>{e.preventDefault();ask(question)}}>
-        <input value={question} onChange={e=>setQuestion(e.target.value)} placeholder={CANOPY_HELP_COPY.placeholder} aria-label="Ask Canopy a question" autoComplete="off"/>
+        <input maxLength={1000} value={question} onChange={e=>setQuestion(e.target.value)} placeholder={CANOPY_HELP_COPY.placeholder} aria-label="Ask Canopy a question" autoComplete="off"/>
         <button type="submit" disabled={!question.trim()} aria-label="Send question"><Send size={16}/></button>
       </form>
     </section>}
 
-    <button type="button" className="askCanopyLauncher" onClick={()=>setOpen(value=>!value)} aria-expanded={open} aria-label={open?'Close Ask Canopy':'Open Ask Canopy'}>
+    <button type="button" className="askCanopyLauncher" onClick={()=>setOpen(value=>!value)} aria-expanded={open} aria-controls="ask-canopy-panel" aria-label={open?'Close Ask Canopy':'Open Ask Canopy'}>
       <span className="askCanopyLauncherAvatar" aria-hidden="true"><img src="/assets/canopy/canopy-help-avatar.webp" alt="" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}}/></span>
       {!open&&<span className="askCanopyLauncherText"><small>Need help?</small><b>Ask Canopy</b></span>}
     </button>

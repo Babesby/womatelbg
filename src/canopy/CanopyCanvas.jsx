@@ -136,7 +136,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
   const initial={cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'canopy',texture:'contour',buttonShape:'Pill',graphic:'none',graphicLayout:'Smart fit',message:''};
   const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
   const[form,setForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
-  useEffect(()=>{if(draftKey)try{sessionStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const lastSuggested=useRef('');
+  useEffect(()=>{if(draftKey)try{sessionStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
   const palette=palettes.find(x=>x.id===form.palette)||palettes[0];
   const selectedGraphic=canvasGraphics.find(x=>x.id===form.graphic)||canvasGraphics[0];
   const dims=useMemo(()=>form.format==='Square post'?[1200,1200]:[1080,1350],[form.format]);
@@ -145,7 +145,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
   const choose=(k,v)=>setForm(f=>{const next={...f,[k]:v};const nextSuggestion=toneTemplates[next.tone]();if(!f.message||f.message===lastSuggested.current){next.message=nextSuggestion;lastSuggested.current=nextSuggestion}return next});
   const useSuggestion=()=>{lastSuggested.current=suggestion;update('message',suggestion)};
 
-  const makeBlob=()=>new Promise(async resolve=>{
+  const makeBlob=async()=>{
     const[w,h]=dims,c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
     fillBackground(ctx,w,h,palette);drawTexture(ctx,w,h,form.texture,palette.text);
     /* WOMATE_CANVASCANVAS_GRAPHIC_EXPORT_V2 */
@@ -161,10 +161,10 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
     ctx.globalAlpha=.82;ctx.fillStyle=palette.text;ctx.font=`500 ${Math.round(w*.022)}px Arial`;wrap(ctx,`For ${form.audience}`,pad,h*.70,w*.82,h*.035,2);ctx.globalAlpha=1;
     const btnText=form.actionTarget,btnFont=Math.round(w*.019);ctx.font=`700 ${btnFont}px Arial`;const maxBtnW=w*.76,measured=Math.min(maxBtnW,ctx.measureText(btnText).width+w*.07),btnH=Math.max(54,h*.058),btnX=pad,btnY=h*.77;ctx.fillStyle=palette.accent;roundRectPath(ctx,btnX,btnY,measured,btnH,form.buttonShape==='Pill'?btnH/2:Math.max(8,w*.008));ctx.fill();ctx.fillStyle=palette.id==='lime'||palette.id==='paper'?'#FFFFFF':'#0E4D4A';if(palette.id==='paper')ctx.fillStyle='#FFFFFF';ctx.textBaseline='middle';ctx.fillText(btnText,btnX+w*.035,btnY+btnH/2);ctx.textBaseline='alphabetic';
     const logo=await loadImage('/assets/canopy/auth/canopy-logo-white.png');ctx.globalAlpha=.58;if(logo&&palette.text==='#FFFFFF'){const targetW=Math.min(w*.23,240),ratio=logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,w-pad-targetW,h-pad-targetW*ratio,targetW,targetW*ratio)}else{ctx.fillStyle=palette.text;ctx.font=`700 ${Math.round(w*.018)}px Arial`;ctx.textAlign='right';ctx.fillText('CANOPY · WOMATE',w-pad,h-pad);ctx.textAlign='left'}ctx.globalAlpha=1;
-    c.toBlob(resolve,'image/png',.95);
-  });
+    return await new Promise(resolve=>c.toBlob(resolve,'image/png',.95));
+  };
   async function download(){
-    setNote('Preparing your graphic…');try{const blob=await makeBlob();if(!blob)throw new Error('The graphic could not be prepared.');const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`canopycanvas-${form.cause.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1200);setNote('Graphic downloaded. Upload it to your own Google Drive, grant viewing access to the authorised WOMATE reviewer, then paste the link into your assignment.')}catch(e){setNote(e?.message||'Unable to download the graphic. Try again.')}
+    if(exporting)return;setExporting(true);setNote('Preparing your graphic…');try{const blob=await makeBlob();if(!blob)throw new Error('The graphic could not be prepared.');const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`canopycanvas-${form.cause.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1200);setNote('Graphic downloaded. Upload it to your own Google Drive, grant viewing access to the authorised WOMATE reviewer, then paste the link into your assignment.')}catch(e){setNote(e?.message||'Unable to download the graphic. Try again.')}finally{setExporting(false)}
   }
 
   return <section className="cc-page"><div className="cc-head"><span className="cc-kicker">CANOPYCANVAS</span><h1>Build a climate campaign graphic.</h1><p>Shape your message and download your campaign graphic.</p></div>
@@ -184,7 +184,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
         <div className="cc-graphic-grid">{canvasGraphics.map(g=><button type="button" key={g.id} className={form.graphic===g.id?'active':''} onClick={()=>update('graphic',g.id)} aria-pressed={form.graphic===g.id}>{g.src?<img src={g.src} alt="" loading="lazy"/>:<i className="cc-no-graphic">Aa</i>}<b>{g.label}</b></button>)}</div>
         {form.graphic!=='none'&&<label className="cc-graphic-layout">Placement<select value={form.graphicLayout} onChange={e=>update('graphicLayout',e.target.value)}>{graphicLayouts.map(x=><option key={x}>{x}</option>)}</select></label>}
       </div></details>
-      <div className="cc-canvas-actions"><button type="button" className="cc-download" onClick={download}>Download graphic</button>{note&&<p className="cc-note" role="status">{note}</p>}</div>
+      <div className="cc-canvas-actions"><button type="button" className="cc-download" disabled={exporting} onClick={download}>{exporting?"Preparing…":"Download graphic"}</button>{draftKey&&<p className="cc-note">Draft retained in this browser tab for this cohort.</p>}{note&&<p className="cc-note" role="status">{note}</p>}</div>
     </div>
       <div className={`cc-preview cc-preview-upgraded format-${form.format.toLowerCase().replace(/\s+/g,'-')} tone-${form.tone.toLowerCase().replace(/[^a-z]+/g,'-')}`} style={{background:palette.css,color:palette.text,'--cc-accent':palette.accent,width:'100%',height:'auto',aspectRatio:form.format==='Square post'?'1 / 1':'4 / 5'}}><div className={`cc-texture-layer texture-${form.texture}`}/>{selectedGraphic?.src&&<img className={`cc-preview-graphic layout-${form.graphicLayout.toLowerCase().replace(/\s+/g,'-')}`} src={selectedGraphic.src} alt=""/>}<small>{form.cause}</small><h2>{form.message||suggestion}</h2><p>For {form.audience}</p><button type="button" className={`cc-action-button ${form.buttonShape==='Pill'?'is-pill':'is-rectangle'}`} style={{borderRadius:form.buttonShape==='Pill'?'999px':'8px'}}>{form.actionTarget}</button><img className="cc-watermark" src="/assets/canopy/auth/canopy-logo-white.png" alt=""/></div>
     </div>
