@@ -1,21 +1,58 @@
 # WOMATE Asia 2027 — Staff handbook drafts
 
-For approval before distribution. Do not include private learner details in public files.
+For review and approval before distribution. She Leads Climate Mentorship — Asia Cohort 1, 2027. Adapted from the 2026 Host Coordinator Session Instruction Sheet, Deputy Programme Manager Brief and Learning Experience Coordinator Brief. These documents inform responsibilities, not the 2027 staffing structure or time of live sessions. All appointments are voluntary and unpaid. No unauthorised expenses, financial promises or partner commitments.
 
-## Programme manager
-Maintain confirmed cohort calendar, role allocations, escalations and delivery readiness. Check module opening, weekly speaker and submission dates, reviewer workload and attendance. Approve schedule changes through authorised admin workflows. Escalate safeguarding and privacy concerns privately. Record decisions and handover weekly.
+## Recruitment and appointment
+Recruitment opens 8 December 2026 and closes at the end of 15 January 2027 GMT for speakers, hosts and verified-alumni coordinators. Institutional partner enquiries follow the same window. Applicants must use a verified Canopy email; coordinator applicants must be verified WOMATE alumni. Proposed additional criteria below require final approval. Appointment, scope, availability, workload and orientation must be confirmed individually; submission or selection alone does not grant staff access. Do not recruit separate Learning Fellows for Asia 2027. Historical Africa 2026 records and access remain unchanged.
+
+## Programme Manager
+**Proposed eligibility:** programme delivery or team coordination experience, ability to manage distributed volunteers, confidential records and operational risks, and availability across the cohort.
+**Purpose:** coordinate delivery continuity, module readiness, cross-module dependencies and follow-through. Report to WOMATE leadership. The operational oversight in the former deputy brief is incorporated into the Manager role; routine work may be delegated within authorised permissions, not through a new deputy appointment.
+
+- Maintain the approved calendar, role allocations, speaker and host readiness, participant support, reviewer workload, deadlines, attendance and escalations.
+- Review Canopy management records for missing, late or inconsistent information; give coordinators clear actions, owners and deadlines and track completion.
+- Before each module confirm materials, assignments, live-session access and contingency plans; during delivery monitor exceptions; after delivery confirm reporting and outstanding actions.
+- Provide weekly status summaries, risks and decisions to WOMATE leadership. Arrange approved cover for absences and avoid commitments outside delegated authority.
+- Refer material scope, financial, partner, public statement, disciplinary, safeguarding and sensitive data decisions to authorised WOMATE leadership under applicable policy.
+- First actions: review current calendar and role assignments, complete management onboarding, check every module with the assigned coordinator, agree weekly priorities and escalation contacts.
 
 ## Learning Experience Coordinator (combined alumni role)
-Prepare the assigned module, check lesson and activity links, coordinate speaker materials, track completion and attendance within authorised cohort scope. Review evidence using approved rubric, provide specific feedback and escalate late or disputed submissions. Never alter another cohort or invent exceptions.
+**Eligibility:** verified WOMATE alumni only; proposed additional criteria are demonstrated reliability, familiarity with Canopy, ability to support learners and coordinate learning materials, and availability for assigned preparation, delivery and follow-up.
+**Scope:** end-to-end coordination of assigned module(s); reports to Programme Manager; works with assigned speaker and one-time host. Incorporates prior Learning Fellow learner support duties without creating a separate fellow appointment.
 
-## Facilitator / speaker
-Confirm title, session link, local time, visual materials and accessible alternatives with WOMATE. Deliver relevant regional examples, avoid unsupported claims, disclose conflicts and AI use, obtain consent for recordings, publish one clear speaker challenge and answer questions through authorised channels.
+- Prepare: confirm learning objectives, regional examples, approved resources, assignment, success measures, speaker approach, materials and timing. Audit assigned Canopy workspace.
+- Ready: check links, deadlines, participant instructions, accessibility, run-of-show, host briefing and escalation contacts.
+- Deliver: monitor learning quality, engagement, attendance, questions and technical issues. The host manages the broadcast, not learning quality.
+- Follow up: ensure resources and assignments are available; provide navigation help, study guidance, evidence-based feedback and approved marking support within assigned permissions. Never complete assessed work for learners or promise eligibility.
+- Close: submit concise module report with delivery deviations, learner engagement, assignment progress, access barriers, speaker/host follow-up, incidents and practical recommendations.
+- Protect participant data, maintain factual Canopy records, use the dashboard as the official record and avoid competing private trackers. Never access other cohorts or alter requirements without approval.
+- Escalate speaker cancellation, content risk, disputed assessments, privacy concerns, harassment and safeguarding issues promptly to the Programme Manager. Do not investigate serious concerns alone.
+- First actions: accept appointment, complete Canopy onboarding, meet Manager, contact speaker, confirm schedule and host coordination.
 
-## Programme host / moderator
-Prepare session introductions, confirm speaker names and agenda, moderate YouTube Live questions, maintain inclusive discussion, manage timing and rehearse transitions with the programme manager. No learner database access is required. Escalate safeguarding issues privately.
+## Programme Host / Moderator
+**Proposed eligibility:** confident facilitation or moderation, professional communication, inclusive audience management, reliable internet and availability for the assigned rehearsal and live session.
+**Scope:** normally one assigned YouTube Live session; reports operationally to assigned Learning Experience Coordinator. No Canopy dashboard or learner database access.
 
-## Combined coordinator learner-support duties
-Support navigation, study habits, attendance and feedback interpretation within the assigned module. Do not complete assessed work for learners, disclose private records or promise eligibility. Refer technical issues to Help and unresolved academic or safeguarding concerns to the programme manager. Recruit from verified alumni; no separate Asia fellow appointments.
+Session assignment sheet (complete before issue): module; date; confirmed time and timezone; coordinator name/contact; speaker name/title/pronunciation; approved YouTube Live access; run-of-show; technical backup and escalation contact; confirmation deadline.
+- Before the session: join technical check, test audio/camera/internet/screen sharing, confirm access, scripts, title, speaker details and timing.
+- Opening: welcome viewers, identify WOMATE and the programme, give approved participation guidance and introduce speaker.
+- Main session: maintain time, manage transitions, moderate approved questions and keep discussion inclusive.
+- Closing: invite coordinator learning and assignment reminders, thank speaker and audience, close clearly.
+- After close: confirm broadcast ended; report technical or conduct issues privately.
+- Do not change learning content, policy, deadlines or commitments; never share private host access. Escalate disruption or serious conduct issues through approved instructions. Confirm availability and access test with coordinator.
 
-## Common standards
-Use only assigned role permissions; verify recipient and cohort before communications. Apply approved deadlines consistently. Protect interview data and learner consent. Record handover, unresolved cases and next actions. No unauthorised payments, external tools or public publication of learner media.
+## Guest Speaker / Expert
+**Proposed eligibility:** relevant climate, governance, resilience, innovation or leadership expertise; ability to communicate evidence-informed regional examples to emerging leaders; availability for assigned session and preparation.
+- Agree learning objectives, session title, timing, approach and accessible materials with coordinator.
+- Deliver evidence-informed content, relevant Asian examples and practical insight; disclose conflicts and responsible AI use where relevant.
+- Provide presentation materials, one approved speaker challenge, biography and photograph where consented; support relevant audience questions.
+- Confirm recording and media permissions, rehearsal, backup arrangements and any limits on material sharing. Do not make unapproved commitments or access private learner records.
+
+## Common standards, escalation and success
+All roles use only authorised permissions, confirm recipient and cohort before communications, apply approved deadlines consistently and preserve confidentiality. For safeguarding, harassment, serious conduct or privacy concerns, minimise exposure, preserve relevant facts and escalate immediately through approved procedures. Do not investigate alone or publish learner information. For technical disruption, follow the approved incident route and report the outcome. Success means module readiness, timely learner support, accurate dashboard records, effective live delivery, useful reports and early escalation of risks.
+
+## Institutional partners
+Partners are collaborating institutions rather than volunteer staff appointments. Proposed eligibility: relevant educational, research or climate leadership mandate and an authorised institutional representative. Scope, commitments and any memorandum of understanding require separate WOMATE and institutional approval.
+
+## Pending approvals
+Final role eligibility and detailed workload/availability, live session times and timezones, reporting contacts, safeguarding and escalation policy, appointment letters and agreements, speaker recording consent and publication of approved handbooks in Canopy. Do not reuse the 2026 4:00–5:30 PM GMT session slot as a confirmed 2027 time. The approved 2027 calendar remains unchanged.
