@@ -154,7 +154,7 @@ async function sendGmail(accessToken,to,subject,html){
  ].join("\r\n");
  const r=await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send",{method:"POST",headers:{Authorization:"Bearer "+accessToken,"Content-Type":"application/json"},body:JSON.stringify({raw:b64url(raw)})});
  const data=await r.json();
- if(!r.ok)throw new Error((data.error&&data.error.message)||"Gmail send failed");
+ if(!r.ok){const err=new Error((data.error&&data.error.message)||"Gmail send failed");err.gmailStatus=r.status;throw err;}
  return data;
 }
 
@@ -199,9 +199,12 @@ Deno.serve(async function(req){
   const accessToken=await gmailAccessToken();
   let sent=0,failed=0;
   for(const row of rows){
-    let gmailAccepted=false;
+    let gmailAccepted=false,dispatchStarted=false,claimed=false;
+    const recruitment=!!row.recruitment_application_id;
     try{
-      await rest("womate_admissions_email_queue?id=eq."+row.id,{method:"PATCH",body:JSON.stringify({status:"sending",attempts:Number(row.attempts||0)+1,updated_at:new Date().toISOString()})});
+      const claim=await rest("womate_admissions_email_queue?id=eq."+row.id+"&status=in.(pending,failed)&attempts=eq."+Number(row.attempts||0)+"&next_attempt_at=lte."+cutoff,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:"sending",attempts:Number(row.attempts||0)+1,updated_at:new Date().toISOString()})});
+      if(!Array.isArray(claim)||claim.length!==1)continue;
+      claimed=true;
       const templates=await rest("womate_admissions_email_templates?template_key=eq."+encodeURIComponent(row.template_key)+"&select=*");
       const tpl=templates&&templates[0];
       if(!tpl)throw new Error("Email template not found");
@@ -242,23 +245,29 @@ Deno.serve(async function(req){
       const ctaLabel=testPreview?"Open test scratch card":selected2027?"Open my secure selection card":apply(tpl.cta_label||"",p);
       const ctaUrl=selected2027?p.scratch_path:apply(tpl.cta_path||"",p);
       const html=selected2027?selection2027Email(row,p,expiryTime,testPreview):emailHtml(heading,bodyText,ctaLabel,ctaUrl,String(p.decision_note||""),false,row.recipient_name);
+      dispatchStarted=true;
       const msg=await sendGmail(accessToken,row.recipient_email,subject,html);
       gmailAccepted=true;
       // Atomic DB finalization updates the real deadline, selection-card
       // expiry and mail ledger together. Never retry an accepted message.
-      await rest("rpc/womate_mail_confirm_offer_delivery",{method:"POST",body:JSON.stringify({
+      if(recruitment){
+        const saved=await rest("womate_admissions_email_queue?id=eq."+row.id+"&status=eq.sending",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:"sent",sent_at:offerTime.toISOString(),gmail_message_id:msg.id,last_error:null,updated_at:new Date().toISOString(),payload:{role_label:p.role_label}})});
+        if(!Array.isArray(saved)||saved.length!==1)throw new Error("Recruitment mail finalization failed");
+      }else await rest("rpc/womate_mail_confirm_offer_delivery",{method:"POST",body:JSON.stringify({
         p_queue:row.id,p_gmail_message_id:msg.id,p_sent_at:offerTime.toISOString(),p_acceptance_days:7
       })});
       sent++;
     }catch(e){
+      if(!claimed)continue;
       const attempts=Number(row.attempts||0)+1;
+      const ambiguousRecruitment=recruitment&&dispatchStarted&&(!e?.gmailStatus||e.gmailStatus>=500);
       const mins=Math.min(360,Math.max(5,Math.pow(2,Math.min(attempts,6))*5));
       const err=String(e instanceof Error?e.message:e).slice(0,1000);
       // If Gmail already accepted the message, leave it in 'sending' for
       // administrator reconciliation. Marking failed would resend it twice.
-      try{await rest("womate_admissions_email_queue?id=eq."+row.id,{method:"PATCH",body:JSON.stringify(gmailAccepted?
-        {status:"sending",last_error:"Gmail accepted message; finalization needs manual review: "+err,updated_at:new Date().toISOString()}:
-        {status:"failed",last_error:err,next_attempt_at:new Date(Date.now()+mins*60000).toISOString(),updated_at:new Date().toISOString()}
+      try{await rest("womate_admissions_email_queue?id=eq."+row.id,{method:"PATCH",body:JSON.stringify(gmailAccepted||ambiguousRecruitment?
+        {status:"sending",last_error:"Delivery outcome uncertain or accepted; manual reconciliation required: "+err,updated_at:new Date().toISOString()}:
+        {status:recruitment&&attempts>=5?"cancelled":"failed",last_error:err,next_attempt_at:new Date(Date.now()+mins*60000).toISOString(),updated_at:new Date().toISOString()}
       )})}catch{}
       failed++;
     }
