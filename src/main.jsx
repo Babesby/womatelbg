@@ -15,6 +15,7 @@ import NewsletterSignupPopup from './components/NewsletterSignupPopup.jsx';
 import SelectionScratchCard from './components/SelectionScratchCard.jsx';
 import SheLeads2027Interest from "./components/SheLeads2027Interest.jsx";
 import SheLeadsAsia from './components/SheLeadsAsia.jsx';
+import AsiaTeamRecruitment,{asiaTeamRoles} from './components/AsiaTeamRecruitment.jsx';
 import SheLeadsApplication from './components/SheLeadsApplication.jsx';
 import LearnerTestimonials from './components/LearnerTestimonials.jsx';
 import {VoicesShowcase,VoicesDrawer,VoicesImpactPage} from './components/VoicesImpact.jsx';
@@ -1434,15 +1435,17 @@ if(path==='/verify')return <React.Suspense fallback={<div role='status'>Opening 
 if(path==='/canopy'||path.startsWith('/canopy/'))return <CanopyRuntimeBoundary path={path}><React.Suspense fallback={<main role='status' aria-live='polite' style={{minHeight:'65vh',display:'grid',placeItems:'center',color:'#0E4D4A'}}>Loading Canopy...</main>}><CanopyApp path={path}/></React.Suspense></CanopyRuntimeBoundary>;
 const publicTalent=path==='/talent'||path==='/talent-discovery'||path.startsWith('/talent/');
 const publicLearning=path==='/courses'||path.startsWith('/courses/');
+const teamRole=path.startsWith('/she-leads/asia/')?path.split('/')[3]:'';
+const publicTeam=Object.prototype.hasOwnProperty.call(asiaTeamRoles,teamRole)&&path==='/she-leads/asia/'+teamRole;
 const publicAdmissions=path==='/she-leads/asia/apply'||path==='/she-leads/asia/application'||path==='/she-leads/apply'||path==='/she-leads/application';
 const publicationDetail=path.startsWith('/publications/');
 return <>
-{!publicTalent&&!publicLearning&&!publicationDetail&&<PageSEO path={path}/>}<UIPolish/><DeepRepairStyles/>
+{!publicTalent&&!publicLearning&&!publicationDetail&&!publicTeam&&<PageSEO path={path}/>}<UIPolish/><DeepRepairStyles/>
 <Header/>
-{publicTalent?<PublicTalentDiscovery/>:publicLearning?<WomateLearningPages key={path} path={path}/>:publicAdmissions?<SheLeadsApplication key={path.startsWith('/she-leads/asia')?'asia':'africa'} cohortKey={path.startsWith('/she-leads/asia')?'she-leads-asia-c1-2027':'she-leads-climate-c3-2027'}/>:p.type==='voices'?<VoicesImpactPage/>:p.type==='home'?<Home/>:p.type==='she'?<SheLeads/>:p.type==='asia'?<SheLeadsAsia HeroVisual={HeroVisual}/>:p.type==='wok'?<WokAction/>:p.type==='research'?<ResearchPage/>:p.type==='publications'?<PublicationsPage/>:p.type==='circle'?<CirclePage/>:p.type==='minds'?<ResilientMinds/>:p.type==='honours'?<HonoursPage/>:p.type==='leadership'?<LeadershipPage/>:p.type==='volunteer'?<WomateerPage/>:p.type==='merch'?<MerchandisePage/>:p.type==='funding'?<FundingPage/>:p.type==='donate'?<DonationPage/>:p.type==='privacy'?<LegalPage kind="privacy"/>:p.type==='terms'?<LegalPage kind="terms"/>:<Standard p={p}/>}
+{publicTeam?<AsiaTeamRecruitment key={teamRole} role={teamRole}/>:publicTalent?<PublicTalentDiscovery/>:publicLearning?<WomateLearningPages key={path} path={path}/>:publicAdmissions?<SheLeadsApplication key={path.startsWith('/she-leads/asia')?'asia':'africa'} cohortKey={path.startsWith('/she-leads/asia')?'she-leads-asia-c1-2027':'she-leads-climate-c3-2027'}/>:p.type==='voices'?<VoicesImpactPage/>:p.type==='home'?<Home/>:p.type==='she'?<SheLeads/>:p.type==='asia'?<SheLeadsAsia HeroVisual={HeroVisual}/>:p.type==='wok'?<WokAction/>:p.type==='research'?<ResearchPage/>:p.type==='publications'?<PublicationsPage/>:p.type==='circle'?<CirclePage/>:p.type==='minds'?<ResilientMinds/>:p.type==='honours'?<HonoursPage/>:p.type==='leadership'?<LeadershipPage/>:p.type==='volunteer'?<WomateerPage/>:p.type==='merch'?<MerchandisePage/>:p.type==='funding'?<FundingPage/>:p.type==='donate'?<DonationPage/>:p.type==='privacy'?<LegalPage kind="privacy"/>:p.type==='terms'?<LegalPage kind="terms"/>:<Standard p={p}/>}
 {(path==='/'||path==='/she-leads')&&<VoicesDrawer/>}
 <Footer/>
-<NewsletterSignupPopup enabled={!publicAdmissions&&!publicationDetail&&path!=='/privacy'&&path!=='/terms'}/>
+<NewsletterSignupPopup enabled={!publicTeam&&!publicAdmissions&&!publicationDetail&&path!=='/privacy'&&path!=='/terms'}/>
 </>
 }
 

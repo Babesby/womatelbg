@@ -4,6 +4,7 @@ import './canopyGraduationFeedback.css';
 import {Helmet}from'react-helmet-async';
 import CanopyAssignmentsV2 from './CanopyAssignmentsV2';
 import {Spotlight2027Admin} from './Spotlight2027';
+import AsiaTeamRecruitmentAdmin from './AsiaTeamRecruitmentAdmin';
 import CanopyCanvas from './CanopyCanvas';
 import CanopyNotifications from './CanopyNotifications';
 import CanopyCertificate from './CanopyCertificate';
@@ -195,6 +196,7 @@ const manager=canManageCanopy(viewer);
  if(viewer?.profile?.role==='admin'&&!adminIsLegacy)managerItems.splice(1,0,['/canopy/manage/schedule-2027','Weekly sessions & speakers',CalendarDays]);
  if(viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/talent-collaborations','Collaboration management',Handshake],['/canopy/manage/talent-finance','Deals, invoices & reports',BarChart3],['/canopy/manage/spotlight','Canopy Spotlight',Sparkles],['/canopy/manage/team-access','Team Access',UserRound]);
  // Admissions is an additional workflow for 2027, not a replacement for existing operations.
+ if(selectedAdminKey==='she-leads-asia-c1-2027'&&viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/asia-team-recruitment','Team recruitment',UsersRound]);
  if(!adminIsLegacy&&viewer?.profile?.role==='admin')managerItems.splice(1,0,['/canopy/manage/admissions','Applications & selection',FileText]);
  if(viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/selection-codes','Selection codes',Award],['/canopy/manage/courses','Courses & Expert QA',BookOpen],['/canopy/manage/graduate-placements','Graduate placements',BriefcaseBusiness]);
  if(viewer?.profile?.role==='admin'&&adminIsLegacy)managerItems.push(['/canopy/manage/asia-interest','Asia 2027 Interest',Globe2],['/canopy/manage/rollover-2027','2027 rollover',UsersRound]);
@@ -1153,6 +1155,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/courses')content=<CanopyCourses viewer={viewer} path={path}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(selectedAdminCohort?.cohort_key)&&['/canopy/manage','/canopy/manage/schedule-2027','/canopy/manage/credentials','/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates','/canopy/manage/reports','/canopy/manage/communications','/canopy/manage/reminders','/canopy/manage/complaints','/canopy/manage/inactivity-2027'].includes(path))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort} view={path==='/canopy/manage'?'overview':path==='/canopy/manage/inactivity-2027'?'inactivity':path==='/canopy/manage/schedule-2027'?'schedule':path==='/canopy/manage/credentials'?'registry':path.split('/').pop()}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/spotlight'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Spotlight2027Admin key={selectedAdminCohort.cohort_key} viewer={viewer} cohortKey={selectedAdminCohort.cohort_key}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/asia-team-recruitment')content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<AsiaTeamRecruitmentAdmin viewer={viewer}/>:<main className="canopyManager"><h1>Select Asia 2027 to review team recruitment.</h1></main>;
  else if(manager&&path.startsWith('/canopy/manage')){const sub=path.split('/').pop();const view=path==='/canopy/manage'?'overview':sub;content=view==='selection-codes'?<CanopySelectionCodes session={viewer.session} cohort={selectedAdminCohort}/>:<ManagerOperations snapshot={scopedAdminSnapshot} session={viewer.session} onReload={async()=>{await load();await loadAdminCohorts?.()}} viewer={viewer} cohort={selectedAdminCohort} view={view}/>}
  else if(operational&&['/canopy/operations','/canopy/coordinator','/canopy/fellow'].includes(path))content=<CanopyStaffDashboard viewer={viewer} access={viewer.staffAccess} data={staffDashboard} onReload={async()=>{try{setStaffDashboard(await getStaffDashboard(viewer.session))}catch(err){console.error(err)}}}/>;
  else if(path==='/canopy/classroom')content=tester?<TesterDashboard viewer={viewer} progress={progress} submissions={submissions}/>:<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;
