@@ -42,3 +42,10 @@
 @media(max-width:850px){.atr-hero-inner{grid-template-columns:1fr 1fr;gap:12px;min-height:340px}.atr-grid{grid-template-columns:1fr;gap:28px}.atr-role-description{max-width:64ch}.atr-hero-art svg{max-height:340px}}
 @media(max-width:580px){.atr-hero-inner{grid-template-columns:1fr;gap:0;min-height:0}.atr-hero-copy{padding:42px 0 18px}.atr-hero h1{font-size:clamp(37px,10.5vw,54px);max-width:15ch;margin-bottom:16px}.atr-hero-art svg{max-height:270px;max-width:330px}.atr-grid{padding:34px 16px}.atr-form-card{padding:22px 18px;border-radius:16px}.atr-grid .atr-application-form{grid-template-columns:minmax(0,1fr);gap:17px}.atr-form-heading{margin-bottom:20px}.atr-other{padding:22px 20px 36px}}
 @media(prefers-reduced-motion:reduce){.atr-page *{transition:none!important}}
+
+/* The public header is absolutely positioned; reserve its height on recruitment pages. */
+.atr-hero{padding-top:104px}
+.atr-hero-copy,.atr-hero-inner>*{min-width:0}
+.atr-hero h1{overflow-wrap:break-word}
+@media(max-width:1080px){.atr-hero{padding-top:84px}}
+@media(max-width:680px){.atr-hero{padding-top:72px}.atr-hero-copy{padding-top:28px}.atr-hero h1{font-size:clamp(30px,8.5vw,47px);max-width:100%;line-height:1.05}.atr-hero p{font-size:16px;line-height:1.65}.atr-hero-art{max-width:100%}}
