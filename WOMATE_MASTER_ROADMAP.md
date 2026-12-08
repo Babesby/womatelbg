@@ -163,7 +163,7 @@ Produce finished WOMATE-branded assets, not reference images:
 - Outreach: country-targeted graphics, university/partner kits, ambassador cards, institutional announcements.
 - Countdown: 30, 14, 7, 3 days, 24 hours, final call and applications closed.
 - Selection: selected, waitlisted and unsuccessful messages, personalised cards, welcome and onboarding.
-- Team: programme manager, coordinators, hosts, assessors, guest speaker announcements.
+- Team: programme manager, deputy programme manager, coordinators, hosts, assessors, guest speaker announcements.
 - Learning: five module covers, session posters, assignment reminders, Climate Missions, participant spotlights and milestones.
 - Graduation: countdown, invitation, agenda, personalised graduate cards, certificate artwork and recognition.
 - Post-programme: alumni announcements, opportunities, impact report, testimonials and achievements.
@@ -175,7 +175,7 @@ Prepare and test interest acknowledgement, application receipt, incomplete appli
 Prepare recruitment calendar across relevant social channels, media release, information sessions, institutional outreach and country-specific partnerships. Track recruitment and support enquiries.
 
 ### Manual responsibilities
-Appoint programme manager, operations team, combined alumni coordinators, hosts, speakers, assessors, support staff, regional partnerships lead, communications and graduation teams. No separate new Asia Learning Fellow appointment. Confirm session times, meeting links, webinar capacity, recording and attendance procedures, assessment deadlines, workload and marking calibration, escalation policies, regional outreach, policy consent, academic approvals, creative approvals and ceremony. Plan workload as participants × five assignments × average marking minutes / 60; include revisions and administration. Confirm actual capacity privately.
+Appoint programme manager, deputy programme manager, operations team, combined alumni coordinators, hosts, speakers, assessors, support staff, regional partnerships lead, communications and graduation teams. No separate new Asia Learning Fellow appointment. Confirm session times, meeting links, webinar capacity, recording and attendance procedures, assessment deadlines, workload and marking calibration, escalation policies, regional outreach, policy consent, academic approvals, creative approvals and ceremony. Plan workload as participants × five assignments × average marking minutes / 60; include revisions and administration. Confirm actual capacity privately.
 Only technical changes need a production deployment; asset and handbook preparation does not.
 
 ### 8 December 2026 — approved recruitment and engagement arrangements
@@ -183,8 +183,8 @@ Only technical changes need a production deployment; asset and handbook preparat
 - Asia 2027 speaker, host, verified-alumni coordinator and institutional partner recruitment opened in the live settings on 8 December 2026. All four public status responses were verified open; the separate fellow route remains closed. Closing boundary: 16 January 2027 00:00 UTC (end of 15 January GMT). The partner enquiry window follows the same dates; partnership is institutional collaboration, not staff employment.
 - All staff appointments are voluntary and unpaid. No paid services, financial commitments or automatic role grants are authorised.
 - Participant applications retain 1 January–15 February 2027. Historical Africa 2026 roles and records remain unchanged.
-- Host portrait and landscape, partner portrait and landscape, and internal alumni coordinator artwork received, in addition to the previously created participant and speaker artwork. Artwork creation complete for these categories; final approval, format checks, asset upload and website integration still pending. Both host designs use the singular URL; add a permanent redirect to the canonical plural route.
-- The 2026 host session instruction sheet, deputy manager brief and coordinator brief inform the expanded Asia 2027 staff handbook drafts. No separate deputy or fellow appointment is introduced by this adaptation. Live session times, volunteer workload, final role eligibility, safeguarding procedure and handbook approval remain outstanding.
+- Host portrait and landscape, partner portrait and landscape, and internal alumni coordinator artwork received, in addition to the previously created participant and speaker artwork. Artwork creation complete for these categories; final approval, format checks, asset upload and website integration still pending. The singular flyer URL /she-leads/asia/host is the canonical public route; /she-leads/asia/hosts remains a supported alias rendering the same recruitment component. The earlier redirect has been removed to avoid cached redirect loops.
+- The 2026 host session instruction sheet, deputy manager brief and coordinator brief inform the expanded Asia 2027 staff handbook drafts. The Deputy Programme Manager is retained as a distinct voluntary appointment, reporting to the Programme Manager. Only the separate new Asia Learning Fellow role is retired. Deputy appointment and scoped Canopy permissions must be verified; no public deputy application route has been approved. Live session times, volunteer workload, final role eligibility, safeguarding procedure and handbook approval remain outstanding.
 - Authenticated submission acceptance, automatic emails and digital appointment acceptance remain outstanding. No recruitment emails sent in this pass.
 
 ## Release 09 — Cybersecurity, privacy and intellectual property

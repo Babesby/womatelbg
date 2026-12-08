@@ -92,13 +92,6 @@
       }
     },
     {
-      "src": "^/she-leads/asia/host/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/she-leads/asia/hosts"
-      }
-    },
-    {
       "handle": "filesystem"
     },
     {

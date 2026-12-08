@@ -7,7 +7,7 @@ Recruitment opens 8 December 2026 and closes at the end of 15 January 2027 GMT f
 
 ## Programme Manager
 **Proposed eligibility:** programme delivery or team coordination experience, ability to manage distributed volunteers, confidential records and operational risks, and availability across the cohort.
-**Purpose:** coordinate delivery continuity, module readiness, cross-module dependencies and follow-through. Report to WOMATE leadership. The operational oversight in the former deputy brief is incorporated into the Manager role; routine work may be delegated within authorised permissions, not through a new deputy appointment.
+**Purpose:** coordinate delivery continuity, module readiness, cross-module dependencies and follow-through. Report to WOMATE leadership. The Programme Manager retains programme-wide accountability and delegates approved operational work to the Deputy Programme Manager.
 
 - Maintain the approved calendar, role allocations, speaker and host readiness, participant support, reviewer workload, deadlines, attendance and escalations.
 - Review Canopy management records for missing, late or inconsistent information; give coordinators clear actions, owners and deadlines and track completion.
@@ -16,9 +16,23 @@ Recruitment opens 8 December 2026 and closes at the end of 15 January 2027 GMT f
 - Refer material scope, financial, partner, public statement, disciplinary, safeguarding and sensitive data decisions to authorised WOMATE leadership under applicable policy.
 - First actions: review current calendar and role assignments, complete management onboarding, check every module with the assigned coordinator, agree weekly priorities and escalation contacts.
 
+## Deputy Programme Manager
+**Engagement:** voluntary and unpaid; programme-wide appointment. Reports to Programme Manager.
+**Proposed eligibility:** experience coordinating programme operations or teams, ability to maintain accurate confidential records and track cross-module actions, availability for agreed delivery and delegated cover.
+**Purpose:** support the Programme Manager to maintain delivery continuity, coordinate follow-through across modules and ensure Canopy information is current and acted upon. Exercise only delegated operational authority within approved plans and actual authorised workspace permissions.
+
+- Coordinate the programme calendar, module readiness and agreed follow-up actions with the Programme Manager.
+- Support Learning Experience Coordinators, resolve routine dependencies and monitor progress, speaker/host readiness, participant support and reporting deadlines.
+- Before each module confirm readiness, Canopy setup, speaker and host briefing and YouTube Live operational readiness through authorised channels.
+- During delivery monitor exceptions; after delivery confirm module resources, assignment information, follow-up, and module reports. Provide a concise weekly status summary to the Manager.
+- Use only granted Canopy access, identify missing or inconsistent management information, record actions and deadlines, and escalate privacy or access concerns. Current workspace permission coverage must be verified before appointment; this brief does not expand permissions.
+- Provide continuity and delegated cover when authorised. Refer material scope changes, assessment/certificate rules, participant selection or discipline, safeguarding, sensitive data, financial or partner commitments, public statements, speaker replacement and major scheduling changes to the Programme Manager or authorised leadership.
+- For serious conduct or safeguarding issues, preserve confidentiality and escalate immediately without investigating alone. For technical disruption, coordinate the approved incident response with the Coordinator and Host.
+- First actions: review current calendar and approval boundaries, complete assigned Canopy onboarding, agree delegation and reporting rhythm with the Manager, review each module and confirm next seven days of priorities.
+
 ## Learning Experience Coordinator (combined alumni role)
 **Eligibility:** verified WOMATE alumni only; proposed additional criteria are demonstrated reliability, familiarity with Canopy, ability to support learners and coordinate learning materials, and availability for assigned preparation, delivery and follow-up.
-**Scope:** end-to-end coordination of assigned module(s); reports to Programme Manager; works with assigned speaker and one-time host. Incorporates prior Learning Fellow learner support duties without creating a separate fellow appointment.
+**Scope:** end-to-end coordination of assigned module(s); reports to Programme Manager and works with the Deputy Programme Manager for delegated operational follow-through; works with assigned speaker and one-time host. Incorporates prior Learning Fellow learner support duties without creating a separate fellow appointment.
 
 - Prepare: confirm learning objectives, regional examples, approved resources, assignment, success measures, speaker approach, materials and timing. Audit assigned Canopy workspace.
 - Ready: check links, deadlines, participant instructions, accessibility, run-of-show, host briefing and escalation contacts.
@@ -27,7 +41,7 @@ Recruitment opens 8 December 2026 and closes at the end of 15 January 2027 GMT f
 - Close: submit concise module report with delivery deviations, learner engagement, assignment progress, access barriers, speaker/host follow-up, incidents and practical recommendations.
 - Protect participant data, maintain factual Canopy records, use the dashboard as the official record and avoid competing private trackers. Never access other cohorts or alter requirements without approval.
 - Escalate speaker cancellation, content risk, disputed assessments, privacy concerns, harassment and safeguarding issues promptly to the Programme Manager. Do not investigate serious concerns alone.
-- First actions: accept appointment, complete Canopy onboarding, meet Manager, contact speaker, confirm schedule and host coordination.
+- First actions: accept appointment, complete Canopy onboarding, meet Manager or Deputy, contact speaker, confirm schedule and host coordination.
 
 ## Programme Host / Moderator
 **Proposed eligibility:** confident facilitation or moderation, professional communication, inclusive audience management, reliable internet and availability for the assigned rehearsal and live session.
@@ -56,3 +70,5 @@ Partners are collaborating institutions rather than volunteer staff appointments
 
 ## Pending approvals
 Final role eligibility and detailed workload/availability, live session times and timezones, reporting contacts, safeguarding and escalation policy, appointment letters and agreements, speaker recording consent and publication of approved handbooks in Canopy. Do not reuse the 2026 4:00–5:30 PM GMT session slot as a confirmed 2027 time. The approved 2027 calendar remains unchanged.
+
+8 December 2026 correction: retain a distinct Deputy Programme Manager appointment; only separate Asia Learning Fellow recruitment is retired. Deputy appointment and Asia-specific permission acceptance remain pending. No public deputy recruitment pathway or automatic access grant is introduced.

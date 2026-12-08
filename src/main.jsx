@@ -1435,9 +1435,10 @@ if(path==='/verify')return <React.Suspense fallback={<div role='status'>Opening 
 if(path==='/canopy'||path.startsWith('/canopy/'))return <CanopyRuntimeBoundary path={path}><React.Suspense fallback={<main role='status' aria-live='polite' style={{minHeight:'65vh',display:'grid',placeItems:'center',color:'#0E4D4A'}}>Loading Canopy...</main>}><CanopyApp path={path}/></React.Suspense></CanopyRuntimeBoundary>;
 const publicTalent=path==='/talent'||path==='/talent-discovery'||path.startsWith('/talent/');
 const publicLearning=path==='/courses'||path.startsWith('/courses/');
-const teamRole=path.startsWith('/she-leads/asia/')?path.split('/')[3]:'';
+const teamPathRole=path.startsWith('/she-leads/asia/')?path.split('/')[3]:'';
+const teamRole=teamPathRole==='host'?'hosts':teamPathRole;
 const retiredAsiaFellow=path==='/she-leads/asia/fellows';
-const publicTeam=Object.prototype.hasOwnProperty.call(asiaTeamRoles,teamRole)&&path==='/she-leads/asia/'+teamRole;
+const publicTeam=Object.prototype.hasOwnProperty.call(asiaTeamRoles,teamRole)&&path==='/she-leads/asia/'+teamPathRole;
 const publicAdmissions=path==='/she-leads/asia/apply'||path==='/she-leads/asia/application'||path==='/she-leads/apply'||path==='/she-leads/application';
 const publicationDetail=path.startsWith('/publications/');
 return <>
