@@ -187,6 +187,12 @@ Only technical changes need a production deployment; asset and handbook preparat
 - The 2026 host session instruction sheet, deputy manager brief and coordinator brief inform the expanded Asia 2027 staff handbook drafts. The Deputy Programme Manager is retained as a distinct voluntary appointment, reporting to the Programme Manager. Only the separate new Asia Learning Fellow role is retired. Deputy appointment and scoped Canopy permissions must be verified; no public deputy application route has been approved. Live session times, volunteer workload, final role eligibility, safeguarding procedure and handbook approval remain outstanding.
 - Authenticated submission acceptance, automatic emails and digital appointment acceptance remain outstanding. No recruitment emails sent in this pass.
 
+
+### Release 08 update — public applications and creative scope
+- Public hosts, speakers and institutional partners apply without a Canopy account. Coordinator recruitment remains verified-alumni only. Existing management appointment workflow retained for Programme Manager and Deputy; no new public route authorised. Public applications are private, deduplicated and subject to rate caps and honeypot; email ownership is pending until an administrator independently confirms it. Database enforces confirmation before shortlisting. Automatic email acknowledgement and verification, decision mail and retries remain outstanding; no emails sent by this change.
+- 08.5 B: skip participant application opening, deadline reminder and last-chance graphics (owner decision). Other campaign assets remain as previously tracked. I Have Been Selected graphic already implemented per owner; no duplicate work. Separate speaker and host graphics merged into one live-session graphic, deferred until confirmed speaker/host and session details. Recruitment artwork integration still pending.
+- 08.3/08.8: handbook drafts retain the distinct voluntary Deputy Programme Manager and adapt 2026 host session instructions, deputy management rhythm and coordinator module reporting; final handbook/eligibility approval and role permission acceptance pending. No confirmed 2027 live session time inferred from 2026.
+
 ## Release 09 — Cybersecurity, privacy and intellectual property
 
 - [ ] 09.1 Authorised vulnerability and attack-surface assessment.

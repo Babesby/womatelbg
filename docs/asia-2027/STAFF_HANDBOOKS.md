@@ -3,7 +3,7 @@
 For review and approval before distribution. She Leads Climate Mentorship — Asia Cohort 1, 2027. Adapted from the 2026 Host Coordinator Session Instruction Sheet, Deputy Programme Manager Brief and Learning Experience Coordinator Brief. These documents inform responsibilities, not the 2027 staffing structure or time of live sessions. All appointments are voluntary and unpaid. No unauthorised expenses, financial promises or partner commitments.
 
 ## Recruitment and appointment
-Recruitment opens 8 December 2026 and closes at the end of 15 January 2027 GMT for speakers, hosts and verified-alumni coordinators. Institutional partner enquiries follow the same window. Applicants must use a verified Canopy email; coordinator applicants must be verified WOMATE alumni. Proposed additional criteria below require final approval. Appointment, scope, availability, workload and orientation must be confirmed individually; submission or selection alone does not grant staff access. Do not recruit separate Learning Fellows for Asia 2027. Historical Africa 2026 records and access remain unchanged.
+Recruitment opens 8 December 2026 and closes at the end of 15 January 2027 GMT for speakers, hosts and verified-alumni coordinators. Institutional partner enquiries follow the same window. Public speaker, host and partner applications do not require Canopy sign-in. Email ownership is confirmed before shortlisting. Coordinator applicants must sign in and be verified WOMATE alumni. The Programme Manager and Deputy are appointed through the approved management process. Proposed additional criteria below require final approval. Appointment, scope, availability, workload and orientation must be confirmed individually; submission or selection alone does not grant staff access. Do not recruit separate Learning Fellows for Asia 2027. Historical Africa 2026 records and access remain unchanged.
 
 ## Programme Manager
 **Proposed eligibility:** programme delivery or team coordination experience, ability to manage distributed volunteers, confidential records and operational risks, and availability across the cohort.
@@ -72,3 +72,39 @@ Partners are collaborating institutions rather than volunteer staff appointments
 Final role eligibility and detailed workload/availability, live session times and timezones, reporting contacts, safeguarding and escalation policy, appointment letters and agreements, speaker recording consent and publication of approved handbooks in Canopy. Do not reuse the 2026 4:00–5:30 PM GMT session slot as a confirmed 2027 time. The approved 2027 calendar remains unchanged.
 
 8 December 2026 correction: retain a distinct Deputy Programme Manager appointment; only separate Asia Learning Fellow recruitment is retired. Deputy appointment and Asia-specific permission acceptance remain pending. No public deputy recruitment pathway or automatic access grant is introduced.
+
+## Operational role instructions — adapted from the 2026 briefs
+
+### Deputy Programme Manager — weekly working rhythm
+| Stage | Required action |
+|---|---|
+| Start of cycle | Review calendar, staffing, dependencies, outstanding decisions and authorised dashboard status with Programme Manager. |
+| Before module | Check coordinator readiness, speaker status, host briefing, Canopy setup and YouTube Live readiness through assigned access. |
+| During delivery | Monitor exceptions; coordinator leads learning; host manages live transitions. |
+| After module | Check resources, assignment information, support actions, records and module report. |
+| Weekly close | Report progress, overdue items, risks, decisions and next priorities. |
+
+### Learning Experience Coordinator — module report
+Submit one concise report through the approved Canopy workflow: delivery status and deviations; engagement and assignment progress; recurring questions and barriers; speaker and host follow-up; incidents, escalations and unresolved decisions; recommendations for the next module. The combined coordinator handles learner support previously assigned to fellows. Confirm programme contacts and assigned module in the appointment message. Use approved marking rubrics only.
+
+### Programme Host — session instruction sheet (complete individually before issue)
+| Session assignment | Confirmed detail |
+|---|---|
+| Module | [Module title] |
+| Date | [Confirmed date] |
+| Time | [Confirmed time and timezone — not the 2026 time] |
+| Learning Experience Coordinator | [Name and approved contact] |
+| Speaker or expert | [Name, title, pronunciation] |
+| YouTube Live access | [Approved private access instructions] |
+| Technical check and backup | [Time and approved contact] |
+| Confirmation deadline | [Deadline] |
+
+| Timing | Host action |
+|---|---|
+| Before start | Join early, test audio/video/internet/screen sharing; confirm readiness privately. |
+| Opening | Welcome viewers, identify WOMATE, give approved participation guidance, introduce speaker. |
+| Main session | Maintain time, manage transitions, direct approved audience questions. |
+| Final minutes | Invite coordinator learning and assignment reminders, thank speaker and audience, close. |
+| After close | Confirm broadcast ended; report technical or conduct issues privately. |
+
+One-time voluntary role; no Canopy dashboard access. Do not change content, policy, deadlines or commitments. Never share private broadcast access. Confirm receipt, availability and successful access test with coordinator by the stated deadline.
