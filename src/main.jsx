@@ -140,7 +140,7 @@ function Header(){
 
 const heroAssets={
 home:'/assets/hero/home-africa-map.png',
-she:'/assets/hero/she-leads.png',
+she:'/assets/img/she-leads-mentor-mentee.png',
 wok:'/assets/hero/wok-action.png',
 circle:'/assets/hero/circle.png',
 research:'/assets/hero/research.png',
