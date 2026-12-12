@@ -16,6 +16,16 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
   useEffect(()=>{if(open)transcriptRef.current?.scrollTo({top:transcriptRef.current.scrollHeight,behavior:'smooth'})},[messages,open]);
 
   const contextualTopics=(()=>{
+    if(cohortKey==='she-leads-asia-c1-2027'&&!path.includes('/assignments')&&!path.includes('/certificate'))return [
+      {label:'Live sessions',question:'When are the Asia live sessions?'},
+      {label:'Local time',question:'What are the Asia session time zones?'},
+      {label:'Onboarding',question:'When does the Asia programme start?'},
+      {label:'Applications',question:'When can I apply for Asia?'},
+      {label:'Recordings',question:'Will session recordings be available?'},
+      {label:'Assignments',question:'How do weekly assignments work?'},
+      {label:'Graduation',question:'When is graduation?'},
+      {label:'Support',question:'How do I contact support?'}
+    ];
     if(path.includes('/assignments'))return [
       {label:'Practical challenge',question:'What is the practical challenge for this module?'},
       {label:'Drive link',question:'How do I submit my Google Drive link?'},
@@ -57,7 +67,8 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
   function ask(raw){
     const text=String(raw||'').trim().slice(0,1000);
     if(!text)return;
-    const result=['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(cohortKey)?matchCanopy2027HelpQuestion(text,cohortKey):matchCanopyHelpQuestion(text);
+    const effectiveKey=cohortKey||(/\basia\b/i.test(text)?'she-leads-asia-c1-2027':null);
+    const result=['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(effectiveKey)?matchCanopy2027HelpQuestion(text,effectiveKey):matchCanopyHelpQuestion(text);
     setMessages(current=>[...current.slice(-7),{role:'user',text},{role:'assistant',title:result.title,text:result.answer,route:result.route,actionLabel:result.actionLabel}]);
     setQuestion('');
   }
