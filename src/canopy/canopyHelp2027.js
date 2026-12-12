@@ -9,6 +9,13 @@ export function matchCanopy2027HelpQuestion(query,cohortKey){
  if(!cohort||!runtime)return{title:'Canopy Help',answer:'This cohort could not be verified. Please reopen your assigned Canopy classroom.',route:'/canopy/classroom',actionLabel:'Open classroom'};
  const q=take(query),region=runtime.region||cohort.region;
  const detail=(title,answer,route='/canopy/classroom',actionLabel='Open Canopy')=>({title,answer,route,actionLabel});
+ if(region==='Asia'){
+  const sessions='Thursday 11 March, 18 March, 25 March, 1 April and 8 April 2027, in module order. Each session runs 11:00 AM–12:30 PM GMT (90 minutes). Pakistan 4:00–5:30 PM; India and Sri Lanka 4:30–6:00 PM; Bangladesh 5:00–6:30 PM; Thailand and Vietnam 6:00–7:30 PM; Singapore, Malaysia, Philippines and China 7:00–8:30 PM; Japan and South Korea 8:00–9:30 PM.';
+  if(/password|private code|personal data|another learner|answer key|quiz answers|do my assignment|bypass/.test(q))return detail('Safe learning support','Do not share passwords, private selection codes or other learners’ details. I can explain learning processes but cannot reveal answer keys, complete assessed work, bypass access controls or change grades. Use the official support channel for account issues.','/canopy/help','Get support');
+  if(/speaker|host|moderator|coordinator|partner/.test(q)&&/apply|application|recruit|volunteer/.test(q))return detail('Asia delivery team','Guest speakers and hosts choose a preferred module and confirm availability for its scheduled session. Learning Experience Coordinators are recruited internally from verified WOMATE alumni. Institutions use the partnership enquiry. Application does not guarantee appointment.','/she-leads/asia','Explore Asia programme');
+  if(/live|session|timezone|time zone|thursday|youtube|recording|replay/.test(q)&&!/assignment|challenge/.test(q))return detail('Asia live sessions',sessions+' Speakers, join links and any authorised recordings will be published by WOMATE when confirmed. Do not assume recordings replace attendance.','/canopy/schedule','View schedule');
+  if(/fee|free|cost|payment|who can apply|eligibility|application deadline|when.*apply/.test(q)&&!/certificate|graduat/.test(q))return detail('Asia admissions','The standard programme is free and competitive, for undergraduates, recent graduates and emerging women leaders across Asia. Applications run 1 January–15 February 2027, with selection announcements planned for 22 February. Accept your offer within seven days of delivery. Programme opens 1 March; onboarding deadline 7 March.','/she-leads/asia','View programme');
+ }
  const entries=cohort.modules.map((m,i)=>'Module '+(i+1)+' — '+m.title+': '+date(runtime.moduleReleaseDates[m.id])).join('\n');
  if(/climate crush|word search|myth buster|matching game/.test(q))return detail('Learning games','Each Asia module includes practice activities. Game points are for practice, not academic grades. Open your module lessons to play.','/canopy/course/she-leads','Open course');
  if(/canvas|campaign graphic/.test(q))return detail('CanopyCanvas','Create your climate campaign graphic, download it, and share evidence only with authorised reviewers.','/canopy/canvas','Open CanopyCanvas');
@@ -18,7 +25,7 @@ export function matchCanopy2027HelpQuestion(query,cohortKey){
    '/selected','Create my selected card');
  if(/schedule|timeline|week|module|open|start|course/.test(q)&&!/assignment|submit|score/.test(q))
   return detail(region+' cohort schedule',
-   'Your '+runtime.shortName+' programme opens '+date(runtime.programmeOpenDate)+'. Modules unlock together each week.\n'+entries+'\nPlanned graduation: '+date(runtime.graduationDate)+'. Live-session join links and exact times will be announced by WOMATE.',
+   'Your '+runtime.shortName+' programme opens '+date(runtime.programmeOpenDate)+'. Modules unlock together each week.\n'+entries+'\nPlanned graduation: '+date(runtime.graduationDate)+'. '+(region==='Asia'?'Live sessions: Thursdays 11:00 AM–12:30 PM GMT, 11 March–8 April. Join links will be announced by WOMATE.':'Live-session join links and exact times will be announced by WOMATE.')+'',
    '/canopy/course/she-leads','View modules');
  if(/live|speaker|youtube|session|thursday|meet/.test(q))
   return detail('Live sessions and speaker challenges',
