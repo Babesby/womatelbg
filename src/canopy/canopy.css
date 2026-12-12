@@ -4731,3 +4731,31 @@ html[data-canopy-theme="dark"] .cx-impact-record-skill span{color:#d7e7e1}
 @media(max-width:900px){.canopyAuthLuxe .canopyAuthVisual{min-height:clamp(160px,35vw,260px);padding:24px;background-position:center 42%!important}.canopyAuthLuxe .canopyAuthLogo{width:160px}.canopyAuthLuxe .canopyAuthPanelWrap{min-height:0;padding:24px!important}.canopyAuthLuxe .canopyAuthPanel{padding:10px 0 28px}.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp{flex-direction:row;flex-wrap:wrap}}
 html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanel{background:#0b2421!important}
 html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthHead h2{color:#f4fff9}
+
+/* Single-column authentication, intentionally white in both app themes. */
+.canopyAuth.canopyAuthLuxe{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:100svh;background:#fff!important;color:#163d36!important}
+.canopyAuthLuxe .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanelWrap{width:100%;min-height:100svh;display:flex!important;align-items:center;justify-content:center;padding:clamp(24px,5vw,60px) 24px!important;background:#fff!important;box-sizing:border-box}
+.canopyAuthLuxe .canopyAuthPanel,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanel{width:min(440px,100%);max-width:440px;margin:auto;padding:20px 0!important;background:transparent!important;color:#163d36!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.canopyAuthLuxe .canopyAuthPanelWrap>.canopyBack{position:static!important;align-self:flex-start;margin:0!important;color:#52716a!important;font-size:12px;min-height:44px}
+.canopyAuthLuxe .canopyAuthPanel .canopyAuthLogo{display:block;width:min(290px,78%);margin:0 auto 34px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer}
+.canopyAuthLuxe .canopyAuthPanel .canopyAuthLogo img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain}
+.canopyAuthLuxe .canopyAuthHead{text-align:center;margin-bottom:26px}
+.canopyAuthLuxe .canopyAuthHead h2,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthHead h2{color:#103f3c!important;font-size:clamp(30px,3vw,40px);font-weight:750;line-height:1.15;letter-spacing:-.04em}
+.canopyAuthLuxe .canopyAuthPanel label{color:#244e45!important;font-size:13px;font-weight:650}
+.canopyAuthLuxe .canopyAuthPanel input{background:#fff!important;color:#103f3c!important;border-color:#cddbd6!important;min-height:52px!important;border-radius:10px!important;font-size:16px}
+.canopyAuthLuxe .canopyAuthPanel input::placeholder{color:#879b95}
+.canopyAuthLuxe .canopyGoogleAuth,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyGoogleAuth{background:#fff!important;color:#173b35!important;border:1px solid #cddbd6!important;box-shadow:none!important;border-radius:10px!important;min-height:50px}
+.canopyAuthLuxe .canopyAuthPanel form{gap:15px}
+.canopyAuthLuxe .canopyTeamAccessToggle{display:flex;justify-content:flex-end;align-items:center;background:none!important;border:0!important;padding:0!important;margin:0!important}
+.canopyAuthLuxe .canopyTeamAccessToggle button{display:inline-flex!important;align-items:center;gap:8px;min-height:36px;border:0!important;padding:4px 0!important;background:transparent!important;color:#54716a!important;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.canopyAuthLuxe .canopyStaffChevron{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #d5e0dc;border-radius:50%;font-size:14px;font-weight:400;line-height:1}
+.canopyAuthLuxe #canopy-team-access-fields[hidden]{display:none!important}
+.canopyAuthLuxe .canopyAuthSubmit{background:#075451!important;color:#fff!important;border:0!important;border-radius:999px!important;min-height:52px!important;margin:0!important;box-shadow:none!important}
+.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:0;flex-wrap:wrap;padding:0;margin:0}
+.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px!important;font:inherit;font-size:12px;font-weight:650;line-height:1.4;color:#075451!important;background:transparent!important;border:0!important;white-space:nowrap;cursor:pointer}
+.canopyAuthHelpSeparator{width:1px;height:14px;background:#d3ded9;flex:0 0 1px}
+.canopyAuthLuxe .canopyAuthPanel .canopySwitch{padding-top:8px;margin:0;text-align:center;color:#667e76!important;font-size:13px}
+.canopyAuthLuxe .canopyAuthPanel .canopySwitch button{min-height:44px;color:#075451!important;font-size:13px}
+.canopyAuthLuxe button:focus-visible{outline:2px solid #075451;outline-offset:3px}
+@media(max-width:600px){.canopyAuthLuxe .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanelWrap{padding: max(14px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))!important;justify-content:flex-start}.canopyAuthLuxe .canopyAuthPanel{margin:auto!important;padding:24px 0!important}.canopyAuthLuxe .canopyAuthPanel .canopyAuthLogo{width:min(250px,82%);margin-bottom:28px}.canopyAuthLuxe .canopyAuthHead{margin-bottom:22px}.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp button{padding:6px 9px!important}}
+@media(max-width:345px){.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp{flex-direction:column!important}.canopyAuthHelpSeparator{display:none}}

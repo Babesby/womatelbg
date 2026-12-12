@@ -137,27 +137,23 @@ function Auth({mode='login'}){
  const forgot=async()=>{if(busy)return;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())){feedback('Enter your email address first.','warning');return}setBusy(true);feedback('');try{await requestPasswordReset(form.email.trim());feedback('If an account exists for this email, a password-reset link has been sent. Check your inbox and spam folder.','success')}catch(err){feedback(err.message,'error')}finally{setBusy(false)}};
  return <div className="canopyAuth canopyAuthLuxe">
   <Helmet><title>{mode==='login'?'Sign in':'Create account'} | WOMATE Canopy</title></Helmet>
-  <aside className="canopyAuthVisual">
-   <div className="canopyAuthVisualOverlay"/>
-   <button className="canopyAuthLogo" onClick={()=>go('/canopy')} aria-label="Canopy home"><img src="/assets/canopy/auth/canopy-logo-white.png" alt="Canopy — Climate Learning by WOMATE"/></button>
-   
-  </aside>
   <main className="canopyAuthPanelWrap">
    <button className="canopyBack" onClick={()=>go('/canopy')}><ArrowLeft/> Back to Canopy</button>
    <section className="canopyAuthPanel">
+    <button type="button" className="canopyAuthLogo" onClick={()=>go('/canopy')} aria-label="Canopy home"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></button>
     <div className="canopyAuthHead">
-     <h2>{mode==='login'?'Sign in':'Join Canopy'}</h2>
+     <h2>{mode==='login'?'Welcome back':'Join Canopy'}</h2>
      {!canopyConfigured&&<p className="canopyConfigWarn">Canopy is temporarily unavailable. Please try again shortly or contact WOMATE support.</p>}
     </div>
     <div className="canopySocialAuth"><button type="button" className="canopyGoogleAuth" disabled={busy} onClick={async()=>{setBusy(true);feedback('');try{if(form.team_code.trim())sessionStorage.setItem('canopy_team_access_code_pending',form.team_code.trim());await signInWithGoogle()}catch(err){feedback(err.message||'Unable to continue with Google.','error');setBusy(false)}}}><span className="canopyGoogleMark" aria-hidden="true">G</span><span>Continue with Google</span></button><div className="canopyAuthDivider"><span>or continue with email</span></div></div><form onSubmit={submit}>
      {mode==='signup'&&<div className="canopyAuthTwoCol"><label>Full name<input required autoComplete="name" placeholder="Your full name" value={form.full_name} onChange={e=>setForm({...form,full_name:e.target.value})}/></label><label>Country<input required autoComplete="country-name" placeholder="Country" value={form.country} onChange={e=>setForm({...form,country:e.target.value})}/></label></div>}
      <label>Email address<input required type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label>
      <label>Password<div className="canopyPasswordField"><input required type={showPassword?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'} minLength="8" placeholder="Minimum 8 characters" value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'}>{showPassword?<EyeOff/>:<Eye/>}</button></div></label>
-     <div className="canopyTeamAccessToggle"><button type="button" onClick={()=>setShowTeamAccess(v=>!v)}>{showTeamAccess?'Hide team access':'WOMATE team member? Activate staff access'}</button><small>Only selected WOMATE delivery team members need this.</small></div>
-     {showTeamAccess&&<label>Team Access Code<input autoCapitalize="characters" autoComplete="one-time-code" placeholder="SL2-XXXXXX-XXXXXX-XXXXXX-XXXXXX" value={form.team_code} onChange={e=>setForm({...form,team_code:e.target.value.toUpperCase()})}/><small className="canopyFieldHint">Single-use. After activation, future sign-ins use only your email and password.</small></label>}
-     <button className="canopyPrimary full canopyAuthSubmit" disabled={busy||!canopyConfigured}>{busy?'Please wait…':mode==='login'?'Sign in':'Create account'} <ArrowRight size={17}/></button>
+     <div className="canopyTeamAccessToggle"><button type="button" aria-expanded={showTeamAccess} aria-controls="canopy-team-access-fields" onClick={()=>setShowTeamAccess(v=>!v)}><span>Staff access</span><span className="canopyStaffChevron" aria-hidden="true">{showTeamAccess?'−':'+'}</span></button></div>
+     <div id="canopy-team-access-fields" hidden={!showTeamAccess}>{showTeamAccess&&<label>Team Access Code<input autoCapitalize="characters" autoComplete="one-time-code" placeholder="Enter your access code" value={form.team_code} onChange={e=>setForm({...form,team_code:e.target.value.toUpperCase()})}/><small className="canopyFieldHint">For appointed WOMATE team members. Single-use code.</small></label>}</div>
+     <button className="canopyPrimary full canopyAuthSubmit" disabled={busy||!canopyConfigured}>{busy?'Please wait…':mode==='login'?'Sign in':'Create account'}</button>
      {msg&&<p className={`canopyFormMsg ${msgType}`} role="status" aria-live="polite">{msg}</p>}
-     {mode==='login'&&<div className="canopyAuthHelp"><button type="button" disabled={busy} onClick={resend}>Resend confirmation</button><button type="button" disabled={busy} onClick={forgot}>Forgot password?</button></div>}
+     {mode==='login'&&<div className="canopyAuthHelp" aria-label="Account recovery"><button type="button" disabled={busy} onClick={resend}>Resend confirmation</button><span aria-hidden="true" className="canopyAuthHelpSeparator"/><button type="button" disabled={busy} onClick={forgot}>Forgot password?</button></div>}
      <p className="canopySwitch">{mode==='login'?'New to Canopy?':'Already have an account?'} <button type="button" onClick={()=>go(mode==='login'?'/canopy/signup':'/canopy/login')}>{mode==='login'?'Create an account':'Sign in'}</button></p>
     </form>
    </section>
