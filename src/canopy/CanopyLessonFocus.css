@@ -51,5 +51,30 @@ html[data-canopy-theme="dark"] .clf-hero{background:radial-gradient(ellipse at 9
 .clf-reader-actions button{min-height:46px}
 @media(max-width:850px){.clf-hero-grid.has-art{grid-template-columns:minmax(0,1fr)!important;gap:16px}.clf-copy,.clf-art{grid-row:auto!important;grid-column:auto!important;width:100%!important;max-width:none!important;margin:0!important}.clf-copy h2{max-width:none!important;min-height:0!important}.clf-art img{width:100%!important;max-height:180px;aspect-ratio:16/7!important;object-fit:cover;border-radius:12px!important}.clf-start{width:100%;justify-content:space-between;white-space:normal}.clf-hero .clf-copy h1{max-width:none!important}.clf-reader{padding:20px 16px 65px}.clf-reader-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.clf-reader-actions button{width:100%;padding:10px;font-size:.8rem}.clf-lesson.canopyLesson{padding:12px!important}.clf-progress{flex-wrap:wrap}.clf-progress>div{flex-basis:100%}}
 
-/* Compact desktop overview and reader; allow natural overflow for long content. */
-@media(min-width:1000px){.clf-lesson.canopyLesson{min-height:calc(100dvh - 66px)!important;padding:14px 24px 18px!important}.clf-lesson .canopyLessonCrumb{margin-bottom:10px!important}.clf-hero{padding:clamp(18px,3vh,34px) clamp(24px,4vw,48px)}.clf-progress{margin-bottom:14px}.clf-module-no{font-size:clamp(3rem,8vh,5.2rem)}.clf-hero .clf-copy h2{font-size:clamp(1.45rem,3vh,2.15rem);margin:8px 0 14px}.clf-hero .clf-copy h1{font-size:clamp(1.25rem,2.8vh,1.9rem);margin:7px 0 14px}.clf-art img{max-height:min(300px,38vh)}.clf-steps{padding:12px 30px}.clf-step-track{margin:10px auto}.clf-reader{padding:20px 36px}.clf-reader>h1{margin:10px 0;font-size:clamp(1.45rem,3vh,2rem)}.clf-reader .canopyLessonBody{padding:14px 0!important}.clf-reader-actions{padding:10px 0}.clf-reader .c27-intro{padding:18px;margin-bottom:12px}.clf-reader .c27-video{max-width:min(720px,65vh * 1.777);margin:12px auto 0}.clf-reader .c27-video iframe{display:block}}
+
+/* Spacious desktop learning composition, never hide document overflow. */
+@media(min-width:1000px){
+.clf-lesson.canopyLesson{min-height:calc(100dvh - 66px)!important;padding:clamp(24px,3vw,48px)!important}
+.clf-lesson .clf-layout.canopyLessonLayout{max-width:1440px}
+.clf-lesson .canopyLessonCrumb{max-width:1440px;margin-bottom:20px!important}
+.clf-hero{padding:clamp(32px,4vw,64px);background:linear-gradient(120deg,#f0faf7,#d9f4f0)}
+.clf-hero-grid.has-art{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px)}
+.clf-progress{margin-bottom:28px}
+.clf-module-no{font-size:clamp(4rem,6vw,6.7rem)}
+.clf-hero .clf-copy h2{font-size:clamp(1.8rem,2.5vw,2.8rem);margin:16px 0 24px}
+.clf-hero .clf-copy h1{font-size:clamp(1.5rem,2.1vw,2.2rem);margin:12px 0 24px}
+.clf-art img{max-height:420px;object-fit:contain}
+.clf-steps{display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(290px,1.5fr) minmax(130px,auto);align-items:center;gap:24px;padding:24px 36px}
+.clf-step-caption{flex-direction:column;align-items:flex-start;gap:7px}
+.clf-step-track{width:100%;margin:0}.clf-step{width:48px;height:48px;flex-basis:48px}
+.clf-contents{justify-self:end}.clf-contents[open]{grid-column:1/-1;justify-self:stretch}
+.clf-reader{padding:clamp(30px,4vw,56px)}
+.clf-reader>h1{font-size:clamp(1.8rem,2.5vw,2.5rem);margin:18px 0}
+.clf-reader .canopyLessonBody{padding:28px 0!important}
+.clf-reader .canopyLessonBody>div:not([hidden])>p{max-width:85ch;line-height:1.75}
+.clf-reader .c27-intro{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);align-items:center;gap:32px;padding:32px}
+.clf-reader .c27-intro h2{font-size:clamp(1.6rem,2.3vw,2.5rem)}
+.clf-reader .c27-intro .c27-video{width:100%;max-width:none;margin:0}
+.clf-reader-actions{padding:22px 0 8px}
+}
+@media(min-width:1000px) and (max-width:1200px){.clf-steps{grid-template-columns:1fr 1.5fr;gap:16px}.clf-contents{grid-column:1/-1;justify-self:start}}
