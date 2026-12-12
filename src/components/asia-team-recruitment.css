@@ -49,3 +49,11 @@
 .atr-hero h1{overflow-wrap:break-word}
 @media(max-width:1080px){.atr-hero{padding-top:84px}}
 @media(max-width:680px){.atr-hero{padding-top:72px}.atr-hero-copy{padding-top:28px}.atr-hero h1{font-size:clamp(30px,8.5vw,47px);max-width:100%;line-height:1.05}.atr-hero p{font-size:16px;line-height:1.65}.atr-hero-art{max-width:100%}}
+
+/* Editorial photographic recruitment hero; shared approved image. */
+.atr-hero-art.atr-portrait{position:relative;isolation:isolate;min-width:0;align-self:stretch;display:flex;justify-content:center;align-items:flex-end;min-height:0;padding-top:16px}
+.atr-portrait-orbit{position:absolute;z-index:-1;left:50%;bottom:8%;width:min(90%,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#126054;border:1px solid #90bca75c}
+.atr-portrait img{display:block;width:auto;height:clamp(340px,35vw,500px);max-width:100%;object-fit:contain;object-position:center bottom;align-self:flex-end}
+.atr-form-card .atr-engagement-note{font-size:12px;line-height:1.55;color:#647970;margin:0;padding:0}
+@media(max-width:850px){.atr-portrait img{height:clamp(280px,43vw,380px)}}
+@media(max-width:580px){.atr-hero-art.atr-portrait{padding-top:10px}.atr-portrait img{height:290px;max-width:100%}.atr-portrait-orbit{width:min(80%,275px);bottom:5%}}

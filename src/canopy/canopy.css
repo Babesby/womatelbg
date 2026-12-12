@@ -4759,3 +4759,44 @@ html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthHead h2{color:#f4fff9}
 .canopyAuthLuxe button:focus-visible{outline:2px solid #075451;outline-offset:3px}
 @media(max-width:600px){.canopyAuthLuxe .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanelWrap{padding: max(14px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))!important;justify-content:flex-start}.canopyAuthLuxe .canopyAuthPanel{margin:auto!important;padding:24px 0!important}.canopyAuthLuxe .canopyAuthPanel .canopyAuthLogo{width:min(250px,82%);margin-bottom:28px}.canopyAuthLuxe .canopyAuthHead{margin-bottom:22px}.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp button{padding:6px 9px!important}}
 @media(max-width:345px){.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp{flex-direction:column!important}.canopyAuthHelpSeparator{display:none}}
+
+/* Fit the ordinary desktop login within the viewport, without clipping extra fields or errors. */
+.canopyAuthLuxe .canopyGoogleIcon{display:block;flex:0 0 25px;width:25px;height:25px;object-fit:contain}
+.canopyAuthLuxe .canopyAuthPanelWrap{position:relative!important}
+.canopyAuthLuxe .canopyAuthPanelWrap>.canopyBack{position:absolute!important;top:18px!important;left:24px!important;z-index:2;margin:0!important}
+.canopyAuthLuxe .canopyAuthPanel,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanel{padding:0!important}
+.canopyAuthLuxe .canopyAuthPanel .canopyAuthLogo{margin:0 auto 18px;width:min(270px,76%)}
+.canopyAuthLuxe .canopyAuthPanel .canopyAuthLogo img{max-height:105px}
+.canopyAuthLuxe .canopyAuthHead{margin-bottom:20px}
+.canopyAuthLuxe .canopySocialAuth{gap:10px;margin-bottom:12px}
+.canopyAuthLuxe .canopyAuthPanel form{gap:11px}
+.canopyAuthLuxe .canopyAuthPanel .canopySwitch{padding-top:0}
+.canopyAuthLuxe .canopyTeamAccessToggle button{min-height:30px}
+.canopyAuthLuxe .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanelWrap{padding:52px 24px 24px!important;min-height:100svh}
+@media(min-width:901px){
+ .canopyAuthLogin .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLogin .canopyAuthPanelWrap{padding:24px 32px!important;min-height:100svh;justify-content:center}
+ .canopyAuthLogin .canopyAuthPanel .canopyAuthLogo{width:min(290px,78%);margin-bottom:16px}
+ .canopyAuthLogin .canopyAuthPanel .canopyAuthLogo img{max-height:95px}
+ .canopyAuthLogin .canopyAuthHead h2{font-size:clamp(30px,3vw,36px)}
+ .canopyAuthLogin .canopyAuthHead{margin-bottom:16px}
+ .canopyAuthLogin .canopyAuthPanel form{gap:10px}
+ .canopyAuthLogin .canopyAuthPanel label{gap:5px}
+ .canopyAuthLogin .canopyAuthPanel input{min-height:46px!important}
+ .canopyAuthLogin .canopyGoogleAuth,html[data-canopy-theme="dark"] .canopyAuthLogin .canopyGoogleAuth{min-height:46px}
+ .canopyAuthLogin .canopyAuthSubmit{min-height:48px!important}
+ .canopyAuthLogin .canopyAuthPanel .canopyAuthHelp button,.canopyAuthLogin .canopyAuthPanel .canopySwitch button{min-height:36px}
+}
+@media(min-width:901px) and (max-height:720px){
+ .canopyAuthLogin .canopyAuthPanel .canopyAuthLogo{margin-bottom:10px}
+ .canopyAuthLogin .canopyAuthPanel .canopyAuthLogo img{max-height:75px}
+ .canopyAuthLogin .canopyAuthHead{margin-bottom:12px}
+ .canopyAuthLogin .canopyAuthPanel form{gap:8px}
+ .canopyAuthLogin .canopySocialAuth{gap:7px;margin-bottom:9px}
+}
+@media(max-width:600px){
+ .canopyAuthLuxe .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanelWrap{padding:58px 24px 24px!important;justify-content:center}
+ .canopyAuthLuxe .canopyAuthPanelWrap>.canopyBack{top:8px!important;left:20px!important}
+ .canopyAuthLuxe .canopyAuthPanel .canopyAuthLogo{width:min(250px,82%);margin-bottom:20px}
+ .canopyAuthLuxe .canopyAuthPanel form{gap:12px}
+ .canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp button,.canopyAuthLuxe .canopyAuthPanel .canopySwitch button{min-height:44px}
+}
