@@ -998,7 +998,7 @@ function CanopyHeroDemo(){
 function CanopyLearningGuide({path,viewer}){
  const manager=Boolean(viewer)&&isAnyCanopyStaff(viewer);
  const knowledgeCheck=/^\/canopy\/course\/she-leads\/[^/]+\/quiz$/.test(path);
- const publicHelpRoute=!viewer&&['/canopy','/canopy/','/canopy/login','/canopy/signup'].includes(path);
+ const publicHelpRoute=['/canopy','/canopy/','/canopy/login','/canopy/signup'].includes(path);
  const learnerArea=Boolean(viewer)&&!manager&&path.startsWith('/canopy/');
  if((!publicHelpRoute&&!learnerArea)||knowledgeCheck)return null;
  const cohortKey=viewer?(isCanopyTester(viewer)?getCanopyTesterCohort():viewer?.runtimeCohort?.cohort_key):null;
