@@ -23,15 +23,23 @@ export function ProgressiveLesson({lessonKey,started,onBack,children,finalAction
  const root=React.useRef(null);
  useEffect(()=>{setPage(0)},[lessonKey]);
  const items=React.Children.toArray(children);
- const groups=[];let group=[];
+ const words=node=>{if(typeof node==='string')return node.trim().split(/\s+/).filter(Boolean).length;if(!React.isValidElement(node))return 0;if(typeof node.props.text==='string')return words(node.props.text);return React.Children.toArray(node.props.children).reduce((n,x)=>n+words(x),0)};
+ const firstText=node=>{if(!React.isValidElement(node))return typeof node==='string'?node:'';if(typeof node.props.text==='string')return node.props.text;const first=React.Children.toArray(node.props.children)[0];return firstText(first)};
+ const groups=[];let group=[],size=0;
+ const flush=()=>{if(group.length){groups.push({items:group,size});group=[];size=0}};
  for(const item of items){
-  if(item?.type===React.Fragment){const first=React.Children.toArray(item.props.children)[0];const text=first?.props?.text||'';if(/^#{2,3}\s/.test(text)&&group.length){groups.push(group);group=[]}}
-  if(group.length>=3){groups.push(group);group=[]}
-  group.push(item)
+  const weight=words(item),text=firstText(item),heading=/^#{2,3}\s+\d+\./.test(text);
+  const isBriefing=React.isValidElement(item)&&item.type?.name==='ModuleIntroduction';
+  const isPractice=React.isValidElement(item)&&['AsiaMatching','CanopyModuleGames','CanopyLessonActivity'].includes(item.type?.name);
+  if(isBriefing){flush();groups.push({items:[item],size:0,standalone:true});continue}
+  if(isPractice){if(size>=150)flush();group.push(item);continue}
+  if((heading&&size>=140)||(size>=220&&weight>=30&&size+weight>350))flush();
+  group.push(item);size+=weight;
  }
- if(group.length)groups.push(group);
+ flush();
+ for(let i=groups.length-1;i>0;i--){const g=groups[i],prev=groups[i-1];if(!g.standalone&&!prev.standalone&&g.size<75&&!g.items.some(x=>React.isValidElement(x)&&['AsiaMatching','CanopyModuleGames','CanopyLessonActivity'].includes(x.type?.name))){prev.items.push(...g.items);prev.size+=g.size;groups.splice(i,1)}}
  const count=groups.length||1,index=Math.min(page,count-1),last=index===count-1;
  function move(next){setPage(next);requestAnimationFrame(()=>{root.current?.scrollIntoView({block:'start',behavior:'auto'});root.current?.focus({preventScroll:true})})}
  if(!started)return null;
- return <section className="clf-reader" ref={root} tabIndex={-1} aria-label="Lesson reader"><div className="clf-reader-top"><button type="button" onClick={onBack}>← Overview</button><span>SECTION {index+1} OF {count}</span></div><h1>{heading}</h1><div className="clf-reader-progress" role="progressbar" aria-label="Reading section" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index+1}><i style={{width:((index+1)/count*100)+'%'}}/></div><div className="canopyLessonBody" id="clf-lesson-body">{groups.map((g,i)=><div key={i} hidden={i!==index}>{g}</div>)}</div><div className="clf-reader-actions"><button type="button" className="canopySecondary" disabled={index===0} onClick={()=>move(index-1)}>← Previous section</button>{!last?<button type="button" className="clf-start" onClick={()=>move(index+1)}>Next section <ArrowRight size={18}/></button>:finalAction}</div></section>
+ return <section className="clf-reader" ref={root} tabIndex={-1} aria-label="Lesson reader"><div className="clf-reader-top"><button type="button" onClick={onBack}>← Overview</button><span>SECTION {index+1} OF {count}</span></div><h1>{heading}</h1><div className="clf-reader-progress" role="progressbar" aria-label="Reading section" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index+1}><i style={{width:((index+1)/count*100)+'%'}}/></div><div className="canopyLessonBody" id="clf-lesson-body">{groups.map((g,i)=><div key={i} hidden={i!==index}>{g.items}</div>)}</div><div className="clf-reader-actions"><button type="button" className="canopySecondary" disabled={index===0} onClick={()=>move(index-1)}>← Previous section</button>{!last?<button type="button" className="clf-start" onClick={()=>move(index+1)}>Next section <ArrowRight size={18}/></button>:finalAction}</div></section>
 }
