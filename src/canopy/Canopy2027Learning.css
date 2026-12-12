@@ -133,3 +133,20 @@
 .ca-page:has(.c27-marking-summary) .ca-threefold>div{box-shadow:none;background:transparent}
 @media(max-width:480px){.c27-interactive-concept .c27-concept-flow{flex-direction:row;align-items:center;gap:4px}.c27-interactive-concept .c27-flow-arrow{transform:none;width:15px;flex-shrink:0}.c27-interactive-concept .c27-concept-node{padding:.75rem .2rem;min-height:85px}.c27-interactive-concept .c27-concept-node svg{width:34px;height:34px}.c27-marking-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}}
 @media(prefers-reduced-motion:reduce){.c27-interactive-concept .c27-concept-node,.c27-concept-explanation p{animation:none;transition:none;transform:none}}
+
+
+/* Lesson audio: override legacy mobile icon-only rules. */
+.c27-premium .c27-listen-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%}
+.c27-premium .c27-listen-controls > button.canopyReadAloud{box-sizing:border-box;display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;gap:8px;width:auto;height:auto;min-width:0;min-height:44px;padding:10px 14px;border:1px solid #c8dcd5;border-radius:10px;background:#fff;color:#0e4d4a;font-size:14px;font-weight:700;line-height:1.25;white-space:nowrap}
+.c27-premium .c27-listen-controls > button.canopyReadAloud > span{display:inline}
+.c27-premium .c27-listen-controls > button.canopyReadAloud > svg{display:block;flex:0 0 18px;width:18px;height:18px;min-width:18px;max-width:18px}
+.c27-premium .c27-listen-controls > button.canopyReadAloud + button.canopyReadAloud{background:#0e4d4a;color:#fff;border-color:#0e4d4a}
+.c27-premium .c27-listen-controls > button.canopyReadAloud:hover{background:#e5f2ed;color:#0e4d4a}
+.c27-premium .c27-listen-controls > button.canopyReadAloud + button.canopyReadAloud:hover{background:#073b39;color:#fff}
+.c27-premium .c27-listen-controls > button.canopyReadAloud:active{transform:translateY(1px)}
+.c27-premium .c27-listen-controls > button.canopyReadAloud:focus-visible{outline:2px solid #b88a22;outline-offset:3px}
+.c27-premium .c27-listen-controls > [role="status"]{flex:1 0 100%;min-width:0;overflow-wrap:anywhere;font-size:.8rem}
+@media(max-width:600px){.c27-premium .c27-listen-controls{width:100%}.c27-premium .c27-listen-controls > button.canopyReadAloud{flex:1 1 112px}}
+html[data-canopy-theme="dark"] .c27-premium .c27-listen-controls > button.canopyReadAloud{background:#102c28;color:#e9fff5;border-color:#55756a}
+html[data-canopy-theme="dark"] .c27-premium .c27-listen-controls > button.canopyReadAloud + button.canopyReadAloud{background:#c6ff52;color:#09261d;border-color:#c6ff52}
+html[data-canopy-theme="dark"] .c27-premium .c27-listen-controls > button.canopyReadAloud:hover{background:#245148;color:#fff}
