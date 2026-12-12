@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowRight,BadgeCheck,Brain,BriefcaseBusiness,Check,ExternalLink,Play,Printer,RotateCcw,Sparkles,Star,Trophy,Users,Zap} from 'lucide-react';
 import {modules} from './canopyData';
+import {PracticeComplete} from './CanopyLessonFocus';
 import {CANOPY_ASSIGNMENT_SCHEDULE,formatCanopyDate,getLiveSessionAt} from './canopySchedule';
 import { getFeaturedSpotlights,getCanopySpecialRecognitions,reactToCanopySpotlight,submitCanopySpotlightProfessionalImage,getMyCanopyMissionHub,getMyCanopyMissionCompletion } from './canopyApi';
 import {playCanopyCorrectSound,playCanopyErrorSound,primeCanopyFeedbackAudio} from './canopyFeedbackAudio';
@@ -184,7 +185,9 @@ function savePlayResult(lessonId,result){
 }
 
 function ActivityComplete({saved,onReplay,pairMode=false}){
-  return <div className="cx-game-complete"><div className="cx-game-trophy"><Trophy size={20}/></div><div><small>DONE</small><h4>{pairMode?'Team complete':'Complete'}</h4><p>{pairMode&&saved?.pairScores?`Player 1: ${saved.pairScores[0]} · Player 2: ${saved.pairScores[1]}`:`${saved?.score||0}/${saved?.total||0} correct${saved?.points?` · ${saved.points} pts`:''}${saved?.bestCombo>1?` · Combo ×${saved.bestCombo}`:''}`}</p></div><button type="button" onClick={onReplay}><RotateCcw size={14}/> Replay</button></div>;
+ const title=saved?.type==='word-search'?'Word search completed':saved?.type==='truth-myth'?'Myth Busters completed':'Practice completed';
+ const detail=pairMode&&saved?.pairScores?('Player 1: '+saved.pairScores[0]+' · Player 2: '+saved.pairScores[1]):((saved?.score||0)+'/'+(saved?.total||0)+(saved?.type==='word-search'?' words found':' correct')+(saved?.points?' · '+saved.points+' pts':''));
+ return <PracticeComplete title={title} message="Well done. You can replay this activity anytime." detail={detail} onReplay={onReplay} celebrate={Date.now()-Date.parse(saved?.completedAt)<2000}/>;
 }
 
 function TruthMythGame({lessonId,activity}){
