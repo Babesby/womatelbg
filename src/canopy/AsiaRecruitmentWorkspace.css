@@ -56,3 +56,5 @@ html[data-canopy-theme="dark"] .ar-workspace{--ar-text:#eaf5ee;--ar-muted:#a5bdb
 .ar-code code{display:block;overflow-wrap:anywhere;margin:10px 0}.ar-code button{margin-right:8px}
 .ar-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.ar-workspace{padding:16px 12px}.ar-tabs{gap:17px}.ar-review-grid,.ar-settings,.ar-fields.ar-two{grid-template-columns:1fr}.ar-table{min-width:0}.ar-table thead{display:none}.ar-table tbody,.ar-table tr,.ar-table td{display:block;width:100%;max-width:none}.ar-table tr{padding:12px 14px;border-bottom:1px solid var(--ar-line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}.ar-table tr:last-child{border-bottom:0}.ar-table td{padding:0;border:0}.ar-table td:first-child{grid-column:1/-1;min-width:0}.ar-table td:last-child{text-align:right}.ar-rolebar{margin-bottom:20px}.ar-toolbar select{max-width:100%}.ar-review>header{align-items:flex-start}}
+
+.ar-review{scroll-margin-top:85px}.ar-workspace a{overflow-wrap:anywhere}
