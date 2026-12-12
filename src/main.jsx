@@ -16,6 +16,7 @@ import SelectionScratchCard from './components/SelectionScratchCard.jsx';
 import SheLeads2027Interest from "./components/SheLeads2027Interest.jsx";
 import SheLeadsAsia from './components/SheLeadsAsia.jsx';
 import AsiaTeamRecruitment,{asiaTeamRoles} from './components/AsiaTeamRecruitment.jsx';
+import AsiaContribute from './components/AsiaContribute.jsx';
 import SheLeadsApplication from './components/SheLeadsApplication.jsx';
 import LearnerTestimonials from './components/LearnerTestimonials.jsx';
 import {VoicesShowcase,VoicesDrawer,VoicesImpactPage} from './components/VoicesImpact.jsx';
@@ -1430,6 +1431,7 @@ useEffect(()=>{
 },[path]);
 
 let p=path.startsWith('/publications/')?pages['/publications']:(pages[path]||pages['/']);
+if(path==='/she-leads/asia/contribute')return <AsiaContribute/>;
 if(path==='/she-leads/selection-card')return <SelectionScratchCard/>;
 if(path==='/verify')return <React.Suspense fallback={<div role='status'>Opening WOMATE verification…</div>}><VerifyCertificate/></React.Suspense>;
 if(path==='/canopy'||path.startsWith('/canopy/'))return <CanopyRuntimeBoundary path={path}><React.Suspense fallback={<main role='status' aria-live='polite' style={{minHeight:'65vh',display:'grid',placeItems:'center',color:'#0E4D4A'}}>Loading Canopy...</main>}><CanopyApp path={path}/></React.Suspense></CanopyRuntimeBoundary>;

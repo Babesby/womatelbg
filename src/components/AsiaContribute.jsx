@@ -1,0 +1,7 @@
+import React from 'react';
+import {Helmet} from 'react-helmet-async';
+import {Mic,MessagesSquare,ArrowRight,X} from 'lucide-react';
+import './asia-contribute.css';
+export default function AsiaContribute(){
+ return <main className="wac-page"><Helmet><title>Apply to speak or host | She Leads Asia 2027 | WOMATE</title><meta name="description" content="Choose your contribution to She Leads Climate Mentorship Asia 2027: guest speaker or programme host."/><link rel="canonical" href="https://www.womate.org/she-leads/asia/contribute"/></Helmet><section className="wac-panel" aria-labelledby="wac-heading"><a className="wac-close" href="/she-leads/asia" aria-label="Close and return to She Leads Asia"><X size={22}/></a><img className="wac-logo" src="/assets/img/logo.svg" alt="WOMATE"/><p className="wac-kicker">SHE LEADS · ASIA 2027</p><h1 id="wac-heading">Apply to speak or host.</h1><p className="wac-intro">Choose your preferred role.</p><div className="wac-options"><a href="/she-leads/asia/speakers"><span className="wac-icon"><Mic size={25}/></span><strong>Guest speaker</strong><ArrowRight className="wac-arrow" size={20}/></a><a href="/she-leads/asia/host"><span className="wac-icon"><MessagesSquare size={25}/></span><strong>Host / moderator</strong><ArrowRight className="wac-arrow" size={20}/></a></div><a className="wac-back" href="/she-leads/asia">Explore She Leads Asia</a></section></main>
+}
