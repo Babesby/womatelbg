@@ -160,7 +160,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
           "body": [
             "Welcome back. Last lesson, you learned to separate hazard, exposure and vulnerability. This lesson we apply those tools to something trickier: what happens when risks don't stay in their lane.",
             "### 1. A hot week in Jacobabad",
-            "Picture Jacobabad, in Sindh, Pakistan, a place known for extreme heat. In this illustrative scenario, it's the third week of a May heatwave. Daytime temperatures hover around 48°C, and the nights barely cool down. The characters and sequence below are fictional, designed to help you examine connected risks.",
+            "Picture Jacobabad, in Sindh, Pakistan, a place known for extreme heat. In this illustrative scenario, it's the third week of a May heatwave. Daytime temperatures hover around 48°C, and the nights barely cool down.",
             "At 6 a.m., a construction worker named Arif starts his shift. By noon he's dizzy. He's drinking water, but he's sweating heavily, and his contractor won't allow long breaks because the project is behind schedule.",
             "Across town, electricity demand climbs. Every household with a fan or cooler runs it all day. Pakistan has experienced scheduled electricity outages, known as load-shedding, and in extreme heat the strain can make supply less reliable.",
             "At the main bazaar, a vegetable seller named Mrs. Devi has no refrigeration. Her tomatoes and greens were fresh at dawn. By late afternoon they're soft and spoiling. She sells what she can at a discount and throws the rest away.",

@@ -11,11 +11,11 @@ Updated 8 December 2026. This is a conservative register based on the master roa
 | 05 | Actual role assignment and scoped staff operations; fix verified permissions/schedule/review defects | Appoint programme team, combined alumni coordinators, hosts, speakers, assessors; confirm weekly session details |
 | 06 | Verify certificate issue/revoke/QR, alumni access and consent, mentorship, impact workflows and historical regression | Approve certificate wording, graduation agenda, portrait assets, reflection/media consent, alumni plans |
 | 07 | Spotlight public media/consent workflow; verify full Talent Discovery, application reviewer and visual parity; fixes in 14 | Approve UI and recognition rules; consent before publishing learner media |
-| 08.1 | Apply approved factual edits and source/case-study improvements after specialist review | Qualified academic reviewer approve all 20 lessons |
+| 08.1 | Apply approved factual edits and source/case-study improvements after specialist review; verify integration | Owner review/approvals complete (5/5); independent specialist review arranged, final specialist sign-off pending |
 | 08.2 | Apply approved grading policy; final game/content improvements, practice examples and feedback templates | Approve five proposed rubrics and sample submissions; marking calibration |
 | 08.3 | Publish approved handbooks in correct workspaces; full role-specific handbook expansion | Approve programme policies, safeguarding, roles, workload, terms and handbooks |
-| 08.4 | Four role routes, private applications, admin review/opening control implemented in source; automated acknowledgement and decision delivery not wired; manual email drafts provided; applicant acceptance recorded manually; speaker/partner engagement integration pending; participant recruitment page premium refinement pending | Recruitment dates and voluntary unpaid terms approved; four categories opened; approve eligibility and privacy notice, verify authenticated account flow and send emails privately |
-| 08.5 | Integrate approved official binary campaign artwork in website and asset register; replace preliminary SVGs after approval | Approve received internal alumni coordinator, speaker, host and partner flyers; opening/deadline/selection/countdown, team, five module, spotlight, graduation and alumni graphics; approve existing supplied participant artwork and provide source assets |
+| 08.4 | Four role routes, private applications, admin review/opening control implemented in source; automated acknowledgement and decision delivery not wired; manual email drafts provided; applicant acceptance recorded manually; speaker/partner engagement integration pending; participant recruitment page premium refinement pending | Recruitment dates and voluntary unpaid terms approved; four categories opened; owner tested public speaker application; other role tests, eligibility/privacy review, authenticated flow and email acceptance pending |
+| 08.5 | Integrate approved official binary campaign artwork in website and asset register; replace preliminary SVGs after approval | Final recruitment artwork approved; five Synthesia module intro videos prepared; remaining non-skipped creative assets and source/video links for integration pending |
 | 08.6 | Email dispatch, retry/deduplication, templates and campaign calendar | Approve messages, sender, dates and outreach |
 | 08.7 | Partner review and country outreach tools where required | Identify universities, agree contacts and MoUs, obtain legal review |
 | 08.8 | Appointment acceptance and onboarding linkage, role activation and revocation verification | Select and appoint Programme Manager, Deputy Programme Manager and other staff; confirm terms, orientation and role allocation |
@@ -44,3 +44,28 @@ Asia 2027 role change: public host, speaker and partner recruitment; internal ve
 - Recruitment-specific transactional email templates, one-time email ownership confirmation, receipt, shortlist, selection, rejection and appointment notification triggers implemented for Asia 2027. Shared Gmail worker uses existing daily/hourly/batch limits, atomic message claims, bounded recruitment retries and manual reconciliation of ambiguous outcomes. No participant admission or role grant from staff mail. New public verification emails additionally capped to 30/day and one per address per 24 hours; manual email ownership fallback retained.
 - Recruitment mail is held by default pending production verification of the public confirmation route; administrator-only enable/pause control and per-application delivery history provided. Previously received applications are not backfilled automatically; individually queue them if approved. No mass sends. Gmail inbox receipt, public browser confirmation and authenticated admin acceptance still require verification. Campaign calendar tracking and formal communication approvals remain open.
 - Private institutional outreach pipeline, country filter, contact and official website, stages, notes, next follow-up, activity history, approved manual draft introduction/follow-up and import from verified inbound enquiry implemented. Draft institutional outreach pack prepared. No cold outreach sent, no institutions treated as confirmed. Country-specific institutional research/contact verification, meetings, legal MoU review, partnership onboarding and final operational acceptance remain outstanding.
+
+### 12 December 2026 — owner completion and approval record
+
+**08.1 — Academic curriculum review (manual checklist 5/5):**
+- [x] Five-module curriculum structure approved.
+- [x] All 20 lesson contents reviewed by owner.
+- [x] Independent climate specialist review arranged.
+- [x] Asian case studies and regional examples approved.
+- [x] Lesson illustrations and infographics approved.
+
+Specialist review arrangement does not constitute completed independent specialist sign-off. Approved factual edits, references, technical integration and acceptance remain open where not independently verified.
+
+**08.4 — Recruitment infrastructure (manual checklist 1/5):**
+- [x] Public speaker application tested by owner.
+- [ ] Public host application, partner enquiry and verified-alumni coordinator application tests; final recruitment experience approval.
+Owner-reported speaker test is recorded separately from end-to-end technical acceptance and email delivery.
+
+**08.5 — Creative assets and videos (manual checklist 2/12):**
+- [x] Final recruitment artwork approved.
+- [x] Five Synthesia module introduction videos prepared.
+Video URLs/files, playback, asset format checks and website/Canopy integration remain outstanding unless separately verified. Other creative items remain pending or previously skipped/deferred. No repeat approval requested for the approved artwork.
+
+**08.2 — Owner UI direction (not a blanket assessment-policy approval):** display the requested marking allocation for Asia assignments: paragraph 25 marks, practical 25 marks, speaker challenge 50 marks, pass mark 80/100. Existing submission validation, total-score reviewer workflow and graduation rules are unchanged; component-level grading enforcement and formal assessment-policy acceptance remain unverified. Keep internal draft rubrics and fictional examples out of the participant assignment page. No historical learner results changed.
+
+**Canopy presentation:** simplify shared sign-in UI, make Asia lesson concept frameworks interactive, remove redundant inline Myth Busters while retaining the existing activity, add word-search and Climate Crush sound feedback, collapse completed Climate Crush board, simplify Asia assignment presentation. Source implementation and browser acceptance are separate. No technical item is marked verified by these manual approvals.

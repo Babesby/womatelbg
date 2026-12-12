@@ -199,6 +199,32 @@ Only technical changes need a production deployment; asset and handbook preparat
 - Recruitment mail is held by default pending production verification of the public confirmation route; administrator-only enable/pause control and per-application delivery history provided. Previously received applications are not backfilled automatically; individually queue them if approved. No mass sends. Gmail inbox receipt, public browser confirmation and authenticated admin acceptance still require verification. Campaign calendar tracking and formal communication approvals remain open.
 - Private institutional outreach pipeline, country filter, contact and official website, stages, notes, next follow-up, activity history, approved manual draft introduction/follow-up and import from verified inbound enquiry implemented. Draft institutional outreach pack prepared. No cold outreach sent, no institutions treated as confirmed. Country-specific institutional research/contact verification, meetings, legal MoU review, partnership onboarding and final operational acceptance remain outstanding.
 
+
+### 12 December 2026 — owner completion and approval record
+
+**08.1 — Academic curriculum review (manual checklist 5/5):**
+- [x] Five-module curriculum structure approved.
+- [x] All 20 lesson contents reviewed by owner.
+- [x] Independent climate specialist review arranged.
+- [x] Asian case studies and regional examples approved.
+- [x] Lesson illustrations and infographics approved.
+
+Specialist review arrangement does not constitute completed independent specialist sign-off. Approved factual edits, references, technical integration and acceptance remain open where not independently verified.
+
+**08.4 — Recruitment infrastructure (manual checklist 1/5):**
+- [x] Public speaker application tested by owner.
+- [ ] Public host application, partner enquiry and verified-alumni coordinator application tests; final recruitment experience approval.
+Owner-reported speaker test is recorded separately from end-to-end technical acceptance and email delivery.
+
+**08.5 — Creative assets and videos (manual checklist 2/12):**
+- [x] Final recruitment artwork approved.
+- [x] Five Synthesia module introduction videos prepared.
+Video URLs/files, playback, asset format checks and website/Canopy integration remain outstanding unless separately verified. Other creative items remain pending or previously skipped/deferred. No repeat approval requested for the approved artwork.
+
+**08.2 — Owner UI direction (not a blanket assessment-policy approval):** display the requested marking allocation for Asia assignments: paragraph 25 marks, practical 25 marks, speaker challenge 50 marks, pass mark 80/100. Existing submission validation, total-score reviewer workflow and graduation rules are unchanged; component-level grading enforcement and formal assessment-policy acceptance remain unverified. Keep internal draft rubrics and fictional examples out of the participant assignment page. No historical learner results changed.
+
+**Canopy presentation:** simplify shared sign-in UI, make Asia lesson concept frameworks interactive, remove redundant inline Myth Busters while retaining the existing activity, add word-search and Climate Crush sound feedback, collapse completed Climate Crush board, simplify Asia assignment presentation. Source implementation and browser acceptance are separate. No technical item is marked verified by these manual approvals.
+
 ## Release 09 — Cybersecurity, privacy and intellectual property
 
 - [ ] 09.1 Authorised vulnerability and attack-surface assessment.

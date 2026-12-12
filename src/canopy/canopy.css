@@ -4716,3 +4716,18 @@ html[data-canopy-theme="dark"] .cx-impact-record-skill span{color:#d7e7e1}
  .canopySidebar nav .canopyNavGroup summary{min-height:48px}
  .canopySidebar nav .canopyNavGroupItems button{min-height:46px}
 }
+
+/* Quiet, premium sign-in; preserve the real auth controls and existing artwork. */
+.canopyAuthLuxe .canopyAuthVisual{justify-content:flex-start;background-position:center!important}
+.canopyAuthLuxe .canopyAuthLogo{width:min(230px,65%)}
+.canopyAuthLuxe .canopyAuthVisualOverlay{background:linear-gradient(180deg,rgba(3,35,33,.42),transparent 42%)}
+.canopyAuthLuxe .canopyAuthPanelWrap{justify-content:center;padding:clamp(24px,5vw,72px)!important;background:#fff!important}
+.canopyAuthLuxe .canopyAuthPanel{max-width:440px;padding:24px 0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+.canopyAuthLuxe .canopyAuthHead h2{font-size:clamp(32px,3.8vw,46px);line-height:1.15;letter-spacing:-.045em}
+.canopyAuthLuxe .canopyAuthPanel input{border-radius:8px!important;min-height:50px}
+.canopyAuthLuxe .canopyAuthSubmit{border-radius:8px!important;box-shadow:none;min-height:50px!important}
+.canopyAuthLuxe .canopyAuthPanelWrap>.canopyBack{align-self:flex-start;margin:0 0 16px!important}
+.canopyAuthLuxe .canopyAuthPanel .canopySwitch{border:0}
+@media(max-width:900px){.canopyAuthLuxe .canopyAuthVisual{min-height:clamp(160px,35vw,260px);padding:24px;background-position:center 42%!important}.canopyAuthLuxe .canopyAuthLogo{width:160px}.canopyAuthLuxe .canopyAuthPanelWrap{min-height:0;padding:24px!important}.canopyAuthLuxe .canopyAuthPanel{padding:10px 0 28px}.canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp{flex-direction:row;flex-wrap:wrap}}
+html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanelWrap,html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthPanel{background:#0b2421!important}
+html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthHead h2{color:#f4fff9}

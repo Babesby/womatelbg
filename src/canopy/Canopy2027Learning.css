@@ -117,3 +117,19 @@
 .c27-filter-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}.c27-filter-row button{padding:.55rem .85rem;border:1px solid #78928b88;border-radius:8px;background:transparent;color:inherit}.c27-filter-row button[aria-pressed=true]{border:2px solid #27865a;font-weight:700}.cp27-page,.cm27-page,.sc27-page,.cs27-page,.cc-page,.cn-page{min-width:0;overflow-wrap:anywhere}.cp27-page img,.cm27-page img,.sc27-page img,.cs27-page img{max-width:100%;height:auto}.cm27-page :is(input,textarea,select),.cs27-page :is(input,textarea),.sc27-admin :is(input,textarea,select){max-width:100%;min-width:0;box-sizing:border-box}.cm27-page :is(button,input,textarea):focus-visible,.cs27-page :is(button,input,textarea):focus-visible,.sc27-page :is(button,a):focus-visible,.cc-page :is(button,select,textarea):focus-visible,.cn-page button:focus-visible,.askCanopyWidget :is(button,input):focus-visible{outline:2px solid #b88a22;outline-offset:3px}@media(max-width:600px){.cp27-toolbar,.cn-head,.cn-head-actions{flex-wrap:wrap;gap:.7rem}.cc-grid-upgraded{grid-template-columns:minmax(0,1fr)}.cc-preview-upgraded{min-width:0;max-width:100%}.cm27-team,.sc27-fields{grid-template-columns:minmax(0,1fr)}.askCanopyPanel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px)}.c27-filter-row button{min-height:44px}}@media(prefers-reduced-motion:reduce){.askCanopyPanel,.cc-preview-upgraded{animation:none;transition:none}}
 
 .c27-catalog-application{margin:1.5rem 0;padding:1rem;border:1px solid #78928b66;border-radius:12px}.c27-catalog-application form{display:grid;gap:1rem}.c27-catalog-application label{display:grid;gap:.4rem}.c27-catalog-application :is(input,textarea){width:100%;box-sizing:border-box;min-width:0}.c27-catalog article button{margin:.5rem 0;white-space:normal}
+
+/* Minimal interactive lesson framework and compact assessment summary. */
+.c27-interactive-concept{border:0;border-top:1px solid #78928b55;border-bottom:1px solid #78928b55;border-radius:0;padding:1.5rem 0;background:none}
+.c27-interactive-concept .c27-concept-flow{gap:.65rem}
+.c27-interactive-concept .c27-concept-node{font:inherit;color:inherit;background:transparent;border:1px solid transparent;cursor:pointer;min-height:100px;border-radius:12px;transition:background .22s,border-color .22s,transform .22s}
+.c27-interactive-concept .c27-concept-node:hover{background:#0e4d4a0b}
+.c27-interactive-concept .c27-concept-node.is-active{background:#c6ff5240;border-color:#78928b88;transform:translateY(-3px)}
+.c27-interactive-concept .c27-concept-node:focus-visible{outline:2px solid #0e4d4a;outline-offset:3px}
+.c27-concept-explanation{border-left:3px solid #88b744;padding:0 0 0 1rem;margin:1.2rem 0;min-height:3em}
+.c27-concept-explanation p{margin:0;line-height:1.65;animation:c27-enter .28s ease both}
+.c27-marking-summary{display:flex;flex-wrap:wrap;gap:12px 24px;margin:12px 0 0;padding:13px 0;border-bottom:1px solid #78928b55;font-size:13px}
+.c27-marking-summary span{display:inline-flex;gap:6px;align-items:baseline}.c27-marking-summary strong{font-size:15px}
+.ca-page:has(.c27-marking-summary) .ca-card{box-shadow:none;border-radius:12px}
+.ca-page:has(.c27-marking-summary) .ca-threefold>div{box-shadow:none;background:transparent}
+@media(max-width:480px){.c27-interactive-concept .c27-concept-flow{flex-direction:row;align-items:center;gap:4px}.c27-interactive-concept .c27-flow-arrow{transform:none;width:15px;flex-shrink:0}.c27-interactive-concept .c27-concept-node{padding:.75rem .2rem;min-height:85px}.c27-interactive-concept .c27-concept-node svg{width:34px;height:34px}.c27-marking-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){.c27-interactive-concept .c27-concept-node,.c27-concept-explanation p{animation:none;transition:none;transform:none}}
