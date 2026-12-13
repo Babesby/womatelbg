@@ -14,7 +14,7 @@ import Canopy2027Portfolio from './Canopy2027Portfolio';
 import {getCanopy2027LessonActivity,getCanopy2027LessonSources} from './canopyCurriculumSources2027';
 import {getCanopy2027Curriculum} from './canopyCurricula2027';
 import {canopyPost2026Runtime} from './canopyCohortRuntime2027';
-import {getCohortWorkspace,completeCohortLesson,getCohortAssignmentDrafts,saveCohortAssignmentDraft,submitCohortAssignmentV2,savePracticeQuiz,getPracticeQuizzes} from './canopyLearningApi';
+import {get2027ModuleSchedule,getCohortWorkspace,completeCohortLesson,getCohortAssignmentDrafts,saveCohortAssignmentDraft,submitCohortAssignmentV2,savePracticeQuiz,getPracticeQuizzes} from './canopyLearningApi';
 import {primeCanopyFeedbackAudio,playCanopyCorrectSound,playCanopyErrorSound} from './canopyFeedbackAudio';
 import './Canopy2027Learning.css';
 
@@ -309,7 +309,7 @@ function Certificate({data}){
 export default function Canopy2027Learning({viewer,cohortKey,section='overview',path='/canopy/classroom',tester=false}){
  const cohort=getCanopy2027Curriculum(cohortKey),modules=cohort?.modules||[];
  const [data,setData]=useState(null),[error,setError]=useState('');const sequence=useRef(0);const scope=cohortKey+':'+(viewer?.user?.id||'')+':'+tester;const [loadedScope,setLoadedScope]=useState(null);
- const load=async()=>{const id=++sequence.current;if(tester){setLoadedScope(scope);setError('');setData({lessons:[],submissions:[],attendance:[],schedule:{},drafts:[],quizzes:[],programme_open:true,open_modules:modules.map(m=>m.id)});return}try{const [workspace,drafts,quizzes]=await Promise.all([getCohortWorkspace(cohortKey,viewer.session),getCohortAssignmentDrafts(cohortKey,viewer.session),getPracticeQuizzes(cohortKey,viewer.session)]);if(id!==sequence.current)return;setData({...workspace,drafts,quizzes});setLoadedScope(scope);setError('')}catch(e){if(id===sequence.current){setError(e.message);setData(null);setLoadedScope(scope)}}};
+ const load=async()=>{const id=++sequence.current;if(tester){let schedule={},scheduleError='';try{schedule=await get2027ModuleSchedule(cohortKey,viewer.session)}catch(e){scheduleError='Published schedule could not be retrieved for this tester account.'}if(id!==sequence.current)return;setLoadedScope(scope);setError('');setData({lessons:[],submissions:[],attendance:[],schedule,scheduleError,drafts:[],quizzes:[],programme_open:true,open_modules:modules.map(m=>m.id)});return}try{const [workspace,drafts,quizzes]=await Promise.all([getCohortWorkspace(cohortKey,viewer.session),getCohortAssignmentDrafts(cohortKey,viewer.session),getPracticeQuizzes(cohortKey,viewer.session)]);if(id!==sequence.current)return;setData({...workspace,drafts,quizzes});setLoadedScope(scope);setError('')}catch(e){if(id===sequence.current){setError(e.message);setData(null);setLoadedScope(scope)}}};
  useEffect(()=>{load();return()=>{sequence.current++}},[cohortKey,viewer?.user?.id,viewer?.session?.access_token,tester]);
  const done=useMemo(()=>new Set(data?.lessons||[]),[data?.lessons]);
  if(!cohort)return null;
@@ -325,7 +325,7 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  }
  if(section==='course')return <Course cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
  if(section==='resources')return <Resources2027 cohortKey={cohortKey} modules={modules}/>;
- if(section==='schedule')return <Canopy2027ScheduleLearner cohortKey={cohortKey} schedule={data.schedule||{}} attendance={data.attendance||[]}/>;
+ if(section==='schedule')return <>{data.scheduleError&&<p role="status" className="c27-error">{data.scheduleError} <button type="button" onClick={load}>Retry</button></p>}<Canopy2027ScheduleLearner cohortKey={cohortKey} schedule={data.schedule||{}} attendance={tester?null:data.attendance||[]}/></>;
  if(section==='canvas')return <CanopyCanvas key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='opportunities'||section==='funding')return <LockedArea title={section==='funding'?'Funding & paid work':'Opportunities'} copy="Cohort-specific eligibility and applications are being prepared. Historical programme eligibility is not used here."/>;
  if(section==='assignments')return <Assignments key={scope} cohort={cohort} modules={modules} data={data} reload={load} tester={tester} session={viewer?.session}/>;
