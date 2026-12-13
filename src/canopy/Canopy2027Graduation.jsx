@@ -342,7 +342,7 @@ export default function Canopy2027Graduation({viewer,cohortKey,tester=false,data
 
  opened={opened}
 
- loading={loading||!graduationVerified}
+ loading={loading||(!graduationVerified&&!error)}
 
  error={error}
 
