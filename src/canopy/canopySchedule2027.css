@@ -30,3 +30,16 @@ html[data-canopy-theme="dark"] .sc27-enhanced .sc27-calendar-grid button.in-modu
 html[data-canopy-theme="dark"] .sc27-enhanced .sc27-calendar-grid button.is-current-week{background:#3c5935}
 html[data-canopy-theme="dark"] .sc27-enhanced .sc27-calendar-grid button[aria-pressed=true]{background:#c6ff52;color:#073b39}
 @media(max-width:480px){.sc27-calendar-legend{gap:7px 10px}.sc27-selected-events>div{flex-wrap:wrap}.sc27-selected-events>div>span:last-child{flex-basis:100%;text-align:left;padding-left:18px}}
+
+
+/* Restore balanced calendar/attendance layout and reduce oversized banner. */
+.sc27-enhanced>header{background:transparent;color:var(--sc-ink);border-radius:0;padding:4px 0 20px;border-bottom:1px solid var(--sc-line)}
+.sc27-enhanced>header h1{color:var(--sc-ink);font-size:clamp(26px,3vw,36px);margin:0;line-height:1.2}
+.sc27-enhanced .sc27-overview{grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:24px;align-items:start;padding:20px 0}
+.sc27-enhanced .sc27-overview.sc27-calendar-only{grid-template-columns:minmax(0,1fr)}
+.sc27-enhanced .sc27-calendar-head h2,.sc27-enhanced .sc27-attendance-summary h2{font-size:clamp(18px,2vw,24px);margin:0 0 10px}
+.sc27-enhanced .sc27-calendar-grid button{min-height:40px}
+.sc27-enhanced .sc27-attendance-summary{padding-left:24px}
+.sc27-enhanced .sc27-preview-note{margin:0 0 10px;color:var(--sc-muted);font-size:12px}
+.sc27-enhanced .sc27-calendar-legend{gap:8px 12px}
+@media(max-width:760px){.sc27-enhanced .sc27-overview{grid-template-columns:minmax(0,1fr)}.sc27-enhanced .sc27-attendance-summary{padding:18px 0 0;border-left:0;border-top:1px solid var(--sc-line)}}
