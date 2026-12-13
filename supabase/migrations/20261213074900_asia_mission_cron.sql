@@ -1,0 +1,1 @@
+select cron.schedule('womate-asia-climate-mission-matching','*/15 * * * *','select private.asia_mission_match();');
