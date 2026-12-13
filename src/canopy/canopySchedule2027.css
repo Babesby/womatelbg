@@ -43,3 +43,13 @@ html[data-canopy-theme="dark"] .sc27-enhanced .sc27-calendar-grid button[aria-pr
 .sc27-enhanced .sc27-preview-note{margin:0 0 10px;color:var(--sc-muted);font-size:12px}
 .sc27-enhanced .sc27-calendar-legend{gap:8px 12px}
 @media(max-width:760px){.sc27-enhanced .sc27-overview{grid-template-columns:minmax(0,1fr)}.sc27-enhanced .sc27-attendance-summary{padding:18px 0 0;border-left:0;border-top:1px solid var(--sc-line)}}
+
+
+/* Weekly agenda: use the available desktop width without adding cards. */
+.sc27-enhanced .sc27-list article{display:grid;grid-template-columns:62px minmax(0,1.5fr) minmax(0,1fr);align-items:start;gap:22px}
+.sc27-enhanced .sc27-agenda-details{min-width:0;border-left:1px solid var(--sc-line);padding-left:20px;overflow-wrap:anywhere}
+.sc27-enhanced .sc27-agenda-details .sc27-actions{margin:0 0 12px}
+.sc27-enhanced .sc27-agenda-details p{font-size:13px;line-height:1.55;margin:8px 0}
+.sc27-enhanced .sc27-agenda-copy h2{overflow-wrap:anywhere}
+@media(max-width:900px){.sc27-enhanced .sc27-list article{grid-template-columns:48px minmax(0,1fr);gap:12px}.sc27-enhanced .sc27-agenda-details{grid-column:2;border-left:0;border-top:1px solid var(--sc-line);padding:10px 0 0}.sc27-enhanced .sc27-agenda-details .sc27-actions a{max-width:100%;white-space:normal}}
+@media(max-width:400px){.sc27-enhanced .sc27-list article{grid-template-columns:40px minmax(0,1fr);gap:10px}.sc27-enhanced .sc27-no{width:40px;min-width:40px}.sc27-enhanced .sc27-agenda-details .sc27-actions{flex-direction:column;align-items:flex-start}}
