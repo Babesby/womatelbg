@@ -73,3 +73,5 @@ export const getPracticeQuizzes=(cohort,s)=>rpc('canopy_27_my_practice_quizzes',
 
 export const getMyGraduationReflection=(cohort,s)=>rpc('canopy_27_my_reflection',{p_cohort:cohort},s);
 export const withdrawGraduationReflection=(cohort,s)=>rpc('canopy_27_withdraw_reflection',{p_cohort:cohort},s);
+
+export const saveExpertLayout=(course,module,number,title,objective,body,activity,blocks,s)=>rpc('womate_course_expert_save_layout',{p_course:course,p_module:module,p_number:number,p_title:title,p_objective:objective,p_body:body,p_activity:activity,p_blocks:blocks},s);
