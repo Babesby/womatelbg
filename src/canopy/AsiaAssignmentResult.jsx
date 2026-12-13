@@ -1,0 +1,201 @@
+import AsiaAssessmentCelebration from './AsiaAssessmentCelebration';
+import React from 'react';
+
+export default function AsiaAssignmentResult({
+ submission,
+ preview=false
+}){
+
+ if(!submission||
+    submission.score==null)return null;
+
+ const score=Number(submission.score);
+
+ const marks=[
+  {
+   label:'Paragraph response',
+   value:submission.paragraph_mark,
+   max:25
+  },
+  {
+   label:'Practical challenge',
+   value:submission.practical_mark,
+   max:25
+  },
+  {
+   label:'Speaker challenge',
+   value:submission.speaker_mark,
+   max:50
+  }
+ ];
+
+ const hasMarks=marks.every(part=>
+  part.value!=null&&
+  Number.isInteger(Number(part.value))&&
+  Number(part.value)>=0&&
+  Number(part.value)<=part.max
+ )&&marks.reduce(
+  (total,part)=>total+Number(part.value),0
+ )===score;
+
+ const passed=
+  ['approved','completed'].includes(submission.status)
+  &&score>=80;
+
+ const revision=[
+  'needs_revision',
+  'revision_required'
+ ].includes(submission.status);
+
+ const rejected=submission.status==='rejected';
+
+ const feedback=String(
+  submission.feedback||''
+ ).replace(
+  hasMarks
+   ?/^Paragraph: \d+\/25 \| Practical: \d+\/25 \| Speaker challenge: \d+\/50\.\s*/
+   :/$^/,
+  ''
+ ).trim();
+
+ return <section
+  className="c27-asiaResult" role="region" aria-label="Module assessment result"
+  aria-label="Assessment result breakdown">
+
+  {passed&&
+
+   <AsiaAssessmentCelebration
+    score={score}
+    preview={preview}
+   />
+
+  }
+
+  <div className="c27-asiaResultHeading">
+
+   <div>
+
+    <h3>
+
+     {passed
+      ?'Assessment breakdown'
+      :revision
+       ?'Revision requested'
+       :rejected
+        ?'Assignment not approved'
+        :'Assessment result'}
+
+    </h3>
+
+    <small>
+
+     Attempt {submission.attempt||1} of 3
+
+     {preview?' | Tester preview':''}
+
+    </small>
+
+   </div>
+
+   <div className="c27-asiaResultScore">
+
+    {!passed&&<strong>{score}/100</strong>}
+
+    <small>Pass mark: 80</small>
+
+   </div>
+
+  </div>
+
+  {hasMarks?
+
+   <div className="c27-asiaResultMarks">
+
+    {marks.map(part=>
+
+     <div key={part.label}
+      className="c27-asiaResultPart">
+
+      <div>
+
+       <span>{part.label}</span>
+
+       <strong>
+        {part.value}/{part.max}
+       </strong>
+
+      </div>
+
+      <div
+       className="c27-asiaResultTrack"
+       role="progressbar"
+       aria-label={part.label}
+       aria-valuemin={0}
+       aria-valuemax={part.max}
+       aria-valuenow={Number(part.value)}
+      >
+
+       <span style={{
+        width:Number(part.value)/part.max*100+'%'
+       }}/>
+
+      </div>
+
+     </div>
+
+    )}
+
+   </div>
+
+   :<p className="c27-resultNote">
+
+    Individual component marks are not available
+    for this assessment record.
+
+   </p>
+
+  }
+
+  <div className="c27-asiaResultFeedback">
+
+   <h4>Reviewer feedback</h4>
+
+   <p>
+
+    {feedback||
+     'No additional reviewer comments have been recorded.'}
+
+   </p>
+
+  </div>
+
+  {revision&&
+
+   <p className="c27-resultNote">
+
+    Review the feedback before submitting again.
+
+    {' '}
+
+    {Math.max(0,3-Number(submission.attempt||0))}
+
+    {' standard submission attempts remaining, subject to the published deadline.'}
+
+   </p>
+
+  }
+
+  {passed&&
+
+   <small className="c27-resultNote">
+
+    Module assessment passed. Programme graduation
+    remains subject to WOMATE's full eligibility review.
+
+   </small>
+
+  }
+
+ </section>;
+
+}

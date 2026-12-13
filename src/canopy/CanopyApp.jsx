@@ -1,47 +1,174 @@
+import './canopyWorkspaceAccessibility.css';
+import useCanopyNavigationAccessibility from './useCanopyNavigationAccessibility';
+import './canopyDeferredRoutes.css';
+
+// WOMATE 08.6I1 - Deferred specialist route loading
+
+function CanopyDeferredFallback(){
+
+ return <div
+  className="canopyDeferredState"
+  role="status"
+  aria-live="polite"
+ >
+
+  <span
+   className="canopyDeferredSpinner"
+   aria-hidden="true"
+  />
+
+  <span>Opening your workspace...</span>
+
+ </div>;
+
+}
+
+const CanopyCanvas = canopyDeferred(() => import('./CanopyCanvas'));
+const CanopyCertificate = canopyDeferred(() => import('./CanopyCertificate'));
+const CanopyGraduationPortal = canopyDeferred(() => import('./CanopyGraduationPortal'));
+const CanopyAlumniCheckin = canopyDeferred(() => import('./CanopyAlumniCheckin'));
+const CanopyMissionMentorship = canopyDeferred(() => import('./CanopyMissionMentorship'));
+const CanopyMissionClosedPreview = canopyDeferred(() => import('./CanopyMissionClosedPreview'));
+const CanopyAdmissionsOnboarding = canopyDeferred(() => import('./CanopyAdmissionsOnboarding'));
+const CanopySelectionCodes = canopyDeferred(() => import('./CanopySelectionCodes'));
+const CanopyNotifications = canopyDeferred(() => import('./CanopyNotifications'));
+
+// WOMATE 08.6I2A - Deferred route failure recovery
+
+class CanopyDeferredErrorBoundary extends React.Component{
+
+ constructor(props){
+
+  super(props);
+
+  this.state={failed:false};
+
+ }
+
+ static getDerivedStateFromError(){
+
+  return {failed:true};
+
+ }
+
+ componentDidCatch(error){
+
+  console.warn(
+   'Canopy deferred workspace could not open.',
+   error?.name||'Error'
+  );
+
+ }
+
+ render(){
+
+  if(this.state.failed){
+
+   return <section
+    className="canopyDeferredError"
+    role="alert"
+   >
+
+    <h2>We could not open this workspace.</h2>
+
+    <p>
+     Check your internet connection and
+     reload to try again.
+    </p>
+
+    <button
+     type="button"
+     className="canopySecondary"
+     onClick={()=>window.location.reload()}
+    >
+
+     Reload workspace
+
+    </button>
+
+   </section>;
+
+  }
+
+  return this.props.children;
+
+ }
+
+}
+
+function canopyDeferred(loader){
+
+ const DeferredComponent=lazy(loader);
+
+ return function CanopyDeferredRoute(props){
+
+  return <CanopyDeferredErrorBoundary>
+
+   <Suspense
+    fallback={<CanopyDeferredFallback/>}
+   >
+
+    <DeferredComponent {...props}/>
+
+   </Suspense>
+
+  </CanopyDeferredErrorBoundary>;
+
+ };
+
+}
+
+const AsiaTeamRecruitmentAdmin = canopyDeferred(() => import('./AsiaTeamRecruitmentAdmin'));
+const CanopyCredentialAdmin = canopyDeferred(() => import('./CanopyCredentialAdmin'));
+const CanopyAlumniAdmin = canopyDeferred(() => import('./CanopyAlumniAdmin'));
+const CanopyProgrammeReport = canopyDeferred(() => import('./CanopyProgrammeReport'));
+const CanopyAdminClosing = canopyDeferred(() => import('./CanopyAdminClosing'));
+const CanopyCollaborationOversight = canopyDeferred(() => import('./CanopyCollaborationOversight'));
+const CanopyTalentFinance = canopyDeferred(() => import('./CanopyTalentFinance'));
+const CanopyAsiaInterestAdmin = canopyDeferred(() => import('./CanopyAsiaInterestAdmin'));
+const CanopyAdmissionsAdmin = canopyDeferred(() => import('./CanopyAdmissionsAdmin'));
+const CanopyStaffWorkspace = canopyDeferred(() => import('./CanopyStaffWorkspace'));
+const CanopyCourses = canopyDeferred(() => import('./CanopyCourses'));
+const Canopy2027AdminWorkspace = canopyDeferred(() => import('./Canopy2027AdminWorkspace'));
+const CanopyGraduatePlacementAdmin = canopyDeferred(() => import('./CanopyGraduatePlacementAdmin'));
+
 import React,{lazy,Suspense,useEffect,useMemo,useRef,useState}from'react';
 import {getMyGraduationFeedback2026,getCanopyTesterFeedback2026Status} from './canopyApi';
 import './canopyGraduationFeedback.css';
 import {Helmet}from'react-helmet-async';
 import CanopyAssignmentsV2 from './CanopyAssignmentsV2';
 import {Spotlight2027Admin} from './Spotlight2027';
-import AsiaTeamRecruitmentAdmin from './AsiaTeamRecruitmentAdmin';
-import CanopyCanvas from './CanopyCanvas';
-import CanopyNotifications from './CanopyNotifications';
-import CanopyCertificate from './CanopyCertificate';
-import CanopyCredentialAdmin from './CanopyCredentialAdmin';
-import CanopyGraduationPortal from './CanopyGraduationPortal';
-import CanopyAlumniCheckin from './CanopyAlumniCheckin';
-import CanopyAlumniAdmin from './CanopyAlumniAdmin';
-import CanopyMissionMentorship from './CanopyMissionMentorship';
-import CanopyProgrammeReport from './CanopyProgrammeReport';
+
+
+
 import CanopyCelebration,{CANOPY_C2_CELEBRATION_START} from './CanopyCelebration2026';
-import CanopyAdminClosing from './CanopyAdminClosing';
+
 import CanopyAttendance from './CanopyAttendance';
 import CanopyEligibilitySummary from './CanopyEligibilitySummary';
 import CanopyOpportunityBoard,{CanopyOpportunityAdmin} from './CanopyOpportunityBoard';
 import CanopyMissionHub,{CanopyMissionAdmin} from './CanopyMissionHub';
-import CanopyMissionClosedPreview from './CanopyMissionClosedPreview';
+
 import CanopyTalentNetwork,{CanopyTalentAdmin} from './CanopyTalentNetwork';
-import CanopyCollaborationOversight from './CanopyCollaborationOversight';
-import CanopyTalentFinance from './CanopyTalentFinance';
-import CanopyAsiaInterestAdmin from './CanopyAsiaInterestAdmin';
-import CanopyAdmissionsAdmin from './CanopyAdmissionsAdmin';
-import CanopyAdmissionsOnboarding from './CanopyAdmissionsOnboarding';
+
+
+
+
+
 import CanopyFundingHub,{CanopyFundingAdmin} from './CanopyFundingHub';
-import CanopySelectionCodes from './CanopySelectionCodes';
+
 import {CanopyRolloverOffer,CanopyRolloverAdmin} from './CanopyRollover2027';
 import {activateTeamAccess,getStaffAccess,getStaffDashboard} from './canopyTeamAccessApi';
 import {CohortStaffAdmin,CohortStaffWorkspace} from './CanopyCohortStaff';
 import {getCohortStaffAssignments} from './canopyTeamAccessApi';
 import {CanopyAdminRolePreview,CanopyTeamAccessAdmin,CanopyTeamActivation,CanopyStaffDashboard,teamRoleLabel} from './CanopyTeamAccess';
 import {CANOPY_ASSIGNMENT_SCHEDULE,CANOPY_ACCESS_DATE} from './canopySchedule';
-import CanopyStaffWorkspace from './CanopyStaffWorkspace';
+
 import {CanopyTester2027Preview} from './CanopyCohortControl';
 import CanopyCohortParticipantRuntime,{CanopyTesterRuntimeRouter} from './CanopyCohortParticipantRuntime';
-import CanopyCourses from './CanopyCourses';
-import Canopy2027AdminWorkspace from './Canopy2027AdminWorkspace';
+
+
 import CanopyGraduateOpportunities,{GraduateOpportunitiesNotice} from './CanopyGraduateOpportunities';
-import CanopyGraduatePlacementAdmin from './CanopyGraduatePlacementAdmin';
+
 import Canopy2027AdminNav from './Canopy2027AdminNav';
 import {CanopyAdminCohortBar,CanopyAdminCohortEmpty,CanopyAdminCohortSafeHold,LEGACY_CANOPY_COHORT} from './CanopyAdminCohortContext';
 import {isPost2026RuntimeCohort,canopyPost2026Runtime} from './canopyCohortRuntime2027';
@@ -89,8 +216,170 @@ const canopyDisplayWeek=w=>String(w).replace(/Weeks?\s*1(?:–|–|-)2/i,'Week 1
 function Brand({compact=false}){return <button className={'canopyBrand '+(compact?'compact':'')} onClick={()=>go('/canopy')} aria-label="WOMATE Canopy home"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></button>}
 function PublicTop(){return <header className="canopyPublicTop"><Brand/><button className="canopyTextBtn" onClick={()=>go('/canopy/login')}>Participant sign in <ArrowRight size={16}/></button></header>}
 function Meta(){return <div className="canopyMeta"><span>{CANOPY_BRAND.duration}</span><span>{CANOPY_BRAND.level}</span><span>{CANOPY_BRAND.cost}</span><span>Cohort-paced + guided</span></div>}
+function CanopyMotionPreview(){
+
+ const videoRef=React.useRef(null);
+
+ const [paused,setPaused]=React.useState(
+  ()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches
+ );
+
+ const [failed,setFailed]=React.useState(false);
+
+ React.useEffect(()=>{
+
+  const preference=window.matchMedia(
+   '(prefers-reduced-motion: reduce)'
+  );
+
+  const update=()=>setPaused(preference.matches);
+
+  preference.addEventListener('change',update);
+
+  return()=>preference.removeEventListener('change',update);
+
+ },[]);
+
+ React.useEffect(()=>{
+
+  const video=videoRef.current;
+
+  if(!video)return;
+
+  if(paused){
+
+   video.pause();
+
+  }else{
+
+   video.play().catch(()=>setPaused(true));
+
+  }
+
+ },[paused,failed]);
+
+ return <div className="canopyMotionFrame">
+
+  {failed?
+
+   <img
+    src="/assets/canopy/hero-demo/course-lesson.png"
+    alt="Preview of the Canopy learning platform"
+    width="960"
+    height="866"/>
+
+   :<>
+
+    <video
+     ref={videoRef}
+     src="/assets/canopy/hero-demo/canopy-transparent.webm"
+     width="960"
+     height="866"
+     autoPlay={!paused}
+     muted
+     loop
+     playsInline
+     preload="auto"
+     disablePictureInPicture
+     aria-label="Canopy learning platform preview"
+     onError={()=>setFailed(true)}
+    />
+
+    <button
+     type="button"
+     className="canopyMotionToggle"
+     onClick={()=>setPaused(value=>!value)}
+     aria-label={paused?'Play animation':'Pause animation'}>
+
+     {paused?'Play':'Pause'}
+
+    </button>
+
+   </>
+
+  }
+
+ </div>;
+
+}
+
 function Landing(){return <div className="canopyPublic"><PublicTop/><main>
-<section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy <ArrowRight size={17}/></button><a className="canopySecondary" href="/courses">Explore courses</a></div></div><div className="canopyHeroVisual" aria-hidden="true"><div className="canopyRings"><span/><span/><span/></div><CanopyHeroDemo/></div></section>
+<section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy <ArrowRight size={17}/></button><a className="canopySecondary" href="/courses">Explore courses</a></div></div><div className="canopyHeroVisual canopyMotionHero">
+
+ <div className="canopyRings" aria-hidden="true">
+  <span/>
+  <span/>
+  <span/>
+ </div>
+
+ <style>{`
+
+ .canopyMotionHero{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+ }
+
+ .canopyMotionHero .canopyRings{
+  z-index:0;
+  pointer-events:none;
+ }
+
+ .canopyMotionFrame{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:680px;
+  aspect-ratio:960/866;
+  margin:auto;
+  background:transparent;
+ }
+
+ .canopyMotionFrame video,
+ .canopyMotionFrame img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+ }
+
+ .canopyMotionToggle{
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  padding:6px 10px;
+  font-size:11px;
+  color:inherit;
+  background:transparent;
+  border:1px solid #92a89a66;
+  border-radius:5px;
+  cursor:pointer;
+  z-index:2;
+ }
+
+ @media(max-width:768px){
+
+  .canopyMotionFrame{
+   max-width:480px;
+   margin:auto;
+  }
+
+  .canopyMotionHero{
+   min-width:0;
+  }
+
+ }
+
+ `}</style>
+
+ <CanopyMotionPreview/>
+
+</div></section>
 <section className="canopyCourseIntro canopyCourseIntroEditorial" id="canopy-course"><div className="canopyCourseIntroLead"><h2>Programmes &amp; Courses</h2></div></section>
 <section className="canopyModulePreview">{[['She Leads Africa','Climate leadership and mentorship across Africa.','/she-leads'],['She Leads Asia','Climate leadership and mentorship across Asia.','/she-leads/asia'],['WOMATE Courses','Specialist learning and professional development.','/courses']].map(([title,copy,href],i)=><a className="canopyModuleRow" key={href} href={href}><span className="canopyModuleNo">{String(i+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{copy}</p></div><ArrowRight/></a>)}</section>
 <section className="canopyHow"><div><h2>How it works.</h2></div><div className="canopyHowIcons">{[[BookMarked,'Learn','Explore your lessons and resources.'],[UsersRound,'Connect','Engage with peers and experts.'],[PenLine,'Apply','Put knowledge into practice.'],[TrendingUp,'Advance','Track progress in your programme.']].map(([Icon,title,copy])=><article key={title}><div className="canopyHowIcon"><Icon/></div><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
@@ -166,7 +455,7 @@ function AuthCallback(){const[msg,setMsg]=useState('Confirming your Canopy accou
 
 function ResetPassword(){const[p1,setP1]=useState('');const[p2,setP2]=useState('');const[busy,setBusy]=useState(false);const[msg,setMsg]=useState('');const submit=async e=>{e.preventDefault();if(p1!==p2){setMsg('The passwords do not match.');return}setBusy(true);setMsg('');try{await updatePassword(p1);setMsg('Password changed successfully. You can now sign in with your new password.');setTimeout(async()=>{await signOut();go('/canopy/login')},700)}catch(err){setMsg(err.message)}finally{setBusy(false)}};return <div className="canopyAuth"><aside><Brand/><div><span className="canopyEyebrow">ACCOUNT RECOVERY</span><h1>Set a new password.</h1><p>Choose a new password for your WOMATE Canopy account.</p></div><blockquote>SECURE · CONTINUE · LEARN</blockquote></aside><main><button className="canopyBack" onClick={()=>go('/canopy/login')}><ArrowLeft/> Back to sign in</button><form onSubmit={submit}><div className="canopyAuthHead"><span>PASSWORD RESET</span><h2>New password</h2></div><label>New password<input required type="password" minLength="8" autoComplete="new-password" value={p1} onChange={e=>setP1(e.target.value)}/></label><label>Confirm new password<input required type="password" minLength="8" autoComplete="new-password" value={p2} onChange={e=>setP2(e.target.value)}/></label><button className="canopyPrimary full" disabled={busy}>{busy?'Updating…':'Change password'} <ArrowRight size={17}/></button>{msg&&<p className="canopyFormMsg" role="status">{msg}</p>}</form></main></div>}
 
-function CourseNav({open,setOpen,viewer,adminCohort=null,focusLesson=false}){
+function CourseNav({open,setOpen,viewer,adminCohort=null,focusLesson=false,drawerMode=false}){
 const manager=canManageCanopy(viewer);
  const tester=isCanopyTester(viewer);
  const [collabAccess,setCollabAccess]=useState(false);
@@ -208,7 +497,16 @@ const manager=canManageCanopy(viewer);
  const staffRole=viewer?.staffAccess?.role;
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
  const items=manager?managerItems:(tester?[...learnerItems,['/canopy/test/cohort-preview','Explore 2027 cohorts',Globe2],['/canopy/test/admin-workspace','Preview 2027 admin',ClipboardCheck],['/canopy/test/graduate-opportunities','Preview graduate opportunities',BriefcaseBusiness],['/canopy/test/celebration-2026','Preview 2026 celebration',GraduationCap],['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
- return <><aside className={'canopySidebar '+(open?'open':'')}>
+ return <><aside
+ id="canopy-navigation-drawer"
+ className={'canopySidebar '+(open?'open':'')}
+ role={drawerMode?'dialog':undefined}
+ aria-modal={drawerMode&&open?true:undefined}
+ aria-label="Canopy workspace navigation"
+ aria-hidden={drawerMode&&!open?true:undefined}
+ inert={drawerMode&&!open?true:undefined}
+ tabIndex={-1}
+>
   <div className="canopySideTop"><Brand compact/><button className="canopySideClose" aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></button></div>
   {!tester&&!manager&&!isAnyCanopyStaff(viewer)&&viewer?.cohorts?.filter(c=>Number(c.cohort_year)>=2027&&['active','pending'].includes(c.membership_status)).length>1&&
     <div className="canopyTesterCohortContext">
@@ -249,7 +547,7 @@ const manager=canManageCanopy(viewer);
 function LearnerShell({viewer,progress,children,onReload,adminCohort=null}){
  const[open,setOpen]=useState(false);
  const[unread,setUnread]=useState(0);
- useEffect(()=>{if(!open)return;const close=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[open]);
+
  const manager=canManageCanopy(viewer);
  const staff=isAnyCanopyStaff(viewer);
  const tester=isCanopyTester(viewer);
@@ -283,7 +581,76 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null}){
   };
  },[viewer?.session?.access_token]);
  const focusLesson=!staff&&/^\/canopy\/course\/she-leads\/[^/]+\/[^/]+$/.test(route());
- return <div className={"canopyApp"+(focusLesson?" clf-focus-shell":"")}><CourseNav open={open} setOpen={setOpen} viewer={viewer} adminCohort={adminCohort} focusLesson={focusLesson}/>{focusLesson&&open&&<button type="button" className="clf-drawer-scrim" aria-label="Close navigation" onClick={()=>setOpen(false)}/> }<div className="canopyMain"><header className="canopyAppTop"><button className="canopyMenu" onClick={()=>setOpen(true)} aria-expanded={open} aria-controls="canopy-workspace-nav" aria-label="Open navigation"><Menu/></button>{focusLesson&&<div className="clf-top-brand"><Brand compact/><span>She Leads Climate Mentorship</span></div>}{!staff&&<button type="button" className="canopyMobileProfileAvatar" onClick={()=>go('/canopy/profile')} aria-label="Open profile and settings" title="Profile & settings">{initials}</button>}<div className={staff?'canopyTopIdentity':'canopyTopIdentity canopyLearnerIdentity'}>{staff&&<span>WOMATE · CANOPY OPERATIONS</span>}{staff?<><b>{name}</b>{viewer?.staffAccess?.role&&<small className="canopyTopRole">{teamRoleLabel(viewer.staffAccess.role)}</small>}</>:<button type="button" className="canopyProfileTrigger" onClick={()=>go('/canopy/profile')} title="Open profile settings"><UserRound size={18}/><span><small>PROFILE</small><b>{name}</b></span></button>}</div><button className="canopyTopNotification" aria-label={unread?`${unread} unread notification${unread===1?'':'s'}`:'Notifications'} onClick={()=>go('/canopy/notifications')}><Bell size={18}/>{unread>0&&<span className="canopyNotificationBadge">{unread>99?'99+':unread}</span>}</button><button className="canopySignout" onClick={async()=>{await signOut();go('/canopy/login')}}><LogOut size={17}/><span>Sign out</span></button></header>{children}{!manager&&!staff&&!tester&&<GraduateOpportunitiesNotice viewer={viewer}/>}{!manager&&!staff&&!isPost2026RuntimeCohort(tester?getCanopyTesterCohort():viewer?.runtimeCohort?.cohort_key)&&route()==='/canopy/assignments'&&<section className="canopyC2Policy" aria-label="WOMATE Participation and Assessment Policy"><h2>WOMATE Participation &amp; Assessment Policy</h2><p><strong>Assignment deadlines:</strong> Once the applicable 24-hour or 48-hour grace period has expired, individual extensions are not available. Any platform-wide correction must be approved and applied fairly to all affected learners.</p><p><strong>Mission participation:</strong> Learners must not delay their contributions because of inactive teammates. Each participant should submit an individual report explaining their work.</p><p><strong>Evidence:</strong> Every individual mission contribution must include appropriate supporting evidence. Submission alone does not guarantee approval.</p><p><strong>Assessment:</strong> WOMATE reserves the right to request revisions or reject contributions that do not meet the published requirements.</p><p><strong>Accountability:</strong> Every participant is responsible for their learning, attendance, assignments and mission activities.</p></section>}</div></div>
+
+ const {drawerMode,modalOpen}=
+  useCanopyNavigationAccessibility({
+   open,
+   setOpen,
+   focusLesson
+  });
+
+ return <div className={"canopyApp"+(focusLesson?" clf-focus-shell":"")}><CourseNav
+ open={open}
+ setOpen={setOpen}
+ viewer={viewer}
+ adminCohort={adminCohort}
+ focusLesson={focusLesson}
+ drawerMode={drawerMode}
+/>{modalOpen&&
+
+ <div
+  className="canopyAccessibleDrawerBackdrop"
+  aria-hidden="true"
+  onClick={()=>setOpen(false)}
+ />
+
+}<div
+ className="canopyMain"
+ id="canopy-main-content"
+>
+
+ <a
+  className="canopySkipLink"
+  href="#canopy-workspace-content"
+  onClick={event=>{
+
+   event.preventDefault();
+
+   const target=document.getElementById(
+    'canopy-workspace-content'
+   );
+
+   target?.focus({preventScroll:true});
+
+   target?.scrollIntoView({
+    block:'start',
+    behavior:'auto'
+   });
+
+  }}
+ >
+
+  Skip to workspace content
+
+ </a>
+
+ <header className="canopyAppTop"><button
+ type="button"
+ className="canopyMenu"
+ onClick={()=>setOpen(true)}
+ aria-expanded={drawerMode?open:undefined}
+ aria-controls="canopy-navigation-drawer"
+ aria-label="Open navigation"
+><Menu/></button>{focusLesson&&<div className="clf-top-brand"><Brand compact/><span>She Leads Climate Mentorship</span></div>}{!staff&&<button type="button" className="canopyMobileProfileAvatar" onClick={()=>go('/canopy/profile')} aria-label="Open profile and settings" title="Profile & settings">{initials}</button>}<div className={staff?'canopyTopIdentity':'canopyTopIdentity canopyLearnerIdentity'}>{staff&&<span>WOMATE · CANOPY OPERATIONS</span>}{staff?<><b>{name}</b>{viewer?.staffAccess?.role&&<small className="canopyTopRole">{teamRoleLabel(viewer.staffAccess.role)}</small>}</>:<button type="button" className="canopyProfileTrigger" onClick={()=>go('/canopy/profile')} title="Open profile settings"><UserRound size={18}/><span><small>PROFILE</small><b>{name}</b></span></button>}</div><button className="canopyTopNotification" aria-label={unread?`${unread} unread notification${unread===1?'':'s'}`:'Notifications'} onClick={()=>go('/canopy/notifications')}><Bell size={18}/>{unread>0&&<span className="canopyNotificationBadge">{unread>99?'99+':unread}</span>}</button><button className="canopySignout" onClick={async()=>{await signOut();go('/canopy/login')}}><LogOut size={17}/><span>Sign out</span></button></header>
+
+<div
+ id="canopy-workspace-content"
+ tabIndex={-1}
+>
+ {children}
+</div>
+
+{!manager&&!staff&&!tester&&<GraduateOpportunitiesNotice viewer={viewer}/>}{!manager&&!staff&&!isPost2026RuntimeCohort(tester?getCanopyTesterCohort():viewer?.runtimeCohort?.cohort_key)&&route()==='/canopy/assignments'&&<section className="canopyC2Policy" aria-label="WOMATE Participation and Assessment Policy"><h2>WOMATE Participation &amp; Assessment Policy</h2><p><strong>Assignment deadlines:</strong> Once the applicable 24-hour or 48-hour grace period has expired, individual extensions are not available. Any platform-wide correction must be approved and applied fairly to all affected learners.</p><p><strong>Mission participation:</strong> Learners must not delay their contributions because of inactive teammates. Each participant should submit an individual report explaining their work.</p><p><strong>Evidence:</strong> Every individual mission contribution must include appropriate supporting evidence. Submission alone does not guarantee approval.</p><p><strong>Assessment:</strong> WOMATE reserves the right to request revisions or reject contributions that do not meet the published requirements.</p><p><strong>Accountability:</strong> Every participant is responsible for their learning, attendance, assignments and mission activities.</p></section>}</div></div>
 }
 
 function GraduationFeedback2026({session,tester=false}){
@@ -873,9 +1240,9 @@ function ManagerOperations({snapshot,session,onReload,viewer,view='overview',coh
   {view==='communications'&&<><ManagerActionForm form={form} setForm={setForm} learners={learners} busy={busy} onSubmit={sendAction} types={['warning','feedback']} allowBulk={trueAdmin} audienceCounts={audienceCounts}/><ManagerActionList actions={actions.filter(a=>['warning','feedback'].includes(a.action_type))} nameFor={nameFor} busy={busy} onResolve={resolve}/></>}
   {view==='reminders'&&<><ManagerActionForm form={{...form,action_type:'reminder'}} setForm={x=>setForm({...x,action_type:'reminder'})} learners={learners} busy={busy} onSubmit={sendAction} types={['reminder']} allowBulk={trueAdmin} audienceCounts={audienceCounts}/><ManagerActionList actions={filtered('reminder')} nameFor={nameFor} busy={busy} onResolve={resolve}/></>}
   {view==='complaints'&&<ManagerComplaintList actions={filtered('complaint')} nameFor={nameFor} busy={busy} session={session} onReload={onReload} setMsg={setMsg}/>}
-  {view==='attendance'&&<CanopyAttendance viewer={viewer} cohortKey={cohortKey}/>} 
+  {view==='attendance'&&<CanopyAttendance viewer={viewer} cohortKey={cohortKey}/>}
   {view==='certificates'&&<ManagerCertificatePanel learners={learners} certificates={snapshot.certificates||[]} progress={snapshot.progress||[]} submissions={snapshot.submissions||[]} session={session} busy={busy} setBusy={setBusy} setMsg={setMsg} onReload={onReload} cohort={cohort}/>}
-  {view==='reports'&&<CanopyProgrammeReport viewer={viewer} snapshot={snapshot} cohort={cohort}/>} 
+  {view==='reports'&&<CanopyProgrammeReport viewer={viewer} snapshot={snapshot} cohort={cohort}/>}
  </main>
 }
 function ManagerCertificatePanel({learners,certificates,progress=[],submissions=[],session,busy,setBusy,setMsg,onReload,cohort=null}){
@@ -1069,7 +1436,7 @@ export default function CanopyApp({path:appPath}){
  if(loading)return <div className="canopyLoading"><Leaf/><span>Opening Canopy…</span></div>;
  if(!viewer)return <CanopyRedirect to="/canopy/login"/>
  if(viewer.cohortStaff?.length&&!viewer.staffAccess&&!canManageCanopy(viewer))return <CohortStaffWorkspace viewer={viewer} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
- 
+
 /* WOMATE_PROGRAMME_MANAGER_LIVE_ROUTER_DEEP_FIX_20260921 */
 const __womatePreviewPath=
   path==='/canopy/manage/role-preview'||
@@ -1093,7 +1460,7 @@ if(__womatePreviewPath||__womateStaffWorkspacePath||__womateLiveProgrammeManager
 }
 const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(viewer);const staffRole=viewer?.staffAccess?.role;const tester=isCanopyTester(viewer);const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
  if(manager&&!path.startsWith('/canopy/manage')&&!path.startsWith('/canopy/courses/')&&!['/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to="/canopy/manage"/>
- if(operational){const home=staffRole==='programme_operations'?'/canopy/operations':staffRole==='module_coordinator'?'/canopy/coordinator':'/canopy/fellow';if(![home,'/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to={home}/>} 
+ if(operational){const home=staffRole==='programme_operations'?'/canopy/operations':staffRole==='module_coordinator'?'/canopy/coordinator':'/canopy/fellow';if(![home,'/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to={home}/>}
  const selectedAdminCohort=viewer?.profile?.role==='admin'?(adminCohorts.find(x=>x.cohort_key===adminCohortKey)||null):null;
  const scopedAdminSnapshot=viewer?.profile?.role==='admin'?scopeAdminSnapshotByCohort(snapshot,selectedAdminCohort):snapshot;
  const testerCohortKey=tester?getCanopyTesterCohort():'2026';
@@ -1196,5 +1563,3 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  }
  return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} adminCohort={selectedAdminCohort}>{content}</LearnerShell></>
 }
-
-

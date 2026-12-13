@@ -17,3 +17,250 @@ html[data-canopy-theme="dark"] .wcl-preview-weeks article{background:#102b27;bor
 
 /* Editorial course catalogue */
 .wcl-library{font-family:Manrope,system-ui,sans-serif;min-width:0}.wcl-library .wcl-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.4fr);align-items:center;gap:24px;padding:clamp(24px,4vw,48px)}.wcl-library .wcl-hero h1{margin:0;font-size:clamp(30px,4.5vw,54px)}.wcl-library .wcl-hero a{margin-top:22px;min-height:44px;border-radius:10px}.wcl-hero-art{position:relative;display:grid;place-items:center;min-height:160px;color:#c6ff52;isolation:isolate}.wcl-hero-art span{position:absolute;width:145px;height:145px;border:1px solid #c6ff5260;border-radius:50%;z-index:-1}.wcl-hero-art span:last-child{width:190px;height:190px;border-color:#c6ff5230}.wcl-library-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.wcl-library-heading span{color:var(--canopy-muted,#526e62);font-size:13px}.wcl-library-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:20px}.wcl-library-tools label{display:grid;gap:6px;font-size:13px;font-weight:700}.wcl-library-tools :is(input,select){width:100%;min-width:0;min-height:44px;border:1px solid var(--canopy-line,#c8dcd1);background:var(--canopy-card,#fff);color:var(--canopy-ink,#073b39);border-radius:10px;padding:10px 12px;font:inherit}.wcl-library .wcl-grid{gap:20px}.wcl-library .wcl-card{padding:0;overflow:hidden;min-height:0;border-radius:16px}.wcl-course-art{position:relative;display:flex;align-items:center;justify-content:space-between;padding:24px;min-height:110px;background:#d9eee2;color:#073b39}.wcl-course-art span{font-size:52px;font-weight:800;line-height:1;opacity:.35}.wcl-art-1{background:#073b39;color:#c6ff52}.wcl-art-2{background:#e6f3c6;color:#315c3d}.wcl-card-copy{display:flex;flex-direction:column;flex:1;padding:22px;min-width:0}.wcl-library .wcl-card h3{font-size:clamp(20px,2vw,26px);overflow-wrap:anywhere;margin:12px 0}.wcl-library .wcl-card p{font-size:14px;margin:0;line-height:1.65}.wcl-library .wcl-card button{min-height:44px;background:transparent}.wcl-library :is(button,a,input,select):focus-visible{outline:3px solid #b88a22;outline-offset:3px}html[data-canopy-theme="dark"] .wcl-library{color:#e9f9ef}html[data-canopy-theme="dark"] .wcl-library .wcl-card{background:#102c28;border-color:#385a50}html[data-canopy-theme="dark"] .wcl-library .wcl-card :is(h3,button){color:#e9f9ef}html[data-canopy-theme="dark"] .wcl-library .wcl-card :is(p,small){color:#b7d2c6}@media(max-width:650px){.wcl-library .wcl-hero{grid-template-columns:1fr;gap:4px}.wcl-hero-art{display:none}.wcl-library-tools{grid-template-columns:1fr}.wcl-library .wcl-section{padding:24px 0}.wcl-card-copy{padding:18px}}
+
+
+/* WOMATE 08.6I3B - Responsive Expert Studio */
+
+.wcl-root,
+.wcl-reader,
+.wcl-library,
+.wcl-form,
+.wcl-preview,
+.es27,
+.es27-form{
+ box-sizing:border-box;
+ min-width:0;
+ max-width:100%;
+}
+
+.es27 *,
+.wcl-form *{
+ box-sizing:border-box;
+}
+
+.es27 :is(section,article,fieldset,main,aside,header,footer),
+.es27-form label,
+.wcl-form label,
+.wcl-reader>article,
+.wcl-reader>aside,
+.wcl-library-tools label,
+.wcl-card-copy{
+ min-width:0;
+ max-width:100%;
+}
+
+.es27 :is(p,h1,h2,h3,h4,small,a,legend),
+.wcl-form :is(p,h2,h3,a),
+.wcl-lesson p,
+.wcl-assessment p{
+ overflow-wrap:anywhere;
+}
+
+.es27 :is(input,select,textarea),
+.wcl-form :is(input,select,textarea){
+ box-sizing:border-box;
+ min-width:0;
+ max-width:100%;
+}
+
+.es27 textarea,
+.wcl-form textarea{
+ resize:vertical;
+}
+
+.es27 :is(img,video,iframe,canvas),
+.wcl-lesson :is(img,video,iframe){
+ max-width:100%;
+}
+
+.es27 :is(img,video),
+.wcl-lesson :is(img,video){
+ height:auto;
+}
+
+.es27 button,
+.wcl-form button{
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+
+.es27 :is(button,a,input,select,textarea):focus-visible,
+.wcl-form :is(button,a,input,select,textarea):focus-visible{
+ outline:2px solid #16856b;
+ outline-offset:3px;
+}
+
+@media(max-width:920px){
+
+ .wcl-reader{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .wcl-outline{
+  position:static;
+  width:100%;
+  min-width:0;
+ }
+
+ .es27-form{
+  max-width:100%!important;
+ }
+
+}
+
+@media(max-width:768px){
+
+ .es27 :is(input,select,textarea),
+ .wcl-form :is(input,select,textarea),
+ .wcl-library-tools :is(input,select){
+  font-size:16px!important;
+ }
+
+ .es27 button,
+ .wcl-form button,
+ .wcl-outline button,
+ .wcl-primary{
+  min-height:44px;
+ }
+
+ .es27 :is(input,select):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){
+  min-height:44px;
+ }
+
+ .es27 textarea,
+ .wcl-form textarea{
+  line-height:1.65;
+ }
+
+ .es27 input[type=checkbox],
+ .es27 input[type=radio]{
+  width:18px!important;
+  height:18px;
+  flex:none;
+ }
+
+ .es27 input[type=range]{
+  max-width:100%;
+ }
+
+}
+
+@media(max-width:650px){
+
+ .wcl-root{
+  width:100%;
+ }
+
+ .wcl-form{
+  padding:16px;
+  border-radius:10px;
+ }
+
+ .wcl-form article{
+  padding:13px;
+ }
+
+ .wcl-form article button{
+  margin:4px 0;
+ }
+
+ .wcl-form h2{
+  font-size:23px;
+ }
+
+ .wcl-reader{
+  margin-top:18px;
+  gap:14px;
+ }
+
+ .wcl-lesson,
+ .wcl-assessment{
+  padding:16px;
+ }
+
+ .wcl-courseHead{
+  padding:22px 16px;
+ }
+
+ .wcl-courseHead h1{
+  font-size:clamp(25px,7vw,36px);
+ }
+
+ .wcl-lesson h2{
+  font-size:clamp(23px,6vw,31px);
+ }
+
+ .wcl-outline{
+  padding:14px;
+ }
+
+ .wcl-focus,
+ .wcl-task,
+ .wcl-quiz{
+  padding:15px;
+ }
+
+ .wcl-preview-access a{
+  white-space:normal;
+  min-height:44px;
+ }
+
+ .wcl-promo{
+  padding:20px 16px;
+ }
+
+ .wcl-promo button{
+  max-width:100%;
+  white-space:normal;
+ }
+
+ .es27-form{
+  width:100%;
+  min-width:0;
+ }
+
+ .es27 :is(h1,h2,h3){
+  line-height:1.25;
+ }
+
+ .es27 textarea{
+  min-height:105px;
+ }
+
+ .es27 :is(header,footer){
+  flex-wrap:wrap;
+ }
+
+}
+
+@media(max-width:360px){
+
+ .wcl-form,
+ .wcl-lesson,
+ .wcl-assessment{
+  padding:12px;
+ }
+
+ .wcl-hero{
+  padding:20px 14px;
+ }
+
+ .wcl-note{
+  padding:14px;
+  gap:9px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .es27 *,
+ .es27 *::before,
+ .es27 *::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+
+}

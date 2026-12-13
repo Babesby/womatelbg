@@ -13,7 +13,7 @@ Source of truth: the `canopy_programme_cohorts` database, subject to formal prog
 No Abena memberships were created or updated by this development change. Verify exact account identity in the administrator UI before adding a membership.
 
 ## Dates and status — reconcile before public launch
-- Asia: applications configured **1 January–15 February 2027**; decisions target **22 February**; orientation **1 March**; first of five teaching weeks **8 March**; target graduation **12 April**.
+- Asia: applications configured **1 January–15 February 2027**; decisions target **22 February**; orientation **1 March**; first of five teaching weeks **8 March**; approved graduation **22 April 2027**.
 - Africa: applications configured **10–20 September 2027**; decisions target **26 September**; orientation **4 October**; first teaching week **11 October**; target graduation **15 November**.
 - Both are currently in `planning`, and the admissions `is_open` flags are false. The launch owner must confirm all dates, faculty, regional timezone and WhatsApp/YouTube instructions before enabling applications.
 - Older planning references describing Asia applications in March/April conflict with the configured March teaching period and must not control the live application date.

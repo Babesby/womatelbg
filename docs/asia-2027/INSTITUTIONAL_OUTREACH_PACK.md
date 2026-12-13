@@ -4,7 +4,7 @@
 WOMATE invites universities, research institutions and relevant organisations to explore collaboration in climate knowledge, mentorship and emerging women's leadership across Asia. Participation in an initial discussion or enquiry does not create a binding commitment.
 
 ## Programme
-She Leads Climate Mentorship, Asia Cohort 1, 2027. Participant applications 1 January–15 February 2027; programme begins 1 March; five modules 8 March–5 April; graduation 12 April. Staff recruitment and initial institutional enquiries close at the end of 15 January GMT. Programme dates remain unchanged. Engagement scope is agreed individually.
+She Leads Climate Mentorship, Asia Cohort 1, 2027. Participant applications 1 January–15 February 2027; programme begins 1 March; five modules 8 March–5 April; graduation Thursday, 22 April 2027. Staff recruitment and initial institutional enquiries close at the end of 15 January GMT. The five teaching weeks remain unchanged. Graduation is scheduled for 22 April 2027. Engagement scope is agreed individually.
 
 ## Possible partnership contributions
 - Share the participant recruitment opportunity through relevant university networks.

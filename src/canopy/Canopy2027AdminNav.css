@@ -41,4 +41,58 @@
 .c27-adminNavLinks button{width:auto;min-height:31px;border-radius:6px;padding:7px 9px;font-size:.73rem;color:#385f4f;line-height:1.2;font-weight:700}
 .c27-adminNavLinks button.is-active{background:#073b39;color:#fff}
 @media(max-width:1210px){.c27-adminNavGroups{display:flex;flex-wrap:wrap;gap:2px}.c27-adminNavGroup{flex:1 1 205px}.c27-adminNavGroup+.c27-adminNavGroup{border-left:0}}
-@media(max-width:780px){.c27-adminNav{padding:0 0 17px;margin:0 0 22px}.c27-adminNavHeading{padding:0 0 12px}.c27-adminNavMobileSelect{display:grid}.c27-adminNavGroups{display:none}}
+@media(max-width:780px){.c27-adminNav{padding:0 0 17px;margin:0 0 22px}.c27-adminNavHeading{padding:0 0 12px}.c27-adminMobileSelect{display:grid}.c27-adminNavGroups{display:none}}
+
+
+/* WOMATE 08.6I3A - Admin navigation refinements */
+
+.c27-adminNav{
+ min-width:0;
+ max-width:100%;
+}
+
+.c27-adminNavHeading>div{
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+
+.c27-adminMobileSelect{
+ min-width:0;
+ max-width:100%;
+}
+
+.c27-adminNavLinks button:focus-visible,
+.c27-adminMobileSelect select:focus-visible{
+ outline:2px solid #16856b;
+ outline-offset:3px;
+}
+
+@media(max-width:780px){
+
+ .c27-adminNavGroups{
+  display:none!important;
+ }
+
+ .c27-adminMobileSelect{
+  display:grid!important;
+  width:100%;
+ }
+
+ .c27-adminMobileSelect select{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:48px;
+  font-size:16px;
+ }
+
+ .c27-adminNavHeading{
+  align-items:flex-start;
+ }
+
+ .c27-adminNav{
+  padding-bottom:16px;
+  margin-bottom:18px;
+ }
+
+}

@@ -3,7 +3,7 @@
 ## Separation of programmes
 - She Leads Climate Mentorship Cohort 2 (2026): unchanged existing production classroom, assignments, certificate logic and membership data.
 - She Leads Africa Cohort 3: `she-leads-climate-c3-2027`, free, mid-September 2027 applications, October 2027 sessions, five teaching weeks.
-- She Leads Asia Cohort 1: `she-leads-asia-c1-2027`, free, configured applications 1 January–15 February 2027, cohort orientation from 1 March, five teaching weeks beginning 8 March and graduation target 12 April 2027. Admissions remain closed until deliberately activated.
+- She Leads Asia Cohort 1: `she-leads-asia-c1-2027`, free, configured applications 1 January–15 February 2027, cohort orientation from 1 March, five teaching weeks beginning 8 March and approved graduation date 22 April 2027. Admissions remain closed until deliberately activated.
 - Short WOMATE Courses: separate catalogue, 16 lessons and four assessments each in the first two proposed specialist courses. Published publicly as Coming Soon; payment/enrolment disabled.
 - Approved Expert Masterclasses: separate private instructor drafts, manual instructor and course reviews, public listing only after approval. Payment/enrolment remain disabled.
 

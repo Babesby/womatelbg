@@ -4800,3 +4800,428 @@ html[data-canopy-theme="dark"] .canopyAuthLuxe .canopyAuthHead h2{color:#f4fff9}
  .canopyAuthLuxe .canopyAuthPanel form{gap:12px}
  .canopyAuthLuxe .canopyAuthPanel .canopyAuthHelp button,.canopyAuthLuxe .canopyAuthPanel .canopySwitch button{min-height:44px}
 }
+
+
+/* WOMATE 08.6I3C - Responsive Canopy application shell */
+
+.canopyMain{
+ min-width:0;
+ max-width:100%;
+ width:100%;
+ box-sizing:border-box;
+}
+
+.canopySidebar,
+.canopyAppTop,
+.canopyDashboard,
+.canopyCoursePage,
+.canopyLesson,
+.canopyQuiz,
+.canopyAssignments,
+.canopyProgressPage,
+.canopyResources,
+.canopyProfile,
+.canopyManager{
+ box-sizing:border-box;
+ min-width:0;
+ max-width:100%;
+}
+
+.canopySidebar nav{
+ min-width:0;
+ min-height:0;
+ flex:1 1 auto;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior-y:contain;
+ scrollbar-width:thin;
+}
+
+.canopySidebar nav button{
+ box-sizing:border-box;
+ min-width:0;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ line-height:1.4;
+}
+
+.canopySidebar nav button svg{
+ flex:0 0 auto;
+}
+
+.canopySidebar nav .canopyNavGroup,
+.canopySidebar nav .canopyNavGroupItems{
+ min-width:0;
+ max-width:100%;
+}
+
+.canopySidebar nav .canopyNavGroup summary{
+ min-width:0;
+ box-sizing:border-box;
+ line-height:1.4;
+}
+
+.canopySidebar nav .canopyNavGroup summary span{
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+
+.canopySidebar nav .canopyNavGroupItems button{
+ text-align:left;
+}
+
+.canopySidebar nav button:focus-visible,
+.canopySidebar nav summary:focus-visible{
+ outline:2px solid #2a8871;
+ outline-offset:-2px;
+}
+
+.canopyAppTop{
+ min-width:0;
+ max-width:100%;
+}
+
+.canopyAppTop>div{
+ min-width:0;
+}
+
+.canopyAppTop button{
+ flex-shrink:0;
+}
+
+.canopyDashboard>section,
+.canopyDashboard>article,
+.canopyDashboard>div{
+ min-width:0;
+ max-width:100%;
+}
+
+.canopyDashboard :is(h1,h2,h3,p),
+.canopyManager :is(h1,h2,h3),
+.canopyProfile :is(h1,h2,h3){
+ overflow-wrap:anywhere;
+}
+
+.canopyDashboard :is(img,video,iframe),
+.canopyCoursePage :is(img,video,iframe),
+.canopyResources :is(img,video,iframe){
+ max-width:100%;
+}
+
+.canopyDashboard :is(img,video),
+.canopyCoursePage :is(img,video){
+ height:auto;
+}
+
+@media(max-width:1024px){
+
+ .canopyDashboard,
+ .canopyCoursePage,
+ .canopyLesson,
+ .canopyQuiz,
+ .canopyAssignments,
+ .canopyProgressPage,
+ .canopyResources,
+ .canopyProfile,
+ .canopyManager{
+  padding-inline:clamp(16px,3vw,28px);
+ }
+
+}
+
+@media(max-width:768px){
+
+ .canopySidebar nav button,
+ .canopySidebar nav .canopyNavGroup summary{
+  min-height:46px;
+ }
+
+ .canopySidebar nav .canopyNavGroupItems button{
+  min-height:44px;
+ }
+
+ .canopySidebar nav .canopyNavGroupItems{
+  padding-left:9px;
+ }
+
+ .canopySidebar nav .canopySidebarSectionTitle{
+  padding:15px 11px 8px;
+  white-space:normal;
+ }
+
+ .canopyAppTop :is(button,a){
+  min-height:44px;
+ }
+
+ .canopyDashboard,
+ .canopyCoursePage,
+ .canopyLesson,
+ .canopyQuiz,
+ .canopyAssignments,
+ .canopyProgressPage,
+ .canopyResources,
+ .canopyProfile,
+ .canopyManager{
+  padding-inline:16px;
+  padding-bottom:max(56px,env(safe-area-inset-bottom));
+ }
+
+ .canopyMain :is(input,textarea,select){
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+ }
+
+}
+
+@media(max-width:600px){
+
+ .canopyDashboard,
+ .canopyCoursePage,
+ .canopyLesson,
+ .canopyQuiz,
+ .canopyAssignments,
+ .canopyProgressPage,
+ .canopyResources,
+ .canopyProfile,
+ .canopyManager{
+  padding-top:18px;
+  padding-inline:14px;
+ }
+
+ .canopyDashboard h1,
+ .canopyCoursePage h1,
+ .canopyProgressPage h1,
+ .canopyResources h1,
+ .canopyManager h1{
+  font-size:clamp(25px,7vw,36px);
+  line-height:1.15;
+ }
+
+ .canopyDashboard h2{
+  line-height:1.25;
+ }
+
+ .canopyMain :is(
+  textarea,
+  select,
+  input[type=text],
+  input[type=email],
+  input[type=password],
+  input[type=search],
+  input[type=url],
+  input[type=tel],
+  input[type=number]
+ ){
+  font-size:16px!important;
+ }
+
+ .canopyMobileProfileAvatar{
+  min-width:38px;
+  min-height:38px;
+ }
+
+}
+
+@media(max-width:360px){
+
+ .canopyDashboard,
+ .canopyCoursePage,
+ .canopyLesson,
+ .canopyQuiz,
+ .canopyAssignments,
+ .canopyProgressPage,
+ .canopyResources,
+ .canopyProfile,
+ .canopyManager{
+  padding-inline:10px;
+ }
+
+ .canopySidebar nav button{
+  padding-inline:10px;
+ }
+
+ .canopySidebar nav .canopyNavGroup summary{
+  padding-inline:10px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .canopySidebar,
+ .canopySidebar nav .canopyNavChevron{
+  transition:none!important;
+ }
+
+ .canopySidebar nav{
+  scroll-behavior:auto!important;
+ }
+
+}
+
+
+@media(max-width:980px){
+
+ .canopySidebar{
+  position:fixed;
+  left:0!important;
+  top:0;
+  bottom:auto;
+  width:min(300px,88vw)!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  transform:translateX(-105%)!important;
+  visibility:hidden;
+  pointer-events:none;
+  transition:
+   transform .22s ease,
+   visibility .22s;
+  padding-top:max(18px,env(safe-area-inset-top));
+  padding-bottom:max(14px,env(safe-area-inset-bottom));
+  overflow:hidden!important;
+  box-sizing:border-box;
+ }
+
+ .canopySidebar.open{
+  left:0!important;
+  transform:translateX(0)!important;
+  visibility:visible;
+  pointer-events:auto;
+ }
+
+ .canopySidebar nav{
+  margin-top:22px;
+  padding-bottom:18px;
+  min-height:0;
+  overflow-y:auto;
+ }
+
+ .canopySidebar nav button{
+  min-height:46px;
+ }
+
+}
+
+@media(max-width:980px) and (prefers-reduced-motion:reduce){
+
+ .canopySidebar{
+  transition:none!important;
+ }
+
+}
+
+
+/* WOMATE 08.6I4A - Accessible navigation */
+
+.canopyAccessibleDrawerBackdrop{
+ position:fixed;
+ inset:0;
+ z-index:79;
+ background:rgba(9,38,29,.48);
+ touch-action:none;
+}
+
+.canopySidebar[aria-modal="true"]{
+ z-index:81!important;
+}
+
+.canopySidebar[inert]{
+ pointer-events:none;
+}
+
+.canopySidebar:focus{
+ outline:none;
+}
+
+.canopySkipLink{
+ position:absolute;
+ z-index:100;
+ top:12px;
+ left:12px;
+ transform:translateY(-200%);
+ background:#073b39;
+ color:#fff!important;
+ padding:12px 16px;
+ min-height:44px;
+ display:inline-flex;
+ align-items:center;
+ border-radius:6px;
+ font-family:Manrope,system-ui,sans-serif;
+ font-size:14px;
+ font-weight:750;
+ text-decoration:none;
+}
+
+.canopySkipLink:focus{
+ transform:translateY(0);
+ outline:3px solid #c6ff52;
+ outline-offset:3px;
+}
+
+#canopy-workspace-content{
+ min-width:0;
+ max-width:100%;
+ scroll-margin-top:85px;
+}
+
+#canopy-workspace-content:focus{
+ outline:none;
+}
+
+.canopyAppTop button:focus-visible,
+.canopySidebar button:focus-visible,
+.canopySidebar summary:focus-visible,
+.canopySidebar select:focus-visible,
+.clf-rail button:focus-visible{
+ outline:3px solid #16856b;
+ outline-offset:2px;
+}
+
+.canopyAppTop button:disabled{
+ cursor:not-allowed;
+}
+
+html[data-canopy-theme="dark"] .canopyAppTop button:focus-visible,
+html[data-canopy-theme="dark"] .canopySidebar button:focus-visible,
+html[data-canopy-theme="dark"] .canopySidebar summary:focus-visible,
+html[data-canopy-theme="dark"] .canopySidebar select:focus-visible,
+html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
+ outline-color:#c6ff52;
+}
+
+@media(max-width:980px){
+
+ .canopySidebar[aria-modal="true"]{
+  z-index:81!important;
+ }
+
+ .canopySideClose{
+  min-width:44px;
+  min-height:44px;
+ }
+
+ .canopyMenu{
+  min-width:44px;
+  min-height:44px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .canopySidebar,
+ .canopyAccessibleDrawerBackdrop,
+ .canopySidebar .canopyNavChevron,
+ .canopySkipLink{
+  animation:none!important;
+  transition:none!important;
+ }
+
+ .canopySidebar nav{
+  scroll-behavior:auto!important;
+ }
+
+}

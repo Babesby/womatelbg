@@ -182,3 +182,1027 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .c27-library-compact .c27-library-rows li>a>svg{flex:0 0 15px;width:15px;height:15px;color:var(--lib-muted)}
 .c27-library-compact .c27-library-rows li>a:hover{background:transparent;color:var(--lib-accent);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.c27-library-compact .c27-library-hero{flex-direction:row;align-items:center;gap:12px}.c27-library-compact .c27-library-count{border:0;padding:0;width:auto}.c27-library-compact .c27-library-section{margin-bottom:20px}.c27-library-compact .c27-library-section>h2,.c27-library-compact .c27-library-heading h2{font-size:16px}}
+
+
+/* WOMATE 08.6H3A - Asia assessment workspace */
+
+.c27-asiaReview{
+ display:grid;
+ gap:18px;
+ padding:20px;
+ border:1px solid #91a69c66;
+ border-radius:8px;
+ min-width:0;
+ font-family:Manrope,system-ui,sans-serif;
+}
+
+.c27-reviewHeading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding-bottom:14px;
+ border-bottom:1px solid #91a69c66;
+}
+
+.c27-reviewHeading h4{
+ margin:0 0 5px;
+ font-size:17px;
+}
+
+.c27-reviewHeading small,
+.c27-reviewHeading span{
+ font-size:12px;
+}
+
+.c27-reviewResponse h3{
+ font-size:15px;
+ margin:0 0 8px;
+}
+
+.c27-reviewResponse p{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-size:14px;
+ line-height:1.7;
+}
+
+.c27-reviewEvidence{
+ display:grid;
+ gap:10px;
+}
+
+.c27-reviewEvidence>div{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:10px 0;
+ border-bottom:1px solid #91a69c55;
+ font-size:13px;
+}
+
+.c27-reviewRubric{
+ display:grid;
+ gap:16px;
+ border:0;
+ padding:0;
+ margin:0;
+ min-width:0;
+}
+
+.c27-reviewRubric legend{
+ font-weight:800;
+ font-size:17px;
+ margin-bottom:12px;
+}
+
+.c27-reviewCriterion{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ gap:10px 16px;
+ padding:12px 0;
+ border-bottom:1px solid #91a69c55;
+}
+
+.c27-reviewCriterion p{
+ font-size:12px;
+ line-height:1.6;
+ margin:6px 0;
+}
+
+.c27-reviewMark{
+ display:flex;
+ align-items:center;
+ gap:6px;
+}
+
+.c27-reviewMark input{
+ width:72px!important;
+ min-width:0!important;
+}
+
+.c27-reviewMark span{
+ font-size:13px;
+ white-space:nowrap;
+}
+
+.c27-reviewChecked{
+ grid-column:1/-1;
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center;
+ gap:8px;
+ font-size:12px;
+}
+
+.c27-reviewChecked input{
+ width:16px!important;
+ height:16px!important;
+ flex:none;
+ accent-color:#0e6555;
+}
+
+.c27-reviewTotal{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:16px;
+ padding:16px;
+ border:1px solid #91a69c66;
+ border-radius:6px;
+}
+
+.c27-reviewTotal>div{
+ display:grid;
+ gap:7px;
+}
+
+.c27-reviewTotal strong{
+ font-size:32px;
+ line-height:1;
+ font-variant-numeric:tabular-nums;
+}
+
+.c27-reviewTotal small,
+.c27-reviewTotal>span{
+ font-size:12px;
+}
+
+.c27-reviewActions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.c27-reviewActions button{
+ min-height:42px;
+}
+
+@media(max-width:600px){
+
+ .c27-asiaReview{
+  padding:14px;
+ }
+
+ .c27-reviewCriterion{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-reviewActions{
+  flex-direction:column;
+ }
+
+ .c27-reviewActions button{
+  width:100%;
+ }
+
+}
+
+
+/* WOMATE 08.6H3C1 - Shared Asia assessment queue */
+
+.c27-asiaReviewQueue{
+ display:grid;
+ gap:20px;
+ min-width:0;
+}
+
+.c27-reviewQueueHead h2{
+ margin:0 0 8px;
+}
+
+.c27-reviewQueueHead p{
+ font-size:13px;
+ line-height:1.6;
+}
+
+.c27-reviewQueueMetrics{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:16px;
+ padding:16px 0;
+ border-top:1px solid #91a69c66;
+ border-bottom:1px solid #91a69c66;
+}
+
+.c27-reviewQueueMetrics>div{
+ display:grid;
+ gap:6px;
+}
+
+.c27-reviewQueueMetrics strong{
+ font-size:28px;
+ font-variant-numeric:tabular-nums;
+}
+
+.c27-reviewQueueMetrics span{
+ font-size:12px;
+}
+
+.c27-reviewQueueFilters{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+}
+
+.c27-reviewQueueFilters label{
+ display:grid;
+ gap:6px;
+ font-size:13px;
+ min-width:0;
+}
+
+.c27-reviewQueueFilters input,
+.c27-reviewQueueFilters select{
+ width:100%;
+ min-width:0;
+ min-height:40px;
+}
+
+.c27-reviewQueueRows{
+ display:grid;
+ gap:12px;
+}
+
+.c27-reviewQueueRow{
+ border-bottom:1px solid #91a69c66;
+ padding:12px 0;
+ min-width:0;
+}
+
+.c27-reviewQueueSummary{
+ display:grid;
+ grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;
+ gap:12px;
+ align-items:center;
+}
+
+.c27-reviewQueueSummary>div{
+ display:grid;
+ gap:6px;
+}
+
+.c27-reviewQueueSummary small,
+.c27-reviewQueueSummary>span{
+ font-size:12px;
+}
+
+.c27-reviewQueueRow>.c27-asiaReview,
+.c27-reviewArchived{
+ margin-top:18px;
+}
+
+.c27-reviewArchived{
+ padding:16px 0;
+ line-height:1.6;
+}
+
+@media(max-width:720px){
+
+ .c27-reviewQueueMetrics{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
+ .c27-reviewQueueFilters{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-reviewQueueSummary{
+  grid-template-columns:minmax(0,1fr) auto;
+ }
+
+ .c27-reviewQueueSummary>div{
+  grid-column:1/-1;
+ }
+
+}
+
+
+/* WOMATE 08.6H3C2 - Asia assignment result breakdown */
+
+.c27-asiaPassed{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:18px;
+}
+
+.c27-passedHeading{
+ padding-bottom:14px;
+ border-bottom:1px solid #91a69c66;
+}
+
+.c27-passedHeading h2{
+ margin:6px 0 0;
+}
+
+.c27-passedHeading small{
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.04em;
+}
+
+.c27-asiaResult{
+ display:grid;
+ gap:18px;
+ min-width:0;
+ padding:20px 0;
+ font-family:Manrope,system-ui,sans-serif;
+}
+
+.c27-asiaResultHeading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:16px;
+}
+
+.c27-asiaResultHeading h3{
+ margin:0 0 6px;
+ font-size:19px;
+ line-height:1.4;
+}
+
+.c27-asiaResultHeading small{
+ font-size:12px;
+}
+
+.c27-asiaResultScore{
+ display:grid;
+ gap:6px;
+}
+
+.c27-asiaResultScore strong{
+ font-size:36px;
+ line-height:1;
+ font-variant-numeric:tabular-nums;
+}
+
+.c27-asiaResultMarks{
+ display:grid;
+ gap:15px;
+ padding:16px 0;
+ border-top:1px solid #91a69c66;
+ border-bottom:1px solid #91a69c66;
+}
+
+.c27-asiaResultPart{
+ display:grid;
+ gap:8px;
+}
+
+.c27-asiaResultPart>div:first-child{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:center;
+ font-size:13px;
+}
+
+.c27-asiaResultPart strong{
+ font-variant-numeric:tabular-nums;
+}
+
+.c27-asiaResultTrack{
+ height:6px;
+ background:#91a69c44;
+ overflow:hidden;
+ border-radius:8px;
+}
+
+.c27-asiaResultTrack>span{
+ display:block;
+ height:100%;
+ background:#16856b;
+ border-radius:8px;
+}
+
+.c27-asiaResultFeedback h4{
+ margin:0 0 8px;
+ font-size:14px;
+}
+
+.c27-asiaResultFeedback p{
+ margin:0;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-size:14px;
+ line-height:1.7;
+}
+
+.c27-resultNote{
+ font-size:12px;
+ line-height:1.6;
+}
+
+@media(max-width:600px){
+
+ .c27-asiaResult{
+  padding:12px 0;
+ }
+
+ .c27-asiaResultScore strong{
+  font-size:30px;
+ }
+
+ .c27-asiaResultHeading h3{
+  font-size:17px;
+ }
+
+}
+
+
+/* WOMATE 08.6H4A - Asia assessment celebrations */
+
+.c27-assessmentCelebration{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ display:grid;
+ grid-template-columns:144px minmax(0,1fr);
+ align-items:center;
+ gap:24px;
+ padding:30px;
+ min-width:0;
+ background:#092e25;
+ color:#fff;
+ border:1px solid #d6b56e55;
+ border-radius:8px;
+ font-family:Manrope,system-ui,sans-serif;
+}
+
+.c27-celebrationConfetti{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.c27-celebrationConfetti i{
+ position:absolute;
+ display:block;
+ width:3px;
+ height:8px;
+ border-radius:1px;
+ opacity:.35;
+ transform:rotate(var(--c27-confetti-rotation));
+ animation:c27-celebrationConfetti 1.2s ease-out both;
+}
+
+.c27-celebrationMedal{
+ position:relative;
+ display:grid;
+ place-items:center;
+ width:132px;
+ height:132px;
+}
+
+.c27-celebrationRing{
+ position:absolute;
+ inset:0;
+ border:1px solid #d6b56e44;
+ border-radius:50%;
+}
+
+.c27-celebrationRing.inner{
+ inset:12px;
+ border-color:#d6b56e88;
+}
+
+.c27-celebrationIcon{
+ display:grid;
+ place-items:center;
+ width:84px;
+ height:84px;
+ color:#cbf36b;
+ border:1px solid #d6b56e;
+ border-radius:50%;
+ background:#183f33;
+ animation:c27-celebrationMedal .65s ease-out both;
+}
+
+.c27-celebrationAll .c27-celebrationIcon{
+ color:#d6b56e;
+}
+
+.c27-celebrationCopy{
+ display:grid;
+ gap:10px;
+ min-width:0;
+ animation:c27-celebrationCopy .65s ease-out both;
+}
+
+.c27-celebrationCopy>small{
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:.12em;
+ color:#d6b56e;
+}
+
+.c27-celebrationCopy h3{
+ color:#fff!important;
+ font-size:clamp(19px,2.5vw,28px);
+ line-height:1.25;
+ margin:0!important;
+ letter-spacing:-.025em;
+}
+
+.c27-celebrationCopy p{
+ color:#d5e6dc!important;
+ font-size:13px;
+ line-height:1.6;
+ margin:0!important;
+}
+
+.c27-celebrationScore{
+ color:#cbf36b;
+ font-size:clamp(30px,4vw,44px);
+ line-height:1.1;
+ font-weight:800;
+ font-variant-numeric:tabular-nums;
+}
+
+.c27-celebrationDisclaimer{
+ border-top:1px solid #d6b56e44;
+ padding-top:12px;
+ font-size:12px!important;
+}
+
+.c27-celebrationPreview{
+ letter-spacing:normal!important;
+ color:#d5e6dc!important;
+}
+
+.c27-celebrationAll{
+ margin:18px 0;
+}
+
+@keyframes c27-celebrationConfetti{
+
+ from{
+  opacity:0;
+  transform:translateY(-24px)
+   rotate(0deg);
+ }
+
+ 40%{
+  opacity:.75;
+ }
+
+ to{
+  opacity:.35;
+  transform:translateY(0)
+   rotate(var(--c27-confetti-rotation));
+ }
+
+}
+
+@keyframes c27-celebrationMedal{
+
+ from{
+  opacity:0;
+  transform:scale(.88);
+ }
+
+ to{
+  opacity:1;
+  transform:scale(1);
+ }
+
+}
+
+@keyframes c27-celebrationCopy{
+
+ from{
+  opacity:0;
+  transform:translateY(8px);
+ }
+
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+
+}
+
+@media(max-width:600px){
+
+ .c27-assessmentCelebration{
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  text-align:center;
+  padding:22px 16px;
+  gap:12px;
+ }
+
+ .c27-celebrationMedal{
+  width:112px;
+  height:112px;
+ }
+
+ .c27-celebrationIcon{
+  width:70px;
+  height:70px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .c27-celebrationConfetti i,
+ .c27-celebrationIcon,
+ .c27-celebrationCopy{
+  animation:none!important;
+ }
+
+}
+
+
+/* WOMATE 08.6I3A - Responsive academic workspace */
+
+.c27-shell,
+.c27-premium,
+.c27-asiaReviewQueue,
+.c27-asiaReview,
+.c27-asiaResult,
+.c27-staffOperations,
+.c27-assignmentForm{
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+}
+
+.c27-asiaReview *,
+.c27-asiaResult *,
+.c27-asiaReviewQueue *,
+.c27-assignmentForm *{
+ box-sizing:border-box;
+}
+
+.c27-reviewRubric,
+.c27-reviewCriterion,
+.c27-reviewCriterion>div,
+.c27-reviewQueueSummary>div,
+.c27-asiaResultHeading>div,
+.c27-reviewEvidence>div,
+.c27-opsHeader>div{
+ min-width:0;
+ max-width:100%;
+}
+
+.c27-reviewResponse p,
+.c27-reviewArchived p,
+.c27-asiaResultFeedback p,
+.c27-reviewQueueSummary strong,
+.c27-reviewEvidence strong,
+.c27-opsHeader h1,
+.c27-assignmentForm label{
+ overflow-wrap:anywhere;
+}
+
+.c27-reviewRubric textarea,
+.c27-assignmentForm textarea,
+.c27-assignmentForm input,
+.c27-reviewQueueFilters input,
+.c27-reviewQueueFilters select{
+ min-width:0;
+ max-width:100%;
+ width:100%;
+}
+
+.c27-reviewRubric textarea,
+.c27-assignmentForm textarea{
+ resize:vertical;
+}
+
+.c27-reviewActions button,
+.c27-assignmentForm .ca-assignment-form-actions button{
+ min-height:44px;
+ max-width:100%;
+ white-space:normal;
+}
+
+.c27-reviewQueueMetrics>div{
+ min-width:0;
+}
+
+.c27-reviewQueueMetrics span{
+ overflow-wrap:anywhere;
+}
+
+.c27-staffOperations{
+ width:100%;
+}
+
+.c27-staffOperations>section{
+ min-width:0;
+ max-width:100%;
+}
+
+.c27-staffOperations input,
+.c27-staffOperations textarea,
+.c27-staffOperations select{
+ box-sizing:border-box;
+ max-width:100%;
+ min-width:0;
+}
+
+.c27-staffOperations textarea{
+ resize:vertical;
+}
+
+.c27-staffOperations table{
+ max-width:none;
+}
+
+.c27-staffTableScroll{
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ overflow-x:auto;
+ overscroll-behavior-inline:contain;
+ -webkit-overflow-scrolling:touch;
+}
+
+.c27-staffTableScroll table{
+ min-width:420px;
+ width:100%;
+}
+
+.c27-staffTableScroll th,
+.c27-staffTableScroll td{
+ overflow-wrap:anywhere;
+}
+
+.c27-premium img,
+.c27-shell img{
+ max-width:100%;
+ height:auto;
+}
+
+.c27-premium video,
+.c27-shell video{
+ max-width:100%;
+}
+
+.c27-premium iframe,
+.c27-shell iframe{
+ max-width:100%;
+}
+
+.c27-course>article,
+.c27-course>aside,
+.c27-overview>div{
+ min-width:0;
+ max-width:100%;
+}
+
+.c27-assessmentCelebration,
+.c27-celebrationCopy{
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+}
+
+@media(max-width:900px){
+
+ .c27-course{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-overview{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-course>aside{
+  width:100%;
+  position:static;
+ }
+
+ .c27-opsNext{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+}
+
+@media(max-width:768px){
+
+ .c27-assignmentForm textarea,
+ .c27-assignmentForm input,
+ .c27-reviewRubric textarea,
+ .c27-reviewMark input,
+ .c27-reviewQueueFilters input,
+ .c27-reviewQueueFilters select,
+ .c27-staffOperations textarea,
+ .c27-staffOperations input,
+ .c27-staffOperations select{
+  font-size:16px!important;
+ }
+
+ .c27-reviewRubric textarea,
+ .c27-assignmentForm textarea{
+  line-height:1.6;
+ }
+
+ .c27-reviewQueueFilters label,
+ .c27-reviewRubric label,
+ .c27-assignmentForm label{
+  min-width:0;
+ }
+
+ .c27-reviewQueueFilters input,
+ .c27-reviewQueueFilters select{
+  min-height:44px;
+ }
+
+ .canopyOps .c27-inlineActions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:10px;
+ }
+
+ .canopyOps .c27-inlineActions label{
+  min-width:0;
+  max-width:100%;
+  flex:1 1 180px;
+ }
+
+ .canopyOps .c27-inlineActions select{
+  max-width:100%;
+  min-width:0;
+  min-height:44px;
+  font-size:16px;
+ }
+
+ .canopyOps .sc27-tabs{
+  display:flex;
+  flex-wrap:nowrap;
+  max-width:100%;
+  gap:7px;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  padding-bottom:8px;
+  scrollbar-width:thin;
+ }
+
+ .canopyOps .sc27-tabs button{
+  flex:0 0 auto;
+  min-height:44px;
+  white-space:nowrap;
+ }
+
+ .c27-lessonNav button,
+ .c27-course>aside button,
+ .c27-nav button{
+  min-height:44px;
+ }
+
+}
+
+@media(max-width:600px){
+
+ .c27-reviewQueueSummary{
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+ }
+
+ .c27-reviewQueueSummary>div{
+  grid-column:1/-1;
+ }
+
+ .c27-reviewQueueSummary button{
+  min-height:44px;
+ }
+
+ .c27-reviewQueueMetrics{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+ }
+
+ .c27-reviewQueueFilters{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-reviewCriterion{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-reviewMark{
+  justify-content:flex-start;
+ }
+
+ .c27-reviewMark input{
+  width:84px!important;
+  min-height:44px;
+ }
+
+ .c27-reviewChecked{
+  min-height:44px;
+ }
+
+ .c27-reviewActions{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-reviewActions button{
+  width:100%;
+ }
+
+ .c27-reviewEvidence>div{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .c27-reviewEvidence a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+ }
+
+ .c27-asiaResultHeading{
+  align-items:flex-start;
+ }
+
+ .c27-asiaResultFeedback p{
+  font-size:14px;
+  line-height:1.7;
+ }
+
+ .c27-staffOperations>section{
+  padding:12px;
+ }
+
+ .c27-staffOperations button{
+  min-height:44px;
+ }
+
+ .c27-work,
+ .c27-session,
+ .c27-lesson{
+  padding:16px;
+ }
+
+ .c27-session{
+  flex-wrap:wrap;
+ }
+
+ .c27-intro{
+  padding:20px 16px;
+ }
+
+ .c27-concept{
+  padding:15px;
+ }
+
+ .c27-course>article>h2,
+ .c27-lesson h3{
+  font-size:clamp(22px,6vw,30px);
+  overflow-wrap:anywhere;
+ }
+
+ .c27-form button,
+ .c27-assignmentForm .ca-assignment-form-actions button{
+  width:100%;
+  justify-content:center;
+ }
+
+ .c27-assignmentForm{
+  gap:16px;
+ }
+
+ .c27-assignmentForm textarea{
+  min-height:150px;
+ }
+
+}
+
+@media(max-width:360px){
+
+ .c27-asiaReview{
+  padding:10px;
+ }
+
+ .c27-reviewQueueMetrics strong{
+  font-size:24px;
+ }
+
+ .c27-opsMetrics>div{
+  padding:12px;
+ }
+
+ .c27-reviewQueueSummary button{
+  font-size:12px;
+ }
+
+ .c27-lessonNav{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+}

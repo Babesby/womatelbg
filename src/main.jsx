@@ -48,7 +48,7 @@ const pages={
 };
 
 const seo={
-'/':{title:"WOMATE | Women's Climate Leadership & Mentorship in Africa",description:"WOMATE advances women's climate leadership across Africa through mentorship, practical climate action, research, advocacy and professional opportunities."},
+'/':{title:"WOMATE | African Women Leading Climate Action",description:"WOMATE is an ecosystem advancing African women's leadership in climate action through technology, research, community, capacity building and storytelling."},
 '/voices-impact':{title:'Voices & Impact | WOMATE She Leads Participant Stories',description:'Explore consented participant feedback, programme evaluation ratings and real reflections from WOMATE She Leads Africa Cohort 2, 2026.'},
 '/she-leads':{title:'Climate Mentorship for Women in Africa | WOMATE She Leads',description:'She Leads equips young African women with climate knowledge, leadership skills and practical pathways to lead credible climate action.'},
 '/wok-action':{title:'WoK Action | Women’s Climate Knowledge | WOMATE',description:"WoK Action documents, protects and activates women's local and indigenous climate knowledge for community resilience and adaptation."},
@@ -69,6 +69,7 @@ const seo={
 const WOMATE_OG_IMAGE='https://www.womate.org/og-womate.png';
 
 const organizationSchema={
+'@id':'https://www.womate.org/#organization',
 '@context':'https://schema.org',
 '@type':'Organization',
 name:'WOMATE',
@@ -87,9 +88,22 @@ sameAs:[
 ]
 };
 
+const womateWebsiteSchema={
+ "@context":"https://schema.org",
+ "@type":"WebSite",
+ "@id":"https://www.womate.org/#website",
+ name:"WOMATE",
+ alternateName:"Women in Climate",
+ url:"https://www.womate.org/",
+ description:"Driving inclusive climate action with technology.",
+ publisher:{
+  "@id":"https://www.womate.org/#organization"
+ }
+};
+
 function PageSEO({path}){
 const data=seo[path]||seo['/'];
-const canonical=`https://www.womate.org${path==='/'?'':path}`;
+const canonical=`https://www.womate.org${path==='/'?'/':path}`;
 return <Helmet>
 <title>{data.title}</title>
 <meta name="description" content={data.description}/>
@@ -106,6 +120,7 @@ return <Helmet>
 <meta name="twitter:description" content={data.description}/>
 <meta name="twitter:image" content={WOMATE_OG_IMAGE}/>
 <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+{path==='/'&&<script type="application/ld+json">{JSON.stringify(womateWebsiteSchema)}</script>}
 </Helmet>
 }
 
@@ -121,7 +136,7 @@ function Header(){
     <div className="navGroup"><button className="navTrigger" type="button" aria-haspopup="true">Our work <ChevronDown size={15}/></button><div className="megaMenu workMenu"><div className="megaIntro"><span>WOMATE ECOSYSTEM</span><strong>Women leading climate action.</strong></div><div className="megaLinks"><div><span className="megaLabel">LEARN & LEAD</span><Link to="/she-leads"><b>She Leads Africa</b><small>Current programme & Cohort 3 · 2027</small></Link><Link to="/she-leads/asia"><b>She Leads Asia</b><small>Cohort 1 · 2027 admissions</small></Link><Link to="/courses"><b>Courses</b><small>Upcoming specialist learning</small></Link><Link to="/talent-discovery"><b>Talent Discovery</b><small>WOMATE verified climate talent</small></Link><Link to="/voices-impact"><b>Voices & Impact</b><small>Participant experiences & evaluation</small></Link><Link to="/circle"><b>The WOMATE Circle</b><small>Community & professional network</small></Link></div><div><span className="megaLabel">KNOWLEDGE & CARE</span><Link to="/wok-action"><b>WoK Action</b><small>Women’s local climate knowledge</small></Link><Link to="/research"><b>Research</b><small>Gender-responsive evidence</small></Link><Link to="/resilient-minds"><b>Resilient Minds</b><small>Climate & mental-health support</small></Link></div></div><Link to="/honours" className="megaFeature"><span>CLIMATE HONOURS</span><strong>Amplify the Untold.</strong><ArrowUpRight size={18}/></Link></div></div>
     <Link to="/honours" className="desktopDirect">Climate Honours</Link>
      <Link to="/publications" className="desktopDirect">Publications</Link>
-    
+
     <div className="navGroup"><button className="navTrigger" type="button" aria-haspopup="true">Organisation <ChevronDown size={15}/></button><div className="megaMenu orgMenu"><div className="megaIntro"><span>ABOUT WOMATE</span><strong>Africa-rooted. Future-facing.</strong></div><div className="orgLinks"><Link to="/leadership"><b>Our organisation</b><small>Leadership & institutional direction</small></Link><Link to="/funding"><b>Funding support</b><small>Grant application programme</small></Link><Link to="/womateer"><b>WOMATEER</b><small>Volunteer your professional skill</small></Link><Link to="/merchandise"><b>The Vault</b><small>WOMATE merchandise</small></Link></div></div></div>
    </nav>
    <div className="headright"><Link to="/donate" className="headerJoin">Donate <ArrowUpRight size={16}/></Link></div>
@@ -688,7 +703,7 @@ return <>
 @media(max-width:580px){.shePillars{padding:38px 15px 48px}.shePillars header{margin-bottom:18px!important}.shePillars header>span{font-size:9px!important;margin-bottom:7px!important}.shePillars header h2{font-size:clamp(28px,8.5vw,36px)!important;line-height:1.04!important;letter-spacing:-.03em!important}.shePillarGrid{grid-template-columns:1fr;gap:9px}.shePillarCard{min-height:92px;padding:14px 15px 13px;border-radius:16px;grid-template-columns:auto 1fr auto;column-gap:12px;row-gap:7px}.shePillarCard h3{font-size:18px;line-height:1.05;max-width:none}.shePillarOpen{width:30px;height:30px}.shePillarDialog{padding:32px 24px 30px;border-radius:24px}.shePillarDialog h3{font-size:clamp(32px,10vw,46px)}}
 `}</style>
 <section id="she-pillars" className="shePillars"><header><h2>Six Core Learning Pillars</h2></header><div className="shePillarTray"><div className="shePillarGrid">{shePillars.map(([n,t,d],i)=>{const Icon=shePillarIcons[i];return <button type="button" className="shePillarCard" key={n} onClick={()=>setSelectedPillar({n,t,d,i})} aria-label={`${t}. Open full description`}><span className="shePillarNo">{n}</span><span className="shePillarIcon" aria-hidden="true"><Icon size={27} strokeWidth={1.8}/></span><h3>{shePillarLabels[i]}</h3></button>})}</div><span className="shePillarHint">Select a pillar to explore</span></div></section>
-<section className="shePrestige"><div className="prestigeCopy"><h2>The Prestige Awaits You.</h2><div className="prestigeProof"><ShieldCheck size={18}/> Credential · leadership evidence · professional signal</div></div><div className="prestigeCert"><img src="/assets/img/she-leads-certificate-reveal.png" alt="She Leads 2026 Certificate of Participation"/></div></section>
+<section className="shePrestige"><div className="prestigeCopy"><h2>The Prestige Awaits You.</h2><div className="prestigeProof"><ShieldCheck size={18}/> Credential · leadership evidence · professional signal</div></div><div className="prestigeCert"><img src="/assets/img/she-leads-certificate-reveal.png" alt="WOMATE She Leads certificate in an emerald and gold presentation envelope"/></div></section>
 <VoicesShowcase/>
 <section className="sheFellows"><div><h2>The cohort becomes a network.</h2><p>Women leave with climate knowledge, shared language for leadership, peers across African countries and a community that continues beyond the programme.</p></div><figure><SheTestimonialSlider/></figure></section>
 </main>
@@ -858,7 +873,7 @@ function HonoursPage(){
 ].map((item,i)=><button type="button" className="iconPillarCard" key={item.label} onClick={()=>setSelectedHonoursPathway({...item,index:i})} aria-label={'Explore '+item.label}><span className="iconPillarNo">{String(i+1).padStart(2,'0')}</span><span className="iconPillarGlyph"><item.Icon size={28} strokeWidth={1.7}/></span><strong>{item.label}</strong></button>)}</div><small className="iconPillarHint">SELECT AN ICON TO EXPLORE</small></div></section>
    <section className="honoursBenefits"><div><span>BEYOND RECOGNITION</span><h2>Recognition should open doors.</h2></div><div className="honoursBenefitList"><div><strong>Visibility that travels</strong><p>Selected leaders are amplified through WOMATE’s platforms and storytelling.</p></div><div><strong>Connections that matter</strong><p>Build relationships with women working across climate, leadership, research and related fields.</p></div><div><strong>Access to opportunity</strong><p>Receive relevant invitations to WOMATE programmes, events, collaborations and opportunities as they become available.</p></div><div><strong>A community beyond the spotlight</strong><p>Stay connected to the WOMATE Circle and a growing network of women shaping climate action across Africa.</p></div></div></section>
    <section className="honoursNominate"><div><span>AMPLIFY THE UNTOLD</span><h2>Know a woman rewriting Africa’s climate future?</h2><p>Nominate her or submit your own climate leadership story for consideration in the 2026 Climate Honours.</p></div><button className="pill lime" onClick={openForm}>NOMINATE A LEADER</button></section>
-   
+
   </main>
   {selectedHonoursPathway&&<div className="iconPillarModal" role="dialog" aria-modal="true" aria-labelledby="honours-pathway-title"><button className="iconPillarBackdrop" aria-label="Close" onClick={()=>setSelectedHonoursPathway(null)}/><article className="iconPillarDialog"><button type="button" aria-label="Close" onClick={()=>setSelectedHonoursPathway(null)}><X size={20}/></button><div className="iconPillarDialogIcon"><selectedHonoursPathway.Icon size={28} strokeWidth={1.7}/></div><span>{String(selectedHonoursPathway.index+1).padStart(2,'0')} · CLIMATE HONOURS</span><h3 id="honours-pathway-title">{selectedHonoursPathway.label}</h3><p>{selectedHonoursPathway.copy}</p></article></div>}
    {selectedHonouree&&<div className="honoureeModal" role="dialog" aria-modal="true" aria-labelledby="honouree-profile-name"><button className="honoureeModalBackdrop" aria-label="Close profile" onClick={()=>setSelectedHonouree(null)}/><article className="honoureeProfileCard"><button className="honoureeProfileClose" aria-label="Close profile" onClick={()=>setSelectedHonouree(null)}><X/></button><div className="honoureeProfileImage"><img src={'/assets/img/CH/'+selectedHonouree.image} alt={selectedHonouree.name}/></div><div className="honoureeProfileCopy"><span>WOMATE CLIMATE HONOURS · {selectedHonouree.year||2025}</span><h2 id="honouree-profile-name">{selectedHonouree.name}</h2><small>{selectedHonouree.location}</small><p>{selectedHonouree.profile}</p>{selectedHonouree.linkedin&&<a className="pill lime" href={selectedHonouree.linkedin} target="_blank" rel="noreferrer">View LinkedIn profile <ArrowUpRight size={17}/></a>}</div></article></div>}
@@ -938,7 +953,7 @@ function WomateerPage(){
    <section className="womateerStandard"><div><span>WHAT COMMITMENT LOOKS LIKE</span><h2>Bring the skill. Bring the discipline.</h2></div><div className="womateerCommitGrid"><article><b>01</b><h3>Professional contribution</h3><p>You are joining to apply an existing or developing professional skill to live organisational work—not simply observe.</p></article><article><b>02</b><h3>Remote readiness</h3><p>The application checks remote-work comfort and access to a working laptop because collaboration happens across locations.</p></article><article><b>03</b><h3>Reliable availability</h3><p>Applicants identify weekly availability and preferred commitment period so responsibilities can be matched realistically.</p></article><article><b>04</b><h3>Values alignment</h3><p>Strong WOMATEERs combine technical quality with dignity, inclusion, responsible storytelling and respect for communities.</p></article></div></section>
    <section className="womateerJourney"><div className="womateerSectionHead"><span>THE JOURNEY</span><h2>Apply with intention.</h2></div><div className="womateerJourneyGrid"><div><b>01</b><strong>Choose your role</strong><p>Identify where your strongest skill can create value.</p></div><div><b>02</b><strong>Submit your application</strong><p>Share your experience, availability and practical working preferences.</p></div><div><b>03</b><strong>Alignment review</strong><p>WOMATE reviews fit across skills, needs, commitment and values.</p></div><div><b>04</b><strong>Contribute to live work</strong><p>Selected WOMATEERs join a collaborative, values-led working ecosystem.</p></div></div><button className="pill lime" onClick={()=>setApplyOpen(true)}>Express interest for 2027</button></section>
    <section className="womateerWhy"><div className="womateerWhyMark">W</div><div><span>WHY WOMATEER</span><h2>Meaningful work should leave evidence.</h2><p>Your contribution should strengthen a programme, system, story, campaign or community process. WOMATEER is designed around work that can be seen, used and built upon.</p></div><div className="womateerProof"><span>Climate resilience</span><span>Women’s empowerment</span><span>Social equity</span><span>Community leadership</span></div></section>
-   
+
   </main>
   {selectedWomateerRole&&(()=>{const Icon=womateerRoleIcons[selectedWomateerRole.i];return <div className="wmPathwayModal" role="dialog" aria-modal="true" aria-labelledby="womateer-pathway-title"><button className="wmPathwayBackdrop" aria-label="Close" onClick={()=>setSelectedWomateerRole(null)}/><article className="wmPathwayDialog"><button type="button" className="wmPathwayClose" aria-label="Close" onClick={()=>setSelectedWomateerRole(null)}><X size={20}/></button><div className="wmPathwayDialogIcon"><Icon size={28} strokeWidth={1.8}/></div><span className="wmPathwayMeta">{selectedWomateerRole.n} · {selectedWomateerRole.role}</span><h3 id="womateer-pathway-title">{selectedWomateerRole.title}</h3><p>{selectedWomateerRole.desc}</p><div className="wmPathwayTags">{selectedWomateerRole.skills.map(x=><em key={x}>{x}</em>)}</div><button className="pill lime wmPathwayApply" onClick={()=>{setSelectedWomateerRole(null);setApplyOpen(true)}}>Apply for this pathway</button></article></div>})()}
   {applyOpen&&<div className="womateerModal" role="dialog" aria-modal="true" aria-label="WOMATEER application"><button className="womateerBackdrop" onClick={()=>setApplyOpen(false)} aria-label="Close application"/><div className="womateerModalPanel"><div className="womateerModalHead"><div><span>WOMATEER 2026</span><h2>Apply with Intention</h2><p>Complete the secure WOMATE volunteer recruitment form.</p></div><button onClick={()=>setApplyOpen(false)} aria-label="Close"><X/></button></div><iframe src={WOMATEER_FORM} title="WOMATE Volunteer Recruitment Form">Loading</iframe></div></div>}
@@ -1073,9 +1088,9 @@ function DonationPage(){
   </section>
   <section className="donateStatement"><span>WHY GIVE</span><h2>Support that keeps access open and turns learning into leadership.</h2></section>
   <section className="donateImpactGrid" id="donate-impact">{impact.map(([n,title,copy])=><article key={n}><b>{n}</b><div><h3>{title}</h3><p>{copy}</p></div></article>)}</section>
-  
+
   <section className="donateFinal"><div><span>BACK WOMEN-LED CLIMATE ACTION</span><h2>Help keep the first door open.</h2><p>Support research, climate action, health and leadership programmes designed around women as actors, builders and decision-makers.</p></div><a className="pill lime" href={donateUrl} target="_blank" rel="noreferrer">Make a donation <ArrowUpRight size={17}/></a></section>
- 
+
 <section className="donateFaq">
   <div className="donateFaqIntro"><span>DONATION FAQ</span><h2>Before you give.</h2><p>Clear answers about supporting WOMATE.</p></div>
   <div className="donateFaqList">

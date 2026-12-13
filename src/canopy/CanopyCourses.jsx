@@ -30,18 +30,754 @@ function CourseReader({viewer,slug}){
 function safeMediaUrl(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}}
 function videoEmbed(raw){const u=safeMediaUrl(raw);if(!u)return null;let id;if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(u.hostname))id=u.searchParams.get('v')||u.pathname.match(/^\/embed\/([\w-]+)$/)?.[1];if(u.hostname==='youtu.be')id=u.pathname.slice(1);if(id&&/^[\w-]{11}$/.test(id))return 'https://www.youtube-nocookie.com/embed/'+id;if(u.hostname==='player.vimeo.com'&&/^\/video\/\d+$/.test(u.pathname))return u.origin+u.pathname;if(u.hostname==='vimeo.com'&&/^\/\d+$/.test(u.pathname))return 'https://player.vimeo.com/video'+u.pathname;if(u.hostname==='share.synthesia.io'&&/^\/embeds\/videos\/[\w-]+$/.test(u.pathname))return u.origin+u.pathname;return null}
 function LessonBlocks({blocks,placement}){return (blocks||[]).filter(b=>b.placement===placement).map((b,i)=>{const u=safeMediaUrl(b.url),v=b.type==='video'?videoEmbed(b.url):null;return <figure key={i} className="es-media" style={{margin:'16px 0',maxWidth:'100%',overflowWrap:'anywhere'}}>{b.type==='text'?<p style={{whiteSpace:'pre-wrap'}}>{b.text}</p>:b.type==='image'&&u?<img src={u.href} alt={b.label||'Lesson illustration'} loading="lazy" referrerPolicy="no-referrer" style={{width:'100%',maxHeight:460,objectFit:'contain'}}/>:v?<iframe src={v} title={b.label||'Lesson video'} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" style={{width:'100%',aspectRatio:'16/9',border:0}}/>:u?<a href={u.href} target="_blank" rel="noopener noreferrer">{b.label||'Open learning material'}</a>:null}{b.label&&['image','video'].includes(b.type)&&<figcaption>{b.label}</figcaption>}</figure>})}
-function LayoutBuilder({blocks,setBlocks,body,activity}){const [preview,setPreview]=useState(false);const positions=[['before','Before lesson text'],['after','After lesson text'],['before_activity','Before practical activity'],['after_activity','After practical activity']];const change=(i,k,v)=>setBlocks(x=>x.map((b,j)=>j===i?{...b,[k]:v}:b));const move=(i,d)=>setBlocks(x=>{const a=[...x],j=i+d;if(j<0||j>=a.length)return x;[a[i],a[j]]=[a[j],a[i]];return a});return <section className="es-builder"><style>{`.es-builder{display:grid;gap:12px;min-width:0}.es-builder-tools{display:flex;flex-wrap:wrap;gap:6px}.es-builder-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.es-block{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid #cedbd4}.es-block-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.es-canvas{border:1px solid #cedbd4;padding:20px;background:#fff;color:#173d35;border-radius:8px;min-width:0;overflow-wrap:anywhere}.es-canvas p{white-space:pre-wrap}.es-builder button{font-size:12px}.es-builder :is(input,textarea,select){min-width:0;width:100%;box-sizing:border-box}@media(max-width:850px){.es-builder-grid{grid-template-columns:minmax(0,1fr)}}`}</style><h2>Lesson design</h2><div className="es-builder-tools">{[['text','Text'],['image','Image'],['video','Video'],['resource','Learning material']].map(([type,label])=><button key={type} disabled={blocks.length>=30} onClick={()=>setBlocks(x=>[...x,{type,label:'',url:'',text:'',placement:'after'}])}>+ {label}</button>)}<button onClick={()=>setPreview(x=>!x)}>{preview?'Edit layout':'Preview lesson'}</button></div><div className="es-builder-grid">{!preview&&<div>{blocks.map((b,i)=><article key={i} className="es-block"><div className="es-block-top"><strong>{i+1}. {b.type}</strong><div className="es-builder-tools"><button disabled={!i} onClick={()=>move(i,-1)}>Move up</button><button disabled={i===blocks.length-1} onClick={()=>move(i,1)}>Move down</button><button onClick={()=>setBlocks(x=>x.filter((_,j)=>j!==i))}>Remove</button></div></div><label>Placement<select value={b.placement} onChange={e=>change(i,'placement',e.target.value)}>{positions.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>{b.type==='text'?<label>Text<textarea maxLength={5000} value={b.text} onChange={e=>change(i,'text',e.target.value)}/></label>:<><label>HTTPS link<input type="url" maxLength={2000} value={b.url} onChange={e=>change(i,'url',e.target.value)}/></label><label>Caption or link label<input maxLength={200} value={b.label} onChange={e=>change(i,'label',e.target.value)}/></label>{b.type==='video'&&<small>YouTube, Vimeo and Synthesia embed automatically. Other HTTPS links open separately.</small>}</>}</article>)}</div>}<div className="es-canvas"><h3>Learner preview</h3><LessonBlocks blocks={blocks} placement="before"/><p>{body||'Your lesson text appears here.'}</p><LessonBlocks blocks={blocks} placement="after"/><LessonBlocks blocks={blocks} placement="before_activity"/><strong>Practical activity</strong><p>{activity||'Your activity instructions appear here.'}</p><LessonBlocks blocks={blocks} placement="after_activity"/></div></div></section>}
+function LayoutBuilder({blocks,setBlocks,body,activity}){
+
+ const [preview,setPreview]=useState(false);
+ const [active,setActive]=useState(null);
+ const [drag,setDrag]=useState(null);
+ const [device,setDevice]=useState('desktop');
+
+ const positions=[
+  ['before','Before lesson text'],
+  ['after','After lesson text'],
+  ['before_activity','Before practical activity'],
+  ['after_activity','After practical activity']
+ ];
+
+ const types=[
+  ['text','Text'],
+  ['image','Image'],
+  ['video','Video'],
+  ['resource','Learning resource']
+ ];
+
+ const change=(i,key,value)=>
+  setBlocks(items=>items.map((item,index)=>
+   index===i?{...item,[key]:value}:item
+  ));
+
+ const add=type=>{
+  if(blocks.length>=30)return;
+
+  setBlocks(items=>[
+   ...items,
+   {
+    type,
+    label:'',
+    url:'',
+    text:'',
+    placement:'after'
+   }
+  ]);
+
+  setActive(blocks.length);
+  setPreview(false);
+ };
+
+ const move=(from,to)=>{
+
+  if(to<0||to>=blocks.length||from===to)return;
+
+  setBlocks(items=>{
+   const next=[...items];
+   const [item]=next.splice(from,1);
+   next.splice(to,0,item);
+   return next;
+  });
+
+  setActive(to);
+ };
+
+ const remove=index=>{
+
+  if(!window.confirm('Remove this content block?'))return;
+
+  setBlocks(items=>items.filter((_,i)=>i!==index));
+
+  setActive(null);
+ };
+
+ const duplicate=index=>{
+
+  if(blocks.length>=30)return;
+
+  setBlocks(items=>{
+   const next=[...items];
+   next.splice(index+1,0,{...items[index]});
+   return next;
+  });
+
+  setActive(index+1);
+ };
+
+ const selected=active===null?null:blocks[active];
+
+ const canvasGroup=placement=><>
+
+  {blocks.map((block,index)=>
+   block.placement===placement
+   ?<div key={index}
+     className={'es27-canvas-block '+(
+       !preview&&active===index?'is-selected':''
+     )}
+     onDragOver={e=>e.preventDefault()}
+     onDrop={e=>{
+      e.preventDefault();
+      if(!preview&&drag!==null)move(drag,index);
+      setDrag(null);
+     }}>
+
+     {!preview&&<button
+      type="button"
+      className="es27-block-select"
+      onClick={()=>setActive(index)}
+      draggable
+      onDragStart={()=>setDrag(index)}
+      onDragEnd={()=>setDrag(null)}
+      aria-label={'Edit content block '+(index+1)}>
+
+      {block.type} · Block {index+1}
+
+     </button>}
+
+     <LessonBlocks
+      blocks={[block]}
+      placement={placement}/>
+
+     {!preview&&block.type==='text'&&!block.text&&
+      <p className="es27-placeholder">Add your text.</p>}
+
+     {!preview&&block.type!=='text'&&!block.url&&
+      <p className="es27-placeholder">Add an HTTPS media link.</p>}
+
+    </div>:null
+  )}
+
+ </>;
+
+ return <section className="es27-visual-studio">
+
+ <style>{`
+ .es27-visual-studio{
+  display:grid;
+  gap:16px;
+  min-width:0;
+  border:1px solid #9ab4a866;
+  border-radius:8px;
+  padding:16px;
+ }
+
+ .es27-studio-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+ }
+
+ .es27-studio-header h2{
+  margin:0;
+  font-size:20px;
+ }
+
+ .es27-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+ }
+
+ .es27-toolbar button,
+ .es27-inspector button{
+  font:inherit;
+  font-size:12px;
+  min-height:34px;
+  cursor:pointer;
+  padding:8px 12px;
+  border:1px solid #9ab4a8;
+  border-radius:5px;
+  background:transparent;
+  color:inherit;
+ }
+
+ .es27-toolbar button[aria-pressed=true]{
+  background:#dff0cf;
+  color:#163b2d;
+  border-color:#8cb977;
+ }
+
+ .es27-studio-grid{
+  display:grid;
+  grid-template-columns:210px minmax(0,1fr);
+  gap:16px;
+  min-width:0;
+ }
+
+ .es27-inspector{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+ }
+
+ .es27-inspector label{
+  display:grid;
+  gap:5px;
+  font-size:12px;
+  font-weight:650;
+ }
+
+ .es27-inspector input,
+ .es27-inspector textarea,
+ .es27-inspector select{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  font:inherit;
+ }
+
+ .es27-inspector-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+ }
+
+ .es27-layer-list{
+  display:grid;
+  gap:5px;
+ }
+
+ .es27-layer-list button{
+  width:100%;
+  text-align:left;
+  overflow-wrap:anywhere;
+ }
+
+ .es27-layer-list button[aria-pressed=true]{
+  background:#dff0cf;
+  color:#163b2d;
+ }
+
+ .es27-stage{
+  background:#dce6df;
+  padding:clamp(10px,2vw,24px);
+  min-width:0;
+  border-radius:6px;
+  overflow:hidden;
+ }
+
+ .es27-canvas{
+  margin:auto;
+  width:100%;
+  background:#fff;
+  color:#173d35;
+  min-height:280px;
+  box-sizing:border-box;
+  padding:clamp(16px,3vw,32px);
+  overflow-wrap:anywhere;
+ }
+
+ .es27-canvas.mobile{
+  max-width:375px;
+ }
+
+ .es27-canvas.tablet{
+  max-width:700px;
+ }
+
+ .es27-canvas img{
+  max-width:100%;
+  height:auto;
+ }
+
+ .es27-canvas iframe{
+  width:100%;
+  max-width:100%;
+  aspect-ratio:16/9;
+ }
+
+ .es27-canvas p{
+  white-space:pre-wrap;
+  line-height:1.75;
+ }
+
+ .es27-canvas-block{
+  position:relative;
+  border:1px solid transparent;
+  padding:10px 0;
+  min-width:0;
+ }
+
+ .es27-canvas-block.is-selected{
+  outline:2px solid #47966d;
+  outline-offset:3px;
+ }
+
+ .es27-block-select{
+  display:block;
+  font-size:10px;
+  background:#edf6e8;
+  color:#254c36;
+  border:0;
+  padding:5px 9px;
+  cursor:grab;
+  margin-bottom:7px;
+ }
+
+ .es27-placeholder{
+  color:#627b6e;
+  font-size:13px;
+ }
+
+ .es27-activity-preview{
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid #cbdad0;
+ }
+
+ @media(max-width:1000px){
+  .es27-studio-grid{
+   grid-template-columns:minmax(0,1fr);
+  }
+ }
+
+ @media(max-width:550px){
+  .es27-visual-studio{
+   padding:10px;
+  }
+
+  .es27-stage{
+   padding:8px;
+  }
+
+  .es27-toolbar button{
+   flex:1 1 auto;
+  }
+ }
+ `}</style>
+
+ <header className="es27-studio-header">
+
+  <h2>Lesson studio</h2>
+
+  <div className="es27-toolbar">
+
+   <button type="button"
+    aria-pressed={!preview}
+    onClick={()=>setPreview(false)}>Edit</button>
+
+   <button type="button"
+    aria-pressed={preview}
+    onClick={()=>setPreview(true)}>Preview</button>
+
+  </div>
+
+ </header>
+
+ {!preview&&<div className="es27-toolbar">
+
+  {types.map(([type,label])=>
+   <button type="button"
+    key={type}
+    disabled={blocks.length>=30}
+    onClick={()=>add(type)}>+ {label}</button>
+  )}
+
+  <small>{blocks.length}/30 content blocks</small>
+
+ </div>}
+
+ <div className="es27-toolbar"
+  aria-label="Preview screen size">
+
+  {['desktop','tablet','mobile'].map(value=>
+   <button type="button" key={value}
+    aria-pressed={device===value}
+    onClick={()=>setDevice(value)}>
+    {value.charAt(0).toUpperCase()+value.slice(1)}
+   </button>
+  )}
+
+ </div>
+
+ <div className="es27-studio-grid"
+  style={preview?{gridTemplateColumns:'minmax(0,1fr)'}:{}}>
+
+  {!preview&&<aside className="es27-inspector">
+
+   <strong>Content blocks</strong>
+
+   <div className="es27-layer-list">
+
+    {blocks.map((block,index)=>
+     <button type="button"
+      key={index}
+      aria-pressed={active===index}
+      onClick={()=>setActive(index)}>
+
+      {index+1}. {block.label||block.type}
+
+     </button>
+    )}
+
+   </div>
+
+   {selected?<>
+
+    <strong>Edit block</strong>
+
+    <label>Placement
+
+     <select value={selected.placement}
+      onChange={e=>change(active,'placement',e.target.value)}>
+
+      {positions.map(([value,label])=>
+       <option key={value} value={value}>{label}</option>
+      )}
+
+     </select>
+
+    </label>
+
+    {selected.type==='text'?
+
+     <label>Content
+
+      <textarea rows={6}
+       maxLength={5000}
+       value={selected.text||''}
+       onChange={e=>change(active,'text',e.target.value)}/>
+
+     </label>
+
+     :<>
+
+      <label>HTTPS media link
+
+       <input type="url"
+        maxLength={2000}
+        value={selected.url||''}
+        onChange={e=>change(active,'url',e.target.value)}/>
+
+      </label>
+
+      <label>Caption or resource title
+
+       <input maxLength={200}
+        value={selected.label||''}
+        onChange={e=>change(active,'label',e.target.value)}/>
+
+      </label>
+
+      {selected.type==='video'&&
+       <small>Supported video providers embed automatically.</small>}
+
+     </>
+    }
+
+    <div className="es27-inspector-actions">
+
+     <button type="button"
+      disabled={active===0}
+      onClick={()=>move(active,active-1)}>Move up</button>
+
+     <button type="button"
+      disabled={active===blocks.length-1}
+      onClick={()=>move(active,active+1)}>Move down</button>
+
+     <button type="button"
+      disabled={blocks.length>=30}
+      onClick={()=>duplicate(active)}>Duplicate</button>
+
+     <button type="button"
+      onClick={()=>remove(active)}>Remove</button>
+
+    </div>
+
+   </>:<small>Select or add a content block to edit it.</small>}
+
+  </aside>}
+
+  <div className="es27-stage">
+
+   <div className={'es27-canvas '+device}>
+
+    {canvasGroup('before')}
+
+    <p>{body||'Your lesson text appears here.'}</p>
+
+    {canvasGroup('after')}
+
+    {canvasGroup('before_activity')}
+
+    <section className="es27-activity-preview">
+
+     <h3>Practical activity</h3>
+
+     <p>{activity||'Your activity instructions appear here.'}</p>
+
+    </section>
+
+    {canvasGroup('after_activity')}
+
+   </div>
+
+  </div>
+
+ </div>
+
+ <small>
+  Use Save lesson below to persist the lesson and its content blocks.
+ </small>
+
+ </section>
+}
+
 function ExpertStudio({viewer,tester=false}){
  const [data,setData]=useState(null),[f,setF]=useState({}),[error,setError]=useState(''),[busy,setBusy]=useState(false),[tab,setTab]=useState('courses'),[scenario,setScenario]=useState('draft'),[blocks,setBlocks]=useState([]);
- const change=(k,v)=>setF(x=>({...x,[k]:v}));
+ const [loadedLesson,setLoadedLesson]=useState('');
+ const [lessonLoading,setLessonLoading]=useState(false);
+ const [lessonDirty,setLessonDirty]=useState(false);
+ const [lessonNotice,setLessonNotice]=useState('');
+
+ const lessonKeys=[
+  'course','module','number'
+ ];
+
+ const change=(k,v)=>{
+
+  if(lessonKeys.includes(k)){
+
+   if(lessonDirty&&!window.confirm(
+    'Switch lesson? Unsaved edits will be discarded.'
+   ))return;
+
+   setLoadedLesson('');
+   setLessonDirty(false);
+   setLessonNotice('');
+   setBlocks([]);
+
+   setF(x=>({
+    ...x,
+    [k]:v,
+    lessonTitle:'',
+    objective:'',
+    body:'',
+    activity:''
+   }));
+
+   return;
+  }
+
+  setF(x=>({...x,[k]:v}));
+
+  if(['lessonTitle','objective','body','activity'].includes(k)){
+   setLessonDirty(true);
+  }
+ };
+
+ const editBlocks=updater=>{
+  setLessonDirty(true);
+  setBlocks(updater);
+ };
+
  const load=async()=>{if(tester)return;try{setData(await getCourseWorkspace(viewer.session))}catch(e){setError(e.message)}};
  useEffect(()=>{setData(null);setF({});load()},[viewer.session?.access_token,tester]);
  const act=async fn=>{if(tester||busy)return;setBusy(true);try{await fn();await load();setError('Saved successfully.')}catch(e){setError(e.message)}finally{setBusy(false)}};
  const options=[['application','Not yet applied'],['pending','Instructor approval pending'],['approved','Approved instructor'],['draft','Course draft'],['submitted','Under academic review'],['changes_requested','Revision required'],['published','Published']];
  const sample={instructor:scenario==='application'?null:{display_name:'Sample instructor',status:scenario==='pending'?'pending':'approved',review_note:scenario==='pending'?'Your credentials are awaiting manual review.':''},courses:['draft','submitted','changes_requested','published'].includes(scenario)?[{id:'preview',owner:true,title:'Community-led climate resilience',summary:'A sample course on designing inclusive adaptation projects.',expert_review_status:scenario==='published'?'approved':scenario,publication_status:scenario==='published'?'enrolling':'draft',review_note:scenario==='changes_requested'?'Add measurable objectives and strengthen the module assessment.':''}]:[]};
  const model=tester?sample:data,owned=(model?.courses||[]).filter(x=>x.owner),approved=model?.instructor?.status==='approved',editable=owned.filter(x=>['draft','changes_requested'].includes(x.expert_review_status));
+ const lessonKey=[
+  f.course||'',
+  Number(f.module||1),
+  Number(f.number||1)
+ ].join(':');
+
+ const loadSelectedLesson=async()=>{
+
+  if(tester||busy||lessonLoading)return;
+
+  const course=editable.find(x=>x.id===f.course);
+
+  if(!course?.slug){
+   setError('Select an editable course.');
+   return;
+  }
+
+  const moduleNumber=Number(f.module||1);
+  const lessonNumber=Number(f.number||1);
+
+  if(!Number.isInteger(moduleNumber)||
+     !Number.isInteger(lessonNumber)||
+     moduleNumber<1||moduleNumber>12||
+     lessonNumber<1||lessonNumber>12){
+
+   setError('Choose valid module and lesson numbers.');
+   return;
+  }
+
+  if(lessonDirty&&!window.confirm(
+   'Reload this lesson and discard unsaved edits?'
+  ))return;
+
+  setLessonLoading(true);
+  setLoadedLesson('');
+  setError('');
+  setLessonNotice('');
+
+  try{
+
+   const result=await readCourse(course.slug,viewer.session);
+
+   const model=Array.isArray(result)?result[0]:result;
+
+   if(!model||
+      model.course?.id!==course.id||
+      !Array.isArray(model.lessons)){
+
+    throw Error(
+     'Unable to verify the selected course and its saved lessons. Saving remains disabled.'
+    );
+
+   }
+
+   const lesson=model.lessons.find(l=>
+    Number(l.module)===moduleNumber&&
+    Number(l.number)===lessonNumber
+   );
+
+   if(lesson){
+
+    const savedBlocks=lesson.blocks??lesson.content_blocks;
+
+    if(!Array.isArray(savedBlocks)){
+     throw Error('Saved content blocks could not be verified. Editing is blocked to protect existing content.');
+    }
+
+    setF(x=>({
+     ...x,
+     lessonTitle:lesson.title||'',
+     objective:lesson.objective||'',
+     body:lesson.body||'',
+     activity:lesson.activity||''
+    }));
+
+    setBlocks(savedBlocks);
+
+    setLessonNotice('Existing lesson loaded. You can now edit and save.');
+
+   }else{
+
+    setF(x=>({
+     ...x,
+     lessonTitle:'',
+     objective:'',
+     body:'',
+     activity:''
+    }));
+
+    setBlocks([]);
+
+    setLessonNotice('No saved lesson found at this position. Ready to create a lesson.');
+
+   }
+
+   setLoadedLesson(lessonKey);
+   setLessonDirty(false);
+
+  }catch(e){
+
+   setError(e.message||'Unable to load lesson.');
+   setLoadedLesson('');
+
+  }finally{
+
+   setLessonLoading(false);
+
+  }
+
+ };
+
+ const saveLoadedLesson=async()=>{
+
+  if(tester||busy||lessonLoading||loadedLesson!==lessonKey)return;
+
+  if((f.lessonTitle||'').trim().length<5||
+     !(f.objective||'').trim()||
+     (f.activity||'').trim().length<40||
+     (f.body||'').trim().length<250){
+
+   setError(
+    'Provide a title of at least 5 characters, a learning objective, 250 characters of original lesson text and a practical activity of at least 40 characters.'
+   );
+
+   return;
+
+  }
+
+  if(blocks.length>30||
+     new TextEncoder().encode(JSON.stringify(blocks)).length>80000){
+
+   setError('The lesson layout exceeds the permitted content size.');
+
+   return;
+
+  }
+
+  if(blocks.some(b=>
+   b.type==='text'
+    ?!(b.text||'').trim()
+    :!/^https:\/\/[^\s]+$/i.test(b.url||'')
+  )){
+
+   setError('Complete all content blocks or remove unfinished blocks before saving.');
+   return;
+
+  }
+
+  setBusy(true);
+  setError('');
+
+  try{
+
+   const savedLessonId=await saveExpertLayout(
+    f.course,
+    Number(f.module||1),
+    Number(f.number||1),
+    f.lessonTitle,
+    f.objective,
+    f.body,
+    f.activity,
+    blocks,
+    viewer.session
+   );
+
+   if(typeof savedLessonId!=='string'||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(savedLessonId)){
+
+    throw Error('The server did not return a valid saved lesson ID. Reload the lesson before retrying.');
+
+   }
+
+   setLessonDirty(false);
+
+   setLessonNotice('Lesson and content blocks saved successfully.');
+
+   await load();
+
+  }catch(e){
+
+   setError(e.message||'Unable to save lesson.');
+
+  }finally{
+
+   setBusy(false);
+
+  }
+
+ };
+
  const disabled=busy||tester, label=s=>String(s||'').replaceAll('_',' ');
- const field=(key,title,kind='text',props={})=><label key={key}>{title}{kind==='textarea'?<textarea {...props} disabled={tester} value={f[key]||''} onChange={e=>change(key,e.target.value)}/>:<input {...props} type={kind} disabled={tester} value={f[key]??(kind==='number'?1:'')} onChange={e=>change(key,e.target.value)}/>}</label>;
+ const field=(key,title,kind='text',props={})=><label key={key}>{title}{kind==='textarea'?<textarea {...props} disabled={tester||busy||lessonLoading} value={f[key]||''} onChange={e=>change(key,e.target.value)}/>:<input {...props} type={kind} disabled={tester||busy||lessonLoading} value={f[key]??(kind==='number'?1:'')} onChange={e=>change(key,e.target.value)}/>}</label>;
  return <main className="wcl-root es27"><style>{`.es27{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,36px);font-family:Manrope,system-ui,sans-serif}.es27 h1{font-size:32px;margin:0}.es27 h2{font-size:19px;margin:0 0 12px}.es27 h3{font-size:16px;margin:0}.es27 p{font-size:14px;line-height:1.6;margin:7px 0}.es27 header,.es27 section{padding:16px 0;border-bottom:1px solid #81958a66}.es27 header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.es27-nav,.es27-actions,.es27-preview{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0}.es27 button,.es27 select,.es27 input,.es27 textarea{font:inherit;font-size:14px;padding:10px 12px;border:1px solid #81958a88;border-radius:6px;background:transparent;color:inherit}.es27 button{cursor:pointer}.es27 button.primary,.es27 button[aria-pressed=true]{background:#073b39;color:white;border-color:#073b39}.es27 button:disabled{opacity:.5;cursor:not-allowed}.es27 label{display:grid;gap:6px;font-size:13px;font-weight:650}.es27 input,.es27 textarea,.es27 label select{box-sizing:border-box;width:100%;min-width:0}.es27-form{display:grid;gap:14px;max-width:760px}.es27-row{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid #81958a55;padding:16px 0}.es27 small{font-size:12px}.es27-stats{display:flex;gap:30px;flex-wrap:wrap;padding:16px 0}.es27-stats strong{display:block;font-size:25px}.es27-note{border-left:3px solid #16856b;padding:10px 14px}.es27-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){.es27-row{align-items:flex-start;flex-direction:column}.es27-cols{grid-template-columns:1fr}}`}</style>
  <header><h1>Expert Studio</h1><button disabled={disabled} onClick={load}>Refresh</button></header>
  {tester&&<div className="es27-preview"><strong>Asia tester preview</strong><select aria-label="Instructor lifecycle scenario" value={scenario} onChange={e=>{setScenario(e.target.value);setTab('courses');setF({});setBlocks([])}}>{options.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><small>Illustrative records · no live changes</small></div>}
@@ -51,7 +787,53 @@ function ExpertStudio({viewer,tester=false}){
  <nav className="es27-nav" aria-label="Expert studio sections">{[['courses','My courses'],['new','Create course'],['lesson','Lessons'],['assessment','Assessments']].map(([k,l])=><button key={k} aria-pressed={tab===k} onClick={()=>setTab(k)}>{l}</button>)}</nav>
  {tab==='courses'&&<section><h2>My courses</h2>{!owned.length&&<p>No courses yet. Create your first private draft.</p>}{owned.map(x=><article className="es27-row" key={x.id}><div><h3>{x.title}</h3><p>{x.summary}</p><small>{label(x.expert_review_status)} · {label(x.publication_status)}</small>{x.review_note&&<p className="es27-note">{x.review_note}</p>}</div><div className="es27-actions"><button disabled={tester} onClick={()=>go('/canopy/courses/'+x.slug)}>Review course</button>{editable.some(y=>y.id===x.id)&&<><button onClick={()=>{change('course',x.id);setTab('lesson')}}>Build course</button><button className="primary" disabled={disabled} onClick={()=>act(()=>submitExpertCourse(x.id,viewer.session))}>Submit for review</button></>}</div></article>)}</section>}
  {tab==='new'&&<section className="es27-form"><h2>Create private course draft</h2>{field('title','Course title')}{field('summary','Summary and learning outcomes','textarea',{rows:4})}{field('price','Proposed price (USD)','number',{min:0,max:500})}<button className="primary" disabled={disabled} onClick={()=>act(()=>createExpertCourse(f.title||'',f.summary||'',Number(f.price||0),viewer.session))}>Create private draft</button></section>}
- {['lesson','assessment'].includes(tab)&&<section className="es27-form"><h2>{tab==='lesson'?'Write a lesson':'Module assessment'}</h2><label>Draft course<select value={f.course||''} onChange={e=>change('course',e.target.value)}><option value="">Select draft</option>{editable.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>{!editable.length&&<p>Create an editable draft first.</p>}<div className="es27-cols">{field('module','Module number','number',{min:1,max:12})}{tab==='lesson'&&field('number','Lesson number','number',{min:1,max:12})}</div>{tab==='lesson'?<>{field('lessonTitle','Lesson title')}{field('objective','Learning objective')}{field('body','Original lesson text (250+ characters)','textarea',{rows:8})}{field('activity','Practical learner activity','textarea',{rows:3})}<LayoutBuilder blocks={blocks} setBlocks={setBlocks} body={f.body} activity={f.activity}/><button className="primary" disabled={disabled||!f.course} onClick={()=>act(()=>saveExpertLayout(f.course,Number(f.module||1),Number(f.number||1),f.lessonTitle||'',f.objective||'',f.body||'',f.activity||'',blocks,viewer.session))}>Save lesson</button></>:<><p>Each module needs an original applied assignment with measurable assessment instructions.</p>{field('assessmentTitle','Assessment title')}{field('assessmentInstructions','Assessment instructions (120+ characters)','textarea',{rows:5})}<button className="primary" disabled={disabled||!f.course||(f.assessmentInstructions||'').trim().length<120} onClick={()=>act(()=>saveExpertAssessment(f.course,Number(f.module||1),f.assessmentTitle||'',f.assessmentInstructions||'',viewer.session))}>Save module assessment</button></>}</section>}
+ {['lesson','assessment'].includes(tab)&&<section className="es27-form"><h2>{tab==='lesson'?'Write a lesson':'Module assessment'}</h2><label>Draft course<select disabled={busy||lessonLoading} value={f.course||''} onChange={e=>change('course',e.target.value)}><option value="">Select draft</option>{editable.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>{!editable.length&&<p>Create an editable draft first.</p>}<div className="es27-cols">{field('module','Module number','number',{min:1,max:12})}{tab==='lesson'&&field('number','Lesson number','number',{min:1,max:12})}</div>{tab==='lesson'?<>
+
+ <div className="es27-actions">
+
+  <button type="button"
+   disabled={disabled||lessonLoading||!f.course}
+   onClick={loadSelectedLesson}>
+
+   {lessonLoading?'Loading lesson...':'Load selected lesson'}
+
+  </button>
+
+  {lessonDirty&&<small>Unsaved changes</small>}
+
+ </div>
+
+ {lessonNotice&&<p role="status">{lessonNotice}</p>}
+
+ {(tester||loadedLesson===lessonKey)&&<>
+
+  {field('lessonTitle','Lesson title')}
+
+  {field('objective','Learning objective')}
+
+  {field('body','Original lesson text (250+ characters)','textarea',{rows:8})}
+
+  {field('activity','Practical learner activity','textarea',{rows:3})}
+
+  <LayoutBuilder
+   key={lessonKey}
+   blocks={blocks}
+   setBlocks={editBlocks}
+   body={f.body}
+   activity={f.activity}/>
+
+  <button type="button"
+   className="primary"
+   disabled={disabled||lessonLoading||loadedLesson!==lessonKey}
+   onClick={saveLoadedLesson}>
+
+   {busy?'Saving lesson...':'Save lesson'}
+
+  </button>
+
+ </>}
+
+ </>:<><p>Each module needs an original applied assignment with measurable assessment instructions.</p>{field('assessmentTitle','Assessment title')}{field('assessmentInstructions','Assessment instructions (120+ characters)','textarea',{rows:5})}<button className="primary" disabled={disabled||!f.course||(f.assessmentInstructions||'').trim().length<120} onClick={()=>act(()=>saveExpertAssessment(f.course,Number(f.module||1),f.assessmentTitle||'',f.assessmentInstructions||'',viewer.session))}>Save module assessment</button></>}</section>}
  </>}</>}</main>;
 }
 function CourseAdmin({viewer}){

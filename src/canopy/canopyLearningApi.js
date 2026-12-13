@@ -75,3 +75,27 @@ export const getMyGraduationReflection=(cohort,s)=>rpc('canopy_27_my_reflection'
 export const withdrawGraduationReflection=(cohort,s)=>rpc('canopy_27_withdraw_reflection',{p_cohort:cohort},s);
 
 export const saveExpertLayout=(course,module,number,title,objective,body,activity,blocks,s)=>rpc('womate_course_expert_save_layout',{p_course:course,p_module:module,p_number:number,p_title:title,p_objective:objective,p_body:body,p_activity:activity,p_blocks:blocks},s);
+
+
+export const reviewAsiaAssignment=(
+ id,
+ decision,
+ marks,
+ feedback,
+ session
+)=>rpc(
+ 'canopy_27_review_asia_assignment',
+ {
+  p_id:id,
+  p_decision:decision,
+  p_paragraph:Number(marks.paragraph),
+  p_practical:Number(marks.practical),
+  p_speaker:Number(marks.speaker),
+  p_feedback:feedback
+ },
+ session
+);
+
+
+export const getAsiaGraduationReadiness=(session)=>
+ rpc('womate_asia_my_graduation_readiness',{},session);

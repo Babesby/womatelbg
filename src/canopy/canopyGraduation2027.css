@@ -1,2 +1,511 @@
 
 .cgrad-2027 .c27-gradProgress{display:flex;flex-wrap:wrap;gap:13px;margin:26px auto;justify-content:center}.cgrad-2027 .c27-gradProgress article{padding:13px 20px;border:1px solid #c9dfd1;border-radius:10px;background:#f0f7ef;color:#073b39;min-width:135px}.cgrad-2027 .c27-gradProgress article small{display:block;font-size:10px;letter-spacing:.1em;margin-bottom:8px}.cgrad-2027 .c27-gradProgress article strong{font-size:26px}.cgrad-2027 .cgrad-certificate{margin-bottom:18px}.cgrad-2027 .cgrad-main-layout{margin-bottom:22px}
+
+
+/* WOMATE 08.6H4B - Asia graduation readiness */
+
+.agr27-readiness{
+ display:grid;
+ gap:20px;
+ width:100%;
+ min-width:0;
+ text-align:left;
+ padding:22px 0;
+ font-family:Manrope,system-ui,sans-serif;
+}
+
+.agr27-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding-bottom:14px;
+ border-bottom:1px solid #91a69c66;
+}
+
+.agr27-header h3{
+ margin:6px 0 0!important;
+ font-size:20px;
+}
+
+.agr27-header small{
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:.07em;
+}
+
+.agr27-header>span{
+ font-size:12px;
+ font-weight:600;
+}
+
+.agr27-requirements{
+ display:grid;
+ gap:18px;
+}
+
+.agr27-requirement{
+ display:grid;
+ gap:8px;
+}
+
+.agr27-requirementTop{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+
+.agr27-requirementTop>div{
+ display:flex;
+ gap:8px;
+ align-items:center;
+ font-size:13px;
+}
+
+.agr27-requirementTop>span{
+ font-size:14px;
+ font-weight:700;
+ font-variant-numeric:tabular-nums;
+}
+
+.agr27-requirement small{
+ font-size:11px;
+}
+
+.agr27-progress{
+ height:7px;
+ border-radius:8px;
+ overflow:hidden;
+ background:#91a69c44;
+}
+
+.agr27-progress>span{
+ display:block;
+ height:100%;
+ border-radius:8px;
+ background:#16856b;
+}
+
+.agr27-reviews{
+ display:grid;
+ border-top:1px solid #91a69c66;
+}
+
+.agr27-reviewStatus{
+ display:grid;
+ grid-template-columns:20px minmax(0,1fr) 20px;
+ align-items:start;
+ gap:12px;
+ padding:15px 0;
+ border-bottom:1px solid #91a69c66;
+}
+
+.agr27-reviewStatus strong{
+ font-size:13px;
+}
+
+.agr27-reviewStatus p{
+ font-size:12px!important;
+ line-height:1.6;
+ margin:5px 0 0!important;
+}
+
+.agr27-check{
+ color:#16856b;
+}
+
+.agr27-summary{
+ display:flex;
+ align-items:flex-start;
+ gap:12px;
+ padding:16px;
+ border:1px solid #91a69c66;
+ border-radius:6px;
+}
+
+.agr27-summary>svg{
+ flex:none;
+}
+
+.agr27-summary strong{
+ font-size:14px;
+}
+
+.agr27-summary p{
+ margin:6px 0 0!important;
+ font-size:12px!important;
+ line-height:1.65;
+}
+
+.agr27-note{
+ font-size:12px!important;
+}
+
+.agr27-refresh{
+ display:inline-flex!important;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+}
+
+@media(max-width:600px){
+
+ .agr27-readiness{
+  gap:16px;
+  padding:14px 0;
+ }
+
+ .agr27-header h3{
+  font-size:18px;
+ }
+
+ .agr27-summary{
+  padding:12px;
+ }
+
+ .agr27-refresh{
+  width:100%;
+ }
+
+}
+
+
+/* WOMATE 08.6I3A - 2027 graduation mobile layout */
+
+.cgrad-2027 .cgrad-content,
+.cgrad-2027 .cgrad-gated,
+.cgrad-2027 .cgrad-aside,
+.cgrad-2027 .cgrad-certificate-content,
+.cgrad-2027 .agr27-readiness{
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+}
+
+.cgrad-2027 .agr27-requirementTop>div,
+.cgrad-2027 .agr27-reviewStatus>div,
+.cgrad-2027 .agr27-summary>div{
+ min-width:0;
+}
+
+.cgrad-2027 .agr27-reviewStatus p,
+.cgrad-2027 .agr27-summary p,
+.cgrad-2027 .cgrad-certificate-content,
+.cgrad-2027 .cgrad-reflection-list blockquote{
+ overflow-wrap:anywhere;
+}
+
+.cgrad-2027 .cgrad-video-frame{
+ max-width:100%;
+ min-width:0;
+}
+
+.cgrad-2027 .cgrad-video-frame iframe{
+ width:100%;
+ max-width:100%;
+}
+
+.cgrad-2027 .cgrad-reflection-form input,
+.cgrad-2027 .cgrad-reflection-form textarea{
+ box-sizing:border-box;
+ max-width:100%;
+ min-width:0;
+}
+
+@media(max-width:768px){
+
+ .cgrad-2027 .cgrad-reflection-form input:not([type=checkbox]),
+ .cgrad-2027 .cgrad-reflection-form textarea{
+  font-size:16px;
+ }
+
+ .cgrad-2027 .cgrad-reflection-form button,
+ .cgrad-2027 .agr27-refresh{
+  min-height:44px;
+ }
+
+ .cgrad-2027 .cgrad-main-layout{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .cgrad-2027 .cgrad-certificate{
+  align-items:flex-start;
+ }
+
+}
+
+@media(max-width:600px){
+
+ .cgrad-2027 .agr27-header{
+  gap:9px;
+ }
+
+ .cgrad-2027 .agr27-requirementTop{
+  align-items:flex-start;
+ }
+
+ .cgrad-2027 .agr27-requirementTop>span{
+  flex:none;
+  white-space:nowrap;
+ }
+
+ .cgrad-2027 .agr27-reviewStatus{
+  gap:8px;
+  grid-template-columns:19px minmax(0,1fr) 19px;
+ }
+
+ .cgrad-2027 .agr27-summary{
+  padding:12px;
+ }
+
+ .cgrad-2027 .cgrad-voices-head{
+  flex-wrap:wrap;
+  align-items:flex-start;
+ }
+
+ .cgrad-2027 .cgrad-voices-head button{
+  min-height:44px;
+ }
+
+ .cgrad-2027 .cgrad-certificate-content a{
+  display:inline-block;
+  max-width:100%;
+  line-height:1.6;
+ }
+
+ .cgrad-2027 .cgrad-reflection-form textarea{
+  min-height:150px;
+ }
+
+ .cgrad-2027 .cgrad-reflection-form button[type=submit]{
+  width:100%;
+ }
+
+}
+
+
+/* WOMATE 08.6J3B - Verified graduation readiness */
+
+.agr27-readiness{
+ min-width:0;
+ max-width:100%;
+ text-align:left;
+}
+
+.agr27-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-bottom:20px;
+}
+
+.agr27-header h2{
+ margin:5px 0 0;
+ font-size:clamp(20px,3vw,27px);
+ letter-spacing:-.035em;
+}
+
+.agr27-header small{
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:.1em;
+ color:#4b8571;
+}
+
+.agr27-refresh{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ min-height:44px;
+ padding:9px 13px;
+ border:1px solid #819e90;
+ border-radius:8px;
+ color:inherit;
+ background:transparent;
+ font:inherit;
+ font-size:12px;
+ cursor:pointer;
+}
+
+.agr27-refresh:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+}
+
+.agr27-requirements{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+}
+
+.agr27-requirement{
+ min-width:0;
+ padding:15px;
+ border:1px solid #9cb6a766;
+ border-radius:9px;
+ background:#729f8310;
+}
+
+.agr27-requirementTop{
+ display:flex;
+ align-items:flex-start;
+ gap:9px;
+}
+
+.agr27-requirementTop>svg{
+ flex:none;
+ color:#32896b;
+}
+
+.agr27-requirementTop>div{
+ flex:1;
+ min-width:0;
+ display:grid;
+ gap:5px;
+}
+
+.agr27-requirementTop strong{
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+
+.agr27-requirementTop small{
+ font-size:11px;
+ line-height:1.5;
+ opacity:.8;
+}
+
+.agr27-requirementTop>span{
+ flex:none;
+ font-size:15px;
+ font-weight:800;
+}
+
+.agr27-progress{
+ height:6px;
+ margin-top:14px;
+ overflow:hidden;
+ border-radius:10px;
+ background:#90a69a44;
+}
+
+.agr27-progress>span{
+ display:block;
+ height:100%;
+ background:#32896b;
+ border-radius:10px;
+}
+
+.agr27-passStandard{
+ font-size:12px;
+ line-height:1.6;
+ margin:14px 0;
+}
+
+.agr27-statusList{
+ display:grid;
+ gap:0;
+ margin:20px 0;
+}
+
+.agr27-reviewStatus{
+ display:grid;
+ grid-template-columns:20px minmax(0,1fr) 20px;
+ gap:12px;
+ align-items:start;
+ padding:14px 0;
+ border-bottom:1px solid #8da99a44;
+}
+
+.agr27-reviewStatus strong{
+ font-size:13px;
+}
+
+.agr27-reviewStatus p{
+ font-size:12px;
+ margin:5px 0 0;
+ line-height:1.6;
+}
+
+.agr27-reviewStatus.complete>svg{
+ color:#32896b;
+}
+
+.agr27-summary{
+ padding:16px;
+ border-left:3px solid #32896b;
+ border-radius:0 8px 8px 0;
+ background:#729f8315;
+}
+
+.agr27-summary strong{
+ font-size:15px;
+}
+
+.agr27-summary p{
+ margin:7px 0 0;
+ font-size:13px;
+ line-height:1.65;
+}
+
+.agr27-verificationNotice,
+.agr27-previewNotice{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:12px;
+ border:1px solid #9cb6a766;
+ border-radius:8px;
+ font-size:12px;
+ line-height:1.6;
+}
+
+.agr27-refresh:focus-visible{
+ outline:2px solid #16856b;
+ outline-offset:3px;
+}
+
+html[data-canopy-theme="dark"] .agr27-refresh:focus-visible{
+ outline-color:#c6ff52;
+}
+
+html[data-canopy-theme="dark"] .agr27-progress>span{
+ background:#c6ff52;
+}
+
+@media(max-width:820px){
+
+ .agr27-requirements{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+}
+
+@media(max-width:600px){
+
+ .agr27-requirement{
+  padding:12px;
+ }
+
+ .agr27-header h2{
+  font-size:21px;
+ }
+
+ .agr27-summary{
+  padding:12px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .agr27-progress>span{
+  transition:none!important;
+ }
+
+}

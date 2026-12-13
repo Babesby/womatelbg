@@ -2,6 +2,25 @@ import React,{useEffect,useState} from 'react';
 import {getAdminCollaborationOverview,getAdminFacilitationAgreements,proposeAdminFacilitationTerms,getAdminCollaborationSafetyQueue,reviewAdminCollaborationSafety,getAdminVisitorSafetyQueue,reviewAdminVisitorSafety,getAdminRequesterVerificationQueue,reviewAdminRequesterOrganisation,reportCollaborationSafety,recordCollaborationMilestone} from './canopyApi';
 
 const safeText=value=>String(value||'').trim();
+
+const safeEvidenceUrl=value=>{
+
+ try{
+
+  const url=new URL(String(value||''));
+
+  if(!['https:','http:'].includes(url.protocol)||
+     url.username||url.password)return '';
+
+  return url.href;
+
+ }catch{
+
+  return '';
+
+ }
+
+};
 const date=value=>value?new Date(value).toLocaleDateString(): '—';
 export function CollaborationControls({session,channel,requestId,status}){
  const [reason,setReason]=useState('scam'),[description,setDescription]=useState(''),[milestone,setMilestone]=useState('discussion'),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[reportOpen,setReportOpen]=useState(false);
@@ -27,30 +46,123 @@ export default function CanopyCollaborationOversight({session}){
  const load=async()=>{setLoading(true);try{setData(await getAdminCollaborationOverview(session));setError('')}catch(e){setError(e.message)}finally{setLoading(false)}};
  useEffect(()=>{load()},[session?.access_token]);
  const [cases,setCases]=useState([]),[caseStatus,setCaseStatus]=useState({}),[caseNotes,setCaseNotes]=useState({}),[reviewError,setReviewError]=useState('');
- const loadCases=async()=>{try{const x=await getAdminCollaborationSafetyQueue(session);setCases(Array.isArray(x)?x:[])}catch(e){setReviewError(e.message)}};
+ const loadCases=async()=>{try{const x=await getAdminCollaborationSafetyQueue(session);setCases(Array.isArray(x)?x:[]);setReviewError('')}catch(e){setReviewError(e.message)}};
  const review=async item=>{const next=caseStatus[item.id]||'reviewing',note=(caseNotes[item.id]||'').trim();if(note.length<12){setReviewError('Enter at least 12 characters explaining the decision.');return}
  try{await reviewAdminCollaborationSafety(session,item.id,next,note);setReviewError('');await loadCases();await load()}catch(e){setReviewError(e.message)}};
  useEffect(()=>{loadCases()},[session?.access_token]);
  const [visitorCases,setVisitorCases]=useState([]),[visitorNotes,setVisitorNotes]=useState({}),[visitorStatus,setVisitorStatus]=useState({}),[visitorError,setVisitorError]=useState('');
- const loadVisitorCases=async()=>{try{const x=await getAdminVisitorSafetyQueue(session);setVisitorCases(Array.isArray(x)?x:[])}catch(e){setVisitorError(e.message)}};
+ const loadVisitorCases=async()=>{try{const x=await getAdminVisitorSafetyQueue(session);setVisitorCases(Array.isArray(x)?x:[]);setVisitorError('')}catch(e){setVisitorError(e.message)}};
  useEffect(()=>{loadVisitorCases()},[session?.access_token]);
  const reviewVisitor=async x=>{const note=(visitorNotes[x.id]||'').trim(),status=visitorStatus[x.id]||x.status;if(note.length<12||!['reviewing','resolved','dismissed'].includes(status)){setVisitorError('Select a review decision and enter 12 or more characters.');return}
  try{await reviewAdminVisitorSafety(session,x.id,status,note);setVisitorError('');await loadVisitorCases()}catch(e){setVisitorError(e.message)}};
  const[organisations,setOrganisations]=useState([]),[organisationStatus,setOrganisationStatus]=useState({}),[organisationNotes,setOrganisationNotes]=useState({}),[organisationError,setOrganisationError]=useState('');
- const loadOrganisations=async()=>{try{const x=await getAdminRequesterVerificationQueue(session);setOrganisations(Array.isArray(x)?x:[])}catch(e){setOrganisationError(e.message)}};
+ const loadOrganisations=async()=>{try{const x=await getAdminRequesterVerificationQueue(session);setOrganisations(Array.isArray(x)?x:[]);setOrganisationError('')}catch(e){setOrganisationError(e.message)}};
  useEffect(()=>{loadOrganisations()},[session?.access_token]);
  const reviewOrganisation=async x=>{const next=organisationStatus[x.request_id]||x.status,note=(organisationNotes[x.request_id]||'').trim();if(!['reviewing','verified','rejected'].includes(next)||note.length<12){setOrganisationError('Select a decision and explain it in at least 12 characters.');return}
  try{await reviewAdminRequesterOrganisation(session,x.request_id,next,note);setOrganisationError('');await loadOrganisations()}catch(e){setOrganisationError(e.message)}};
 
- const [agreementOpen,setAgreementOpen]=useState(''),[agreementDraft,setAgreementDraft]=useState({scope:'',value:'',currency:'GHS',rate:'5'}),[agreementInfo,setAgreementInfo]=useState('');
- const propose=async requestId=>{setAgreementInfo('');
-  if(agreementDraft.scope.trim().length<20||!Number(agreementDraft.value)||Number(agreementDraft.value)<=0||Number(agreementDraft.rate)<0||Number(agreementDraft.rate)>15){setAgreementInfo('Provide scope (20+ characters), positive deal value and fee between 0% and 15%.');return}
-  try{await proposeAdminFacilitationTerms(session,requestId,agreementDraft.scope.trim(),agreementDraft.value,agreementDraft.currency,agreementDraft.rate);
-   setAgreementInfo('Proposal saved. Learner and requester must separately consent. No payment taken.');setAgreementOpen('');}
-  catch(e){setAgreementInfo(e.message)}
+ const emptyAgreement=()=>({
+  scope:'',
+  value:'',
+  currency:'GHS',
+  rate:'5'
+ });
+
+ const [agreementOpen,setAgreementOpen]=useState('');
+
+ const [agreementDraft,setAgreementDraft]=useState(emptyAgreement);
+
+ const [agreementInfo,setAgreementInfo]=useState('');
+
+ const [agreementBusy,setAgreementBusy]=useState(false);
+
+ const openProposal=id=>{
+
+  if(agreementBusy)return;
+
+  setAgreementDraft(emptyAgreement());
+
+  setAgreementInfo('');
+
+  setAgreementOpen(previous=>previous===id?'':id);
+
+ };
+
+ const propose=async requestId=>{
+
+  if(agreementBusy||agreementOpen!==requestId)return;
+
+  setAgreementInfo('');
+
+  const scope=agreementDraft.scope.trim();
+
+  const value=Number(agreementDraft.value);
+
+  const rate=Number(agreementDraft.rate);
+
+  const currency=agreementDraft.currency;
+
+  if(scope.length<20||
+     scope.length>1000||
+     !Number.isFinite(value)||
+     value<=0||
+     agreementDraft.rate.trim()===''||
+     !Number.isFinite(rate)||
+     rate<0||
+     rate>15||
+     !['GHS','NGN','KES','ZAR','RWF','ZMW','USD'].includes(currency)){
+
+   setAgreementInfo(
+    'Provide a valid project scope, positive deal value and fee between 0% and 15%.'
+   );
+
+   return;
+
+  }
+
+  if(!window.confirm(
+   'Submit these optional commercial terms for separate consent from both parties? No payment will be taken.'
+  ))return;
+
+  setAgreementBusy(true);
+
+  try{
+
+   await proposeAdminFacilitationTerms(
+    session,
+    requestId,
+    scope,
+    value,
+    currency,
+    rate
+   );
+
+   setAgreementOpen('');
+
+   setAgreementDraft(emptyAgreement());
+
+   setAgreementInfo(
+    'Proposal saved. Both parties must separately consent. No payment taken.'
+   );
+
+   await Promise.all([
+    loadAgreements(),
+    load()
+   ]);
+
+  }catch(e){
+
+   setAgreementInfo(e.message||'Unable to save proposal.');
+
+  }finally{
+
+   setAgreementBusy(false);
+
+  }
+
  };
  const[agreements,setAgreements]=useState([]),[agreementError,setAgreementError]=useState('');
- const loadAgreements=async()=>{try{const a=await getAdminFacilitationAgreements(session);setAgreements(Array.isArray(a)?a:[])}catch(e){setAgreementError(e.message)}};
+ const loadAgreements=async()=>{try{const a=await getAdminFacilitationAgreements(session);setAgreements(Array.isArray(a)?a:[]);setAgreementError('')}catch(e){setAgreementError(e.message)}};
  useEffect(()=>{loadAgreements()},[session?.access_token]);
  const rows=(data?.rows||[]).filter(r=>(status==='all'||r.status===status)&&(!query||[r.learner,r.requester,r.organisation].some(s=>safeText(s).toLowerCase().includes(query.toLowerCase()))));
  return <section className="ct-directory" style={{marginBottom:32}}>
@@ -64,14 +176,14 @@ export default function CanopyCollaborationOversight({session}){
      {r.channel==='public'&&<p style={{fontSize:12}}>Requester email: {r.email_verified?'Ownership confirmed':'Unconfirmed'} · Organisation: {r.organisation_review||'Not submitted'}</p>}
      </div>
      {r.channel==='public'&&r.status==='accepted'&&r.email_verified&&r.organisation_review==='verified'&&<div>
-      <button type="button" className="ghost" onClick={()=>{setAgreementOpen(v=>v===r.id?'':r.id);setAgreementInfo('')}}>Propose optional commercial terms</button>
+      <button type="button" className="ghost" disabled={agreementBusy} onClick={()=>openProposal(r.id)}>Propose optional commercial terms</button>
       {agreementOpen===r.id&&<div style={{display:'grid',gap:8,marginTop:8}}>
         <p>Organisation-paid fee only. Both parties must agree; no automatic payment or deduction.</p>
         <label>Project scope<textarea maxLength={1000} rows={3} value={agreementDraft.scope} onChange={e=>setAgreementDraft(v=>({...v,scope:e.target.value}))}/></label>
         <label>Prospective deal value<input type="number" min="1" value={agreementDraft.value} onChange={e=>setAgreementDraft(v=>({...v,value:e.target.value}))}/></label>
         <label>Currency<select value={agreementDraft.currency} onChange={e=>setAgreementDraft(v=>({...v,currency:e.target.value}))}>{['GHS','NGN','KES','ZAR','RWF','ZMW','USD'].map(v=><option key={v}>{v}</option>)}</select></label>
         <label>Proposed fee (%)<input type="number" min="0" max="15" step="0.5" value={agreementDraft.rate} onChange={e=>setAgreementDraft(v=>({...v,rate:e.target.value}))}/></label>
-        <button type="button" onClick={()=>propose(r.id)}>Submit for two-party consent</button>
+        <button type="button" disabled={agreementBusy} onClick={()=>propose(r.id)}>{agreementBusy?"Submitting...":"Submit for two-party consent"}</button>
       </div>}
      </div>}
     </article>)} {!rows.length&&<div className="ct-empty">No collaborations match this view.</div>}</div>
@@ -94,7 +206,17 @@ export default function CanopyCollaborationOversight({session}){
    {organisationError&&<p role="alert">{organisationError}</p>}
    {organisations.map(x=><article key={x.request_id} style={{border:'1px solid #d6e6dc',padding:16,borderRadius:12,marginBottom:12}}>
     <strong>{x.requester} · {x.organisation||'Organisation not given'}</strong><p>For {x.learner}</p>
-    <p><a href={x.website} target="_blank" rel="noopener noreferrer">Submitted website</a>{x.proof_url&&<> · <a href={x.proof_url} target="_blank" rel="noopener noreferrer">Supporting reference</a></>}</p>
+    <p>{safeEvidenceUrl(x.website)?
+ <a href={safeEvidenceUrl(x.website)}
+  target="_blank"
+  rel="noopener noreferrer">Submitted website</a>
+ :<span>Invalid website link</span>}
+ {safeEvidenceUrl(x.proof_url)&&<>
+  {' | '}
+  <a href={safeEvidenceUrl(x.proof_url)}
+   target="_blank"
+   rel="noopener noreferrer">Supporting reference</a>
+ </>}</p>
     <small>Status: {x.status} · {date(x.submitted_at)}</small>
     <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:10}}>
       <select aria-label="Organisation review decision" value={organisationStatus[x.request_id]||x.status} onChange={e=>setOrganisationStatus(v=>({...v,[x.request_id]:e.target.value}))}>

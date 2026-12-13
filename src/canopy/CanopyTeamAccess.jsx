@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState}from'react';
 import{ArrowRight,BarChart3,Check,ClipboardCheck,Copy,FileText,KeyRound,LockKeyhole,RefreshCw,ShieldCheck,Sparkles,Star,UsersRound,XCircle}from'lucide-react';
-import{activateTeamAccess,createTeamAccessCode,generateStandardTeamPack,getStaffDashboardPreview,listTeamAccess,nominateCanopySpotlight,revokeTeamAccessCode,setStaffMembershipStatus,updateCanopySpotlightStatus}from'./canopyTeamAccessApi';
+import{claimAsiaStaffAppointment,activateTeamAccess,createTeamAccessCode,generateStandardTeamPack,getStaffDashboardPreview,listTeamAccess,nominateCanopySpotlight,revokeTeamAccessCode,setStaffMembershipStatus,updateCanopySpotlightStatus}from'./canopyTeamAccessApi';
 
 export const TEAM_ROLES={
  programme_manager:'Programme & Monitoring Manager',
@@ -22,9 +22,183 @@ const expiryDefault=()=>{const d=new Date(Date.now()+14*86400000);d.setMinutes(d
 const copyText=async text=>{try{await navigator.clipboard.writeText(text)}catch{const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove()}};
 
 export function CanopyTeamActivation({viewer,onActivated}){
- const[code,setCode]=useState('');const[busy,setBusy]=useState(false);const[msg,setMsg]=useState('');const[success,setSuccess]=useState(false);
- const activate=async e=>{e.preventDefault();setBusy(true);setMsg('');try{const access=await activateTeamAccess(viewer?.session,code);setSuccess(true);setMsg(`${teamRoleLabel(access?.role)} access activated${access?.module_id?` for ${moduleLabel(access.module_id)}`:''}.`);setCode('');setTimeout(()=>onActivated?.(),600)}catch(err){setMsg(err.message||'Unable to activate team access.')}finally{setBusy(false)}};
- return <main className="canopyTeamActivate"><section><div className="canopyTeamActivateIcon"><KeyRound/></div><span className="canopyEyebrow">WOMATE TEAM ACCESS</span><h1>Activate your programme role.</h1><p>Your code is single-use. Once activated, your role is permanently connected to this Canopy account and future sign-ins use only your email and password.</p><form onSubmit={activate}><label>Team Access Code<input required autoCapitalize="characters" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value.toUpperCase())} placeholder="SL2-XXXXXX-XXXXXX-XXXXXX-XXXXXX"/></label><button className="canopyPrimary" disabled={busy}>{busy?'Activating…':'Activate team access'} <ArrowRight size={16}/></button></form>{msg&&<p className={`canopyFormMsg ${success?'success':'error'}`}>{msg}</p>}<div className="canopyTeamActivateNote"><ShieldCheck/><span>Codes are role-bound, single-use, expiring and auditable. They do not replace your password.</span></div></section></main>
+
+ const [mode,setMode]=useState('appointment');
+ const [code,setCode]=useState('');
+ const [busy,setBusy]=useState(false);
+ const [msg,setMsg]=useState('');
+ const [success,setSuccess]=useState(false);
+
+ const email=viewer?.session?.user?.email||'';
+
+ const activate=async e=>{
+
+  e.preventDefault();
+
+  if(busy)return;
+
+  setBusy(true);
+  setMsg('');
+  setSuccess(false);
+
+  try{
+
+   const access=mode==='appointment'
+    ?await claimAsiaStaffAppointment(viewer?.session)
+    :await activateTeamAccess(viewer?.session,code);
+
+   const role=access?.staff_role||access?.role;
+
+   const label=role==='programme_coordinator'
+    ?'Learning Experience Coordinator'
+    :teamRoleLabel(role);
+
+   const module=access?.module_id
+    ?' · Module '+String(access.module_id).replace('module-','')
+    :'';
+
+   setSuccess(true);
+
+   setMsg(label+module+' access activated successfully.');
+
+   setCode('');
+
+   window.setTimeout(()=>onActivated?.(),600);
+
+  }catch(err){
+
+   setMsg(err.message||'Unable to activate staff access.');
+
+  }finally{
+
+   setBusy(false);
+
+  }
+ };
+
+ const selectMode=value=>{
+  setMode(value);
+  setMsg('');
+  setSuccess(false);
+ };
+
+ return <main className="canopyTeamActivate wa27">
+
+ <style>{`
+ .wa27{padding:24px 16px;box-sizing:border-box;min-width:0}
+ .wa27>section{width:100%;max-width:590px;box-sizing:border-box;margin:auto;padding:clamp(20px,5vw,38px)}
+ .wa27 h1{font-size:clamp(23px,4vw,32px);line-height:1.25;margin:10px 0}
+ .wa27 .wa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-bottom:1px solid #93aa9d66;margin:22px 0 18px}
+ .wa27 .wa-tabs button{min-width:0;white-space:normal;padding:12px 7px;border:0;border-bottom:2px solid transparent;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+ .wa27 .wa-tabs button[aria-pressed=true]{font-weight:750;border-bottom-color:#258664}
+ .wa27 .wa-copy{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+ .wa27 .wa-email{padding:14px 0;margin:12px 0;border-top:1px solid #93aa9d66;border-bottom:1px solid #93aa9d66;display:grid;gap:5px}
+ .wa27 .wa-email small{font-size:11px}
+ .wa27 .wa-email strong{font-size:14px;overflow-wrap:anywhere}
+ .wa27 form{display:grid;gap:16px}
+ .wa27 form label{min-width:0}
+ .wa27 input{width:100%;min-width:0;box-sizing:border-box}
+ .wa27 .canopyPrimary{width:100%;justify-content:center;min-height:44px}
+ .wa27 .wa-support{font-size:12px;line-height:1.6;margin-top:20px}
+ .wa27 .wa-note{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:12px;line-height:1.6}
+ .wa27 .wa-note svg{flex-shrink:0;width:18px;height:18px}
+ `}</style>
+
+ <section>
+
+  <div className="canopyTeamActivateIcon">
+   <ShieldCheck/>
+  </div>
+
+  <h1>Activate your staff access</h1>
+
+  <nav className="wa-tabs" aria-label="Staff activation method">
+
+   <button type="button"
+    disabled={busy||success}
+    aria-pressed={mode==='appointment'}
+    onClick={()=>selectMode('appointment')}>
+    Asia 2027 appointment
+   </button>
+
+   <button type="button"
+    disabled={busy||success}
+    aria-pressed={mode==='code'}
+    onClick={()=>selectMode('code')}>
+    Staff access code
+   </button>
+
+  </nav>
+
+  <form onSubmit={activate}>
+
+   {mode==='appointment'?<>
+
+    <p className="wa-copy">
+     Confirm your Learning Experience Coordinator appointment
+     using your verified Canopy account.
+    </p>
+
+    {email&&<div className="wa-email">
+     <small>Signed in as</small>
+     <strong>{email}</strong>
+    </div>}
+
+    <p className="wa-copy">
+     Your programme role and assigned module will be retrieved
+     from your confirmed appointment.
+    </p>
+
+   </>:<>
+
+    <p className="wa-copy">
+     Enter the private access code issued by your programme administrator.
+    </p>
+
+    <label>Staff access code
+     <input required
+      autoCapitalize="characters"
+      autoComplete="off"
+      value={code}
+      disabled={busy||success}
+      onChange={e=>setCode(e.target.value.toUpperCase())}
+      placeholder="Enter your access code"/>
+    </label>
+
+   </>}
+
+   <button className="canopyPrimary"
+    disabled={busy||success||!viewer?.session?.access_token}>
+
+    {busy?'Activating…':success?'Access activated':
+     mode==='appointment'?'Activate appointment':'Activate staff access'}
+
+   </button>
+
+  </form>
+
+  {msg&&<p role={success?'status':'alert'}
+   className={'canopyFormMsg '+(success?'success':'error')}>
+   {msg}
+  </p>}
+
+  <div className="wa-note">
+   <ShieldCheck/>
+   <span>
+    Staff access is restricted to your approved programme role.
+    An appointment does not grant general administrator access.
+   </span>
+  </div>
+
+  <p className="wa-support">
+   Use the same verified email address associated with your
+   appointment. If your appointment has not yet been confirmed,
+   contact the WOMATE programme team.
+  </p>
+
+ </section>
+
+ </main>
 }
 
 export function CanopyAdminRolePreview({viewer}){
