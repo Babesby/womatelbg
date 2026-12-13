@@ -91,7 +91,7 @@ function PublicTop(){return <header className="canopyPublicTop"><Brand/><button 
 function Meta(){return <div className="canopyMeta"><span>{CANOPY_BRAND.duration}</span><span>{CANOPY_BRAND.level}</span><span>{CANOPY_BRAND.cost}</span><span>Cohort-paced + guided</span></div>}
 function Landing(){return <div className="canopyPublic"><PublicTop/><main>
 <section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy <ArrowRight size={17}/></button><a className="canopySecondary" href="/courses">Explore courses</a></div></div><div className="canopyHeroVisual" aria-hidden="true"><div className="canopyRings"><span/><span/><span/></div><CanopyHeroDemo/></div></section>
-<section className="canopyCourseIntro canopyCourseIntroEditorial" id="canopy-course"><div className="canopyCourseIntroLead"><span className="canopyEyebrow">PROGRAMMES &amp; COURSES</span><h2>One platform. Many learning journeys.</h2></div></section>
+<section className="canopyCourseIntro canopyCourseIntroEditorial" id="canopy-course"><div className="canopyCourseIntroLead"><h2>PROGRAMMES &amp; COURSES</h2></div></section>
 <section className="canopyModulePreview">{[['She Leads Africa','Climate leadership and mentorship across Africa.','/she-leads'],['She Leads Asia','Climate leadership and mentorship across Asia.','/she-leads/asia'],['WOMATE Courses','Specialist learning and professional development.','/courses']].map(([title,copy,href],i)=><a className="canopyModuleRow" key={href} href={href}><span className="canopyModuleNo">{String(i+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{copy}</p></div><ArrowRight/></a>)}</section>
 <section className="canopyHow"><div><h2>How it works.</h2></div><div className="canopyHowIcons">{[[BookMarked,'Learn','Explore your lessons and resources.'],[UsersRound,'Connect','Engage with peers and experts.'],[PenLine,'Apply','Put knowledge into practice.'],[TrendingUp,'Advance','Track progress in your programme.']].map(([Icon,title,copy])=><article key={title}><div className="canopyHowIcon"><Icon/></div><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
 </main><footer className="canopyPublicFooter"><div className="canopyFooterBrand"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></div><div className="canopyFooterMeta"><span>WOMATE learning platform</span></div></footer></div>}
@@ -178,6 +178,7 @@ const manager=canManageCanopy(viewer);
  const testerRuntime=isPost2026RuntimeCohort(testerCohort);
  const learnerItems=((runtimeCohort||testerRuntime)?runtimeLearnerItems:standardLearnerItems).filter(([p])=>p!=='/canopy/talent/collaborations'||collabAccess);
 
+ if((testerCohort==='she-leads-asia-c1-2027'||viewer?.teaching?.allowed)&&!learnerItems.some(([p])=>p==='/canopy/expert-studio'))learnerItems.splice(3,0,['/canopy/expert-studio','Teach with WOMATE',PenLine]);
  const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
  const selectedAdminKey=adminCohort?.cohort_key||LEGACY_CANOPY_COHORT;
  const adminIsLegacy=selectedAdminKey===LEGACY_CANOPY_COHORT;
@@ -1117,7 +1118,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  } else if(tester&&path==='/canopy/test/feedback-2026'){
    content=<main className="canopyDashboard"><h1>2026 Feedback · Tester verification</h1><p>Test-only feedback verification. Learner dashboards no longer display a mandatory feedback popup.</p><p>This is tester-only verification; no learner completion or certificate record was changed.</p><a href="/canopy/classroom">Return to Canopy classroom</a><GraduationFeedback2026 session={viewer.session} tester/></main>;
   } else if(!manager&&(path==='/canopy/courses'||path.startsWith('/canopy/courses/')||path==='/canopy/expert-studio')){
-  content=<CanopyCourses viewer={viewer} path={path}/>;
+  content=<CanopyCourses viewer={viewer} path={path} tester={tester&&testerRuntimeCohort?.cohort_key==='she-leads-asia-c1-2027'}/>;
  } else if(runtimeCohort&&(['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/schedule','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/canvas','/canopy/opportunity-board','/canopy/funding'].includes(path)||path.startsWith('/canopy/course/she-leads/'))){
   content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={runtimeCohort.cohort_key} membershipStatus={runtimeCohort.membership_status||'active'} path={path} tester={Boolean(testerRuntimeCohort)}/>;
  } else
