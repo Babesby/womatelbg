@@ -12,6 +12,7 @@ import CanopyCredentialAdmin from './CanopyCredentialAdmin';
 import CanopyGraduationPortal from './CanopyGraduationPortal';
 import CanopyAlumniCheckin from './CanopyAlumniCheckin';
 import CanopyAlumniAdmin from './CanopyAlumniAdmin';
+import CanopyMissionMentorship from './CanopyMissionMentorship';
 import CanopyProgrammeReport from './CanopyProgrammeReport';
 import CanopyCelebration,{CANOPY_C2_CELEBRATION_START} from './CanopyCelebration2026';
 import CanopyAdminClosing from './CanopyAdminClosing';
@@ -174,6 +175,7 @@ const manager=canManageCanopy(viewer);
  const testerCohort=tester?getCanopyTesterCohort():'2026';
  const testerRuntime=isPost2026RuntimeCohort(testerCohort);
  const learnerItems=(runtimeCohort||testerRuntime)?runtimeLearnerItems:standardLearnerItems;
+ if(!runtimeCohort||runtimeCohort.cohort_key==='she-leads-asia-c1-2027')learnerItems.push(['/canopy/mission-mentorship','Mission mentorship',Heart]);
  const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
  const selectedAdminKey=adminCohort?.cohort_key||LEGACY_CANOPY_COHORT;
  const adminIsLegacy=selectedAdminKey===LEGACY_CANOPY_COHORT;
@@ -199,6 +201,7 @@ const manager=canManageCanopy(viewer);
      managerItems.push(['/canopy/manage/asia-interest','Asia 2027 Interest',Globe2]);
    }
  }
+ if(viewer?.profile?.role==='admin'&&selectedAdminKey==='she-leads-asia-c1-2027')managerItems.push(['/canopy/manage/mission-mentorship','Mission mentorship',Heart]);
  const staffRole=viewer?.staffAccess?.role;
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
  const items=manager?managerItems:(tester?[...learnerItems,['/canopy/test/cohort-preview','Explore 2027 cohorts',Globe2],['/canopy/test/admin-workspace','Preview 2027 admin',ClipboardCheck],['/canopy/test/graduate-opportunities','Preview graduate opportunities',BriefcaseBusiness],['/canopy/test/celebration-2026','Preview 2026 celebration',GraduationCap],['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
@@ -225,7 +228,7 @@ const manager=canManageCanopy(viewer);
      {items.filter(([p])=>p==='/canopy/classroom'||p==='/canopy/notifications').map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}
      {[
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/courses','/canopy/expert-studio','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],
-       ['Community & opportunities',UsersRound,['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations']],
+       ['Community & opportunities',UsersRound,['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations','/canopy/mission-mentorship']],
        ['Graduation & alumni',GraduationCap,['/canopy/graduation','/canopy/certificate','/canopy/graduate-opportunities','/canopy/alumni-checkin']],
        ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/cohort-preview','/canopy/test/admin-workspace','/canopy/test/graduate-opportunities','/canopy/test/celebration-2026','/canopy/test/feedback-2026','/canopy/test/mission-closed']]
      ].map(([label,Icon,paths])=>{
@@ -1099,7 +1102,11 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     content=<main className="canopyManager canopyCohortEmpty"><h1>Select a programme cohort.</h1><p>Canopy will not display historical records while the selected cohort is unresolved.</p><button type="button" className="canopyPrimary" onClick={()=>loadAdminCohorts()}>Reload available cohorts</button></main>;
   } else if(manager&&viewer?.profile?.role==='admin'&&selectedAdminCohort?.cohort_key!==LEGACY_CANOPY_COHORT&&['/canopy/manage/graduation-2026','/canopy/manage/inactivity-2026','/canopy/manage/alumni-checkins'].includes(path)){
     content=<main className="canopyManager canopyCohortEmpty"><h1>Historical programme workspace</h1><p>Switch to Africa Cohort 2 to open this historical management area. These records are not displayed under the selected 2027 cohort.</p></main>;
-  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
+  } else if(!manager&&!operational&&path==='/canopy/mission-mentorship'){
+ content=<CanopyMissionMentorship viewer={viewer} tester={tester}/>;
+ } else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/mission-mentorship'){
+ content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyMissionMentorship viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to manage Mission mentorship.</h1></main>;
+ } else if(!manager&&!operational&&path==='/canopy/onboarding'){
     content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
   } else if(tester&&path==='/canopy/test/mission-closed'){
     content=<CanopyMissionClosedPreview/>;
