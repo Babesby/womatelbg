@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION public.canopy_27_opportunity_catalog(p_cohort text, p_kind text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+if auth.uid() is null or p_cohort is null or p_cohort not in ('she-leads-asia-c1-2027','she-leads-climate-c3-2027') or not coalesce(public.canopy_27_member(p_cohort,auth.uid()),false) then raise exception 'Active cohort membership required'; end if;
+if p_kind='opportunities' then return coalesce((select jsonb_agg(to_jsonb(x)) from (select id,title,public.canopy_opportunity_matches(auth.uid(),id) as matched,(select jsonb_build_object('status',a.status,'feedback',a.feedback_public) from public.canopy_opportunity_applications a where a.opportunity_id=o.id and a.user_id=auth.uid()) as application,organization as host,opportunity_type,featured,location,compensation,exists(select 1 from public.canopy_opportunity_saves s where s.opportunity_id=o.id and s.user_id=auth.uid()) as saved,summary,url,deadline_at,country,global,managed_by_womate,min_module_no,requires_spotlight,requires_verified_mission from public.canopy_opportunities o where cohort_key=p_cohort and published is true and archived is false and (deadline_at is null or deadline_at>now()) order by featured desc,deadline_at nulls last limit 100) x),'[]'::jsonb);
+elsif p_kind='funding' then return coalesce((select jsonb_agg(to_jsonb(x)) from (select id,title,public.canopy_funding_call_matches(auth.uid(),id) as matched,(select jsonb_build_object('status',a.status,'feedback',a.admin_remark,'pitch',a.pitch,'plan',a.plan,'evidence_url',a.evidence_url,'permission_to_submit',a.permission_to_submit,'support_status',a.support_status,'external_submitted_at',a.external_submitted_at) from public.canopy_funding_applications a where a.call_id=c.id and a.user_id=auth.uid()) as application,sponsor as host,featured,call_type,deliverable,participation_mode,slots,summary,url,deadline_at,country,global,managed_by_womate,min_module_no,requires_spotlight,requires_verified_mission,amount_text from public.canopy_funding_calls c where cohort_key=p_cohort and ((published is true and archived is false and (deadline_at is null or deadline_at>now())) or exists(select 1 from public.canopy_funding_applications a where a.call_id=c.id and a.user_id=auth.uid())) order by featured desc,deadline_at nulls last limit 100) x),'[]'::jsonb);
+else raise exception 'Invalid catalog'; end if;
+end $function$;
