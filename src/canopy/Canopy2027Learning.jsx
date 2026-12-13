@@ -3,7 +3,6 @@ import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,Ex
 import {CanopyLessonActivity} from './CanopyExperience';
 import CanopyModuleGames from './CanopyModuleGames';
 import {LessonHero,LessonStepper,PracticeComplete,usePracticeCompletion,ProgressiveLesson} from './CanopyLessonFocus';
-import {MySpotlight2027} from './Spotlight2027';
 import {asiaReviewNotes} from './asiaAcademic08';
 import CanopyCanvas from './CanopyCanvas';
 import Canopy2027Graduation from './Canopy2027Graduation';
@@ -330,7 +329,7 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  if(section==='opportunities'||section==='funding')return <LockedArea title={section==='funding'?'Funding & paid work':'Opportunities'} copy="Cohort-specific eligibility and applications are being prepared. Historical programme eligibility is not used here."/>;
  if(section==='assignments')return <Assignments key={scope} cohort={cohort} modules={modules} data={data} reload={load} tester={tester} session={viewer?.session}/>;
  if(section==='progress')return <Progress modules={modules} data={data} done={done}/>;
- if(section==='portfolio')return <><Canopy2027Portfolio key={scope} viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/><MySpotlight2027 session={viewer?.session} cohortKey={cohortKey} tester={tester}/></>;
+ if(section==='portfolio')return <Canopy2027Portfolio key={scope} viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
  if(section==='missions')return <Canopy2027Mission key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='help')return <Canopy2027Help key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='graduation')return <Canopy2027Graduation viewer={viewer} cohortKey={cohortKey} tester={tester} data={data}/>;
