@@ -177,7 +177,7 @@ const manager=canManageCanopy(viewer);
  const testerCohort=tester?getCanopyTesterCohort():'2026';
  const testerRuntime=isPost2026RuntimeCohort(testerCohort);
  const learnerItems=((runtimeCohort||testerRuntime)?runtimeLearnerItems:standardLearnerItems).filter(([p])=>p!=='/canopy/talent/collaborations'||collabAccess);
- if(!runtimeCohort||runtimeCohort.cohort_key==='she-leads-asia-c1-2027')learnerItems.push(['/canopy/mission-mentorship','Mission mentorship',Heart]);
+
  const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
  const selectedAdminKey=adminCohort?.cohort_key||LEGACY_CANOPY_COHORT;
  const adminIsLegacy=selectedAdminKey===LEGACY_CANOPY_COHORT;
@@ -230,7 +230,7 @@ const manager=canManageCanopy(viewer);
      {items.filter(([p])=>p==='/canopy/classroom'||p==='/canopy/notifications').map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}
      {[
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/courses','/canopy/expert-studio','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],
-       ['Community & opportunities',UsersRound,['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations','/canopy/mission-mentorship']],
+       ['Community & opportunities',UsersRound,['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations']],
        ['Graduation & alumni',GraduationCap,['/canopy/graduation','/canopy/certificate','/canopy/graduate-opportunities','/canopy/alumni-checkin']],
        ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/cohort-preview','/canopy/test/admin-workspace','/canopy/test/graduate-opportunities','/canopy/test/celebration-2026','/canopy/test/feedback-2026','/canopy/test/mission-closed']]
      ].map(([label,Icon,paths])=>{
@@ -1105,7 +1105,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
   } else if(manager&&viewer?.profile?.role==='admin'&&selectedAdminCohort?.cohort_key!==LEGACY_CANOPY_COHORT&&['/canopy/manage/graduation-2026','/canopy/manage/inactivity-2026','/canopy/manage/alumni-checkins'].includes(path)){
     content=<main className="canopyManager canopyCohortEmpty"><h1>Historical programme workspace</h1><p>Switch to Africa Cohort 2 to open this historical management area. These records are not displayed under the selected 2027 cohort.</p></main>;
   } else if(!manager&&!operational&&path==='/canopy/mission-mentorship'){
- content=<CanopyMissionMentorship viewer={viewer} tester={tester}/>;
+ content=<main className="canopyPageHead"><h1>Mission mentorship</h1><p>Mentor requests and conversations are now in your Mission workspace.</p><button className="canopyPrimary" onClick={()=>go('/canopy/opportunities')}>Open Missions</button></main>;
  } else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/mission-mentorship'){
  content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyMissionMentorship viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to manage Mission mentorship.</h1></main>;
  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
@@ -1174,7 +1174,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(path==='/canopy/assignments')content=<CanopyAssignmentsV2 viewer={viewer}/>;
  else if(path==='/canopy/progress')content=<Progress progress={progress} submissions={submissions}/>;
  else if(path==='/canopy/portfolio')content=<CanopyPortfolioPage viewer={viewer} submissions={submissions}/>;
- else if(path==='/canopy/opportunities')content=<CanopyMissionHub viewer={viewer}/>;
+ else if(path==='/canopy/opportunities')content=<><CanopyMissionHub viewer={viewer}/><div style={{maxWidth:1050,margin:'0 auto',padding:'0 24px'}}><CanopyMissionMentorship viewer={viewer} tester={tester} embedded/></div></>;
  else if(path==='/canopy/opportunity-board')content=<CanopyOpportunityBoard viewer={viewer}/>;
  else if(path==='/canopy/funding')content=<CanopyFundingHub viewer={viewer}/>;
  else if(path==='/canopy/talent')content=<CanopyTalentNetwork viewer={viewer}/>;
