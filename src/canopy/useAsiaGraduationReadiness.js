@@ -10,11 +10,10 @@ const ASIA='she-leads-asia-c1-2027';
 
 function verifiedCount(value){
 
- const count=Number(value);
+ const count=value;
 
  if(
-  value===null||
-  value===undefined||
+  typeof value!=='number'||
   !Number.isInteger(count)||
   count<0
  ){
