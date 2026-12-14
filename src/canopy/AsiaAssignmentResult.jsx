@@ -59,7 +59,7 @@ export default function AsiaAssignmentResult({
    ?/^Paragraph: \d+\/25 \| Practical: \d+\/25 \| Speaker challenge: \d+\/50\.\s*/
    :/$^/,
   ''
- ).trim();
+ ).replace(/^\[CANOPY_REVISION:[a-z,]+\]\s*/i,'').trim();
 
  return <section
   className="c27-asiaResult" role="region"
@@ -122,7 +122,7 @@ export default function AsiaAssignmentResult({
 
       <div>
 
-       <span>{part.label}</span>
+       <span>{part.label}{revision&&Array.isArray(submission.revision_parts)?(submission.revision_parts.includes(part.label.startsWith('Paragraph')?'paragraph':part.label.startsWith('Practical')?'practical':'speaker')?' · Revise':' · Retained'):''}</span>
 
        <strong>
         {part.value}/{part.max}

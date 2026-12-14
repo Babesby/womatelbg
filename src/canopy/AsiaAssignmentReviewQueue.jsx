@@ -294,10 +294,11 @@ export default function AsiaAssignmentReviewQueue({
          overflowWrap:'anywhere'
         }}>
 
-         {row.feedback||'No reviewer feedback recorded.'}
+         {String(row.feedback||'No reviewer feedback recorded.').replace(/\[CANOPY_REVISION:[a-z,]+\]\s*/i,'')}
 
         </p>
 
+        {[ ['Practical evidence',row.evidence_url],['Speaker evidence',row.speaker_url] ].map(([label,url])=>{try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password?<p key={label}><a href={u.href} target="_blank" rel="noopener noreferrer">{label}</a></p>:null}catch{return null}})}
         <details>
 
          <summary>Submitted paragraph</summary>

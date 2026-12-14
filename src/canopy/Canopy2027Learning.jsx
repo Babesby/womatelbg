@@ -717,10 +717,12 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
   data.submissions
  ]);
  const latest=id=>{if(!preview)return (data.submissions||[]).filter(s=>s.module_id===id).sort((a,b)=>b.attempt-a.attempt)[0];if(sample[id])return sample[id];const i=Number(id)-1,marks=[88,92,85,96,90],breakdowns=[[23,21,44],[24,23,45],[21,22,42],[24,24,48],[23,22,45]];if(scenario==='passed'||(scenario==='graded'&&i<2)||(scenario==='closed'&&i<3))return {status:'approved',score:marks[i],paragraph_mark:breakdowns[i][0],practical_mark:breakdowns[i][1],speaker_mark:breakdowns[i][2],attempt:1,feedback:'Strong application of the module concepts with clear practical evidence.'};if(scenario==='graded'&&i===2)return {status:'submitted',attempt:1};if(scenario==='revision'&&i===0)return {status:'revision_required',attempt:1,score:65,paragraph_mark:17,practical_mark:18,speaker_mark:30,feedback:'Strengthen your analysis with a specific community example and explain how your response addresses the identified climate risk.',paragraph_response:'My initial response identifies the climate risk and proposes a local adaptation response.'};return null};
- const draftOf=id=>{const s=latest(id);return drafts[id]||(['needs_revision','revision_required'].includes(s?.status)?{paragraph_response:s.paragraph_response||s.response||'',evidence_url:s.evidence_url||'',speaker_url:s.speaker_url||''}:{paragraph_response:'',evidence_url:'',speaker_url:''})};
+ const revisionFields={paragraph:'paragraph_response',practical:'evidence_url',speaker:'speaker_url'};
+ const requestedParts=id=>{const sub=latest(id);return cohort.cohortKey==='she-leads-asia-c1-2027'&&['needs_revision','revision_required'].includes(sub?.status)&&Array.isArray(sub.revision_parts)&&sub.revision_parts.length?sub.revision_parts:Object.keys(revisionFields)};
+ const draftOf=id=>{const sub=latest(id);const prior={paragraph_response:sub?.paragraph_response||sub?.response||'',evidence_url:sub?.evidence_url||'',speaker_url:sub?.speaker_url||''};const revision=['needs_revision','revision_required'].includes(sub?.status);const draft={...(revision?prior:{paragraph_response:'',evidence_url:'',speaker_url:''}),...drafts[id]};if(revision)for(const [part,field] of Object.entries(revisionFields))if(!requestedParts(id).includes(part))draft[field]=prior[field];return draft;};
  const change=(id,field,value)=>{
 
-  if(submissionLock.current)return;
+  if(submissionLock.current||!requestedParts(id).includes(Object.keys(revisionFields).find(k=>revisionFields[k]===field)))return;
 
   const next={
    ...draftOf(id),
@@ -1086,8 +1088,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
   <strong>Revision requested</strong>
 
   <p>
-   Review the WOMATE feedback and improve your
-   previous response before submitting again.
+   Revise only the requested components: {requestedParts(m.id).join(', ')}. Accepted work and marks are retained.
    Save your progress without using another attempt.
   </p>
 
@@ -1125,14 +1126,15 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
      <div className="ca-archive-celebration ca-result-gif" aria-label="Celebration"><iframe loading="lazy" title={'Celebrating your Module '+m.id+' result'} src={cohortResultCelebrationGif(m.id)} allow="fullscreen"/></div>
     </section>}
     {canWrite||(tester&&!preview)?<div className="ca-form c27-assignmentForm"><div className="ca-assignment-progress"><div className="ca-assignment-progress-head"><strong>{count} of 3 required parts ready</strong><span>{3-count} remaining</span></div><div className="ca-assignment-progress-track" role="progressbar" aria-valuenow={count} aria-valuemin={0} aria-valuemax={3}><span style={{width:count/3*100+'%'}}/></div><div className="ca-assignment-progress-parts">{['Paragraph','Practical task','Speaker challenge'].map((p,i)=><span key={p} className={parts[i]?'ready':i===2&&!speakerOpen?'locked':''}>{parts[i]?'✓':i===2&&!speakerOpen?'LOCKED':String(i+1).padStart(2,'0')} {p}</span>)}</div></div>
-     <label>Part 01 · Paragraph response <span>{wordCount(m.id)} words</span>
-       <textarea rows="8" maxLength={10000} value={d.paragraph_response||''} disabled={(tester&&!preview)||Boolean(busy)} onChange={e=>change(m.id,'paragraph_response',e.target.value)} placeholder="Write your response to this week's approved module prompt…"/>
+     <label>Part 01 · Paragraph response <span>{requestedParts(m.id).includes('paragraph')?wordCount(m.id)+' words':'Retained · not editable'}</span>
+       <textarea rows="8" maxLength={10000} value={d.paragraph_response||''} disabled={(tester&&!preview)||Boolean(busy)||!requestedParts(m.id).includes('paragraph')} onChange={e=>change(m.id,'paragraph_response',e.target.value)} placeholder="Write your response to this week's approved module prompt…"/>
      </label>
-     <label>Part 02 · {m.assignment.practicalLinkLabel||'Practical evidence link'}
-       <input type="url" maxLength={1000} value={d.evidence_url||''} disabled={(tester&&!preview)||Boolean(busy)} onChange={e=>change(m.id,'evidence_url',e.target.value)} placeholder="https://drive.google.com/…"/>
+     <label>Part 02 · {m.assignment.practicalLinkLabel||'Practical evidence link'} {!requestedParts(m.id).includes('practical')&&<small>Retained · not editable</small>}
+       <input type="url" maxLength={1000} value={d.evidence_url||''} disabled={(tester&&!preview)||Boolean(busy)||!requestedParts(m.id).includes('practical')} onChange={e=>change(m.id,'evidence_url',e.target.value)} placeholder="https://drive.google.com/…"/>
      </label>
-     <label>Part 03 · Speaker challenge link
-       <input type="url" maxLength={1000} value={d.speaker_url||''} disabled={(tester&&!preview)||!speakerOpen||Boolean(busy)} onChange={e=>change(m.id,'speaker_url',e.target.value)} placeholder="https://…"/>
+     <details className="c27-drive-guide"><summary>How to make your Google Drive evidence viewable</summary><ol><li>Upload the finished work to Drive and open Share.</li><li>Under General access choose Anyone with the link, then Viewer.</li><li>Copy the link and test it in a private browser window. Share only assignment evidence that is safe to make available by link.</li></ol><a href="https://youtu.be/DxpkYuSxxic" target="_blank" rel="noopener noreferrer">Watch the original Canopy guide on YouTube</a><p><a href="https://support.google.com/drive/answer/2494822" target="_blank" rel="noopener noreferrer">Google Drive sharing instructions</a></p></details>
+     <label>Part 03 · Speaker challenge link {!requestedParts(m.id).includes('speaker')&&<small>Retained · not editable</small>}
+       <input type="url" maxLength={1000} value={d.speaker_url||''} disabled={(tester&&!preview)||!speakerOpen||Boolean(busy)||!requestedParts(m.id).includes('speaker')} onChange={e=>change(m.id,'speaker_url',e.target.value)} placeholder="https://…"/>
      </label>
      {speakerScheduled&&!speakerOpen&&<p role="status">You can save a draft now. Final submission opens with the speaker challenge.</p>}{expired&&<p role="status">The submission deadline has passed. Contact WOMATE support for guidance.</p>}{!speakerScheduled&&<p className="ca-awaiting-review">Speaker challenge pending. You can save a draft.</p>}
      {speakerDates[m.id]&&<p className="ca-assignment-progress-note">Speaker challenge opens {new Date(speakerDates[m.id]).toLocaleString('en-GB',{timeZone:'UTC'})} GMT.</p>}

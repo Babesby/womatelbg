@@ -1206,3 +1206,6 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
  }
 
 }
+
+/* 2026-inspired selective revision and evidence guidance */
+.c27-drive-guide,.c27-revision-selection{border:1px solid var(--canopy-line,#d5e5db);border-radius:9px;padding:12px 16px;min-width:0;font-size:13px;line-height:1.65}.c27-drive-guide summary{cursor:pointer;font-weight:750}.c27-drive-guide a,.c27-reviewArchived a{color:var(--canopy,#16856b);text-decoration:underline;overflow-wrap:anywhere}.c27-revision-selection label{display:flex;align-items:center;gap:9px;padding:7px 0}.c27-revision-selection input[type=checkbox]{width:18px;height:18px;flex:none}.c27-assignmentForm :is(input,textarea):disabled{opacity:.8;background:var(--canopy-soft,#edf4ee)}

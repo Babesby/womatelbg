@@ -3,11 +3,9 @@ import './Canopy2027Learning.css';
 
 export default function AsiaAssignmentReview({record,busy,onReview}){
 
- const [marks,setMarks]=useState({
-  paragraph:'',
-  practical:'',
-  speaker:''
- });
+ const retained=record.retained_marks||{};
+ const [revisionParts,setRevisionParts]=useState([]);
+ const [marks,setMarks]=useState({paragraph:retained.paragraph??'',practical:retained.practical??'',speaker:retained.speaker??''});
 
  const [feedback,setFeedback]=useState('');
 
@@ -53,7 +51,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
 
  const validReview=
   validMarks&&
-  criteria.every(c=>checked[c.id])&&
+  criteria.every(c=>retained[c.id]!=null||checked[c.id])&&
   feedback.trim().length>=20&&
   feedback.trim().length<=1200;
 
@@ -83,7 +81,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
   if(decision==='approved'&&!passed)return;
 
   if(decision==='needs_revision'&&
-     (passed||Number(record.attempt)>=3))return;
+     (passed||Number(record.attempt)>=3||!revisionParts.length))return;
 
   if(decision==='rejected'&&passed)return;
 
@@ -108,7 +106,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
     practical:Number(marks.practical),
     speaker:Number(marks.speaker)
    },
-   feedback.trim()
+   (decision==='needs_revision'?'[CANOPY_REVISION:'+revisionParts.join(',')+'] ':'')+feedback.trim()
   );
 
  };
@@ -158,7 +156,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
        target="_blank"
        rel="noopener noreferrer">
 
-       Open evidence
+       Open evidence in new tab
 
       </a>
 
@@ -172,7 +170,8 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
 
   </div>
 
-  <fieldset disabled={busy}
+  <p className="c27-policyNote">Verify each new evidence link opens the submitted work before assessing that component. A valid URL alone does not confirm Drive access.</p>
+   <fieldset disabled={busy}
    className="c27-reviewRubric">
 
    <legend>Assessment marks</legend>
@@ -200,6 +199,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
        min="0"
        max={c.max}
        step="1"
+       disabled={retained[c.id]!=null}
        value={marks[c.id]}
        onChange={event=>setMarks(previous=>({
         ...previous,
@@ -215,14 +215,15 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
 
       <input
        type="checkbox"
-       checked={checked[c.id]}
+       disabled={retained[c.id]!=null}
+       checked={retained[c.id]!=null||checked[c.id]}
        onChange={event=>setChecked(previous=>({
         ...previous,
         [c.id]:event.target.checked
        }))}
       />
 
-      I have assessed this part.
+      {retained[c.id]!=null?'Accepted mark retained':'I have assessed this part.'}
 
      </label>
 
@@ -284,6 +285,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
 
    }
 
+   {!passed&&Number(record.attempt)<3&&<div className="c27-revision-selection"><strong>Components requiring revision</strong><p>Only selected components will reopen. Other responses and marks remain locked.</p>{criteria.filter(c=>retained[c.id]==null).map(c=><label key={c.id}><input type="checkbox" checked={revisionParts.includes(c.id)} onChange={e=>setRevisionParts(old=>e.target.checked?[...old,c.id]:old.filter(x=>x!==c.id))}/>{c.label}</label>)}</div>}
    <div className="c27-reviewActions">
 
     <button
@@ -303,7 +305,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
       busy||
       !validReview||
       passed||
-      Number(record.attempt)>=3
+      Number(record.attempt)>=3||!revisionParts.length
      }
      onClick={()=>submit('needs_revision')}>
 

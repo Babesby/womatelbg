@@ -22,3 +22,5 @@ The Africa Cohort 3 and Asia Cohort 1 administration refresh was merged in commi
 - Admin pages must use the shared, accessible, searchable grouped navigation, preserve existing role-gated routes, and improve on 2026 typography, spacing, table readability and mobile interaction.
 - Expert Studio must offer a full-width authoring canvas, protect unsaved content, and keep course review/approval boundaries intact.
 - Require regression checks for historical and current cohorts, authenticated workflow acceptance, responsive accessibility, and verified production deployment. Never describe source inspection as a completed functional test.
+
+The Asia selective-revision workflow uses explicit component selection, retained responses and retained marks; the original 2026 Canopy Drive guide (DxpkYuSxxic) is reused. External access must be checked by a reviewer, not inferred from URL syntax.
