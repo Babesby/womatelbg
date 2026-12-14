@@ -1058,6 +1058,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
 
     <AsiaAssignmentResult
      submission={sub}
+     celebrationUrl={cohortResultCelebrationGif(m.id)}
      preview={preview}
     />
 
@@ -1108,6 +1109,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
 
  <AsiaAssignmentResult
   submission={sub}
+     celebrationUrl={cohortResultCelebrationGif(m.id)}
   preview={preview}
  />
 

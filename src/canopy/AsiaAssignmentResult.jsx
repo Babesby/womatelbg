@@ -1,11 +1,14 @@
 import AsiaAssessmentCelebration from './AsiaAssessmentCelebration';
-import React from 'react';
+import React,{useState,useEffect} from 'react';
 
 export default function AsiaAssignmentResult({
  submission,
+ celebrationUrl,
  preview=false
 }){
 
+ const [motion,setMotion]=useState(false);
+ useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');const update=()=>setMotion(!media.matches);update();media.addEventListener('change',update);return()=>media.removeEventListener('change',update)},[]);
  if(!submission||
     submission.score==null)return null;
 
@@ -59,7 +62,7 @@ export default function AsiaAssignmentResult({
  ).trim();
 
  return <section
-  className="c27-asiaResult" role="region" aria-label="Module assessment result"
+  className="c27-asiaResult" role="region"
   aria-label="Assessment result breakdown">
 
   {passed&&
@@ -71,6 +74,7 @@ export default function AsiaAssignmentResult({
 
   }
 
+  {passed&&motion&&celebrationUrl&&<div className="ca-archive-celebration ca-result-gif"><iframe loading="lazy" title="Celebrate your module result" src={celebrationUrl} allow="fullscreen" referrerPolicy="no-referrer"/></div>}
   <div className="c27-asiaResultHeading">
 
    <div>

@@ -170,6 +170,7 @@ import CanopyCohortParticipantRuntime,{CanopyTesterRuntimeRouter} from './Canopy
 import CanopyGraduateOpportunities,{GraduateOpportunitiesNotice} from './CanopyGraduateOpportunities';
 
 import Canopy2027AdminNav from './Canopy2027AdminNav';
+import CanopyAdminNavigation from './CanopyAdminNavigation';
 import {CanopyAdminCohortBar,CanopyAdminCohortEmpty,CanopyAdminCohortSafeHold,LEGACY_CANOPY_COHORT} from './CanopyAdminCohortContext';
 import {isPost2026RuntimeCohort,canopyPost2026Runtime} from './canopyCohortRuntime2027';
 import{ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
@@ -525,7 +526,7 @@ const manager=canManageCanopy(viewer);
     </div>}
   {tester&&<div className="canopyTesterCohortContext"><label htmlFor="canopyTesterCohortSelect">Tester cohort</label><select id="canopyTesterCohortSelect" value={testerCohort} onChange={e=>{const value=setCanopyTesterCohort(e.target.value);go('/canopy/classroom');setOpen(false)}}><option value="2026">She Leads Climate Mentorship · Cohort 2 · 2026</option><option value="she-leads-climate-c3-2027">She Leads Climate Mentorship · Cohort 3 · 2027</option><option value="she-leads-asia-c1-2027">She Leads Climate Mentorship · Cohort 1 · 2027 · Asia</option></select><small>This switches your full tester workspace. Tester access remains unrestricted.</small></div>}
   <nav id="canopy-workspace-nav" aria-label={manager?'WOMATE admin navigation':'Canopy navigation'}>
-   {manager?items.map(([p,n,I])=><React.Fragment key={p}>{p==='/canopy/manage'&&<div className="canopySidebarSectionTitle">PROGRAMME OPERATIONS</div>}{p==='/canopy/manage/talent'&&<div className="canopySidebarSectionTitle">TALENT DISCOVERY</div>}{p==='/canopy/manage/courses'&&<div className="canopySidebarSectionTitle">LEARNING & GROWTH</div>}<button aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button></React.Fragment>):(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
+   {manager?<CanopyAdminNavigation items={items} path={route()} onNavigate={p=>{go(p);setOpen(false)}}/>:(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
      {items.filter(([p])=>p==='/canopy/classroom'||p==='/canopy/notifications').map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}
      {[
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/courses','/canopy/expert-studio','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],

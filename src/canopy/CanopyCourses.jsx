@@ -207,7 +207,7 @@ function LayoutBuilder({blocks,setBlocks,body,activity}){
 
  .es27-studio-grid{
   display:grid;
-  grid-template-columns:210px minmax(0,1fr);
+  grid-template-columns:minmax(220px,270px) minmax(0,1fr);
   gap:16px;
   min-width:0;
  }
@@ -334,7 +334,7 @@ function LayoutBuilder({blocks,setBlocks,body,activity}){
   border-top:1px solid #cbdad0;
  }
 
- @media(max-width:1000px){
+ @media(max-width:760px){
   .es27-studio-grid{
    grid-template-columns:minmax(0,1fr);
   }
@@ -549,7 +549,7 @@ function ExpertStudio({viewer,tester=false}){
 
    if(lessonDirty&&!window.confirm(
     'Switch lesson? Unsaved edits will be discarded.'
-   ))return;
+   ))return false;
 
    setLoadedLesson('');
    setLessonDirty(false);
@@ -565,7 +565,7 @@ function ExpertStudio({viewer,tester=false}){
     activity:''
    }));
 
-   return;
+   return true;
   }
 
   setF(x=>({...x,[k]:v}));
@@ -778,14 +778,14 @@ function ExpertStudio({viewer,tester=false}){
 
  const disabled=busy||tester, label=s=>String(s||'').replaceAll('_',' ');
  const field=(key,title,kind='text',props={})=><label key={key}>{title}{kind==='textarea'?<textarea {...props} disabled={tester||busy||lessonLoading} value={f[key]||''} onChange={e=>change(key,e.target.value)}/>:<input {...props} type={kind} disabled={tester||busy||lessonLoading} value={f[key]??(kind==='number'?1:'')} onChange={e=>change(key,e.target.value)}/>}</label>;
- return <main className="wcl-root es27"><style>{`.es27{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,36px);font-family:Manrope,system-ui,sans-serif}.es27 h1{font-size:32px;margin:0}.es27 h2{font-size:19px;margin:0 0 12px}.es27 h3{font-size:16px;margin:0}.es27 p{font-size:14px;line-height:1.6;margin:7px 0}.es27 header,.es27 section{padding:16px 0;border-bottom:1px solid #81958a66}.es27 header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.es27-nav,.es27-actions,.es27-preview{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0}.es27 button,.es27 select,.es27 input,.es27 textarea{font:inherit;font-size:14px;padding:10px 12px;border:1px solid #81958a88;border-radius:6px;background:transparent;color:inherit}.es27 button{cursor:pointer}.es27 button.primary,.es27 button[aria-pressed=true]{background:#073b39;color:white;border-color:#073b39}.es27 button:disabled{opacity:.5;cursor:not-allowed}.es27 label{display:grid;gap:6px;font-size:13px;font-weight:650}.es27 input,.es27 textarea,.es27 label select{box-sizing:border-box;width:100%;min-width:0}.es27-form{display:grid;gap:14px;max-width:760px}.es27-row{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid #81958a55;padding:16px 0}.es27 small{font-size:12px}.es27-stats{display:flex;gap:30px;flex-wrap:wrap;padding:16px 0}.es27-stats strong{display:block;font-size:25px}.es27-note{border-left:3px solid #16856b;padding:10px 14px}.es27-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){.es27-row{align-items:flex-start;flex-direction:column}.es27-cols{grid-template-columns:1fr}}`}</style>
+ return <main className="wcl-root es27"><style>{`.es27{width:100%;max-width:none;margin:0;padding:24px clamp(12px,2vw,28px);font-family:Manrope,system-ui,sans-serif}.es27 h1{font-size:32px;margin:0}.es27 h2{font-size:19px;margin:0 0 12px}.es27 h3{font-size:16px;margin:0}.es27 p{font-size:14px;line-height:1.6;margin:7px 0}.es27 header,.es27 section{padding:16px 0;border-bottom:1px solid #81958a66}.es27 header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.es27-nav,.es27-actions,.es27-preview{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0}.es27 button,.es27 select,.es27 input,.es27 textarea{font:inherit;font-size:14px;padding:10px 12px;border:1px solid #81958a88;border-radius:6px;background:transparent;color:inherit}.es27 button{cursor:pointer}.es27 button.primary,.es27 button[aria-pressed=true]{background:#073b39;color:white;border-color:#073b39}.es27 button:disabled{opacity:.5;cursor:not-allowed}.es27 label{display:grid;gap:6px;font-size:13px;font-weight:650}.es27 input,.es27 textarea,.es27 label select{box-sizing:border-box;width:100%;min-width:0}.es27-form{display:grid;gap:14px;max-width:100%}.es27-row{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid #81958a55;padding:16px 0}.es27 small{font-size:12px}.es27-stats{display:flex;gap:30px;flex-wrap:wrap;padding:16px 0}.es27-stats strong{display:block;font-size:25px}.es27-note{border-left:3px solid #16856b;padding:10px 14px}.es27-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){.es27-row{align-items:flex-start;flex-direction:column}.es27-cols{grid-template-columns:1fr}}`}</style>
  <header><h1>Expert Studio</h1><button disabled={disabled} onClick={load}>Refresh</button></header>
  {tester&&<div className="es27-preview"><strong>Asia tester preview</strong><select aria-label="Instructor lifecycle scenario" value={scenario} onChange={e=>{setScenario(e.target.value);setTab('courses');setF({});setBlocks([])}}>{options.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><small>Illustrative records · no live changes</small></div>}
  <Status text={error}/>{!model?<p role="status">Loading instructor workspace…</p>:!model.instructor?<section className="es27-form"><h2>Apply as an instructor</h2><p>WOMATE reviews your credentials before granting course authoring access.</p>{field('name','Professional name')}{field('headline','Professional headline')}{field('bio','Biography and expertise','textarea',{rows:5})}{field('portfolio','Professional portfolio URL','url')}<button className="primary" disabled={disabled} onClick={()=>act(()=>applyExpert(f.name||'',f.headline||'',f.bio||'',f.portfolio||null,viewer.session))}>Submit for approval</button></section>:<>
  <section><div className="es27-row"><div><strong>{model.instructor.display_name}</strong><p>Instructor · {label(model.instructor.status)}</p></div></div>{model.instructor.review_note&&<p className="es27-note">{model.instructor.review_note}</p>}{!approved&&<p>Course authoring unlocks after WOMATE approves your instructor application.</p>}</section>
  {approved&&<><div className="es27-stats"><div><strong>{owned.length}</strong><small>My courses</small></div><div><strong>{editable.length}</strong><small>Editable drafts</small></div><div><strong>{owned.filter(x=>x.expert_review_status==='submitted').length}</strong><small>Under review</small></div><div><strong>{owned.filter(x=>x.expert_review_status==='approved'&&x.publication_status==='enrolling').length}</strong><small>Enrolling</small></div></div>
  <nav className="es27-nav" aria-label="Expert studio sections">{[['courses','My courses'],['new','Create course'],['lesson','Lessons'],['assessment','Assessments']].map(([k,l])=><button key={k} aria-pressed={tab===k} onClick={()=>setTab(k)}>{l}</button>)}</nav>
- {tab==='courses'&&<section><h2>My courses</h2>{!owned.length&&<p>No courses yet. Create your first private draft.</p>}{owned.map(x=><article className="es27-row" key={x.id}><div><h3>{x.title}</h3><p>{x.summary}</p><small>{label(x.expert_review_status)} · {label(x.publication_status)}</small>{x.review_note&&<p className="es27-note">{x.review_note}</p>}</div><div className="es27-actions"><button disabled={tester} onClick={()=>go('/canopy/courses/'+x.slug)}>Review course</button>{editable.some(y=>y.id===x.id)&&<><button onClick={()=>{change('course',x.id);setTab('lesson')}}>Build course</button><button className="primary" disabled={disabled} onClick={()=>act(()=>submitExpertCourse(x.id,viewer.session))}>Submit for review</button></>}</div></article>)}</section>}
+ {tab==='courses'&&<section><h2>My courses</h2>{!owned.length&&<p>No courses yet. Create your first private draft.</p>}{owned.map(x=><article className="es27-row" key={x.id}><div><h3>{x.title}</h3><p>{x.summary}</p><small>{label(x.expert_review_status)} · {label(x.publication_status)}</small>{x.review_note&&<p className="es27-note">{x.review_note}</p>}</div><div className="es27-actions"><button disabled={tester} onClick={()=>go('/canopy/courses/'+x.slug)}>Review course</button>{editable.some(y=>y.id===x.id)&&<><button onClick={()=>{if(change('course',x.id)!==false)setTab('lesson')}}>Build course</button><button className="primary" disabled={disabled} onClick={()=>act(()=>submitExpertCourse(x.id,viewer.session))}>Submit for review</button></>}</div></article>)}</section>}
  {tab==='new'&&<section className="es27-form"><h2>Create private course draft</h2>{field('title','Course title')}{field('summary','Summary and learning outcomes','textarea',{rows:4})}{field('price','Proposed price (USD)','number',{min:0,max:500})}<button className="primary" disabled={disabled} onClick={()=>act(()=>createExpertCourse(f.title||'',f.summary||'',Number(f.price||0),viewer.session))}>Create private draft</button></section>}
  {['lesson','assessment'].includes(tab)&&<section className="es27-form"><h2>{tab==='lesson'?'Write a lesson':'Module assessment'}</h2><label>Draft course<select disabled={busy||lessonLoading} value={f.course||''} onChange={e=>change('course',e.target.value)}><option value="">Select draft</option>{editable.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>{!editable.length&&<p>Create an editable draft first.</p>}<div className="es27-cols">{field('module','Module number','number',{min:1,max:12})}{tab==='lesson'&&field('number','Lesson number','number',{min:1,max:12})}</div>{tab==='lesson'?<>
 
@@ -815,12 +815,14 @@ function ExpertStudio({viewer,tester=false}){
 
   {field('activity','Practical learner activity','textarea',{rows:3})}
 
+  <fieldset disabled={busy||lessonLoading} className="es27-builder-fieldset">
   <LayoutBuilder
    key={lessonKey}
    blocks={blocks}
    setBlocks={editBlocks}
    body={f.body}
    activity={f.activity}/>
+  </fieldset>
 
   <button type="button"
    className="primary"

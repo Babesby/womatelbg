@@ -1,0 +1,16 @@
+/* Shared admin navigation: retain existing 2026 access-filtered route list. */
+.canopySidebar nav .ca-admin-navigation{display:grid;gap:5px;min-width:0}
+.canopySidebar nav .ca-admin-search{display:flex;align-items:center;gap:9px;margin:0 5px 12px;padding:9px 10px;border:1px solid var(--canopy-line,#c7dbce);border-radius:8px;color:inherit}
+.ca-admin-search input{font:inherit;font-size:13px;min-width:0;width:100%;border:0;background:transparent;color:inherit;outline:none}
+.ca-admin-search:focus-within{outline:2px solid #16856b}
+.canopySidebar nav .ca-admin-group{min-width:0;border-bottom:1px solid var(--canopy-line,#dce8df);padding:2px 0 5px}
+.canopySidebar nav .ca-admin-group-toggle{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font-size:13px;font-weight:750;min-height:42px;background:transparent;border:0}
+.ca-admin-group-toggle span{flex:1;min-width:0}
+.ca-admin-group-toggle svg:last-child{transition:transform .15s}
+.ca-admin-group-toggle .is-open{transform:rotate(90deg)}
+.canopySidebar nav .ca-admin-group-links{display:grid;gap:2px;padding:0 0 4px 13px}
+.canopySidebar nav .ca-admin-group-links button{font-size:12px;min-height:38px;line-height:1.4;text-align:left;white-space:normal;gap:8px}
+.ca-admin-group-links button span{overflow-wrap:anywhere}
+.ca-admin-navigation>p{font-size:12px;padding:8px 12px}
+@media(max-width:768px){.ca-admin-search input{font-size:16px}.canopySidebar nav .ca-admin-group-links button,.canopySidebar nav .ca-admin-group-toggle{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.ca-admin-group-toggle svg{transition:none}}

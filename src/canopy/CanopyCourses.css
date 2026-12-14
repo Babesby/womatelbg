@@ -264,3 +264,5 @@ html[data-canopy-theme="dark"] .wcl-preview-weeks article{background:#102b27;bor
  }
 
 }
+
+.es27-builder-fieldset{min-width:0;margin:0;padding:0;border:0;width:100%}.es27 .es27-form{width:100%;max-width:none}.es27 .es27-visual-studio{container-type:inline-size}.es27 .es27-stage{min-height:420px}.es27 .es27-inspector{padding:12px;border:1px solid var(--canopy-line,#d6e5db);border-radius:8px}.es27 .es27-nav{border-bottom:1px solid var(--canopy-line,#d6e5db)}@container(max-width:620px){.es27 .es27-studio-grid{grid-template-columns:minmax(0,1fr)}}
