@@ -4,6 +4,7 @@ on:
     branches:
       - womate-release-nov11
       - cohort3-admin-polish-nov11
+      - release/08.6-asia-2027
   workflow_dispatch:
 jobs:
   build:

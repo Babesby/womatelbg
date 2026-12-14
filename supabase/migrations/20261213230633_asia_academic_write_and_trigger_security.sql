@@ -466,6 +466,24 @@ begin
 
  );
 
+
+ -- Reject alternate inserts that bypass the three-part Asia assessment.
+ IF new.status IS DISTINCT FROM 'submitted'
+    OR new.score IS NOT NULL OR new.feedback IS NOT NULL
+    OR new.reviewed_by IS NOT NULL OR new.reviewed_at IS NOT NULL
+    OR new.paragraph_mark IS NOT NULL OR new.practical_mark IS NOT NULL OR new.speaker_mark IS NOT NULL
+    OR new.attempt IS DISTINCT FROM (SELECT count(*)::integer+1 FROM public.canopy_2027_submissions s
+       WHERE s.cohort_key=new.cohort_key AND s.user_id=new.user_id AND s.module_id=new.module_id)
+ THEN RAISE EXCEPTION 'Invalid initial assessment state'; END IF;
+ IF new.response IS NULL OR length(new.response)>10000
+    OR cardinality(regexp_split_to_array(btrim(new.response),'[[:space:]]+'))<80
+ THEN RAISE EXCEPTION 'The paragraph requires at least 80 words'; END IF;
+ IF new.evidence_url IS NULL OR length(new.evidence_url)>1000
+    OR btrim(new.evidence_url) !~* '^https://[^[:space:]]+$'
+    OR new.speaker_url IS NULL OR length(new.speaker_url)>1000
+    OR btrim(new.speaker_url) !~* '^https://[^[:space:]]+$'
+ THEN RAISE EXCEPTION 'Practical and speaker HTTPS evidence required'; END IF;
+ new.created_at:=clock_timestamp();
  return new;
 
 end;
@@ -629,4 +647,18 @@ end;
 
 $verify$;
 
-commit;
+
+-- The existing draft RPC explicitly checks authenticated identity, membership,
+-- cohort year and input. Read its cohort configuration through that guarded RPC.
+ALTER FUNCTION public.canopy_27_save_assignment_draft(text,text,text,text,text) SECURITY DEFINER;
+ALTER FUNCTION public.canopy_27_save_assignment_draft(text,text,text,text,text) SET search_path='';
+REVOKE ALL ON FUNCTION public.canopy_27_save_assignment_draft(text,text,text,text,text) FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.canopy_27_save_assignment_draft(text,text,text,text,text) TO authenticated;
+-- Asia writes must use the guarded RPC. Preserve the other cohorts' RLS rules.
+ALTER POLICY "2027 drafts insert own membership" ON public.canopy_2027_assignment_drafts
+ WITH CHECK (cohort_key<>'she-leads-asia-c1-2027' AND user_id=(SELECT auth.uid()) AND public.canopy_27_member(cohort_key,(SELECT auth.uid())));
+ALTER POLICY "2027 drafts update own membership" ON public.canopy_2027_assignment_drafts
+ USING (cohort_key<>'she-leads-asia-c1-2027' AND user_id=(SELECT auth.uid()) AND public.canopy_27_member(cohort_key,(SELECT auth.uid())))
+ WITH CHECK (cohort_key<>'she-leads-asia-c1-2027' AND user_id=(SELECT auth.uid()) AND public.canopy_27_member(cohort_key,(SELECT auth.uid())));
+
+COMMIT;

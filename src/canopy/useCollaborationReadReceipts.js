@@ -75,19 +75,7 @@ function getLatestVisitor(messages){
   )
 
   :[];
-
- visitors.sort(
-
-  (a,b)=>
-
-   Date.parse(a.created_at)-
-   Date.parse(b.created_at)
-
-   ||String(a.id).localeCompare(
-    String(b.id)
-   )
-
- );
+ // Preserve the server's full-precision chronological order.
 
  return visitors.at(-1)||null;
 

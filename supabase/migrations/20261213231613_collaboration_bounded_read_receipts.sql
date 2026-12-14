@@ -147,7 +147,7 @@ begin
  where r.id=p_request
 
    and r.recipient_id=v_user
-
+   and r.status in ('pending','accepted')
  for update;
 
  if not found then

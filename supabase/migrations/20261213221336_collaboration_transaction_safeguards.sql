@@ -171,3 +171,19 @@ revoke all on function
 grant execute on function
  public.canopy_send_external_collaboration_message(uuid,text)
  to authenticated;
+
+-- Lock visitor sends against request closure and acknowledgements.
+DO $patch$
+DECLARE d text; old_select text; old_insert text;
+BEGIN
+ SELECT pg_get_functiondef('public.canopy_public_collaboration_send_message(uuid,text,text)'::regprocedure) INTO d;
+ old_select:='where id=p_request and access_token_hash=encode(digest(coalesce(p_token,''''),''sha256''),''hex'');';
+ old_insert:='insert into public.canopy_public_collaboration_messages(request_id,sender_kind,body) values(r.id,''visitor'',clean) returning id into mid;';
+ IF strpos(d,old_select)=0 OR strpos(d,old_insert)=0 THEN RAISE EXCEPTION 'Public visitor message definition changed'; END IF;
+ d:=replace(d,old_select,replace(old_select,';',' for update;'));
+ d:=replace(d,old_insert,
+  'insert into public.canopy_public_collaboration_messages(request_id,sender_kind,body,created_at) values(r.id,''visitor'',clean,greatest(clock_timestamp(),coalesce((select max(m.created_at)+interval ''1 microsecond'' from public.canopy_public_collaboration_messages m where m.request_id=r.id),''-infinity''::timestamptz),coalesce(r.recipient_read_at+interval ''1 microsecond'',''-infinity''::timestamptz))) returning id into mid;');
+ d:=replace(d,'set last_activity_at=now() where id=r.id;','set last_activity_at=greatest(last_activity_at,clock_timestamp()) where id=r.id;');
+ EXECUTE d;
+END;
+$patch$;
