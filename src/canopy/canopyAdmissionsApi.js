@@ -34,7 +34,7 @@ export const submitCohortApplication=(cohortKey,form)=>rpc('womate_submit_cohort
  p_website:form.website||''
 });
 export const getApplicationStatus=(reference,email)=>rpc('womate_public_application_status',{p_reference:reference,p_email:email});
-export const acceptCohortOffer=(reference,email,code,accept)=>rpc('womate_accept_cohort_offer',{p_reference:reference,p_email:email,p_code:code,p_accept:Boolean(accept)});
+export const acceptCohortOffer=(reference,email,code,accept)=>{if(typeof accept!=='boolean')return Promise.reject(new Error('Explicit acceptance or decline required'));return rpc('womate_accept_cohort_offer',{p_reference:reference,p_email:email,p_code:code,p_accept:accept});};
 export const listCohortApplications=(cohortKey,session)=>rpc('womate_admin_list_cohort_applications',{p_cohort:cohortKey},session);
 export const setCohortAdmissions=(cohortKey,isOpen,opensAt,closesAt,session)=>rpc('womate_admin_set_admissions',{p_cohort:cohortKey,p_is_open:Boolean(isOpen),p_opens_at:opensAt||null,p_closes_at:closesAt||null},session);
 export const reviewCohortApplication=(id,status,score,privateNote,publicNote,offerExpiresAt,session)=>rpc('womate_admin_review_application',{
