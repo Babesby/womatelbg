@@ -1,3 +1,91 @@
+import {
+ lazy as graduationLazy,
+ Suspense as GraduationSuspense
+} from 'react';
+
+const Deferred2027Graduation=graduationLazy(
+ ()=>import('./Canopy2027Graduation')
+);
+
+class GraduationRouteBoundary extends React.Component{
+
+ constructor(props){
+
+  super(props);
+
+  this.state={failed:false};
+
+ }
+
+ static getDerivedStateFromError(){
+
+  return {failed:true};
+
+ }
+
+ render(){
+
+  if(this.state.failed){
+
+   return <section
+    className="canopyDeferredError"
+    role="alert"
+   >
+
+    <h2>Graduation could not be opened.</h2>
+
+    <p>
+     Your academic records remain unchanged.
+     Check your connection and reload.
+    </p>
+
+    <button
+     type="button"
+     className="canopySecondary"
+     onClick={()=>window.location.reload()}
+    >
+
+     Reload graduation
+
+    </button>
+
+   </section>;
+
+  }
+
+  return this.props.children;
+
+ }
+
+}
+
+function Canopy2027Graduation(props){
+
+ return <GraduationRouteBoundary>
+
+  <GraduationSuspense fallback={
+
+   <div
+    className="canopyDeferredState"
+    role="status"
+   >
+
+    Opening your graduation workspace...
+
+   </div>
+
+  }>
+
+   <Deferred2027Graduation {...props}/>
+
+  </GraduationSuspense>
+
+ </GraduationRouteBoundary>;
+
+}
+
+import AsiaAssessmentCelebration from './AsiaAssessmentCelebration';
+import AsiaAssignmentResult from './AsiaAssignmentResult';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles,Volume2,Square,Pause,Play} from 'lucide-react';
 import {CanopyLessonActivity} from './CanopyExperience';
@@ -5,7 +93,7 @@ import CanopyModuleGames from './CanopyModuleGames';
 import {LessonHero,LessonStepper,PracticeComplete,usePracticeCompletion,ProgressiveLesson} from './CanopyLessonFocus';
 import {asiaReviewNotes} from './asiaAcademic08';
 import CanopyCanvas from './CanopyCanvas';
-import Canopy2027Graduation from './Canopy2027Graduation';
+
 import Canopy2027Mission from './Canopy2027Mission';
 import {Canopy2027Help} from './Canopy2027Support';
 import {Canopy2027ScheduleLearner} from './Canopy2027Schedule';
@@ -30,35 +118,240 @@ function Waiting({cohort,data}){
 }
 
 function Home({cohort,modules,data,done,tester}){
- const completed=modules.flatMap(m=>m.lessons).filter(x=>done.has(x.id)).length,total=modules.reduce((n,m)=>n+m.lessons.length,0),pct=total?Math.round(completed/total*100):0;
+ const [clock,setClock]=useState(Date.now());
+ const [previewModule,setPreviewModule]=useState('');
+
+ useEffect(()=>{
+  const timer=window.setInterval(()=>setClock(Date.now()),1000);
+  return()=>window.clearInterval(timer);
+ },[]);
+
+ const completed=modules.flatMap(m=>m.lessons)
+  .filter(x=>done.has(x.id)).length;
+
+ const total=modules.reduce((n,m)=>n+m.lessons.length,0);
+ const pct=total?Math.round(completed/total*100):0;
+
  const open=new Set(tester?modules.map(m=>m.id):(data.open_modules||[]));
- const available=modules.filter(m=>open.has(m.id));const current=available.find(m=>m.lessons.some(l=>!done.has(l.id)))||available.at(-1)||null;
+ const available=modules.filter(m=>open.has(m.id));
+
+ const current=(tester&&previewModule
+  ?available.find(m=>m.id===previewModule):null)
+  ||available.find(m=>m.lessons.some(l=>!done.has(l.id)))
+  ||available.at(-1)||null;
+
  const next=current?.lessons.find(l=>!done.has(l.id))||null;
- const submission=current?(data.submissions||[]).filter(s=>s.module_id===current.id).sort((a,b)=>b.attempt-a.attempt)[0]:null;
+
+ const submission=current?(data.submissions||[])
+  .filter(s=>s.module_id===current.id)
+  .sort((a,b)=>b.attempt-a.attempt)[0]:null;
+
  const session=current?data.schedule?.live_sessions?.[current.id]:null;
  const speakerAt=current?data.schedule?.speaker_unlock_dates?.[current.id]:null;
  const due=current?data.schedule?.assignment_due_dates?.[current.id]:null;
- const [clock,setClock]=useState(Date.now());
- useEffect(()=>{const id=window.setInterval(()=>setClock(Date.now()),60000);return()=>window.clearInterval(id)},[]);
- const until=session?.starts_at?Math.max(0,Date.parse(session.starts_at)-clock):0;
- const countdown=until>0?Math.floor(until/86400000)+'d '+String(Math.floor(until%86400000/3600000)).padStart(2,'0')+'h '+String(Math.floor(until%3600000/60000)).padStart(2,'0')+'m':null;
- const fmtDate=date=>date?new Date(date).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' GMT':'To be announced';
- return <main className="canopyDashboard cx-dashboard">
-  <section className="canopyWelcome cx-welcome"><div><span className="canopyEyebrow">MY CANOPY</span><h1>Welcome back.</h1><p>Continue where you left off.</p></div><div className="canopyProgressRing" style={{'--p':`${pct*3.6}deg`}}><div><strong>{pct}%</strong><span>complete</span></div></div></section>
-  {current?<section className="cx-week"><header><span>THIS WEEK</span><strong>Module {current.id}</strong></header><div className="cx-week-list"><div className="cx-week-row"><small>LEARN</small><strong>{next?next.title:'Module complete'}</strong><button className="cx-text-action" onClick={()=>go(next?`/canopy/course/she-leads/${current.id}/${next.id}`:'/canopy/course/she-leads')}>{next?'Continue':'Open course'} <ArrowRight size={14}/></button></div><div className="cx-week-row"><small>ASSIGNMENT</small><strong>{submission?String(submission.status||'submitted').replaceAll('_',' '):'Open with this module'}</strong><button className="cx-text-action" onClick={()=>go('/canopy/assignments')}>Open <ArrowRight size={14}/></button></div><div className="cx-week-row"><small>LIVE SESSION</small><strong>{session?fmtDate(session.starts_at):'Speaker & time to be announced'}{session?.speaker_name?' · '+session.speaker_name:''}</strong><button className="cx-text-action" onClick={()=>go('/canopy/schedule')}>Details <ArrowRight size={14}/></button></div></div>
-  {session&&<section className="cx-live c27-liveSession" aria-label="Confirmed weekly live session"><style>{`.c27-liveSession{min-width:0!important;max-width:100%;box-sizing:border-box!important;min-height:0!important}.c27-liveSession .cx-live-body{display:flex!important;flex-wrap:wrap;align-items:center;gap:14px!important;min-width:0;padding:clamp(16px,3vw,28px)!important}.c27-liveSession .cx-live-copy{flex:1 1 230px;min-width:0}.c27-liveSession .cx-live-copy h3{font-size:clamp(18px,2.5vw,26px)!important;line-height:1.25!important;overflow-wrap:anywhere}.c27-liveSession .cx-countdown{flex:0 0 auto;min-width:0!important;width:auto!important;white-space:nowrap!important;padding:8px 0!important}.c27-liveSession .cx-countdown strong{font-size:clamp(18px,3vw,30px)!important;white-space:nowrap!important;line-height:1.3}.c27-liveSession .cx-live-poster{max-width:100%;height:auto;object-fit:contain}.c27-liveSession .cx-link{white-space:normal;max-width:100%}.cx-week,.cx-week-list,.cx-week-row{min-width:0!important}.cx-week-row strong{overflow-wrap:anywhere}@media(max-width:650px){.cx-week-row{display:grid!important;grid-template-columns:1fr auto!important;gap:8px!important}.cx-week-row small{grid-column:1/-1}.c27-liveSession .cx-live-body{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.c27-liveSession .cx-countdown{justify-self:start}.c27-liveSession .cx-live-pulse{display:none}.c27-liveSession .cx-live-copy{min-width:0}.c27-liveSession .cx-link{justify-self:start}.c27-weekInfo{overflow-wrap:anywhere}}`}</style>
-    {session.poster&&<img className="cx-live-poster" src={session.poster} alt={'Module '+current.id+' session with '+session.speaker_name} loading="lazy"/>}
-    <div className="cx-live-body"><div className="cx-live-pulse" aria-hidden="true"><span/></div><div className="cx-live-copy"><small>{countdown?'NEXT LIVE SESSION':'LIVE SESSION / REPLAY'}</small><h3>Module {current.id} · {current.title}</h3><p>{fmtDate(session.starts_at)} · {session.speaker_name}{session.speaker_role?' · '+session.speaker_role:''}</p></div>
-    {countdown&&<div className="cx-countdown" aria-label={'Session begins in '+countdown}><strong>{countdown}</strong></div>}
-    {session.url&&<a className="cx-link" href={session.url} target="_blank" rel="noopener noreferrer">{countdown?'View scheduled session':'Open live session / replay'} <ExternalLink size={14}/></a>}</div>
-   </section>}
-   {speakerAt&&<p className="c27-weekInfo">Speaker challenge opens {fmtDate(speakerAt)}{due?' · Assignment due '+fmtDate(due):''}</p>}
-  </section>:<section className="canopyLockedState"><Lock/><div><h2>Your first module is coming up.</h2><p>Canopy releases learning week by week so everyone moves through the programme together.</p></div></section>}
-  <section className="canopyDashStrip"><div className="canopyDashProgress"><small>YOUR PROGRESS</small><strong>{completed} of {total} lessons complete</strong><div className="canopyLine" role="progressbar" aria-label="Lesson completion" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{width:`${pct}%`}}/></div></div><div className="canopyDashActions"><button className="canopyPrimary" disabled={!current} onClick={()=>current&&go(next?`/canopy/course/she-leads/${current.id}/${next.id}`:'/canopy/course/she-leads')}>{next?'Continue learning':'Open course'} <ArrowRight size={15}/></button></div></section>
-  <Journey modules={modules} done={done}/>
+
+ const fmtDate=value=>value
+  ?new Date(value).toLocaleString('en-GB',{
+    weekday:'short',day:'numeric',month:'short',
+    hour:'2-digit',minute:'2-digit',timeZone:'UTC'
+   })+' GMT'
+  :'To be announced';
+
+ const fmtTime=value=>value
+  ?new Date(value).toLocaleTimeString('en-GB',{
+    hour:'2-digit',minute:'2-digit',timeZone:'UTC'
+   })
+  :'';
+
+ const starts=Date.parse(session?.starts_at||'');
+ const ends=Date.parse(session?.ends_at||'');
+ const upcoming=Number.isFinite(starts)&&clock<starts;
+ const live=Number.isFinite(starts)&&Number.isFinite(ends)
+  &&clock>=starts&&clock<ends;
+
+ const remaining=Math.max(0,starts-clock)||0;
+
+ const countdown=[
+  [Math.floor(remaining/86400000),'Days'],
+  [Math.floor(remaining%86400000/3600000),'Hours'],
+  [Math.floor(remaining%3600000/60000),'Minutes'],
+  [Math.floor(remaining%60000/1000),'Seconds']
+ ];
+
+ const asia=cohort.cohortKey==='she-leads-asia-c1-2027';
+
+ const poster=session?.poster
+  ||(asia&&current?'/assets/canopy/asia/module-'+current.id+'.webp':null);
+
+ const broadcast=/^https:\/\//i.test(session?.url||'')
+  ?session.url:null;
+
+ const replay=/^https:\/\//i.test(session?.replay_url||'')
+  ?session.replay_url:null;
+
+ const calendarDate=value=>new Date(value)
+  .toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+
+ const calendarUrl=Number.isFinite(starts)&&Number.isFinite(ends)
+  ?'https://calendar.google.com/calendar/render?'+new URLSearchParams({
+    action:'TEMPLATE',
+    text:'WOMATE She Leads - '+current.title,
+    dates:calendarDate(starts)+'/'+calendarDate(ends),
+    details:'WOMATE weekly live learning session. '+(broadcast||'Broadcast link will be published in Canopy.'),
+    location:broadcast||'Online'
+   }).toString():null;
+
+ const lessonPath=next
+  ?'/canopy/course/she-leads/'+current.id+'/'+next.id
+  :'/canopy/course/she-leads';
+
+ return <main className="canopyDashboard cx-dashboard wd27">
+ <style>{`
+ .wd27{min-width:0;max-width:100%;box-sizing:border-box}
+ .wd27 .wd27-week{margin:22px 0;border-top:1px solid #a8b9af66}
+ .wd27 .wd27-weekhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0}
+ .wd27 .wd27-weekhead h2{font-size:22px;margin:0}
+ .wd27 .wd27-weekhead select{max-width:100%;font:inherit;font-size:13px;padding:9px;border:1px solid #91a99d;border-radius:6px;background:transparent;color:inherit}
+ .wd27 .wd27-row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #a8b9af66}
+ .wd27 .wd27-row small{font-size:11px;font-weight:700;letter-spacing:.06em}
+ .wd27 .wd27-row strong{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+ .wd27 .wd27-row button{font:inherit;font-size:13px;font-weight:700;color:inherit;background:transparent;border:0;cursor:pointer;padding:8px}
+ .wd27 .wd27-session{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);margin:26px 0;overflow:hidden;background:#092f26;color:#fff;border-radius:10px;min-width:0}
+ .wd27 .wd27-art{position:relative;min-width:0;min-height:220px;background:#123e32}
+ .wd27 .wd27-art img{display:block;width:100%;height:100%;object-fit:cover}
+ .wd27 .wd27-art-label{position:absolute;bottom:12px;left:12px;padding:6px 9px;background:#092f26;color:white;font-size:11px;border-radius:4px}
+ .wd27 .wd27-sessioncopy{min-width:0;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+ .wd27 .wd27-sessioncopy small{font-size:11px;letter-spacing:.08em;font-weight:750;color:#d3ebbb}
+ .wd27 .wd27-sessioncopy h3{font-size:clamp(19px,2.4vw,28px);line-height:1.25;color:#fff;margin:0;overflow-wrap:anywhere}
+ .wd27 .wd27-sessioncopy p{font-size:13px;color:#e4eee7;margin:0;line-height:1.6}
+ .wd27 .wd27-countdown{display:flex;align-items:center;gap:clamp(9px,2vw,20px);flex-wrap:wrap;margin:5px 0}
+ .wd27 .wd27-countdown div{display:grid;gap:4px;min-width:37px}
+ .wd27 .wd27-countdown strong{font-size:clamp(23px,3vw,32px);font-variant-numeric:tabular-nums;color:#fff;line-height:1}
+ .wd27 .wd27-countdown span{font-size:10px;color:#d3ebbb}
+ .wd27 .wd27-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+ .wd27 .wd27-action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:38px;padding:9px 14px;box-sizing:border-box;border:1px solid #c7dfb6;border-radius:5px;color:#fff;font-size:12px;font-weight:700;background:transparent}
+ .wd27 .wd27-action.primary{background:#d6f27a;color:#092f26;border-color:#d6f27a}
+ .wd27 .wd27-deadlines{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 0 20px}
+ .wd27 .wd27-deadlines div{display:grid;gap:5px}
+ .wd27 .wd27-deadlines small{font-size:11px}
+ .wd27 .wd27-deadlines strong{font-size:13px;overflow-wrap:anywhere}
+ @media(max-width:780px){
+ .wd27 .wd27-session{grid-template-columns:minmax(0,1fr)}
+ .wd27 .wd27-art{aspect-ratio:16/9;min-height:0}
+ .wd27 .wd27-sessioncopy{padding:20px}
+ }
+ @media(max-width:520px){
+ .wd27 .wd27-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+ .wd27 .wd27-row small{grid-column:1/-1}
+ .wd27 .wd27-deadlines{grid-template-columns:1fr}
+ .wd27 .wd27-weekhead h2{font-size:19px}
+ .wd27 .wd27-actions a{flex:1 1 auto}
+ }
+ `}</style>
+
+ <section className="canopyWelcome cx-welcome">
+  <div><h1>Welcome back.</h1></div>
+  <div className="canopyProgressRing" style={{'--p':`${pct*3.6}deg`}}>
+   <div><strong>{pct}%</strong><span>complete</span></div>
+  </div>
+ </section>
+
+ {current?<section className="wd27-week">
+  <header className="wd27-weekhead">
+   <h2>This week · Module {current.id}</h2>
+   {tester&&<select aria-label="Preview module" value={current.id}
+    onChange={e=>setPreviewModule(e.target.value)}>
+    {modules.map(m=><option value={m.id} key={m.id}>Preview Module {m.id}</option>)}
+   </select>}
+  </header>
+
+  <div className="wd27-row">
+   <small>LEARN</small>
+   <strong>{next?next.title:'Module complete'}</strong>
+   <button onClick={()=>go(lessonPath)}>{next?'Continue':'Open course'}</button>
+  </div>
+
+  <div className="wd27-row">
+   <small>ASSIGNMENT</small>
+   <strong>{submission?String(submission.status||'submitted').replaceAll('_',' '):'Weekly assignment'}</strong>
+   <button onClick={()=>go('/canopy/assignments')}>Open</button>
+  </div>
+
+  <div className="wd27-row">
+   <small>SCHEDULE</small>
+   <strong>{current.title}</strong>
+   <button onClick={()=>go('/canopy/schedule')}>View</button>
+  </div>
+
+  {session&&<section className="wd27-session" aria-label="Weekly live session">
+   <div className="wd27-art">
+    {poster&&<img src={poster} alt={current.title} loading="lazy"/>}
+    {!session.poster&&poster&&<span className="wd27-art-label">Module artwork</span>}
+   </div>
+
+   <div className="wd27-sessioncopy">
+    <small>{live?'LIVE NOW':upcoming?'THURSDAY LIVE SESSION':'SESSION RECORDING'}</small>
+    <h3>{current.title}</h3>
+
+    <p>{fmtDate(session.starts_at)}{session.ends_at?' – '+fmtTime(session.ends_at):''}</p>
+
+    <p>{session.speaker_name||'Speaker to be announced'}
+     {session.speaker_role?' · '+session.speaker_role:''}</p>
+
+    {upcoming&&<div className="wd27-countdown" aria-label="Countdown to session">
+     {countdown.map(([value,label])=><div key={label}>
+      <strong>{String(value).padStart(2,'0')}</strong>
+      <span>{label}</span>
+     </div>)}
+    </div>}
+
+    <div className="wd27-actions">
+     {broadcast&&(upcoming||live)&&<a className="wd27-action primary"
+      href={broadcast} target="_blank" rel="noopener noreferrer">
+      {live?'Join live session':'View scheduled session'}
+     </a>}
+
+     {!upcoming&&!live&&(replay||broadcast)&&
+      <a className="wd27-action primary" href={replay||broadcast}
+       target="_blank" rel="noopener noreferrer">Watch recording</a>}
+
+     {calendarUrl&&upcoming&&<a className="wd27-action"
+      href={calendarUrl} target="_blank" rel="noopener noreferrer">Add to calendar</a>}
+    </div>
+
+    {!broadcast&&!replay&&<p>{upcoming?'Broadcast link will be announced here.':'Recording not yet published.'}</p>}
+   </div>
+  </section>}
+
+  <div className="wd27-deadlines">
+   {speakerAt&&<div><small>Speaker challenge opens</small><strong>{fmtDate(speakerAt)}</strong></div>}
+   {due&&<div><small>Assignment deadline</small><strong>{fmtDate(due)}</strong></div>}
+  </div>
+
+ </section>:<section className="canopyLockedState">
+  <Lock/><div><h2>Your first module is coming up.</h2>
+  <p>Learning opens according to the programme schedule.</p></div>
+ </section>}
+
+ <section className="canopyDashStrip">
+  <div className="canopyDashProgress">
+   <small>YOUR PROGRESS</small>
+   <strong>{completed} of {total} lessons complete</strong>
+   <div className="canopyLine" role="progressbar" aria-label="Lesson completion"
+    aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+    <span style={{width:pct+'%'}}/>
+   </div>
+  </div>
+  <div className="canopyDashActions">
+   <button className="canopyPrimary" disabled={!current} onClick={()=>go(lessonPath)}>
+    {next?'Continue learning':'Open course'}
+   </button>
+  </div>
+ </section>
+
+ <Journey modules={modules} done={done}/>
  </main>;
 }
-
 function Course({cohort,modules,data,done,tester}){
  const open=new Set(tester?modules.map(m=>m.id):(data.open_modules||[]));
  const releases=data?.schedule?.module_release_dates||{};
@@ -197,40 +490,546 @@ const C2_CELEBRATION_GIFS=[
 ];
 const cohortResultCelebrationGif=id=>C2_CELEBRATION_GIFS[((Number(id)||1)-1)%C2_CELEBRATION_GIFS.length];
 
-function Assignments({cohort,modules,data,reload,tester,session}){
+function Assignments({cohort,modules,data,reload,tester,session,userId}){
  const preview=tester&&cohort.cohortKey==='she-leads-asia-c1-2027';
  const [scenario,setScenario]=useState('open'),[sample,setSample]=useState({}),[clock,setClock]=useState(Date.now());
  useEffect(()=>{const t=setInterval(()=>setClock(Date.now()),15000);return()=>clearInterval(t)},[]);
  const scenarios=[['open','Actual assignments · open'],['graded','Deadline passed · marks allocated'],['passed','All modules passed'],['missing','Nothing submitted · deadline passed'],['grace','Grace period open'],['revision','Revision required'],['closed','Closed · approaching graduation']];
  const dirty=useRef(new Set());const [drafts,setDrafts]=useState({}),[busy,setBusy]=useState(''),[message,setMessage]=useState('');
+ const recoveryKey=id=>
+  'womate:assignment-recovery:v1:'+
+  String(userId||'')+':'+cohort.cohortKey+':'+id;
+
+ const readRecovery=id=>{
+
+  if(tester||!userId)return null;
+
+  try{
+
+   const raw=sessionStorage.getItem(recoveryKey(id));
+
+   if(!raw)return null;
+
+   const cached=JSON.parse(raw);
+
+   if(!cached||
+      cached.userId!==userId||
+      cached.cohort!==cohort.cohortKey||
+      cached.module!==id||
+      !cached.draft||
+      !Number.isFinite(cached.savedAt)||
+      Date.now()-cached.savedAt>86400000){
+
+    sessionStorage.removeItem(recoveryKey(id));
+
+    return null;
+
+   }
+
+   return cached;
+
+  }catch{
+
+   return null;
+
+  }
+
+ };
+
+ const storeRecovery=(id,draft)=>{
+
+  if(tester||!userId)return;
+
+  try{
+
+   sessionStorage.setItem(
+    recoveryKey(id),
+    JSON.stringify({
+     userId,
+     cohort:cohort.cohortKey,
+     module:id,
+     savedAt:Date.now(),
+     draft:{
+      paragraph_response:String(
+       draft.paragraph_response||''
+      ).slice(0,10000),
+      evidence_url:String(
+       draft.evidence_url||''
+      ).slice(0,1000),
+      speaker_url:String(
+       draft.speaker_url||''
+      ).slice(0,1000)
+     }
+    })
+   );
+
+  }catch{
+
+   // Manual server draft saving remains available.
+
+  }
+
+ };
+
+ const removeRecovery=id=>{
+
+  if(tester||!userId)return;
+
+  try{
+
+   sessionStorage.removeItem(recoveryKey(id));
+
+  }catch{}
+
+ };
+
+ const [unsavedModules,setUnsavedModules]=useState([]);
+
+ const [savedModules,setSavedModules]=useState({});
+
+ const submissionLock=useRef(false);
+
+ useEffect(()=>{
+
+  const protect=event=>{
+
+   if(dirty.current.size===0)return;
+
+   event.preventDefault();
+
+   event.returnValue='';
+
+  };
+
+  window.addEventListener('beforeunload',protect);
+
+  return()=>window.removeEventListener(
+   'beforeunload',
+   protect
+  );
+
+ },[]);
+
+ const clearDirty=id=>{
+
+  removeRecovery(id);
+
+  dirty.current.delete(id);
+
+  setUnsavedModules(
+   Array.from(dirty.current)
+  );
+
+ };
+
  const open=new Set(tester?modules.map(m=>m.id):(data.open_modules||[])),releases=data?.schedule?.module_release_dates||{};
  const speakerDates=data?.schedule?.speaker_unlock_dates||{},dueDates=data?.schedule?.assignment_due_dates||{};
  useEffect(()=>{
-  setDrafts(old=>({...Object.fromEntries((data.drafts||[]).map(d=>[d.module_id,{paragraph_response:d.paragraph_response||'',evidence_url:d.evidence_url||'',speaker_url:d.speaker_url||''}])),...Object.fromEntries(Object.entries(old).filter(([id])=>dirty.current.has(id)))}));
- },[cohort.cohortKey,data.drafts]);
- const latest=id=>{if(!preview)return (data.submissions||[]).filter(s=>s.module_id===id).sort((a,b)=>b.attempt-a.attempt)[0];if(sample[id])return sample[id];const i=Number(id)-1,marks=[88,92,85,96,90];if(scenario==='passed'||(scenario==='graded'&&i<2)||(scenario==='closed'&&i<3))return {status:'approved',score:marks[i],attempt:1,feedback:'Strong application of the module concepts with clear practical evidence.'};if(scenario==='graded'&&i===2)return {status:'submitted',attempt:1};if(scenario==='revision'&&i===0)return {status:'revision_required',attempt:1,score:65,feedback:'Strengthen your analysis with a specific community example and explain how your response addresses the identified climate risk.',paragraph_response:'My initial response identifies the climate risk and proposes a local adaptation response.'};return null};
- const draftOf=id=>{const s=latest(id);return drafts[id]||(['needs_revision','revision_required'].includes(s?.status)?{paragraph_response:s.paragraph_response||'',evidence_url:s.evidence_url||'',speaker_url:s.speaker_url||''}:{paragraph_response:'',evidence_url:'',speaker_url:''})};
- const change=(id,field,value)=>{dirty.current.add(id);setDrafts(old=>({...old,[id]:{...draftOf(id),[field]:value}}))};
+
+  const recovered={};
+
+  const serverDrafts=Object.fromEntries(
+   (data.drafts||[]).map(d=>[
+    d.module_id,
+    {
+     paragraph_response:d.paragraph_response||'',
+     evidence_url:d.evidence_url||'',
+     speaker_url:d.speaker_url||''
+    }
+   ])
+  );
+
+  const openModules=new Set(data.open_modules||[]);
+
+  for(const m of modules){
+
+   const latestSubmission=(data.submissions||[])
+    .filter(s=>s.module_id===m.id)
+    .sort((a,b)=>b.attempt-a.attempt)[0];
+
+   const editable=!latestSubmission||
+    (
+     ['needs_revision','revision_required']
+      .includes(latestSubmission.status)&&
+     Number(latestSubmission.attempt)<3
+    );
+
+   const deadline=data?.schedule?.assignment_grace_dates?.[m.id]
+    ||data?.schedule?.assignment_due_dates?.[m.id];
+
+   if(!editable){
+
+    removeRecovery(m.id);
+
+    dirty.current.delete(m.id);
+
+    continue;
+
+   }
+
+   if(!openModules.has(m.id)||
+      (deadline&&Date.now()>Date.parse(deadline)))continue;
+
+   const cached=readRecovery(m.id);
+
+   if(!cached)continue;
+
+   const saved=(data.drafts||[])
+    .find(d=>d.module_id===m.id);
+
+   const serverTime=Date.parse(saved?.updated_at||'');
+
+   if(Number.isFinite(serverTime)&&
+      serverTime>=cached.savedAt){
+
+    removeRecovery(m.id);
+
+    continue;
+
+   }
+
+   recovered[m.id]=cached.draft;
+
+   dirty.current.add(m.id);
+
+  }
+
+  setDrafts(old=>({
+
+   ...serverDrafts,
+
+   ...recovered,
+
+   ...Object.fromEntries(
+    Object.entries(old).filter(
+     ([id])=>dirty.current.has(id)
+    )
+   )
+
+  }));
+
+  setUnsavedModules(Array.from(dirty.current));
+
+ },[
+  cohort.cohortKey,
+  userId,
+  data.drafts,
+  data.submissions
+ ]);
+ const latest=id=>{if(!preview)return (data.submissions||[]).filter(s=>s.module_id===id).sort((a,b)=>b.attempt-a.attempt)[0];if(sample[id])return sample[id];const i=Number(id)-1,marks=[88,92,85,96,90],breakdowns=[[23,21,44],[24,23,45],[21,22,42],[24,24,48],[23,22,45]];if(scenario==='passed'||(scenario==='graded'&&i<2)||(scenario==='closed'&&i<3))return {status:'approved',score:marks[i],paragraph_mark:breakdowns[i][0],practical_mark:breakdowns[i][1],speaker_mark:breakdowns[i][2],attempt:1,feedback:'Strong application of the module concepts with clear practical evidence.'};if(scenario==='graded'&&i===2)return {status:'submitted',attempt:1};if(scenario==='revision'&&i===0)return {status:'revision_required',attempt:1,score:65,paragraph_mark:17,practical_mark:18,speaker_mark:30,feedback:'Strengthen your analysis with a specific community example and explain how your response addresses the identified climate risk.',paragraph_response:'My initial response identifies the climate risk and proposes a local adaptation response.'};return null};
+ const draftOf=id=>{const s=latest(id);return drafts[id]||(['needs_revision','revision_required'].includes(s?.status)?{paragraph_response:s.paragraph_response||s.response||'',evidence_url:s.evidence_url||'',speaker_url:s.speaker_url||''}:{paragraph_response:'',evidence_url:'',speaker_url:''})};
+ const change=(id,field,value)=>{
+
+  if(submissionLock.current)return;
+
+  const next={
+   ...draftOf(id),
+   [field]:value
+  };
+
+  dirty.current.add(id);
+
+  setUnsavedModules(
+   Array.from(dirty.current)
+  );
+
+  setSavedModules(previous=>({
+   ...previous,
+   [id]:null
+  }));
+
+  setDrafts(old=>({
+   ...old,
+   [id]:next
+  }));
+
+  storeRecovery(id,next);
+
+ };
  const wordCount=id=>String(draftOf(id).paragraph_response||'').trim().split(/\s+/).filter(Boolean).length;
  const validUrl=x=>{try{const url=new URL(String(x||''));return url.protocol==='https:'}catch{return false}};
  const save=async m=>{
-  if(preview){setMessage('Preview draft saved in this session only.');return}if(tester||busy)return;setBusy('save-'+m.id);setMessage('');
-  try{await saveCohortAssignmentDraft(cohort.cohortKey,m.id,draftOf(m.id),session);setMessage('Progress saved. Your draft does not use a submission attempt.')}
-  catch(e){setMessage('Could not save: '+(e?.message||'Please retry.'))}finally{setBusy('')}
+
+  if(submissionLock.current||busy)return;
+
+  if(preview){
+
+   clearDirty(m.id);
+
+   setSavedModules(previous=>({
+    ...previous,
+    [m.id]:Date.now()
+   }));
+
+   setMessage('Preview draft saved in this session only.');
+
+   return;
+
+  }
+
+  if(tester)return;
+
+  const d={...draftOf(m.id)};
+
+  submissionLock.current=true;
+
+  setBusy('save-'+m.id);
+
+  setMessage('');
+
+  try{
+
+   await saveCohortAssignmentDraft(
+    cohort.cohortKey,
+    m.id,
+    d,
+    session
+   );
+
+   clearDirty(m.id);
+
+   setSavedModules(previous=>({
+    ...previous,
+    [m.id]:Date.now()
+   }));
+
+   setMessage(
+    'Progress saved. Your draft does not use a submission attempt.'
+   );
+
+  }catch(e){
+
+   setMessage(
+    'Could not save: '+
+    (e?.message||'Please retry.')
+   );
+
+  }finally{
+
+   submissionLock.current=false;
+
+   setBusy('');
+
+  }
+
  };
+
+
  const send=async m=>{
-  if((tester&&!preview)||busy)return;const d=draftOf(m.id);setMessage('');
-  if(wordCount(m.id)<80){setMessage('Write at least 80 words in Part 01.');return}
-  if(!validUrl(d.evidence_url)||!validUrl(d.speaker_url)){setMessage('Add valid HTTPS links for Parts 02 and 03.');return}
-  if(preview){setSample(x=>({...x,[m.id]:{...d,status:'submitted',attempt:(latest(m.id)?.attempt||0)+1}}));setMessage('Preview submission received. No live records changed.');return}if(!speakerDates[m.id]||!dueDates[m.id]){setMessage('WOMATE has not yet published this week’s speaker challenge and submission deadline. You can save your progress.');return}
+
+  if((tester&&!preview)||
+     busy||
+     submissionLock.current)return;
+
+  const d={...draftOf(m.id)};
+
+  const previous=latest(m.id);
+
+  const attempts=Number(previous?.attempt||0);
+
+  setMessage('');
+
+  if(attempts>=3){
+
+   setMessage(
+    'All three assignment attempts have been used. Contact WOMATE for guidance.'
+   );
+
+   return;
+
+  }
+
+  if(previous&&
+     !['needs_revision','revision_required'].includes(previous.status)){
+
+   setMessage(
+    'This assignment is not currently available for another submission.'
+   );
+
+   return;
+
+  }
+
+  if(wordCount(m.id)<80||
+     String(d.paragraph_response||'').length>10000){
+
+   setMessage(
+    'Write at least 80 words and no more than 10,000 characters in Part 01.'
+   );
+
+   return;
+
+  }
+
+  if(!validUrl(d.evidence_url)||
+     !validUrl(d.speaker_url)){
+
+   setMessage(
+    'Add valid HTTPS evidence links for Parts 02 and 03.'
+   );
+
+   return;
+
+  }
+
+  if(!preview){
+
+   if(!speakerDates[m.id]||!dueDates[m.id]){
+
+    setMessage(
+     'The speaker challenge and deadline are not yet published. Save your progress instead.'
+    );
+
+    return;
+
+   }
+
+   const deadline=data?.schedule?.assignment_grace_dates?.[m.id]
+    ||dueDates[m.id];
+
+   const speakerTime=Date.parse(speakerDates[m.id]);
+
+   const deadlineTime=Date.parse(deadline);
+
+   if(!Number.isFinite(speakerTime)||
+      !Number.isFinite(deadlineTime)){
+
+    setMessage('The assignment schedule could not be verified.');
+
+    return;
+
+   }
+
+   if(Date.now()<speakerTime){
+
+    setMessage('The speaker challenge is not open yet.');
+
+    return;
+
+   }
+
+   if(Date.now()>deadlineTime){
+
+    setMessage('The submission window has closed.');
+
+    return;
+
+   }
+
+  }
+
+  const confirmed=window.confirm(
+   'Submit Module '+m.id+' for review? '+
+   'This will use attempt '+(attempts+1)+' of 3. '+
+   'Check that all evidence links can be opened by your reviewer.'
+  );
+
+  if(!confirmed)return;
+
+  if(preview){
+
+   setSample(previousSample=>({
+    ...previousSample,
+    [m.id]:{
+     ...d,
+     status:'submitted',
+     attempt:attempts+1
+    }
+   }));
+
+   clearDirty(m.id);
+
+   setMessage(
+    'Preview submission received. No live records changed.'
+   );
+
+   return;
+
+  }
+
+  submissionLock.current=true;
+
   setBusy('send-'+m.id);
-  try{await submitCohortAssignmentV2(cohort.cohortKey,m.id,d,session);await reload();setMessage('Assignment submitted to WOMATE for review.')}
-  catch(e){setMessage(e?.message||'Submission could not be saved. Please retry.')}finally{setBusy('')}
+
+  try{
+
+   // Preserve the learner's work before final submission.
+
+   await saveCohortAssignmentDraft(
+    cohort.cohortKey,
+    m.id,
+    d,
+    session
+   );
+
+   clearDirty(m.id);
+
+   setSavedModules(previousSaved=>({
+    ...previousSaved,
+    [m.id]:Date.now()
+   }));
+
+   await submitCohortAssignmentV2(
+    cohort.cohortKey,
+    m.id,
+    d,
+    session
+   );
+
+   try{
+
+    await reload();
+
+    setMessage(
+     'Assignment submitted successfully. WOMATE will review your work.'
+    );
+
+   }catch{
+
+    setMessage(
+     'Submission received. Refresh your assignment page to update its status.'
+    );
+
+   }
+
+  }catch(e){
+
+   setMessage(
+    e?.message||
+    'Submission could not be confirmed. Check your submission status before retrying.'
+   );
+
+  }finally{
+
+   submissionLock.current=false;
+
+   setBusy('');
+
+  }
+
  };
  return <section className="ca-page">
   <div className="ca-head"><h1>Assignments</h1>{cohort.cohortKey==='she-leads-asia-c1-2027'?<div className="c27-marking-summary"><span>Paragraph <strong>25</strong></span><span>Practical <strong>25</strong></span><span>Speaker challenge <strong>50</strong></span><span>Pass mark <strong>80/100</strong></span></div>:<p>Complete your paragraph response, practical evidence and speaker challenge.</p>}</div>
-  {preview&&<div className="ca-feedback" style={{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}><label>Asia tester scenario <select value={scenario} onChange={e=>{dirty.current.clear();setDrafts({});setSample({});setScenario(e.target.value);setMessage('')}}>{scenarios.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><small>Actual assignment interface · local preview only</small></div>}
-  {preview&&scenario==='passed'&&<div className="ca-feedback ca-complete-locked"><h2>Congratulations — all five modules passed!</h2><p>Graduation remains subject to WOMATE confirmation.</p></div>}
+  {preview&&<div className="ca-feedback" style={{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}><label>Asia tester scenario <select value={scenario} onChange={e=>{dirty.current.clear();setUnsavedModules([]);setSavedModules({});setDrafts({});setSample({});setScenario(e.target.value);setMessage('')}}>{scenarios.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><small>Actual assignment interface · local preview only</small></div>}
+  {cohort.cohortKey==='she-leads-asia-c1-2027'
+ &&['01','02','03','04','05'].every(id=>{
+
+  const record=latest(id);
+
+  return record&&
+   record.status==='approved'&&
+   record.score!=null&&
+   Number(record.score)>=80&&
+   Number(record.score)<=100;
+
+ })&&
+
+ <AsiaAssessmentCelebration
+  allModules
+  preview={preview}
+ />
+
+}
   <div className="ca-stack">{modules.map(m=>{
    const unlocked=open.has(m.id),sub=latest(m.id),d=draftOf(m.id);
    if(!unlocked&&!tester)return <article className="ca-card" key={m.id}><div className="ca-card-head"><div><small>MODULE {m.id}</small><h2>{m.assignment.title}</h2></div><div className="ca-dates"><span>Opens {fmt(releases[m.id])}</span><strong>Locked</strong></div></div><p className="ca-locked">This assignment opens with Module {Number(m.id)}.</p></article>;
@@ -238,18 +1037,85 @@ function Assignments({cohort,modules,data,reload,tester,session}){
    const revision=sub?.status==='needs_revision'||sub?.status==='revision_required';
    const speakerScheduled=Boolean(speakerDates[m.id]&&dueDates[m.id]);
    const speakerOpen=preview||speakerScheduled&&clock>=Date.parse(speakerDates[m.id]);const deadline=data?.schedule?.assignment_grace_dates?.[m.id]||dueDates[m.id];const expired=preview?['graded','missing','closed'].includes(scenario):Boolean(deadline&&clock>Date.parse(deadline));const grace=preview?scenario==='grace':Boolean(dueDates[m.id]&&deadline&&clock>Date.parse(dueDates[m.id])&&clock<=Date.parse(deadline));const canWrite=(!tester||preview)&&!expired&&(!sub||(revision&&sub.attempt<3));const parts=[wordCount(m.id)>=80,validUrl(d.evidence_url),speakerOpen&&validUrl(d.speaker_url)];const count=parts.filter(Boolean).length;const ready=canWrite&&wordCount(m.id)>=80&&String(d.paragraph_response||'').length<=10000&&validUrl(d.evidence_url)&&validUrl(d.speaker_url)&&speakerOpen&&!expired;
+   if(
+    cohort.cohortKey==='she-leads-asia-c1-2027'
+    &&approved&&sub.score!=null
+   )return <article
+    className="ca-card c27-asiaPassed"
+    key={m.id}>
+
+    <header className="c27-passedHeading">
+
+     <div>
+
+      <small>MODULE {m.id}</small>
+
+      <h2>{m.title}</h2>
+
+     </div>
+
+    </header>
+
+    <AsiaAssignmentResult
+     submission={sub}
+     preview={preview}
+    />
+
+    <details>
+
+     <summary>View assignment brief</summary>
+
+     <p>{m.assignment.prompt}</p>
+
+     <p>{m.assignment.practical}</p>
+
+    </details>
+
+   </article>;
+
    if(approved&&sub.score!=null)return <article className="ca-card ca-archive-row ca-result-card" key={m.id}><div className="ca-archive-title ca-result-title"><small>MODULE {m.id}</small><h2>{m.title}</h2><span className="ca-result-ready">Your result is ready · Passed</span></div><div className="ca-archive-score ca-result-score"><span>FINAL SCORE</span><strong>{sub.score}/100</strong></div><div className="ca-archive-remark ca-result-remark"><span>REMARKS</span><p>{sub.feedback||'Reviewed and approved by WOMATE.'}</p></div><div className="ca-archive-celebration ca-result-gif"><iframe loading="lazy" title={'Celebrating your Module '+m.id+' result'} src={cohortResultCelebrationGif(m.id)} allow="fullscreen"/></div><details style={{gridColumn:'1/-1'}}><summary>View assignment brief</summary><p>{m.assignment.prompt}</p><p>{m.assignment.practical}</p></details></article>;
    if(expired&&!sub)return <article className="ca-card ca-result-card ca-missed-result-card" key={m.id}><div className="ca-result-title"><small>MODULE {m.id}</small><h2>{m.title}</h2><span className="ca-result-ready">Submission window closed</span></div><div className="ca-missed-result-note"><strong>No submission received</strong><p>The deadline has passed. No reviewed score is available.</p></div><details style={{gridColumn:'1/-1'}}><summary>View assignment brief</summary><p>{m.assignment.prompt}</p><p>{m.assignment.practical}</p></details></article>;
    return <article className="ca-card" key={m.id}>
     <div className="ca-card-head"><div><small>MODULE {m.id}</small><h2>{m.assignment.title}</h2></div><div className="ca-dates"><span>{dueDates[m.id]?'Due '+new Date(dueDates[m.id]).toLocaleString('en-GB',{timeZone:'UTC'})+' GMT':'Week '+Number(m.id)}</span>{sub&&<strong>Attempt {sub.attempt} of 3</strong>}</div></div>
     {grace&&<div className="ca-feedback ca-revision"><span>Grace period open</span><strong>Submit before the published grace deadline: {deadline?new Date(deadline).toLocaleString('en-GB',{timeZone:'UTC'})+' GMT':'Not published'}. {preview?'Simulated lifecycle state.':''}</strong></div>}
-    <div className="ca-threefold">
+    {revision&&
+ <div className="ca-feedback ca-revision"
+  role="status">
+
+  <strong>Revision requested</strong>
+
+  <p>
+   Review the WOMATE feedback and improve your
+   previous response before submitting again.
+   Save your progress without using another attempt.
+  </p>
+
+  <small>
+   {Math.max(0,3-Number(sub?.attempt||0))}
+   {' submission attempts remaining'}
+  </small>
+
+ </div>
+}
+<div className="ca-threefold">
      <div><b>01</b><h3>Paragraph response</h3><p>{m.assignment.prompt}</p></div>
      <div><b>02</b><h3>{m.assignment.practicalTitle||'Practical challenge'}</h3><p>{m.assignment.practical||'Complete your module-specific applied task. Keep evidence of your work and share it using a viewable HTTPS file or project link.'}</p>{m.assignment.practicalInstructions&&<p className="c27-practical-instructions">{m.assignment.practicalInstructions}</p>}{m.assignment.practicalHref&&<button type="button" className="canopySecondary" onClick={()=>go(m.assignment.practicalHref)}>{m.assignment.practicalActionLabel||'Open activity'}</button>}</div>
      <div><b>03</b><h3>Speaker challenge</h3><p>Follow the challenge set by the approved speaker for this module. Share a viewable link to the required work after WOMATE publishes the instructions.</p></div>
     </div>
     {cohort.cohortKey!=='she-leads-asia-c1-2027'&&m.assignment.reviewGuide&&<details className="ca-feedback"><summary>Submission quality checklist</summary><ul>{m.assignment.reviewGuide.map(item=><li key={item}>{item}</li>)}</ul><p>Use this guidance to review your work. Official assessment rules remain unchanged.</p></details>}
-    {sub&&!approved&&<div className="ca-status"><div><span>Status</span><strong>{String(sub.status||'submitted').replaceAll('_',' ')}</strong></div>{sub.score!=null&&<div><span>Score</span><strong>{sub.score}/100</strong></div>}{sub.feedback&&<div className="ca-feedback"><span>Reviewer remarks</span><strong>{sub.feedback}</strong></div>}</div>}
+    {cohort.cohortKey==='she-leads-asia-c1-2027'
+ &&sub&&!approved&&sub.score!=null&&
+
+ <AsiaAssignmentResult
+  submission={sub}
+  preview={preview}
+ />
+
+}
+
+{sub&&!approved&&
+ !(cohort.cohortKey==='she-leads-asia-c1-2027'
+ &&sub.score!=null)&&<div className="ca-status"><div><span>Status</span><strong>{String(sub.status||'submitted').replaceAll('_',' ')}</strong></div>{sub.score!=null&&<div><span>Score</span><strong>{sub.score}/100</strong></div>}{sub.feedback&&<div className="ca-feedback"><span>Reviewer remarks</span><strong>{sub.feedback}</strong></div>}</div>}
     {approved&&sub.score!=null&&<section className="ca-archive-row ca-result-card" aria-label={'Module '+m.id+' reviewed result'}>
      <div className="ca-archive-title ca-result-title"><small>MODULE {m.id}</small><h2>{m.title}</h2><span className="ca-result-ready">Your result is ready</span></div>
      <div className="ca-archive-score ca-result-score"><span>FINAL SCORE</span><strong>{sub.score}/100</strong></div>
@@ -258,22 +1124,37 @@ function Assignments({cohort,modules,data,reload,tester,session}){
     </section>}
     {canWrite||(tester&&!preview)?<div className="ca-form c27-assignmentForm"><div className="ca-assignment-progress"><div className="ca-assignment-progress-head"><strong>{count} of 3 required parts ready</strong><span>{3-count} remaining</span></div><div className="ca-assignment-progress-track" role="progressbar" aria-valuenow={count} aria-valuemin={0} aria-valuemax={3}><span style={{width:count/3*100+'%'}}/></div><div className="ca-assignment-progress-parts">{['Paragraph','Practical task','Speaker challenge'].map((p,i)=><span key={p} className={parts[i]?'ready':i===2&&!speakerOpen?'locked':''}>{parts[i]?'✓':i===2&&!speakerOpen?'LOCKED':String(i+1).padStart(2,'0')} {p}</span>)}</div></div>
      <label>Part 01 · Paragraph response <span>{wordCount(m.id)} words</span>
-       <textarea rows="8" maxLength={10000} value={d.paragraph_response||''} disabled={tester&&!preview} onChange={e=>change(m.id,'paragraph_response',e.target.value)} placeholder="Write your response to this week's approved module prompt…"/>
+       <textarea rows="8" maxLength={10000} value={d.paragraph_response||''} disabled={(tester&&!preview)||Boolean(busy)} onChange={e=>change(m.id,'paragraph_response',e.target.value)} placeholder="Write your response to this week's approved module prompt…"/>
      </label>
      <label>Part 02 · {m.assignment.practicalLinkLabel||'Practical evidence link'}
-       <input type="url" maxLength={1000} value={d.evidence_url||''} disabled={tester&&!preview} onChange={e=>change(m.id,'evidence_url',e.target.value)} placeholder="https://drive.google.com/…"/>
+       <input type="url" maxLength={1000} value={d.evidence_url||''} disabled={(tester&&!preview)||Boolean(busy)} onChange={e=>change(m.id,'evidence_url',e.target.value)} placeholder="https://drive.google.com/…"/>
      </label>
      <label>Part 03 · Speaker challenge link
-       <input type="url" maxLength={1000} value={d.speaker_url||''} disabled={(tester&&!preview)||!speakerOpen} onChange={e=>change(m.id,'speaker_url',e.target.value)} placeholder="https://…"/>
+       <input type="url" maxLength={1000} value={d.speaker_url||''} disabled={(tester&&!preview)||!speakerOpen||Boolean(busy)} onChange={e=>change(m.id,'speaker_url',e.target.value)} placeholder="https://…"/>
      </label>
      {speakerScheduled&&!speakerOpen&&<p role="status">You can save a draft now. Final submission opens with the speaker challenge.</p>}{expired&&<p role="status">The submission deadline has passed. Contact WOMATE support for guidance.</p>}{!speakerScheduled&&<p className="ca-awaiting-review">Speaker challenge pending. You can save a draft.</p>}
      {speakerDates[m.id]&&<p className="ca-assignment-progress-note">Speaker challenge opens {new Date(speakerDates[m.id]).toLocaleString('en-GB',{timeZone:'UTC'})} GMT.</p>}
      {dueDates[m.id]&&<p className="ca-assignment-progress-note">Due {new Date(dueDates[m.id]).toLocaleString('en-GB',{timeZone:'UTC'})} GMT.</p>}
-     <div className="ca-assignment-form-actions">
+     <div className="c27-draft-status" role="status"
+ style={{fontSize:12,lineHeight:1.5,margin:'6px 0'}}>
+
+ {unsavedModules.includes(m.id)
+  ?'Unsaved changes - use Save Progress for permanent storage.'
+  :savedModules[m.id]
+   ?'Progress saved at '+new Date(
+     savedModules[m.id]
+    ).toLocaleTimeString([],{
+     hour:'2-digit',
+     minute:'2-digit'
+    })
+   :'Save your progress at any time without using an attempt.'}
+
+</div>
+<div className="ca-assignment-form-actions">
        <button type="button" disabled={(tester&&!preview)||Boolean(busy)} onClick={()=>save(m)}>{busy==='save-'+m.id?'Saving…':'Save Progress'}</button>
        <button type="button" disabled={!ready||Boolean(busy)} onClick={()=>send(m)}>{busy==='send-'+m.id?'Submitting…':revision?'Submit revision':'Submit final assignment'}</button>
      </div>
-     
+
     </div>:!approved?<p className="ca-locked">{revision?'Revision window is closed.':sub?'Submitted. WOMATE will notify you when feedback or a revision request is ready.':'Submission window closed.'}</p>:null}
    </article>;
   })}</div>
@@ -329,14 +1210,14 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
    const module=modules.find(m=>m.id===match[1]);
    if(!module)return <LockedArea title="Module not found." copy="Return to the course and choose an available module." icon={BookOpen}/>;
    if(!tester&&!data.open_modules?.includes(module.id))return <LockedArea title="Module not yet open" copy="This module opens on your cohort schedule."/>;
-   return match[2]==='quiz'?<Quiz key={module.id} module={module} cohortKey={cohortKey} viewer={viewer} tester={tester} saved={data.quizzes?.find(q=>q.module_id===module.id)} onSaved={q=>setData(d=>({...d,quizzes:[...(d.quizzes||[]).filter(x=>x.module_id!==q.module_id),q]}))}/>:<Lesson key={module.id+':'+match[2]} cohort={cohort} module={module} lessonId={match[2]} data={data} reload={load} tester={tester} session={viewer?.session}/>;
+   return match[2]==='quiz'?<Quiz key={module.id} module={module} cohortKey={cohortKey} viewer={viewer} tester={tester} saved={data.quizzes?.find(q=>q.module_id===module.id)} onSaved={q=>setData(d=>({...d,quizzes:[...(d.quizzes||[]).filter(x=>x.module_id!==q.module_id),q]}))}/>:<Lesson key={module.id+':'+match[2]} cohort={cohort} module={module} lessonId={match[2]} data={data} reload={load} tester={tester} session={viewer?.session} userId={viewer?.user?.id}/>;
  }
  if(section==='course')return <Course cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
  if(section==='resources')return <Resources2027 cohortKey={cohortKey} modules={modules}/>;
  if(section==='schedule')return <>{data.scheduleError&&<p role="status" className="c27-error">{data.scheduleError} <button type="button" onClick={load}>Retry</button></p>}<Canopy2027ScheduleLearner cohortKey={cohortKey} schedule={data.schedule||{}} attendance={data.attendance||[]} tester={tester}/></>;
  if(section==='canvas')return <CanopyCanvas key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='opportunities'||section==='funding')return <LockedArea title={section==='funding'?'Funding & paid work':'Opportunities'} copy="Cohort-specific eligibility and applications are being prepared. Historical programme eligibility is not used here."/>;
- if(section==='assignments')return <Assignments key={scope} cohort={cohort} modules={modules} data={data} reload={load} tester={tester} session={viewer?.session}/>;
+ if(section==='assignments')return <Assignments key={scope} cohort={cohort} modules={modules} data={data} reload={load} tester={tester} session={viewer?.session} userId={viewer?.user?.id}/>;
  if(section==='progress')return <Progress modules={modules} data={data} done={done}/>;
  if(section==='portfolio')return <Canopy2027Portfolio key={scope} viewer={viewer} cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
  if(section==='missions')return <Canopy2027Mission key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;

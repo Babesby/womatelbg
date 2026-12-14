@@ -1,6 +1,7 @@
+import useCollaborationReadReceipts from './useCollaborationReadReceipts';
 import React,{useEffect,useMemo,useRef,useState}from'react';
 import{BadgeCheck,BriefcaseBusiness,Camera,CheckCircle2,Globe2,Handshake,Search,ShieldCheck,Sparkles,UsersRound}from'lucide-react';
-import{getCanopyTalentNetwork,getMyAcceptedCollaborationRequests,getMyFacilitationTerms,decideMyFacilitationTerms,closeExternalCollaboration,saveCanopyTalentSettings,sendCanopyCollaborationRequest,respondCanopyCollaborationRequest,getCanopyExternalCollaborationRequests,markCanopyCollaborationRead,getCanopyExternalCollaborationThread,respondCanopyExternalCollaborationRequest,sendCanopyExternalCollaborationMessage,getAdminCanopyTalentNetwork,setAdminCanopyTalentVisibility,canopyProfilePhotoUrl}from'./canopyApi';
+import{getCanopyTalentNetwork,getMyAcceptedCollaborationRequests,getMyFacilitationTerms,decideMyFacilitationTerms,closeExternalCollaboration,saveCanopyTalentSettings,sendCanopyCollaborationRequest,respondCanopyCollaborationRequest,getCanopyExternalCollaborationRequests,getCanopyExternalCollaborationThread,respondCanopyExternalCollaborationRequest,sendCanopyExternalCollaborationMessage,getAdminCanopyTalentNetwork,setAdminCanopyTalentVisibility,canopyProfilePhotoUrl}from'./canopyApi';
 import'./canopyTalentNetwork.css';
 import CanopyCollaborationOversight,{CollaborationControls} from './CanopyCollaborationOversight';
 import {CanopyTalentFinanceLearner} from './CanopyTalentFinance';
@@ -10,7 +11,11 @@ const interestList=v=>Array.isArray(v)?v:[];
 const profileUrl=slug=>slug?'https://www.womate.org/talent/'+encodeURIComponent(slug):'';
 const statusLabel=x=>x.visible?'LIVE':x.approved_for_discovery?(x.profile_ready?'APPROVED':'PROFILE REQUIRED'):x.eligible_for_discovery?'AWAITING APPROVAL':'NOT ELIGIBLE';
 
-export default function CanopyTalentNetwork({viewer,view='directory'}){
+export default function CanopyTalentNetwork(props){
+ const key=JSON.stringify([props.viewer?.user?.id||'',props.viewer?.runtimeCohort?.cohort_key||'']);
+ return <CanopyTalentNetworkInner key={key} {...props}/>;
+}
+function CanopyTalentNetworkInner({viewer,view='directory'}){
  const[directoryOpen,setDirectoryOpen]=useState(true),[displayLimit,setDisplayLimit]=useState(9),[acceptedMember,setAcceptedMember]=useState([]),[data,setData]=useState({directory:[],incoming:[],outgoing:[],me:{}}),[external,setExternal]=useState({requests:[]}),[activeExternal,setActiveExternal]=useState(''),[externalThread,setExternalThread]=useState(null),[externalDraft,setExternalDraft]=useState(''),[query,setQuery]=useState(''),[country,setCountry]=useState('all'),[achievement,setAchievement]=useState('all'),[mentorOnly,setMentorOnly]=useState(false),[busy,setBusy]=useState(''),[msg,setMsg]=useState(''),[note,setNote]=useState({}),[compose,setCompose]=useState(null);
 
  const [loaded,setLoaded]=useState(false),[inboxRegion,setInboxRegion]=useState(''),[directoryRegion,setDirectoryRegion]=useState(''),[inboxQuery,setInboxQuery]=useState(''),[inboxFilter,setInboxFilter]=useState('all'),[mobilePane,setMobilePane]=useState('inbox'),[showDetails,setShowDetails]=useState(false);
@@ -23,17 +28,392 @@ export default function CanopyTalentNetwork({viewer,view='directory'}){
  const inboxRows=regionalRequests.filter(r=>(inboxFilter==='all'||r.status===inboxFilter||(inboxFilter==='unread'&&r.unread_count>0))&&[r.requester_name,r.requester_organization,r.last_message,r.message].join(' ').toLowerCase().includes(inboxQuery.trim().toLowerCase()));
  const regionalDirectory=(data.directory||[]).filter(r=>r.region===selectedDirectoryRegion);
  const messageViewport=useRef(null);
+
+ // WOMATE 08.6J3E2 CONVERSATION SCOPE
+
+ const currentConversation=useRef({});
+
+ const externalSendLock=useRef(false);
+
+ const inboxRequestSequence=useRef(0);
+
+ // WOMATE 08.6J3E2 ACCOUNT RESET
+
+ const externalOwner=useRef(
+  viewer?.user?.id||''
+ );
+
+ const ownerChanged=
+  externalOwner.current!==(viewer?.user?.id||'');
+
+ useEffect(()=>{
+
+  const userId=viewer?.user?.id||'';
+
+  if(externalOwner.current===userId)return;
+
+  externalOwner.current=userId;
+
+  ++inboxRequestSequence.current;
+
+  setExternal({requests:[]});
+
+  setActiveExternal('');
+
+  setExternalThread(null);
+
+  setExternalDraft('');
+
+  setMobilePane('inbox');
+
+  setShowDetails(false);
+
+ },[viewer?.user?.id]);
+
+
+ const currentInboxScope=JSON.stringify([
+
+  viewer?.user?.id||'',
+
+  viewer?.session?.access_token||''
+
+ ]);
+
+ currentConversation.current={
+
+  requestId:activeExternal,
+
+  userId:viewer?.user?.id||'',
+
+  token:viewer?.session?.access_token||'',
+
+  scope:currentInboxScope,
+
+  view
+
+ };
+
  useEffect(()=>{if(view==='collaborations'&&messageViewport.current)messageViewport.current.scrollTop=messageViewport.current.scrollHeight},[view,activeExternal,externalThread?.messages?.length]);
  const [feeTerms,setFeeTerms]=useState([]),[termsMessage,setTermsMessage]=useState(''),[feeBusy,setFeeBusy]=useState('');
  const loadFeeTerms=async()=>{try{const d=await getMyFacilitationTerms(viewer.session);setFeeTerms(Array.isArray(d)?d:[])}catch(e){setTermsMessage(e.message)}};
  useEffect(()=>{loadFeeTerms()},[viewer.session?.access_token]);
  const decideTerms=async(id,accepted)=>{setFeeBusy(id);setTermsMessage('');try{await decideMyFacilitationTerms(viewer.session,id,accepted);await loadFeeTerms();setTermsMessage(accepted?'Your consent was recorded. The requester must separately agree before these terms become effective.':'Proposal declined. No fee applies.')}catch(e){setTermsMessage(e.message)}finally{setFeeBusy('')}};
- const loadExternal=async()=>{try{setExternal(await getCanopyExternalCollaborationRequests(viewer.session)||{requests:[]})}catch(e){setMsg(e.message);setExternal({requests:[]})}};
- const load=async()=>{try{const x=await getCanopyTalentNetwork(viewer.session)||{directory:[],incoming:[],outgoing:[],me:{}};setData(x);setMsg('');if(x.me?.visible&&x.me?.region)await loadExternal();else setExternal({requests:[]})}catch(e){setData({directory:[],incoming:[],outgoing:[],me:{}});setExternal({requests:[]});setMsg(e.message)}finally{setLoaded(true)}};
+
+ // WOMATE 08.6J3E2 INBOX REFRESH
+ const loadExternal=async()=>{
+
+  const scope=currentInboxScope;
+
+  const request=++inboxRequestSequence.current;
+
+  try{
+
+   const response=await
+    getCanopyExternalCollaborationRequests(
+
+     viewer.session
+
+    );
+
+   if(
+
+    currentConversation.current.scope!==scope||
+
+    request!==inboxRequestSequence.current
+
+   ){
+
+    return null;
+
+   }
+
+   const result=response||{requests:[]};
+
+   setExternal(result);
+
+   return result;
+
+  }catch(error){
+
+   if(
+
+    currentConversation.current.scope===scope&&
+
+    request===inboxRequestSequence.current
+
+   ){
+
+    setMsg(
+
+     error.message||
+
+     'Collaboration inbox could not be refreshed.'
+
+    );
+
+   }
+
+   // Preserve the existing inbox on network failure.
+
+   return null;
+
+  }
+
+ };
+
+ const load=async()=>{
+  const scope=currentInboxScope;
+  const current=()=>currentConversation.current.scope===scope;
+  try{
+   const x=await getCanopyTalentNetwork(viewer.session)||{directory:[],incoming:[],outgoing:[],me:{}};
+   if(!current())return;
+   setData(x);setMsg('');
+   if(x.me?.visible&&x.me?.region)await loadExternal();
+   else {++inboxRequestSequence.current;setExternal({requests:[]});}
+  }catch(e){
+   if(current()){setData({directory:[],incoming:[],outgoing:[],me:{}});setExternal({requests:[]});setMsg(e.message)}
+  }finally{if(current())setLoaded(true)}
+ };
  useEffect(()=>{setLoaded(false);setActiveExternal('');setExternalThread(null);setExternal({requests:[]});setInboxRegion('');setDirectoryRegion('');load()},[viewer?.user?.id,viewer?.session?.access_token]);
  useEffect(()=>{getMyAcceptedCollaborationRequests(viewer.session).then(x=>setAcceptedMember(Array.isArray(x)?x:[])).catch(()=>setAcceptedMember([]))},[viewer.session?.access_token]);
  useEffect(()=>{if(view!=='collaborations'||!allowed)return;const next=regionalRequests.some(r=>r.id===activeExternal)?activeExternal:regionalRequests[0]?.id||'';if(next!==activeExternal){setExternalThread(null);setExternalDraft('');setActiveExternal(next)}},[view,allowed,activeExternal,external.requests,selectedInboxRegion]);
- useEffect(()=>{if(!allowed||!activeExternal||!regionalRequests.some(r=>r.id===activeExternal))return;let alive=true;const pull=()=>getCanopyExternalCollaborationThread(viewer.session,activeExternal).then(x=>{if(alive){setExternalThread(x);if(document.visibilityState==='visible'&&(window.innerWidth>1050||mobilePane==='chat'))markCanopyCollaborationRead(viewer.session,activeExternal).then(ok=>{if(alive&&ok)setExternal(prev=>({...prev,requests:(prev.requests||[]).map(r=>r.id===activeExternal?{...r,unread_count:0}:r)}))}).catch(()=>{})}}).catch(e=>{if(alive)setMsg(e.message)});pull();const timer=setInterval(()=>{if(document.visibilityState==='visible')pull()},15000);return()=>{alive=false;clearInterval(timer)}},[activeExternal,allowed,selectedInboxRegion,viewer?.user?.id,mobilePane]);
+ const syncCollaborationInbox=useRef(null);
+
+ useEffect(()=>{
+
+  if(view!=='collaborations'||!allowed)return;
+
+  let alive=true;
+  let running=false;
+
+  const refresh=async()=>{
+
+   if(!alive||
+      running||
+      document.visibilityState!=='visible')return;
+
+   running=true;
+
+   try{
+
+    await loadExternal();
+
+   }catch(e){
+
+    if(alive)setMsg(e.message||'Unable to refresh inbox.');
+
+   }finally{
+
+    running=false;
+
+   }
+
+  };
+
+  syncCollaborationInbox.current=refresh;
+
+  const onVisible=()=>{
+
+   if(document.visibilityState==='visible')refresh();
+
+  };
+
+  refresh();
+
+  const timer=setInterval(refresh,60000);
+
+  document.addEventListener(
+   'visibilitychange',
+   onVisible
+  );
+
+  return()=>{
+
+   alive=false;
+
+   clearInterval(timer);
+
+   document.removeEventListener(
+    'visibilitychange',
+    onVisible
+   );
+
+   syncCollaborationInbox.current=null;
+
+  };
+
+ },[
+  view,
+  allowed,
+  viewer?.user?.id,
+  viewer?.session?.access_token
+ ]);
+
+ const activeRequestExists=regionalRequests.some(
+  r=>r.id===activeExternal
+ );
+
+ const unreadRef=useRef(0);
+
+ unreadRef.current=Number(
+  regionalRequests.find(
+   r=>r.id===activeExternal
+  )?.unread_count||0
+ );
+
+ // WOMATE 08.6J3E2 THREAD POLLING
+ useEffect(()=>{
+
+  if(
+
+   view!=='collaborations'||
+
+   !allowed||
+
+   !activeExternal||
+
+   !regionalRequests.some(
+
+    request=>request.id===activeExternal
+
+   )
+
+  ){
+
+   return;
+
+  }
+
+  let alive=true;
+
+  let running=false;
+
+  const requestId=activeExternal;
+
+  const scope=currentInboxScope;
+
+  const pull=async()=>{
+
+   if(
+
+    !alive||
+
+    running||
+
+    document.visibilityState!=='visible'
+
+   ){
+
+    return;
+
+   }
+
+   running=true;
+
+   try{
+
+    const result=await
+     getCanopyExternalCollaborationThread(
+
+      viewer.session,
+
+      requestId
+
+     );
+
+    if(
+
+     alive&&
+
+     result?.id===requestId&&
+
+     currentConversation.current.scope===scope&&
+
+     currentConversation.current.requestId===requestId&&
+
+     currentConversation.current.view==='collaborations'
+
+    ){
+
+     setExternalThread(result);
+
+    }
+
+   }catch(error){
+
+    if(
+
+     alive&&
+
+     currentConversation.current.scope===scope&&
+
+     currentConversation.current.requestId===requestId
+
+    ){
+
+     setMsg(
+
+      error.message||
+
+      'Conversation could not be refreshed.'
+
+     );
+
+    }
+
+   }finally{
+
+    running=false;
+
+   }
+
+  };
+
+  pull();
+
+  const timer=window.setInterval(
+   pull,
+   30000
+  );
+
+  document.addEventListener(
+
+   'visibilitychange',
+
+   pull
+
+  );
+
+  return()=>{
+
+   alive=false;
+
+   window.clearInterval(timer);
+
+   document.removeEventListener(
+
+    'visibilitychange',
+
+    pull
+
+   );
+
+  };
+
+ },[
+
+  view,
+
+  allowed,
+
+  activeExternal,
+
+  selectedInboxRegion,
+
+  currentInboxScope
+
+ ]);
+
  const me=data.me||{};
  const countries=useMemo(()=>{
  const unique=new Map();
@@ -53,24 +433,230 @@ export default function CanopyTalentNetwork({viewer,view='directory'}){
  const respond=async(id,accept)=>{setBusy(id);try{await respondCanopyCollaborationRequest(viewer.session,id,accept);await load();setMsg(accept?'Collaboration request accepted.':'Request declined.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const respondExternal=async(id,accept)=>{setBusy(id);try{await respondCanopyExternalCollaborationRequest(viewer.session,id,accept);await loadExternal();if(accept)setActiveExternal(id);setMsg(accept?'Public collaboration request accepted. Private chat is now open.':'Public collaboration request declined.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const closeExternal=async id=>{if(!window.confirm('Close this collaboration and revoke the requester’s existing private chat link? This cannot be undone.'))return;setBusy(id);try{await closeExternalCollaboration(viewer.session,id);if(activeExternal===id){setActiveExternal('');setExternalThread(null)}await loadExternal();setMsg('This collaboration has been closed and its previous private link revoked.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
- const sendExternal=async()=>{const text=clean(externalDraft);if(!text||!activeExternal)return;setBusy(activeExternal);try{await sendCanopyExternalCollaborationMessage(viewer.session,activeExternal,text);setExternalDraft('');setExternalThread(await getCanopyExternalCollaborationThread(viewer.session,activeExternal));await loadExternal()}catch(e){setMsg(e.message)}finally{setBusy('')}};
+
+ // WOMATE 08.6J3E2 SEND ISOLATION
+
+ const sendExternal=async()=>{
+
+  const message=clean(externalDraft);
+
+  const originalDraft=externalDraft;
+
+  const requestId=activeExternal;
+
+  const scope=currentInboxScope;
+
+  if(
+
+   ownerChanged||
+
+   externalSendLock.current||
+
+   !message||
+
+   !requestId
+
+  ){
+
+   return;
+
+  }
+
+  const sameConversation=()=>
+
+   currentConversation.current.scope===scope&&
+
+   currentConversation.current.requestId===requestId&&
+
+   currentConversation.current.view==='collaborations';
+
+  externalSendLock.current=true;
+
+  setBusy(requestId);
+
+  try{
+
+   await sendCanopyExternalCollaborationMessage(
+
+    viewer.session,
+
+    requestId,
+
+    message
+
+   );
+
+   if(sameConversation()){
+
+    setExternalDraft(previous=>
+
+     previous===originalDraft
+
+      ?''
+
+      :previous
+
+    );
+
+    try{
+
+     const result=await
+      getCanopyExternalCollaborationThread(
+
+       viewer.session,
+
+       requestId
+
+      );
+
+     if(
+
+      sameConversation()&&
+
+      result?.id===requestId
+
+     ){
+
+      setExternalThread(result);
+
+     }
+
+    }catch{
+
+     if(sameConversation()){
+
+      setMsg(
+
+       'Message sent. Conversation will refresh automatically.'
+
+      );
+
+     }
+
+    }
+
+   }
+
+   if(
+
+    currentConversation.current.scope===scope
+
+   ){
+
+    await loadExternal();
+
+   }
+
+  }catch(error){
+
+   if(sameConversation()){
+
+    setMsg(
+
+     error.message||
+
+     'Message could not be sent.'
+
+    );
+
+   }
+
+  }finally{
+
+   externalSendLock.current=false;
+
+   if(
+
+    currentConversation.current.scope===scope
+
+   ){
+
+    setBusy(previous=>
+
+     previous===requestId
+
+      ?''
+
+      :previous
+
+    );
+
+   }
+
+  }
+
+ };
+
+
+ useCollaborationReadReceipts({
+
+  enabled:
+
+   !ownerChanged&&
+
+   view==='collaborations'&&
+
+   allowed,
+
+  requestId:activeExternal,
+
+  thread:
+
+   !ownerChanged&&
+
+   externalThread?.id===activeExternal
+
+    ?externalThread
+
+    :null,
+
+  session:viewer.session,
+
+  userId:viewer?.user?.id,
+
+  viewport:messageViewport,
+
+  mobilePane,
+
+  refreshInbox:loadExternal
+
+ });
+
  if(view==='collaborations'&&!allowed)return <main className="ct-page" style={{maxWidth:1000,margin:'auto',padding:24}}><div style={{display:'flex',alignItems:'center',gap:12,borderBottom:'1px solid #a0aaa566',padding:'12px 0'}}><ShieldCheck size={23}/><h1 style={{fontSize:24,margin:0}}>Collaboration inbox</h1></div><p style={{fontSize:14,maxWidth:520,lineHeight:1.7,margin:'16px 0'}}>{!loaded?'Checking access…':msg||'Your inbox unlocks when your professional profile is published in Talent Discovery.'}</p><button className="ct-chatRefresh" onClick={()=>{window.history.pushState({},'','/canopy/talent');window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:'/canopy/talent'}}))}}>Go to Talent Discovery</button></main>;
+
  if(view==='collaborations')return <main className={'ct-chatWorkspace ct-inbox27 ct-pane-'+mobilePane}><style>{inboxCss}</style>
-  <header className="ct-chatWorkspaceTop"><div><button type="button" className="ct-chatBack" onClick={()=>{window.history.pushState({},'','/canopy/talent');window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:'/canopy/talent'}}))}}>← Talent Discovery</button><h1>Collaboration inbox</h1></div><button type="button" className="ct-chatRefresh" onClick={loadExternal}>Refresh</button></header>
+  <header className="ct-chatWorkspaceTop"><div><button type="button" className="ct-chatBack" onClick={()=>{window.history.pushState({},'','/canopy/talent');window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:'/canopy/talent'}}))}}>← Talent Discovery</button><h1>Collaboration inbox</h1></div><button type="button" className="ct-chatRefresh" onClick={()=>syncCollaborationInbox.current?syncCollaborationInbox.current():loadExternal()}>Refresh</button></header>
   <div role="group" aria-label="Collaboration region" style={{display:'flex',gap:8,margin:'0 0 14px',flexWrap:'wrap'}}>{['africa','asia'].map(region=><button type="button" key={region} className="ct-chatRefresh" aria-pressed={selectedInboxRegion===region} style={{fontWeight:700,background:selectedInboxRegion===region?'#073b39':'transparent',color:selectedInboxRegion===region?'#fff':'inherit'}} onClick={()=>{setInboxRegion(region);setActiveExternal('');setExternalThread(null);setExternalDraft('');setMobilePane('inbox');setShowDetails(false)}}>{region==='asia'?'Asia':'Africa'} ({(external.requests||[]).filter(r=>r.talent_region===region).length})</button>)}</div>
   <div className="ct-chatLayout">
    <aside className="ct-chatInbox" aria-label="Collaboration request list"><div className="ct-chatInboxHead"><strong>Conversations</strong><span>{regionalRequests.length}</span></div><div className="ct-inboxTools"><input type="search" aria-label="Search conversations" placeholder="Search conversations" value={inboxQuery} onChange={e=>setInboxQuery(e.target.value)}/><div role="group" aria-label="Conversation filter">{[['all','All'],['unread','Unread'],['pending','Requests'],['accepted','Accepted']].map(([k,v])=><button key={k} aria-pressed={inboxFilter===k} onClick={()=>setInboxFilter(k)}>{v}</button>)}</div></div>
-    {inboxRows.length?inboxRows.map(r=><button type="button" key={r.id} className={'ct-chatInboxItem '+(activeExternal===r.id?'active':'')} onClick={()=>{setActiveExternal(r.id);setExternalThread(null);setExternalDraft('');setMobilePane('chat');setShowDetails(false)}}><span className="ct-chatInitial">{String(r.requester_name||'W').slice(0,1).toUpperCase()}</span><span className="ct-chatInboxText"><strong>{r.requester_name}</strong><small>{r.requester_organization||'Independent enquiry'}</small><em>{r.last_message||r.message}</em></span><span className={'ct-chatMiniStatus '+r.status}>{r.unread_count>0?<b className="ct-unread">{r.unread_count}</b>:r.status}</span></button>):<p className="ct-chatEmpty">No conversations match this view.</p>}
+    {inboxRows.length?inboxRows.map(r=><button type="button" key={r.id} className={'ct-chatInboxItem '+(activeExternal===r.id?'active':'')} aria-pressed={activeExternal===r.id} onClick={()=>{
+
+ if(activeExternal!==r.id){
+
+  if(clean(externalDraft)&&!window.confirm(
+   'Switch conversation and discard your unsent message?'
+  ))return;
+
+  setActiveExternal(r.id);
+  setExternalThread(null);
+  setExternalDraft('');
+
+ }
+
+ setMobilePane('chat');
+ setShowDetails(false);
+
+}}><span className="ct-chatInitial">{String(r.requester_name||'W').slice(0,1).toUpperCase()}</span><span className="ct-chatInboxText"><strong>{r.requester_name}</strong><small>{r.requester_organization||'Independent enquiry'}</small><em>{r.last_message||r.message}</em></span><span className={'ct-chatMiniStatus '+r.status}>{r.unread_count>0?<b className="ct-unread" aria-label={r.unread_count+" unread messages"}>{r.unread_count}</b>:r.status}</span></button>):<p className="ct-chatEmpty">No conversations match this view.</p>}
    </aside>
    <section className="ct-chatConversation" aria-label="Private collaboration conversation">
     {(()=>{const selected=regionalRequests.find(r=>r.id===activeExternal)||regionalRequests[0];return selected?<>
      <header className="ct-chatPerson"><button className="ct-mobileBack" onClick={()=>{setMobilePane('inbox');setShowDetails(false)}}>← Inbox</button><span className="ct-chatPersonAvatar">{String(selected.requester_name||'W').slice(0,1).toUpperCase()}</span><div><h2>{selected.requester_name}</h2><p>{selected.requester_organization||'Independent enquiry'} <span aria-hidden="true">·</span> <span className={'ct-chatState '+selected.status}>{selected.status}</span></p></div><button className="ct-detailsToggle" aria-expanded={showDetails} onClick={()=>setShowDetails(v=>!v)}>{showDetails?'Hide details':'Details'}</button></header>
-     <div className="ct-chatMessageScroll" ref={messageViewport} role="log" aria-live="polite">{externalThread?.messages?.length&&selected.id===activeExternal?externalThread.messages.map(m=><div key={m.id} className={'ct-chatBubble '+m.sender_kind}><small>{m.sender_kind==='participant'?'You':m.sender_kind==='visitor'?selected.requester_name:'WOMATE'}</small><p>{m.body}</p>{m.created_at&&<time dateTime={m.created_at}>{new Date(m.created_at).toLocaleString()}</time>}</div>):<div className="ct-chatIntroMessage"><p>{selected.message}</p><small>{selected.status==='pending'?'Accept this request to begin your private conversation.':selected.status==='accepted'?'Select this conversation to see the messages.':'This request is '+selected.status+'.'}</small></div>}</div>
-     {selected.status==='accepted'&&selected.id===activeExternal?<div className="ct-chatComposerBar"><textarea rows={2} maxLength={1200} value={externalDraft} onChange={e=>setExternalDraft(e.target.value)} placeholder={'Message '+selected.requester_name} aria-label="Type a private message"/><button type="button" disabled={busy===activeExternal||!clean(externalDraft)} onClick={sendExternal}>Send</button></div>:<div className="ct-chatComposerDisabled">{selected.status==='pending'?<div className="ct-requestActions"><button disabled={busy===selected.id} onClick={()=>respondExternal(selected.id,true)}>Accept request</button><button disabled={busy===selected.id} onClick={()=>respondExternal(selected.id,false)}>Decline</button></div>:'Messaging is unavailable for this request.'}</div>}
+     <div className="ct-chatMessageScroll" ref={messageViewport} role="log" aria-live="polite" aria-label="Private conversation messages" aria-relevant="additions text" aria-atomic="false">{!ownerChanged&&externalThread?.id===selected.id&&externalThread?.messages?.length&&selected.id===activeExternal?externalThread.messages.map(m=><div key={m.id} data-collaboration-message-id={m.id} className={'ct-chatBubble '+m.sender_kind}><small>{m.sender_kind==='participant'?'You':m.sender_kind==='visitor'?selected.requester_name:'WOMATE'}</small><p>{m.body}</p>{m.created_at&&<time dateTime={m.created_at}>{new Date(m.created_at).toLocaleString()}</time>}</div>):<div className="ct-chatIntroMessage"><p>{selected.message}</p><small>{selected.status==='pending'?'Accept this request to begin your private conversation.':selected.status==='accepted'?'Select this conversation to see the messages.':'This request is '+selected.status+'.'}</small></div>}</div>
+     {selected.status==='accepted'&&selected.id===activeExternal?<div className="ct-chatComposerBar"><textarea rows={2} maxLength={1200} value={externalDraft} onChange={e=>setExternalDraft(e.target.value)} placeholder={'Message '+selected.requester_name} aria-label="Type a private message"/><button type="button" disabled={busy===activeExternal||!clean(externalDraft)} onClick={sendExternal} aria-label="Send private message">Send</button></div>:<div className="ct-chatComposerDisabled">{selected.status==='pending'?<div className="ct-requestActions"><button disabled={busy===selected.id} onClick={()=>respondExternal(selected.id,true)}>Accept request</button><button disabled={busy===selected.id} onClick={()=>respondExternal(selected.id,false)}>Decline</button></div>:'Messaging is unavailable for this request.'}</div>}
     </>:<div className="ct-chatEmptyState"><Handshake size={28}/><h2>Your collaboration inbox</h2><p>Select an enquiry to see the conversation.</p></div>})()}
    </section>
    <aside className={'ct-chatDetails '+(showDetails?'is-open':'')} aria-label="Conversation details and safety"><div className="ct-chatDetailsHead"><h2>Request details</h2><button onClick={()=>setShowDetails(false)} aria-label="Close request details">Close</button></div>
-    {(()=>{const r=regionalRequests.find(r=>r.id===activeExternal)||regionalRequests[0];return r?<><div className="ct-chatRequestSummary"><strong>{r.requester_name}</strong><p>{r.requester_email}</p><span>{r.message}</span></div><div className="ct-chatActionList">{r.status==='pending'?<><button type="button" disabled={busy===r.id} onClick={()=>{setActiveExternal(r.id);respondExternal(r.id,true)}}>Accept request</button><button type="button" className="ghost" disabled={busy===r.id} onClick={()=>respondExternal(r.id,false)}>Decline</button></>:r.status==='accepted'&&<button type="button" onClick={()=>setActiveExternal(r.id)}>Open conversation</button>}{r.status!=='closed'&&<button type="button" className="ghost ct-chatClose" disabled={busy===r.id} onClick={()=>closeExternal(r.id)}>Close & revoke access</button>}</div><CollaborationControls session={viewer.session} channel="public" requestId={r.id} status={r.status}/></>:<p className="ct-chatEmpty">Request information will appear here.</p>})()}
+    {(()=>{const r=regionalRequests.find(r=>r.id===activeExternal)||regionalRequests[0];return r?<><div className="ct-chatRequestSummary"><strong>{r.requester_name}</strong><p>{r.requester_email}</p><span>{r.message}</span></div><div className="ct-chatActionList">{r.status==='pending'?<><button type="button" disabled={busy===r.id} onClick={()=>{setActiveExternal(r.id);respondExternal(r.id,true)}}>Accept request</button><button type="button" className="ghost" disabled={busy===r.id} onClick={()=>respondExternal(r.id,false)}>Decline</button></>:r.status==='accepted'&&<button type="button" onClick={()=>setActiveExternal(r.id)}>Open conversation</button>}{r.status!=='closed'&&<button type="button" className="ghost ct-chatClose" disabled={busy===r.id} onClick={()=>closeExternal(r.id)}>Close & revoke access</button>}</div><CollaborationControls key={r.id} session={viewer.session} channel="public" requestId={r.id} status={r.status}/></>:<p className="ct-chatEmpty">Request information will appear here.</p>})()}
    </aside>
   </div>{msg&&<p role="status" className="ct-chatNotice">{msg}</p>}
  </main>;
@@ -96,14 +682,63 @@ export default function CanopyTalentNetwork({viewer,view='directory'}){
   {(data.incoming||[]).length>0&&<section className="ct-requests"><div className="ct-sectionHead"><div><small>COLLABORATION REQUESTS</small><h2>People reaching out</h2></div></div>{data.incoming.map(r=><article key={r.id}><div><b>{r.requester_name}</b><span>{r.requester_country||'Canopy member'}</span><p>{r.message}</p></div><div><button disabled={busy===r.id} onClick={()=>respond(r.id,true)}>Accept</button><button className="ghost" disabled={busy===r.id} onClick={()=>respond(r.id,false)}>Decline</button><CollaborationControls session={viewer.session} channel="member" requestId={r.id} status={r.status}/></div></article>)}</section>}
 
 
-  {allowed&&<details className="td28-settings"><summary>Commercial agreements & collaborations</summary>  {allowed&&<section className="ct-collabShortcut"><div><h2>Collaboration inbox</h2><p>{(external.requests||[]).length} enquiries</p></div><button type="button" onClick={()=>{window.history.pushState({},'','/canopy/talent/collaborations');window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:'/canopy/talent/collaborations'}}))}}>Open inbox</button></section>}<CanopyTalentFinanceLearner session={viewer.session}/></details>}
-  {feeTerms.length>0&&<section className="ct-requests">
+  {allowed&&<details className="td28-settings td29-collaboration">
+ <summary>
+  Commercial agreements & collaborations
+  {(external.requests||[]).some(r=>Number(r.unread_count)>0)&&
+   <span className="td29-unread">New messages</span>}
+ </summary>
+
+ <div className="td29-collaboration-content">
+
+  <section className="ct-collabShortcut">
+
+   <div>
+    <h2>External collaborations</h2>
+    <p>
+     {(external.requests||[]).length} enquiries
+     {' · '}
+     {(external.requests||[]).reduce(
+       (total,r)=>total+Number(r.unread_count||0),0
+     )} unread messages
+    </p>
+   </div>
+
+   <a className="td29-inbox-link"
+    href="/canopy/talent/collaborations">
+
+    Open inbox
+
+   </a>
+
+  </section>
+
+{feeTerms.length>0&&<section className="ct-requests">
    <div className="ct-sectionHead"><div><small>OPTIONAL COMMERCIAL AGREEMENTS</small><h2>Review proposed facilitation terms</h2><p>Networking, mentorship and volunteer collaboration remain free. Only agree if the terms match your understanding. No payments are processed here.</p></div></div>
    {feeTerms.map(t=><article key={t.id}><div><b>{t.scope}</b><p>Prospective project value: {t.currency} {Number(t.deal_value).toLocaleString()} · Proposed WOMATE fee: {t.fee_rate}% paid by the requester organisation</p><span>Status: {t.status}</span></div>
     {t.status==='proposed'&&<div><button type="button" disabled={feeBusy===t.id} onClick={()=>decideTerms(t.id,true)}>Agree to these terms</button><button type="button" className="ghost" disabled={feeBusy===t.id} onClick={()=>decideTerms(t.id,false)}>Decline</button></div>}
    </article>)}
    {termsMessage&&<p role="status">{termsMessage}</p>}
   </section>}
+
+  {feeTerms.length===0&&
+   <section className="td29-agreement-empty">
+    <h3>Proposed commercial agreements</h3>
+    <p>No facilitation terms have been proposed.</p>
+   </section>}
+
+  <CanopyTalentFinanceLearner session={viewer.session}/>
+
+  <p className="td29-collaboration-note">
+   Networking, mentorship and volunteer collaborations
+   remain free. Commercial agreements are optional.
+   Payments are not currently processed through Canopy.
+  </p>
+
+ </div>
+
+</details>}
+
   {acceptedMember.length>0&&<section className="ct-requests"><div className="ct-sectionHead"><div><small>ACCEPTED COLLABORATIONS</small><h2>Manage your ongoing connections</h2><p>Report concerns and share optional progress. Your private discussions remain private.</p></div></div>{acceptedMember.map(r=><article key={r.id}><div><b>{r.requester_name}</b><span>Accepted WOMATE member collaboration</span></div><CollaborationControls session={viewer.session} channel="member" requestId={r.id} status="accepted"/></article>)}</section>}
 
 

@@ -1,8 +1,83 @@
-import React,{useEffect,useState} from 'react';
+import React,{lazy,Suspense,useEffect,useState} from 'react';
 import {Helmet} from 'react-helmet-async';
 import {ArrowUpRight,BookOpen,ChevronDown,Check,FileText,Search,X,LockKeyhole} from 'lucide-react';
 import './publications.css';
-import PublicationFlipbook from './PublicationFlipbook';
+
+const DeferredPublicationFlipbook=lazy(
+ ()=>import('./PublicationFlipbook')
+);
+
+class PublicationReaderBoundary extends React.Component{
+
+ constructor(props){
+
+  super(props);
+
+  this.state={failed:false};
+
+ }
+
+ static getDerivedStateFromError(){
+
+  return {failed:true};
+
+ }
+
+ render(){
+
+  if(this.state.failed){
+
+   return <div
+    className="wpubReaderLoadError"
+    role="alert"
+   >
+
+    <p>Publication reader unavailable.</p>
+
+    <button
+     type="button"
+     onClick={()=>window.location.reload()}
+    >
+
+     Reload reader
+
+    </button>
+
+   </div>;
+
+  }
+
+  return this.props.children;
+
+ }
+
+}
+
+function PublicationFlipbook(props){
+
+ return <PublicationReaderBoundary>
+
+  <Suspense fallback={
+
+   <div
+    className="wpubReaderDeferred"
+    role="status"
+   >
+
+    Preparing publication reader…
+
+   </div>
+
+  }>
+
+   <DeferredPublicationFlipbook {...props}/>
+
+  </Suspense>
+
+ </PublicationReaderBoundary>;
+
+}
+
 
 const BASE=(import.meta.env.VITE_CANOPY_SUPABASE_URL||'').replace(/\/$/,'');
 const KEY=import.meta.env.VITE_CANOPY_SUPABASE_ANON_KEY||'';

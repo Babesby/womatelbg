@@ -133,7 +133,7 @@ function articleBody(p,authorProfile){
 }
 
 const STATIC_PAGES=[
- ['/',"WOMATE | Women's Climate Leadership & Mentorship in Africa","WOMATE advances women's climate leadership across Africa through mentorship, practical climate action, research, advocacy and professional opportunities.",'Women leading climate action across Africa'],
+ ['/',"WOMATE | African Women Leading Climate Action","WOMATE is an ecosystem advancing African women's leadership in climate action through technology, research, community, capacity building and storytelling.",'Women leading climate action across Africa'],
  ['/voices-impact','Reflections & Experiences | WOMATE Voices of She Leads','Read 73 genuine participant evaluations from WOMATE She Leads Africa Cohort 2, covering climate leadership, confidence and practical learning.','Reflections & Experiences'],
  ['/she-leads','Climate Mentorship for Women in Africa | WOMATE She Leads','She Leads equips emerging women leaders with climate knowledge, leadership skills and practical pathways to credible climate action.','She Leads Climate Mentorship'],
  ['/she-leads/asia','She Leads Asia | Climate Leadership for Women | WOMATE','She Leads Asia connects women across Asia with practical climate leadership, regional evidence and action-focused learning.','She Leads Asia'],

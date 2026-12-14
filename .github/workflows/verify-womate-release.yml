@@ -4,6 +4,7 @@ on:
     branches:
       - womate-release-nov11
       - cohort3-admin-polish-nov11
+      - release/08.6-asia-2027
   workflow_dispatch:
 jobs:
   build:
@@ -18,6 +19,8 @@ jobs:
       # The existing package-lock.json is out of sync with package.json.
       # Build-test the existing app without modifying the lockfile in this UI release.
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund
-      # Vercel supplies private Supabase credentials for postbuild SEO generation.
-      # CI validates source and compiles the UI without trying to generate live profiles.
-      - run: npm run prebuild && npx vite build
+      # Exercise the actual preview build without production SEO data or IndexNow.
+      - run: npm run build
+        env:
+          VERCEL_ENV: preview
+          INDEXNOW_ENABLED: 'false'

@@ -1,6 +1,7 @@
+import AsiaAssignmentReviewQueue from './AsiaAssignmentReviewQueue';
 import React,{useEffect,useMemo,useState} from 'react';
 import {ArrowRight,ShieldCheck,UsersRound,ClipboardCheck,Radio,GraduationCap,BarChart3,CalendarDays} from 'lucide-react';
-import {getCohortAdminWorkspace,reviewCohortAssignment,approveCohortCertificate,issueCohortCertificate,setCohortAttendance,getCohortMissionGroups,getCohortFundingCalls} from './canopyLearningApi';
+import {getCohortAdminWorkspace,reviewCohortAssignment,reviewAsiaAssignment,approveCohortCertificate,issueCohortCertificate,setCohortAttendance,getCohortMissionGroups,getCohortFundingCalls} from './canopyLearningApi';
 import {getAdmissionsEmailQueue,getAdmissionsMailStatus,queueAdmissionsReminders} from './canopyAdmissionsApi';
 import {setAdminCohortMembership} from './canopyApi';
 import Canopy2027EvidenceReport from './Canopy2027EvidenceReport';
@@ -57,7 +58,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
  return <main className="canopyManager canopyOps">
   {tester&&<p className="cgo-test"><ShieldCheck size={16}/> Tester · simulated, read-only administrator experience. No live learner data or records are shown.</p>}
   <header className="c27-opsHeader"><div><span className="c27-kicker">WOMATE CANOPY · 2027 OPERATIONS</span><h1>{({overview:'Cohort overview',schedule:'Weekly sessions & speakers',access:'Learner access',reviews:'Assignment reviews',attendance:'Live attendance',certificates:'Certificates',registry:'Graduate registry',graduation:'Graduation 2027',communications:'Warnings & feedback',reminders:'Reminders',complaints:'Complaints',inactivity:'Inactivity review',mission:'Mission groups',funding:'Funding opportunities',reports:'Programme reports'})[selected]||'Cohort management'}</h1><p>{cohort?.display_name||'2027 cohort'}</p></div><span className="c27-currentCohort">{cohort?.region||'Regional cohort'} · {String(cohort?.status||'planning').replaceAll('_',' ')}</span></header>
-  
+
   {error&&<p className="canopyFormMsg error" role="alert">{error}</p>}{notice&&<p className="canopyFormMsg" role="status">{notice}</p>}
   {loading&&<div className="c27-loading" role="status">Loading cohort records…</div>}
   {selected==='overview'&&<section className="c27-opsOverview" aria-label="Cohort dashboard">
@@ -74,7 +75,43 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
   </section>}
   {selected==='schedule'&&<Canopy2027ScheduleAdmin viewer={viewer} cohortKey={key} tester={tester}/>}
   {selected==='access'&&<AdminList key={key+'-access'} title="Learner access" description="Search by learner or country, filter cohort membership and manage access." kind="access" rows={members} cohortKey={key} busy={busy} onAccess={onAccess} requirements={requirements} update={updateField}/>}
-  {selected==='reviews'&&<AdminList key={key+'-reviews'} title="Assignment reviews" description="Filter submissions by module or status, examine evidence and record constructive decisions." kind="reviews" rows={subs} cohortKey={key} busy={busy} scores={scores} notes={notes} onReview={onReview} requirements={requirements} update={updateField}/>}
+  {selected==='reviews'&&(
+ key==='she-leads-asia-c1-2027'?
+
+ <AsiaAssignmentReviewQueue
+  key={key+'-structured-reviews'}
+  rows={subs}
+  busy={busy||loading}
+  tester={tester}
+  onReview={(id,decision,marks,feedback)=>
+   act(
+    ()=>reviewAsiaAssignment(
+     id,
+     decision,
+     marks,
+     feedback,
+     viewer.session
+    )
+   )
+  }
+ />
+
+ :<AdminList
+  key={key+'-reviews'}
+  title="Assignment reviews"
+  description="Filter submissions by module or status, examine evidence and record constructive decisions."
+  kind="reviews"
+  rows={subs}
+  cohortKey={key}
+  busy={busy}
+  scores={scores}
+  notes={notes}
+  onReview={onReview}
+  requirements={requirements}
+  update={updateField}
+ />
+
+)}
   {selected==='attendance'&&<AdminList key={key+'-attendance'} title="Live attendance" description="Find an active learner, choose a session and record verified attendance." kind="attendance" rows={members} cohortKey={key} busy={busy} modules={module} onAttendance={onAttendance} requirements={requirements} update={updateField}/>}
   {selected==='certificates'&&<AdminList key={key+'-certificates'} title="Eligibility & certificates" description="Review graduation minimums, approve eligible learners, and issue their certificate links." kind="certificates" rows={progress} cohortKey={key} busy={busy} requirements={requirements} notes={notes} urls={urls} onApprove={onApprove} onIssue={onIssue} update={updateField}/>}
   {selected==='registry'&&<Canopy2027GraduateRegistry cohort={cohort} members={members} progress={progress} requirements={requirements} tester={tester}/>}
@@ -89,7 +126,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
 
   {selected==='funding'&&<AdminResourceList key={key+'-funding'} title="Funding opportunities" description="Funding calls linked to this cohort, with publication status and applicant totals." kind="funding" rows={cohortExtra.funding||[]} onRefresh={loadExtra} loading={extraLoading} busy={busy}/>}
 
-  
+
   <div className="canopyFormMsg"><ShieldCheck size={19}/><span>Admissions and module dates are listed in the cohort schedule. Live session times and assignment grace periods remain to be confirmed. Certificate issuance requires a complete eligibility review.</span></div>
  </main>;
 }

@@ -36,7 +36,7 @@ export const CANOPY_POST_2026_RUNTIMES=Object.freeze({
     year:2027,
     region:'Asia',
     applicationWindow:'1 January–15 February 2027',
-    sessions:'Programme opens 1 March 2027 · Modules release weekly from 8 March · Graduation 12 April 2027',
+    sessions:'Programme opens 1 March 2027 · Modules release weekly from 8 March · Graduation 22 April 2027',
     track:'asia',
     accessModel:'free',
     status:'planning',
@@ -50,7 +50,7 @@ export const CANOPY_POST_2026_RUNTIMES=Object.freeze({
     regionalDelivery:true,
     programmeOpenDate:'2027-03-01',
     moduleReleaseDates:{'01':'2027-03-08','02':'2027-03-15','03':'2027-03-22','04':'2027-03-29','05':'2027-04-05'},
-    graduationDate:'2027-04-12',
+    graduationDate:'2027-04-22',
     speakerGraphics:Object.freeze({}), // Add approved weekly speaker graphics once supplied
     timezoneAware:true,
     admissions:{opens:'2027-01-01',closes:'2027-02-15',decision:'2027-02-22',acceptanceDaysAfterEmail:7,onboardingDeadline:'2027-03-07',seatCapacity:1000},

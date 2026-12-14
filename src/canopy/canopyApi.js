@@ -859,3 +859,40 @@ export const reviewAdminGraduatePlacement=(session,userId,status,note,partner)=>
 
 // Read-only eligibility check shared by Cohort 2 and both certified 2027 cohorts.
 export const getGraduateEligibility=session=>graduateRpc('womate_my_graduate_eligibility',{},session);
+
+
+// WOMATE 08.6J3E2
+// Acknowledge a specific visitor message.
+// Never fall back to an unbounded receipt.
+
+export async function markCanopyCollaborationReadBounded(
+ session,
+ requestId,
+ messageId=null
+){
+
+ if(!requestId){
+
+  throw new Error(
+   'Collaboration request required.'
+  );
+
+ }
+
+ const s=await refreshSession(
+  session||getStoredSession()
+ );
+
+ return rest(
+  'rpc/canopy_mark_collaboration_read_v2',
+  {
+   token:s.access_token,
+   method:'POST',
+   body:{
+    p_request:requestId,
+    p_message:messageId
+   }
+  }
+ );
+
+}

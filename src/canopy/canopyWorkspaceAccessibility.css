@@ -1,0 +1,202 @@
+/* WOMATE 08.6I4B - Accessible workspace controls */
+
+.c27-asiaReview :is(button,input,textarea,select,a):focus-visible,
+.c27-asiaReviewQueue :is(button,input,select,a):focus-visible,
+.c27-asiaResult :is(button,summary,a):focus-visible,
+.c27-assignmentForm :is(button,input,textarea,select,a):focus-visible,
+.c27-staffOperations :is(button,input,textarea,select,a):focus-visible,
+.ct-chatWorkspace :is(button,input,textarea,select,a):focus-visible,
+.ct-publicRequests :is(button,input,textarea,select,a):focus-visible,
+.wcl-root :is(button,input,textarea,select,a,summary):focus-visible,
+.es27 :is(button,input,textarea,select,a,summary):focus-visible,
+.cgrad-2027 :is(button,input,textarea,select,a):focus-visible{
+ outline:2px solid #16856b!important;
+ outline-offset:3px;
+}
+
+.c27-asiaReview :is(button,input,textarea,select),
+.c27-assignmentForm :is(button,input,textarea,select),
+.c27-asiaReviewQueue :is(button,input,select),
+.ct-chatWorkspace :is(button,input,textarea,select),
+.wcl-form :is(button,input,textarea,select),
+.es27 :is(button,input,textarea,select),
+.cgrad-2027 :is(button,input,textarea,select){
+ scroll-margin-block:18px;
+}
+
+.c27-asiaReview button:disabled,
+.c27-asiaReviewQueue button:disabled,
+.c27-assignmentForm button:disabled,
+.ct-chatWorkspace button:disabled,
+.wcl-form button:disabled,
+.es27 button:disabled,
+.cgrad-2027 button:disabled{
+ cursor:not-allowed;
+}
+
+.c27-asiaReview input[type=checkbox],
+.c27-assignmentForm input[type=checkbox],
+.es27 input[type=checkbox],
+.cgrad-2027 input[type=checkbox]{
+ accent-color:#16856b;
+}
+
+.ct-chatWorkspace [aria-pressed=true]{
+ font-weight:750;
+}
+
+.ct-inbox27 .ct-chatInboxItem[aria-pressed=true]{
+ box-shadow:inset 3px 0 #16856b!important;
+}
+
+.ct-inbox27 .ct-chatInboxItem:focus-visible{
+ outline-offset:-3px;
+}
+
+.ct-chatMessageScroll:focus-visible,
+.c27-staffTableScroll:focus-visible{
+ outline:2px solid #16856b;
+ outline-offset:-3px;
+}
+
+.ct-chatMessageScroll p,
+.ct-chatBubble p,
+.c27-asiaResultFeedback p,
+.c27-reviewResponse p{
+ overflow-wrap:anywhere;
+}
+
+.agr27-progress{
+ min-height:7px;
+}
+
+.agr27-reviewStatus svg,
+.agr27-requirementTop svg{
+ flex-shrink:0;
+}
+
+.c27-assignmentForm textarea::placeholder,
+.c27-reviewRubric textarea::placeholder,
+.ct-chatComposerBar textarea::placeholder{
+ opacity:.85;
+}
+
+.c27-asiaResult details summary,
+.c27-asiaPassed details summary{
+ cursor:pointer;
+}
+
+.c27-asiaResult details summary:focus-visible,
+.c27-asiaPassed details summary:focus-visible{
+ outline:2px solid #16856b;
+ outline-offset:3px;
+}
+
+html[data-canopy-theme="dark"] .c27-asiaReview :focus-visible,
+html[data-canopy-theme="dark"] .c27-asiaReviewQueue :focus-visible,
+html[data-canopy-theme="dark"] .c27-asiaResult :focus-visible,
+html[data-canopy-theme="dark"] .c27-assignmentForm :focus-visible,
+html[data-canopy-theme="dark"] .ct-chatWorkspace :focus-visible,
+html[data-canopy-theme="dark"] .ct-publicRequests :focus-visible,
+html[data-canopy-theme="dark"] .wcl-root :focus-visible,
+html[data-canopy-theme="dark"] .es27 :focus-visible,
+html[data-canopy-theme="dark"] .cgrad-2027 :focus-visible{
+ outline-color:#c6ff52!important;
+}
+
+@media(max-width:768px){
+
+ .c27-asiaReview button,
+ .c27-asiaReviewQueue button,
+ .ct-inbox27 .ct-detailsToggle,
+ .ct-inbox27 .ct-mobileBack,
+ .ct-inbox27 .ct-requestActions button,
+ .ct-inbox27 .ct-chatDetailsHead button,
+ .ct-inbox27 .ct-inboxTools button{
+  min-height:44px;
+ }
+
+ .ct-inbox27 .ct-inboxTools input,
+ .ct-inbox27 .ct-chatComposerBar textarea,
+ .ct-inbox27 .ct-chatDetails textarea,
+ .ct-inbox27 .ct-chatDetails select{
+  font-size:16px!important;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .ct-inbox27 .ct-chatComposerBar{
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .ct-inbox27 .ct-chatComposerBar button{
+  flex:none;
+  min-height:44px;
+ }
+
+ .ct-inbox27 .ct-chatDetails.is-open{
+  box-sizing:border-box;
+  max-width:100%;
+ }
+
+ .ct-inbox27 .ct-chatPerson>div{
+  min-width:0;
+ }
+
+ .ct-inbox27 .ct-chatPerson h2{
+  overflow-wrap:anywhere;
+ }
+
+ .c27-asiaPassed details summary{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .c27-assessmentCelebration *,
+ .c27-asiaResult *,
+ .ct-chatWorkspace *,
+ .es27 *,
+ .canopyDeferredState *{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+
+ .c27-celebrationConfetti{
+  animation:none!important;
+ }
+
+}
+
+@media(forced-colors:active){
+
+ .c27-asiaReview button:focus-visible,
+ .c27-assignmentForm button:focus-visible,
+ .ct-chatWorkspace button:focus-visible,
+ .es27 button:focus-visible,
+ .cgrad-2027 button:focus-visible{
+  outline:2px solid Highlight!important;
+ }
+
+ .ct-chatInboxItem[aria-pressed=true]{
+  border-inline-start:3px solid Highlight!important;
+ }
+
+ .agr27-progress{
+  border:1px solid CanvasText;
+ }
+
+ .agr27-progress>span{
+  background:Highlight;
+  forced-color-adjust:none;
+ }
+
+}

@@ -126,6 +126,190 @@ function selection2027Email(row,p,deadline,isPreview){
  </table></td></tr></table></body></html>`;
 }
 
+function staffAppointmentEmail(row,p){
+
+ const name=esc(row.recipient_name||'Programme team member');
+ const role=esc(p.role_label||'Programme team member');
+ const module=esc(p.module_label||'Awaiting confirmation');
+ const schedule=esc(p.session_schedule||'To be confirmed');
+ const instructions=esc(p.onboarding_instructions||'');
+
+ function allowedUrl(raw,host,paths){
+  try{
+   const u=new URL(String(raw||''));
+   if(u.protocol!=='https:'||
+      u.hostname!==host||
+      u.username||u.password||
+      u.port||
+      !paths.includes(u.pathname))return '';
+   return u.href;
+  }catch{
+   return '';
+  }
+ }
+
+ const onboarding=allowedUrl(
+  p.onboarding_url,
+  'www.womate.org',
+  [
+   '/canopy/team-access',
+   '/she-leads/asia/speakers',
+   '/she-leads/asia/hosts'
+  ]
+ );
+
+ const calendar=allowedUrl(
+  p.calendar_url,
+  'calendar.google.com',
+  ['/calendar/render']
+ );
+
+ const button=(label,url,primary=true)=>url?`
+ <table role="presentation" cellspacing="0" cellpadding="0"
+ style="margin:18px 0">
+ <tr><td style="background:${primary?'#073B39':'#edf5e9'};
+ border-radius:6px;border:1px solid #073B39">
+ <a href="${esc(url)}"
+ style="display:inline-block;padding:14px 20px;
+ color:${primary?'#ffffff':'#073B39'};
+ text-decoration:none;font-weight:700;font-size:14px">
+ ${esc(label)}
+ </a>
+ </td></tr>
+ </table>`:'';
+
+ return `<!doctype html>
+ <html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Your WOMATE appointment</title>
+ </head>
+
+ <body style="margin:0;background:#f1f6f2;
+ font-family:Arial,Helvetica,sans-serif;color:#173d35">
+
+ <table role="presentation" width="100%" cellspacing="0"
+ cellpadding="0" style="background:#f1f6f2">
+
+ <tr><td align="center" style="padding:28px 12px">
+
+ <table role="presentation" width="100%" cellspacing="0"
+ cellpadding="0" style="max-width:640px;background:#fff;
+ border:1px solid #dce8df">
+
+ <tr><td style="background:#073B39;padding:26px 30px;color:#fff">
+
+ <div style="font-size:28px;font-weight:800;letter-spacing:1px">
+ WOMATE<span style="color:#C6FF52">.</span>
+ </div>
+
+ <div style="font-size:10px;letter-spacing:2px;color:#d0e7de">
+ WOMEN IN CLIMATE
+ </div>
+
+ </td></tr>
+
+ <tr><td style="background:#0E4D4A;padding:32px 30px;color:#fff">
+
+ <div style="color:#C6FF52;font-size:11px;font-weight:700;
+ letter-spacing:1.5px">
+ SHE LEADS ASIA · COHORT 1 · 2027
+ </div>
+
+ <h1 style="font:700 32px/1.15 Georgia,serif;margin:14px 0">
+ Your appointment is confirmed.
+ </h1>
+
+ <p style="font-size:14px;line-height:1.6;color:#dfefe7">
+ Welcome to the programme delivery team.
+ </p>
+
+ </td></tr>
+
+ <tr><td style="padding:30px">
+
+ <p style="font-size:15px;font-weight:700">Dear ${name},</p>
+
+ <p style="font-size:15px;line-height:1.7">
+ Thank you for accepting your engagement with WOMATE.
+ We are pleased to confirm your appointment for She Leads Asia 2027.
+ </p>
+
+ <table role="presentation" width="100%" cellspacing="0"
+ cellpadding="0" style="margin:24px 0;background:#f3f8f0;
+ border-left:4px solid #91bd58">
+
+ <tr><td style="padding:22px">
+
+ <div style="font-size:10px;letter-spacing:1.5px;
+ font-weight:700;color:#416b49">YOUR APPOINTMENT</div>
+
+ <h2 style="font-size:22px;margin:12px 0;color:#073B39">
+ ${role}
+ </h2>
+
+ <p style="font-size:14px;margin:8px 0">
+ <strong>Assigned module:</strong> ${module}
+ </p>
+
+ <p style="font-size:14px;line-height:1.6;margin:8px 0">
+ <strong>Live session:</strong><br>${schedule}
+ </p>
+
+ </td></tr>
+ </table>
+
+ <h2 style="font-size:22px;color:#073B39">Your next steps</h2>
+
+ <p style="font-size:14px;line-height:1.8">${instructions}</p>
+
+ ${button(
+   p.role_label==='Learning Experience Coordinator'
+   ?'Activate my staff appointment'
+   :'View programme information',
+   onboarding
+ )}
+
+ <hr style="border:0;border-top:1px solid #dce8df;margin:28px 0">
+
+ <h2 style="font-size:21px;color:#073B39">Programme calendar</h2>
+
+ <p style="font-size:14px;line-height:1.7">
+ Reserve your confirmed session in your calendar.
+ Broadcast and rehearsal information will be communicated
+ by the programme team.
+ </p>
+
+ ${button('Add session to Google Calendar',calendar,false)}
+
+ <p style="font-size:14px;line-height:1.7;margin-top:28px">
+ We look forward to your contribution.
+ <br><br>
+ <strong>The WOMATE Team</strong>
+ </p>
+
+ </td></tr>
+
+ <tr><td style="background:#073B39;padding:24px 30px;color:#d5e8df">
+
+ <strong style="font-size:16px;color:#fff">WOMATE</strong>
+
+ <p style="font-size:12px;line-height:1.7">
+ Women in Climate<br>
+ <a href="https://www.womate.org"
+ style="color:#C6FF52">womate.org</a>
+ </p>
+
+ </td></tr>
+ </table>
+ </td></tr>
+ </table>
+ </body>
+ </html>`;
+
+}
+
 async function sendGmail(accessToken,to,subject,html){
  const text=html.replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n\n")
    .replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<")
@@ -209,6 +393,51 @@ Deno.serve(async function(req){
       const tpl=templates&&templates[0];
       if(!tpl)throw new Error("Email template not found");
       const p={...(row.payload||{})};
+
+      if(row.template_key==="asia_team_staff_onboarding"){
+
+        const guard=await rest(
+          "rpc/womate_asia_validate_staff_mail",
+          {
+            method:"POST",
+            body:JSON.stringify({
+              p_queue_id:row.id
+            })
+          }
+        );
+
+        if(guard?.allowed!==true){
+
+          const paused=guard?.reason==="paused";
+
+          await rest(
+            "womate_admissions_email_queue?id=eq."
+            +row.id+"&status=eq.sending",
+            {
+              method:"PATCH",
+              body:JSON.stringify({
+                status:paused?"pending":"cancelled",
+                attempts:paused?Number(row.attempts||0):
+                  Number(row.attempts||0)+1,
+                next_attempt_at:paused?"infinity":
+                  new Date().toISOString(),
+                last_error:String(
+                  guard?.reason||"Appointment validation failed"
+                ),
+                updated_at:new Date().toISOString()
+              })
+            }
+          );
+
+          continue;
+
+        }
+
+        p.module_label=guard.module_label;
+        p.session_schedule=guard.session_schedule;
+        p.calendar_url=guard.calendar_url||"";
+
+      }
       // Every selected person receives seven full days beginning when Gmail
       // accepts their own email, regardless of their batch position.
       const offerTime=new Date();
@@ -244,7 +473,13 @@ Deno.serve(async function(req){
       ].join("\n"):apply(tpl.body_template,p);
       const ctaLabel=testPreview?"Open test scratch card":selected2027?"Open my secure selection card":apply(tpl.cta_label||"",p);
       const ctaUrl=selected2027?p.scratch_path:apply(tpl.cta_path||"",p);
-      const html=selected2027?selection2027Email(row,p,expiryTime,testPreview):emailHtml(heading,bodyText,ctaLabel,ctaUrl,String(p.decision_note||""),false,row.recipient_name);
+      const html=row.template_key==="asia_team_staff_onboarding"
+        &&row.cohort_key==="she-leads-asia-c1-2027"
+        &&recruitment
+        ?staffAppointmentEmail(row,p)
+        :selected2027
+          ?selection2027Email(row,p,expiryTime,testPreview)
+          :emailHtml(heading,bodyText,ctaLabel,ctaUrl,String(p.decision_note||""),false,row.recipient_name);
       dispatchStarted=true;
       const msg=await sendGmail(accessToken,row.recipient_email,subject,html);
       gmailAccepted=true;

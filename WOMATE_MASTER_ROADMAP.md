@@ -1,4 +1,4 @@
-# WOMATE & CANOPY — Master Development Roadmap (Releases 01–14)
+# WOMATE & CANOPY — Master Development Roadmap (Releases 01–15)
 
 **Baseline: 5 December 2026.** This is the project continuity register. The immediate focus is She Leads Asia Cohort 1, 2027, while preserving Africa Cohort 2, 2026 and Africa Cohort 3, 2027. Releases 11–13 are future proposals, not launch commitments.
 
@@ -334,7 +334,7 @@ Proposed preparation targets (not changes to official programme dates):
 - 22 Feb: admissions decisions; acceptance and welcome preparation.
 - 1 Mar: programme opens; onboarding deadline 7 Mar.
 - Modules 1–5: 8, 15, 22, 29 Mar and 5 Apr.
-- 12 Apr: graduation and subsequent alumni engagement.
+- 22 Apr 2027: official Asia Cohort 1 graduation and subsequent alumni engagement.
 
 Africa Cohort 3 dates remain as approved; verify against authoritative cohort configuration before making changes.
 
@@ -392,3 +392,161 @@ Four Asia role-specific recruitment routes, verified-email private applications,
 
 ## Asia 2027 staff restructuring — Release 08.8
 Learning Fellow responsibilities absorbed into Learning Experience Coordinator for new Asia appointments; verified alumni internal recruitment at /she-leads/asia/coordinators. Public host recruitment at /she-leads/asia/hosts, speaker and partner routes retained. Fellow route retired with explanatory page; historical assignments preserved. Administrator controls updated. Host role does not grant learner-data access. Existing module-scoped coordinator attendance and assessment permissions retained. Automated emails, host schedule assignment, offer acceptance and official artwork integration remain outstanding. Comprehensive acceptance remains Release 14.
+
+
+---
+
+## Release 15 — WOMATE Courses & Professional Learning
+
+Status: PLANNED — not implemented or approved for launch.
+
+### Initial specialist courses
+
+1. Climate Innovation & Digital Growth
+2. Gender, Adaptation & Finance
+
+Working titles subject to final academic confirmation.
+
+Each course follows the existing specialist course blueprint:
+four modules, sixteen lessons and four applied assessments.
+
+Combined academic deliverables:
+- 8 modules
+- 32 complete lessons
+- 32 knowledge checks
+- 8 applied assessments
+- 8 assessment rubrics
+- 8 model submissions
+- 2 course certificate designs
+
+### 15.1 — Course architecture and curriculum
+- [ ] Confirm titles, academic scope, duration and prerequisites.
+- [ ] Define module and lesson learning outcomes.
+- [ ] Prepare credible references and reading lists.
+- [ ] Define assessment and certification requirements.
+
+### 15.2 — Public website and course catalogue
+- [ ] Premium /courses catalogue.
+- [ ] Individual course landing pages.
+- [ ] Curriculum, outcomes, instructors and FAQs.
+- [ ] Responsive hero artwork and course cards.
+- [ ] Search metadata and social sharing.
+- [ ] Enrolment CTA controlled by launch readiness.
+
+### 15.3 — Canopy course learning experience
+- [ ] My Courses dashboard and course navigation.
+- [ ] Module progression and lesson completion.
+- [ ] Continue learning functionality.
+- [ ] Resource library and learner support.
+- [ ] Course-specific progress and access isolation.
+
+### 15.4 — Academic content production
+- [ ] Author all 16 lessons for Course 01.
+- [ ] Author all 16 lessons for Course 02.
+- [ ] Produce illustrations and supporting materials.
+- [ ] Author knowledge checks and learning activities.
+- [ ] Obtain independent academic approval.
+
+### 15.5 — Interactive learning
+- [ ] Module-specific Word Search.
+- [ ] Myth Busters and Connect the Concepts.
+- [ ] Climate Crush learning missions.
+- [ ] Quizzes and read-aloud.
+- [ ] Accessible, low-bandwidth learning controls.
+
+### 15.6 — Assessments and feedback
+- [ ] Eight applied assessments.
+- [ ] Eight assessment rubrics and model submissions.
+- [ ] Draft saving and submission.
+- [ ] Grading, feedback and resubmission.
+- [ ] Course-specific assessment eligibility.
+
+### 15.7 — Course enrolment and access
+- [ ] Verified-email registration.
+- [ ] Course-specific enrolment and permissions.
+- [ ] Secure learner progress and enrolment records.
+- [ ] Prevent unauthorised course access.
+
+### 15.8 — Commercial infrastructure
+- [ ] Approve course pricing and financial terms.
+- [ ] Approve refund and cancellation policy.
+- [ ] Implement approved payment integration.
+- [ ] Server-side transaction verification.
+- [ ] Receipts, reconciliation and revenue reporting.
+- [ ] No paid dependency without explicit approval.
+
+### 15.9 — Certificates and completion
+- [ ] Two official course certificate designs.
+- [ ] Completion eligibility and administrative review.
+- [ ] Secure certificate issuance and verification.
+- [ ] Learner certificate download.
+- [ ] Separate course and She Leads certificates.
+
+### 15.10 — Expert Studio and administration
+- [ ] Visual course and lesson authoring.
+- [ ] Structured text, image and video content.
+- [ ] Preview, reorder, save and resume drafts.
+- [ ] Academic review and publication workflow.
+- [ ] Version control and instructor ownership.
+
+### 15.11 — Branding and launch campaign
+- [ ] Two course visual identities.
+- [ ] Course hero graphics and thumbnails.
+- [ ] Promotional and introduction videos.
+- [ ] Social media campaign.
+- [ ] Learner handbook and course guides.
+
+### 15.12 — Communications and engagement
+- [ ] Enrolment confirmation.
+- [ ] Course welcome email.
+- [ ] Learning reminders.
+- [ ] Assessment feedback notifications.
+- [ ] Completion and certificate communications.
+
+### 15.13 — Quality assurance
+- [ ] Academic specialist sign-off.
+- [ ] Desktop, mobile and tablet acceptance.
+- [ ] Accessibility and performance testing.
+- [ ] Payment and permissions validation.
+- [ ] Historical cohort regression testing.
+- [ ] Real-account end-to-end testing.
+
+### 15.14 — Production launch
+- [ ] Confirm academic and commercial approval.
+- [ ] Consolidate related implementation changes.
+- [ ] Validate database migrations.
+- [ ] Build, commit and deploy.
+- [ ] Verify production acceptance.
+- [ ] Open enrolment only after approval.
+- [ ] Establish operational monitoring.
+
+### Permanent Release 15 safeguards
+
+Reuse existing WOMATE and Canopy course infrastructure.
+Do not rebuild working components unnecessarily.
+Preserve all historical She Leads data and workflows.
+Keep specialist course enrolment and progress separate.
+Do not enable payment or enrolment before approval.
+Preserve existing spending protections.
+Record actual implementation and acceptance evidence.
+
+
+
+### Asia 2027 approved graduation date
+
+Approved by WOMATE on 13 December 2026.
+
+- Official graduation: Thursday, 22 April 2027.
+- Final teaching session: 8 April 2027.
+- Final standard assignment deadline: 11 April 2027, 23:59 GMT.
+- Final assignment grace period: 14 April 2027, 23:59 GMT.
+- Proposed final grading and academic review: 15–18 April 2027.
+- Proposed eligibility review and certificate preparation: 19–21 April 2027.
+- Alumni transition follows verified graduation and existing eligibility rules.
+- Graduation ceremony time remains to be confirmed.
+- All five module release dates, live session times, speaker challenge release dates, assignment deadlines and grace periods remain unchanged.
+- No automatic graduation or certificate eligibility is granted by the date change.
+- Historical 2026 and other 2027 cohort schedules remain unchanged.
+
+Implementation reference: Release 08.6H.5B.
+Database migration prepared locally for consolidated deployment.

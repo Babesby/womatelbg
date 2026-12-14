@@ -1,0 +1,107 @@
+/* WOMATE 08.6I1 - Lightweight route loading */
+
+.canopyDeferredState{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ min-height:180px;
+ padding:28px 18px;
+ font-family:Manrope,system-ui,sans-serif;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.canopyDeferredSpinner{
+ width:20px;
+ height:20px;
+ flex:none;
+ border:2px solid #829e9055;
+ border-top-color:#16856b;
+ border-radius:50%;
+ animation:canopyDeferredSpin .8s linear infinite;
+}
+
+@keyframes canopyDeferredSpin{
+ to{
+  transform:rotate(360deg);
+ }
+}
+
+@media(max-width:600px){
+
+ .canopyDeferredState{
+  min-height:140px;
+  font-size:12px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .canopyDeferredSpinner{
+  animation:none;
+ }
+
+}
+
+/* WOMATE 08.6I2A - Media loading and error recovery */
+
+.canopyDeferredError{
+ display:grid;
+ justify-items:start;
+ gap:12px;
+ padding:24px;
+ margin:20px auto;
+ width:calc(100% - 32px);
+ max-width:640px;
+ box-sizing:border-box;
+ border:1px solid #829e9066;
+ border-radius:8px;
+ font-family:Manrope,system-ui,sans-serif;
+}
+
+.canopyDeferredError h2,
+.canopyDeferredError h3{
+ margin:0;
+ font-size:18px;
+}
+
+.canopyDeferredError p{
+ margin:0;
+ font-size:13px;
+ line-height:1.65;
+}
+
+.canopyDeferredError button{
+ min-height:44px;
+}
+
+.canopyGraduationMediaLoading{
+ position:fixed;
+ z-index:10000;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#092e25;
+ color:#fff;
+}
+
+.canopyGraduationMediaLoading button{
+ min-height:44px;
+}
+
+@media(max-width:600px){
+
+ .canopyDeferredError{
+  padding:16px;
+ }
+
+ .canopyDeferredError button{
+  width:100%;
+ }
+
+}

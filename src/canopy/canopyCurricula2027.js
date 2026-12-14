@@ -80,7 +80,7 @@ export const CANOPY_2027_CURRICULA=Object.freeze({
   "shortName": "Cohort 1 · 2027 · Asia",
   "region": "Asia",
   "application": "Applications: 1 January–15 February 2027",
-  "session": "Programme opens 1 March 2027 · five weekly modules from 8 March · graduation 12 April 2027",
+  "session": "Programme opens 1 March 2027 · five weekly modules from 8 March · graduation 22 April 2027",
   "promise": "Build climate leadership grounded in Asian communities, regional risk, gender-responsive resilience and practical public action.",
   "overview": "Across five weeks, you will examine climate realities across diverse Asian contexts, explore gender-responsive resilience, work with regional evidence and governance systems, design a locally feasible action, and strengthen your professional leadership pathway.",
   "modules": [
