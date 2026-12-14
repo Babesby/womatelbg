@@ -39,7 +39,7 @@ BEGIN
 
     WHERE id = p_queue_id
       AND cohort_key = 'she-leads-asia-c1-2027'
-      AND template_key = 'asia_staff_onboarding'
+      AND template_key = 'asia_team_staff_onboarding'
       AND status = 'sending';
 
     IF NOT FOUND THEN
@@ -112,7 +112,8 @@ BEGIN
 
     END IF;
 
-    IF COALESCE(v_app.module_id,'') NOT IN
+    IF v_app.module_confirmed_at IS NULL OR v_app.module_confirmed_by IS NULL
+       OR COALESCE(v_app.module_id,'') NOT IN
        ('01','02','03','04','05') THEN
 
         RETURN jsonb_build_object(

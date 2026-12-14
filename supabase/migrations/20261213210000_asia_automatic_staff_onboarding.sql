@@ -4,6 +4,12 @@
 
 BEGIN;
 
+-- Separate the applicant's preferred module from the administrator's confirmation.
+ALTER TABLE private.womate_asia_team_applications
+ ADD COLUMN IF NOT EXISTS module_confirmed_at timestamptz,
+ ADD COLUMN IF NOT EXISTS module_confirmed_by uuid;
+
+
 CREATE OR REPLACE FUNCTION
 private.womate_asia_auto_activate_coordinator()
 RETURNS trigger
@@ -48,7 +54,8 @@ BEGIN
 
     END IF;
 
-    IF COALESCE(NEW.module_id, '') NOT IN
+    IF NEW.module_confirmed_at IS NULL OR NEW.module_confirmed_by IS NULL
+       OR COALESCE(NEW.module_id, '') NOT IN
        ('01','02','03','04','05') THEN
 
         RAISE EXCEPTION

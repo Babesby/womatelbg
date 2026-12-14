@@ -64,7 +64,8 @@ BEGIN
 
     END IF;
 
-    IF COALESCE(NEW.module_id,'') NOT IN
+    IF NEW.module_confirmed_at IS NULL OR NEW.module_confirmed_by IS NULL
+       OR COALESCE(NEW.module_id,'') NOT IN
        ('01','02','03','04','05') THEN
 
         RAISE EXCEPTION 'Confirmed module required';
@@ -229,7 +230,7 @@ BEGIN
         NEW.cohort_key,
         NEW.email,
         NEW.full_name,
-        'asia_staff_onboarding',
+        'asia_team_staff_onboarding',
         'Your confirmed WOMATE She Leads Asia appointment',
 
         jsonb_build_object(
@@ -285,7 +286,7 @@ INSERT INTO public.womate_admissions_email_templates (
 
 VALUES (
 
-    'asia_staff_onboarding',
+    'asia_team_staff_onboarding',
 
     'Your confirmed WOMATE She Leads Asia appointment',
 

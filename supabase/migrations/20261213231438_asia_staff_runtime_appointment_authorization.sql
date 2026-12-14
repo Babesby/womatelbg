@@ -121,6 +121,8 @@ as $function$
     and a.email_verified_at is not null
 
     and a.module_id=p_module
+    and a.module_confirmed_at is not null
+    and a.module_confirmed_by is not null
 
     and o.accepted_at is not null
 

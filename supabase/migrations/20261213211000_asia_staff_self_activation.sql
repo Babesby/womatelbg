@@ -68,7 +68,8 @@ BEGIN
 
     END IF;
 
-    IF COALESCE(v_app.module_id,'') NOT IN
+    IF v_app.module_confirmed_at IS NULL OR v_app.module_confirmed_by IS NULL
+       OR COALESCE(v_app.module_id,'') NOT IN
        ('01','02','03','04','05') THEN
 
         RAISE EXCEPTION

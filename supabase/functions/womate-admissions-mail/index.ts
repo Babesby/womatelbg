@@ -394,7 +394,7 @@ Deno.serve(async function(req){
       if(!tpl)throw new Error("Email template not found");
       const p={...(row.payload||{})};
 
-      if(row.template_key==="asia_staff_onboarding"){
+      if(row.template_key==="asia_team_staff_onboarding"){
 
         const guard=await rest(
           "rpc/womate_asia_validate_staff_mail",
@@ -473,7 +473,7 @@ Deno.serve(async function(req){
       ].join("\n"):apply(tpl.body_template,p);
       const ctaLabel=testPreview?"Open test scratch card":selected2027?"Open my secure selection card":apply(tpl.cta_label||"",p);
       const ctaUrl=selected2027?p.scratch_path:apply(tpl.cta_path||"",p);
-      const html=row.template_key==="asia_staff_onboarding"
+      const html=row.template_key==="asia_team_staff_onboarding"
         &&row.cohort_key==="she-leads-asia-c1-2027"
         &&recruitment
         ?staffAppointmentEmail(row,p)
