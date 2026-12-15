@@ -1454,3 +1454,12 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
  .climateActorsMedia{border-radius:12px;box-shadow:none}
  .hero-circle .hv-circle,.hero-honours .hv-honours{height:clamp(260px,78vw,340px)}
 }
+/* Climate Actors: single editorial headline, inline looping film, accessible pause. */
+.climateActorsHead{display:block;margin-bottom:clamp(20px,3vw,36px)}
+.climateActorsHead h2{font-size:clamp(32px,4.6vw,72px);line-height:1.08}
+.climateActorsHead h2 em{white-space:nowrap}
+@media(min-width:1024px){.climateActorsHead h2{white-space:nowrap}}
+@media(max-width:600px){.climateActorsHead h2{font-size:clamp(30px,8.2vw,44px)}.climateActorsHead h2 em{display:block}}
+.climateActorsPlayback{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(8,42,40,.82);color:#fff;cursor:pointer;font-family:inherit;font-size:20px;line-height:1;z-index:2}
+.climateActorsPlayback:focus-visible{outline:3px solid #c6ff52;outline-offset:3px}
+.climateActorsPlayback:hover{background:#103f3c}

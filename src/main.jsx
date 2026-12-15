@@ -269,20 +269,50 @@ const testimonials=[
 ];
 function Voices(){const cards=[...testimonials,...testimonials];return <section className="voices voicesLive"><div className="voicesHead"><div><span className="voicesKicker">WORDS OF TRANSFORMATION</span><h3>Leadership sounds different when women are given room to own it.</h3></div><div className="voicesMeta"><strong>06</strong><span>voices from the<br/>WOMATE network</span></div></div><div className="voiceViewport"><div className="voiceTrack">{cards.map(([q,n,r,img],i)=><article className="voiceCard" key={i}><div className="voiceCardTop"><img src={img} alt={n+' · WOMATE She Leads alumna'} loading="lazy"/><Quote size={24}/></div><p>{q}</p><div className="voicePerson"><strong>{n}</strong><span>{r}</span></div></article>)}</div></div><div className="voiceHint"><span/> Hover to pause · alumni voices across Africa</div></section>}
 
+function ClimateActorsFilm(){
+ const videoRef=useRef(null),userPaused=useRef(false),inView=useRef(false);
+ const [playing,setPlaying]=useState(false);
+ useEffect(()=>{
+  const video=videoRef.current;
+  if(!video)return;
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sync=()=>{
+   if(inView.current&&!motion.matches&&!userPaused.current){
+    video.muted=true;
+    video.play().catch(()=>{});
+   }else video.pause();
+  };
+  const motionChanged=()=>sync();
+  motion.addEventListener?.('change',motionChanged);
+  let observer;
+  if(typeof IntersectionObserver!=='undefined'){
+   observer=new IntersectionObserver(([entry])=>{inView.current=entry.isIntersecting;sync()},{threshold:0.15});
+   observer.observe(video);
+  }else{inView.current=true;sync()}
+  return()=>{observer?.disconnect();motion.removeEventListener?.('change',motionChanged);video.pause()};
+ },[]);
+ const toggle=()=>{
+  const video=videoRef.current;
+  if(!video)return;
+  if(video.paused){userPaused.current=false;video.muted=true;video.play().catch(()=>{})}
+  else{userPaused.current=true;video.pause()}
+ };
+ return <section className="climateActorsSection" aria-labelledby="climate-actors-heading">
+  <div className="climateActorsInner">
+   <header className="climateActorsHead"><h2 id="climate-actors-heading">Not beneficiaries. <em>Climate actors.</em></h2></header>
+   <figure className="climateActorsMedia">
+    <video ref={videoRef} playsInline muted loop preload="none" width="1920" height="1080" poster="/assets/home/climate-actors.webp" aria-label="WOMATE Climate Actors campaign film" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)}><source src="/assets/home/climate-actors.mp4" type="video/mp4"/>Your browser does not support video playback.</video>
+    <button type="button" className="climateActorsPlayback" onClick={toggle} aria-label={playing?'Pause Climate Actors film':'Play Climate Actors film'}>{playing?<span aria-hidden="true">Ⅱ</span>:<Play size={16} fill="currentColor" aria-hidden="true"/>}</button>
+   </figure>
+  </div>
+ </section>;
+}
 function Home(){const[reportOpen,setReportOpen]=useState(false);return <><Hero p={pages['/']} onExplore={()=>setReportOpen(true)}/><main id="content">
 <LiveImpactStats/>
 <section className="manifesto"><div><h3>We don't believe in token inclusion. We believe in full leadership.</h3></div><div><p className="lead">Rooted in Africa and expanding across Asia, WOMATE equips women with technology, training and community support to move from climate participation to climate leadership.</p><div className="pulseLine"><span/>Community · Storytelling · Capacity building · Advocacy</div></div></section>
 <section className="programGrid">{programs.map((p,i)=><Link to={p[2]} className={'program p'+i} key={p[0]}><img className="programArt" src={p[4]} alt="" aria-hidden="true" loading="lazy"/><div className="programShade"/><div className="programTop"><div className="ico">{p[3]}</div><span>0{i+1}</span></div><div className="programCopy"><h4>{p[0]}</h4><p>{p[1]}</p><ArrowUpRight className="go"/></div></Link>)}</section>
 <section className="impactScene"><div className="impactPhoto"><img src="/assets/img/wok-field-collage.png" alt="Women participating in WOMATE climate field work" loading="lazy"/><button className="play"><Play fill="currentColor" size={16}/> Field story</button><div className="impactBadge"><Leaf/><span><b>WoK Action</b>Living climate knowledge</span></div></div><div className="impactCopy"><h3>What women know about land, water and survival should not disappear between generations.</h3><p>WoK Action creates a living archive of women’s climate knowledge while supporting communities to translate that intelligence into resilience, enterprise and local adaptation.</p><Link to="/wok-action" className="textlink">Enter WoK Action <MoveRight/></Link></div></section>
-<section className="climateActorsSection" aria-labelledby="climate-actors-heading">
- <div className="climateActorsInner">
-  <header className="climateActorsHead">
-   <h2 id="climate-actors-heading">Not beneficiaries.<br/><em>Climate actors.</em></h2>
-   <p>WOMATE is built around women as researchers, founders, community leaders, storytellers and decision-makers.</p>
-  </header>
-  <figure className="climateActorsMedia"><video controls playsInline muted preload="none" width="1920" height="1080" poster="/assets/home/climate-actors.webp" aria-label="WOMATE Climate Actors campaign film"><source src="/assets/home/climate-actors.mp4" type="video/mp4"/>Your browser does not support video playback.</video></figure>
- </div>
-</section>
+<ClimateActorsFilm/>
 <LearnerTestimonials/>
 <Honours/></main><ImpactReport open={reportOpen} onClose={()=>setReportOpen(false)}/></>}
 function Honours(){return <section className="honours"><div className="honourCopy"><h3>Amplify the Untold.</h3><p>Nominate a woman whose climate leadership is changing a community, field or institution.</p><Link to="/honours" className="pill lime">Nominate a leader <ArrowUpRight/></Link><div className="honourCount">18+ <span>women already documented</span></div></div><div className="honourSymbol"><img src="/assets/hero/climate-honour-trophy.webp" alt="Handcrafted-style WOMATE Climate Honours trophy"/></div></section>}
