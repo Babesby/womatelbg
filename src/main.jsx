@@ -192,10 +192,41 @@ function LiveImpactStats(){
   load();const timer=setInterval(load,300000);
   return()=>{live=false;clearInterval(timer)};
  },[]);
- const metrics=[{value:data.graduates,label:'Graduates'},{value:data.countries,label:'Countries'},{value:data.learners,label:'Learners'},{value:data.publications,label:'Publications'}];
+ const metrics=[{value:data.graduates,label:'Graduates',Icon:GraduationCap},{value:data.countries,label:'Countries',Icon:Globe2},{value:data.learners,label:'Learners',Icon:Users},{value:data.publications,label:'Publications',Icon:BookOpen}];
  return <section className="statbar" aria-label="WOMATE verified impact">{metrics.map(m=><AnimatedStat key={m.label} {...m}/>)}</section>;
 }
-function AnimatedStat({value,label,suffix='',compact=false}){const ref=useRef(null);const[count,setCount]=useState(0);const[started,setStarted]=useState(false);useEffect(()=>{const el=ref.current;if(!el)return;const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setStarted(true);observer.disconnect()}},{threshold:.45});observer.observe(el);return()=>observer.disconnect()},[]);useEffect(()=>{if(!started)return;let frame;const duration=1350;const start=performance.now();const tick=now=>{const progress=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-progress,3);setCount(Math.round(value*eased));if(progress<1)frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[started,value]);let display=compact&&count>=1000?'1k':count.toLocaleString();return <div ref={ref} className="animatedStat"><strong>{display}{suffix}</strong><span>{label}</span></div>}
+function AnimatedStat({value,label,Icon}){
+ const ref=useRef(null),shown=useRef(0);
+ const [count,setCount]=useState(0),[started,setStarted]=useState(false);
+ useEffect(()=>{
+  const el=ref.current;
+  if(!el)return;
+  if(typeof IntersectionObserver==='undefined'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){setStarted(true);return}
+  const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setStarted(true);observer.disconnect()}},{threshold:.25});
+  observer.observe(el);
+  return()=>observer.disconnect();
+ },[]);
+ useEffect(()=>{
+  if(!started)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){shown.current=value;setCount(value);return}
+  let frame;
+  const from=shown.current,delta=value-from,duration=1050,start=performance.now();
+  if(!delta)return;
+  const tick=now=>{
+   const progress=Math.min(1,(now-start)/duration);
+   const next=Math.round(from+delta*(1-Math.pow(1-progress,3)));
+   shown.current=next;setCount(next);
+   if(progress<1)frame=requestAnimationFrame(tick);
+  };
+  frame=requestAnimationFrame(tick);
+  return()=>cancelAnimationFrame(frame);
+ },[started,value]);
+ return <div ref={ref} className="animatedStat" role="group" aria-label={value.toLocaleString()+' '+label}>
+  {Icon&&<Icon className="impactMetricIcon" size={20} strokeWidth={1.65} aria-hidden="true" focusable="false"/>}
+  <strong aria-hidden="true">{count.toLocaleString()}</strong>
+  <span aria-hidden="true">{label}</span>
+ </div>;
+}
 function ImpactReportStats(){
  const[data,setData]=useState(VERIFIED_IMPACT_SNAPSHOT);
  useEffect(()=>{let live=true;fetchPublicImpactMetrics().then(next=>{if(live)setData(next)}).catch(e=>console.warn('Annual impact report is using the last verified WOMATE impact snapshot.',e));return()=>{live=false}},[]);
