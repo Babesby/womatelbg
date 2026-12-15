@@ -170,7 +170,7 @@ merch:'/assets/img/merch/13.png'
 
 const DEFAULT_STATS=[];
 // Last database-verified snapshot is rendered immediately. Live records supersede it when available.
-const VERIFIED_IMPACT_SNAPSHOT={graduates:382,countries:37,learners:798,publications:2};
+const VERIFIED_IMPACT_SNAPSHOT={graduates:428,countries:37,learners:799,publications:2};
 const IMPACT_KEYS=['graduates','countries','learners','publications'];
 async function fetchPublicImpactMetrics(){
  const base=(import.meta.env.VITE_CANOPY_SUPABASE_URL||'https://bwnwhsvssgponrzvwlpt.supabase.co').replace(/[/]+$/,'');
@@ -229,7 +229,7 @@ function AnimatedStat({value,label,Icon}){
 }
 function ImpactReportStats(){
  const[data,setData]=useState(VERIFIED_IMPACT_SNAPSHOT);
- useEffect(()=>{let live=true;fetchPublicImpactMetrics().then(next=>{if(live)setData(next)}).catch(e=>console.warn('Annual impact report is using the last verified WOMATE impact snapshot.',e));return()=>{live=false}},[]);
+ useEffect(()=>{let live=true;const load=()=>fetchPublicImpactMetrics().then(next=>{if(live)setData(next)}).catch(e=>console.warn('Annual impact report is using the last verified WOMATE impact snapshot.',e));load();const timer=setInterval(load,300000);return()=>{live=false;clearInterval(timer)}},[]);
  const metrics=[
   {value:data.graduates,label:'Graduates'},
   {value:data.countries,label:'Countries'},
