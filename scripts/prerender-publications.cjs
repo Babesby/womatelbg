@@ -133,20 +133,20 @@ function articleBody(p,authorProfile){
 }
 
 const STATIC_PAGES=[
- ['/',"WOMATE | African Women Leading Climate Action","WOMATE is an ecosystem advancing African women's leadership in climate action through technology, research, community, capacity building and storytelling.",'Women leading climate action across Africa'],
- ['/voices-impact','Reflections & Experiences | WOMATE Voices of She Leads','Read 73 genuine participant evaluations from WOMATE She Leads Africa Cohort 2, covering climate leadership, confidence and practical learning.','Reflections & Experiences'],
- ['/she-leads','Climate Mentorship for Women in Africa | WOMATE She Leads','She Leads equips emerging women leaders with climate knowledge, leadership skills and practical pathways to credible climate action.','She Leads Climate Mentorship'],
- ['/she-leads/asia','She Leads Asia | Climate Leadership for Women | WOMATE','She Leads Asia connects women across Asia with practical climate leadership, regional evidence and action-focused learning.','She Leads Asia'],
+ ["/","WOMATE | Women Leading Climate Action","Rooted in Africa and expanding across Asia, WOMATE advances women's climate leadership through technology, mentorship, research and community.","WOMATE"],
+ ["/voices-impact","Voices & Impact | She Leads Stories | WOMATE","Explore first-hand participant reflections, programme evaluations and experiences from WOMATE She Leads Africa.","Voices & Impact"],
+ ["/she-leads","She Leads | Climate Leadership & Mentorship | WOMATE","Explore WOMATE's She Leads climate mentorship and leadership programme, with learning pathways in Africa and Asia.","She Leads"],
+ ["/she-leads/asia","She Leads Asia | Climate Leadership for Women | WOMATE","Discover She Leads Asia, a five-week climate leadership programme for emerging women leaders across Asia.","She Leads Asia"],
  ['/wok-action',"WoK Action | Women's Climate Knowledge | WOMATE","WoK Action documents, protects and activates women's local climate knowledge for community resilience and adaptation.",'Women’s local knowledge for climate adaptation'],
- ['/circle','The WOMATE Circle | Climate Community for Women','A professional climate community connecting women to learning, opportunities, peer networks and long-term climate leadership.','The WOMATE Circle'],
+ ["/circle","The WOMATE Circle | Climate Community for Women","Connect with a professional climate community for women, access learning and opportunities, and build long-term leadership networks.","The Circle"],
  ['/research','Climate Research & Gender Intelligence | WOMATE','Explore WOMATE climate research, gender-responsive evidence and community-rooted insight for better climate decisions.','Climate research and evidence'],
  ['/resilient-minds','Resilient Minds | Climate, Wellbeing & Women | WOMATE','Resilient Minds connects climate resilience with mental health, care, restoration and dignity.','Climate resilience includes wellbeing'],
  ['/honours','Climate Honours Africa | Women Climate Leaders & Advocates | WOMATE','Meet women recognised through WOMATE Climate Honours for contributions to climate action, advocacy, sustainability and leadership across Africa.','Climate Honours'],
- ['/leadership','Leadership & Organisation | WOMATE','Meet the WOMATE leadership team and the organisation advancing women-led climate action, technology, research and community practice.','WOMATE leadership and organisation'],
+ ["/leadership","About WOMATE | Our Organisation & Leadership","Meet WOMATE, an Africa-rooted organisation advancing women's climate leadership through technology, research, programmes and community.","About WOMATE"],
  ['/funding','Climate Funding Readiness | WOMATE','WOMATE supports African women founders to strengthen climate funding applications, documentation and competitive positioning.','Climate funding readiness'],
  ['/womateer','Become a WOMATEER | Volunteer with WOMATE','Contribute professional skills to women-led climate action, research, technology and community impact.','Volunteer with WOMATE'],
  ['/merchandise','The Vault | WOMATE','Explore WOMATE merchandise created for the community advancing women-led climate action.','The WOMATE Vault'],
- ['/donate','Donate to WOMATE | Support Women in Climate','Support WOMATE programmes advancing women in climate leadership, research, technology and community action.','Support women-led climate leadership'],
+ ["/donate","Donate | Support Women in Climate | WOMATE","Support WOMATE's women-led climate programmes, research, technology, training and community action.","Donate"],
  ['/courses','WOMATE Courses | Specialist Climate Learning','Explore WOMATE short, applied climate courses designed to build practical skills for climate action.','WOMATE climate courses'],
  ['/courses/climate-innovation-digital-growth','Climate Innovation & Digital Growth | WOMATE Courses','Build the foundations of a locally grounded climate initiative and learn how to communicate and grow it digitally.','Climate Innovation & Digital Growth'],
  ['/courses/gender-responsive-adaptation-finance','Gender-Responsive Climate Adaptation & Finance | WOMATE Courses','Understand local climate risks, gender-responsive adaptation and practical pathways to climate funding and policy influence.','Gender-Responsive Climate Adaptation & Finance'],
@@ -289,8 +289,8 @@ async function main(){
  const voiceCards=publicVoices.map((v,i)=>'<article class="voice"><span class="loc">'+esc(v.country)+'</span><blockquote>'+esc(v.quote)+'</blockquote><p><strong>'+esc(v.name)+'</strong> · She Leads Africa participant</p></article>').join('');
  let voiceHtml=pageHtml(template,{
   canonical:ORIGIN+'/voices-impact',
-  title:'Reflections & Experiences | WOMATE Voices of She Leads',
-  description:'Read '+publicVoices.length+' first-hand participant reflections about the WOMATE She Leads Climate Mentorship programme in Africa.',
+  title:"Voices & Impact | She Leads Stories | WOMATE",
+  description:"Explore first-hand participant reflections, programme evaluations and experiences from WOMATE She Leads Africa.",
   body:'<main class="womate-voices-seo" style="font-family:system-ui,-apple-system,sans-serif;background:#f9fbf8;color:#073b39"><header style="padding:130px max(24px,6vw) 65px;background:#073b39;color:white"><h1 style="font-size:clamp(2.7rem,6vw,5.5rem);letter-spacing:-.05em;max-width:950px">Reflections &amp; Experiences.</h1><p>Personal reflections from women who joined the She Leads programme.</p></header><section style="padding:30px max(24px,6vw)"><h2>She Leads Africa · Cohort 2 evaluation</h2><p>4.72/5 average programme rating · 98% would recommend · 208 evaluation responses.</p></section><section style="max-width:1300px;margin:auto;padding:40px 24px"><h2>In their own words.</h2><div style="columns:3 260px;column-gap:22px">'+voiceCards+'</div><a href="/she-leads/apply">Explore application dates</a></section></main>',
   schema:{'@context':'https://schema.org','@type':'CollectionPage',name:'Reflections & Experiences — WOMATE',url:ORIGIN+'/voices-impact',description:'Participant evaluations and voices from WOMATE She Leads Africa 2026.',mainEntity:{'@type':'ItemList',numberOfItems:publicVoices.length,itemListElement:publicVoices.map((v,i)=>({'@type':'ListItem',position:i+1,name:v.name+' — '+v.country,description:v.quote}))}}
  });
@@ -303,8 +303,8 @@ async function main(){
  const talentList=talent.map(p=>'<li><a href="/talent/'+encodeURIComponent(p.slug)+'">'+esc(p.full_name)+'</a> — '+esc(p.country||'Africa')+(p.headline?' · '+esc(p.headline):'')+'</li>').join('');
  const talentDirectory=pageHtml(template,{
   canonical:ORIGIN+'/talent-discovery',
-  title:'African Women Climate Leaders & Talent Directory | WOMATE',
-  description:'Discover public professional profiles of women working in climate action, research, advocacy, sustainability and leadership through WOMATE Talent Discovery.',
+  title:"Talent Discovery | Women Climate Leaders | WOMATE",
+  description:"Discover WOMATE-approved climate talent, public professional profiles and verified programme achievements in climate action and sustainability.",
   body:makeCollectionBody('WOMATE Talent Discovery','Discover public, WOMATE-approved climate talent and verified programme achievement.','<section><h2>Climate talent profiles</h2><ul>'+talentList+'</ul></section>'),
   schema:{'@context':'https://schema.org','@type':'CollectionPage',name:'WOMATE Talent Discovery',url:ORIGIN+'/talent-discovery',description:'Public professional profiles of WOMATE-approved climate talent.'}
  });
@@ -317,8 +317,8 @@ async function main(){
  const publicationList=publications.map(p=>'<li><a href="/publications/'+encodeURIComponent(p.id)+'">'+esc(p.title)+'</a> — '+esc(p.name)+'</li>').join('');
  const publicationsDirectory=pageHtml(template,{
   canonical:ORIGIN+'/publications',
-  title:'Climate Research, Leadership & Advocacy Publications | WOMATE',
-  description:'Read WOMATE climate research, women-led climate action stories, community solutions, policy perspectives and original articles.',
+  title:"Publications | Climate Research & Stories | WOMATE",
+  description:"Read original climate research, articles, policy perspectives and women-led climate action stories from WOMATE.",
   body:makeCollectionBody('WOMATE Publications','Research, analysis and perspectives advancing climate action.','<section><h2>Published work</h2><ul>'+publicationList+'</ul></section>'),
   schema:{'@context':'https://schema.org','@type':'CollectionPage',name:'WOMATE Publications',url:ORIGIN+'/publications'}
  });

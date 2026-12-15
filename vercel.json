@@ -92,6 +92,34 @@
       }
     },
     {
+      "src": "^/she-leads/?$",
+      "dest": "/seo-entry/she-leads.html"
+    },
+    {
+      "src": "^/she-leads/asia/?$",
+      "dest": "/seo-entry/she-leads-asia.html"
+    },
+    {
+      "src": "^/circle/?$",
+      "dest": "/seo-entry/circle.html"
+    },
+    {
+      "src": "^/leadership/?$",
+      "dest": "/seo-entry/leadership.html"
+    },
+    {
+      "src": "^/donate/?$",
+      "dest": "/seo-entry/donate.html"
+    },
+    {
+      "src": "^/talent-discovery/?$",
+      "dest": "/seo-entry/talent-discovery.html"
+    },
+    {
+      "src": "^/publications/?$",
+      "dest": "/seo-entry/publications.html"
+    },
+    {
       "handle": "filesystem"
     },
     {

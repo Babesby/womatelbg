@@ -14,3 +14,8 @@ if(process.env.VERCEL_ENV==='preview'){
   if(result.status!==0)process.exit(result.status??1);
  }
 }
+
+// Generate public entry documents for both production and preview.
+const priority=spawnSync(process.execPath,['scripts/priority-seo.cjs'],{stdio:'inherit',env:process.env});
+if(priority.error)throw priority.error;
+if(priority.status!==0)process.exit(priority.status??1);
