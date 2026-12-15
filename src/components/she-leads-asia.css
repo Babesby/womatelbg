@@ -110,3 +110,12 @@
 .sia-dateList{border:0;border-radius:0;padding:0}
 @media(max-width:1080px){.sia-hero.hero{padding-top:84px}}
 @media(max-width:680px){.sia-hero.hero{padding-top:72px}.sia-hero .heroCopy{padding-top:32px}.sia-heroVisual img{height:auto;max-height:320px;width:auto;max-width:100%}.sia-countdown-only{padding-top:24px}.sia-team-section .sia-team-links{gap:10px}.sia-team-section .sia-team-link{width:100%;justify-content:center}.sia-features article{padding:18px 0}}
+
+/* Match the shared She Leads editorial pillar pattern without changing Asia modules. */
+.sia-pillarCard h3{margin:0;max-width:16ch;font-size:15px;font-weight:800;line-height:1.2;letter-spacing:-.025em;color:#073b39}
+.sia-pillarHint{display:block;text-align:center;padding:16px 8px 4px;color:#52756b;font-size:12px;font-weight:700;letter-spacing:.025em}
+.sia-page .sia-prestige{width:calc(100% - 40px);max-width:1260px;margin:clamp(36px,6vw,92px) auto;box-sizing:border-box}
+.sia-page .sia-prestige>*{min-width:0}
+.sia-page .sia-prestige .prestigeProof{line-height:1.5}
+.sia-page .sia-prestige .prestigeProof svg{flex-shrink:0}
+@media(max-width:650px){.sia-pillarCard h3{font-size:13px;max-width:15ch}.sia-pillarHint{font-size:11px;padding-top:12px}.sia-page .sia-prestige{width:calc(100% - 32px);padding:36px 22px;gap:24px}.sia-page .sia-prestige h2{font-size:clamp(34px,9vw,48px)}}

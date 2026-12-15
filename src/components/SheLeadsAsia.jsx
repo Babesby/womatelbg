@@ -1,6 +1,7 @@
 import React,{useState,useEffect} from 'react';
 import {UsersRound,ShieldCheck,Leaf,ThermometerSun,Scale,Sprout,Handshake,Compass,X} from 'lucide-react';
 import './she-leads-asia.css';
+import {VoicesShowcase} from './VoicesImpact.jsx';
 import {useRecruitmentState,RecruitmentClock} from './RecruitmentDates';
 import {canopyPost2026Runtime} from '../canopy/canopyCohortRuntime2027';
 
@@ -31,10 +32,10 @@ function AsiaLearningPillars(){
     {modules.map(({n,label,title,Icon})=><button className="sia-pillarCard" type="button" key={n} onClick={()=>setActive(n)} aria-label={`Explore ${title}`}>
      <span className="sia-pillarNo">{n}</span>
      <span className="sia-pillarIcon"><Icon size={29}/></span>
-     <strong>{label}</strong>
-     <span className="sia-pillarExplore">Explore</span>
+     <h3>{label}</h3>
     </button>)}
    </div>
+   <span className="sia-pillarHint">Select a pillar to explore</span>
   </div>
   {current&&<div className="sia-pillarModal" role="dialog" aria-modal="true" aria-labelledby="sia-pillar-title">
    <button className="sia-pillarBackdrop" type="button" aria-label="Close learning pillar" onClick={()=>setActive(null)}/>
@@ -58,6 +59,8 @@ export default function SheLeadsAsia(){
  {['upcoming','open','unavailable'].includes(phase)&&<section className="sia-countdown-only" aria-label="Application countdown">{phase==='unavailable'?<button className="pill" type="button" onClick={retry}>Retry admissions status</button>:<RecruitmentClock phase={phase} seconds={seconds}/>}</section>}
  <section className="sheIntro sia-intro"><div className="sheIntroMark">SHE<br/>LEADS</div><div><h2>Asia is already living the climate future. Leadership begins where you are.</h2></div><p>Bring what you know of your community, its heat, water, food systems, livelihoods and people. She Leads Asia helps you turn that lived reality into sharper climate judgement, stronger leadership and practical action.</p></section>
  <AsiaLearningPillars/>
+ <section className="shePrestige sia-prestige" aria-labelledby="asia-prestige-title"><div className="prestigeCopy"><h2 id="asia-prestige-title">The Prestige Awaits You.</h2><div className="prestigeProof"><ShieldCheck size={18} aria-hidden="true"/> Credential · leadership evidence · professional signal</div></div><div className="prestigeCert"><img src="/assets/img/she-leads-certificate-reveal.png" alt="WOMATE She Leads certificate in an emerald and gold presentation envelope" loading="lazy" decoding="async"/></div></section>
+ <VoicesShowcase region="asia"/>
  <section className="sia-experience"><div><h2>Learn. Apply. Lead.</h2><p>Build a practical climate action plan with peers and experts.</p></div><div className="sia-features"><article><UsersRound/><h3>Learn together</h3><p>Exchange perspectives.</p></article><article><ShieldCheck/><h3>Stay grounded</h3><p>Use evidence and lived experience.</p></article><article><Leaf/><h3>Take action</h3><p>Leave with a practical next step.</p></article></div></section>
  <section className="sia-recruitInfo" aria-labelledby="sia-dates-title"><div><span className="sia-recruitKicker">YOUR PROGRAMME JOURNEY</span><h2 id="sia-dates-title">Important dates.</h2><dl className="sia-dateList">{[['Applications open','1 January 2027'],['Applications close','15 February 2027'],['Selection announcements','22 February 2027'],['Programme opens','1 March 2027'],['Onboarding deadline','7 March 2027'],['Five weekly modules','8 March – 5 April 2027'],['Graduation','22 April 2027']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p>Application opening and closing dates use UTC. Session times and speakers will be communicated when confirmed.</p></div><div><span className="sia-recruitKicker">BEFORE YOU APPLY</span><h2>Questions answered.</h2>{[['Who is the programme for?','Undergraduates, recent graduates and emerging women leaders across Asia who want to deepen their climate knowledge and leadership.'],['Is there a participation fee?','The standard She Leads Asia 2027 programme is free. Admission is competitive.'],['What is expected of participants?','Commit to the live sessions, learning activities and assignments across all five modules.'],['How do I know if I have been selected?','Keep your application reference and email address. Use the application status page to track your decision. Selected applicants receive an offer email with instructions.'],['How long do I have to accept my offer?','Seven days after the selection email is delivered. Follow the instructions in your offer.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
  <section className="sia-team-section" aria-labelledby="asia-team-heading"><h2 id="asia-team-heading">Lead alongside WOMATE.</h2><div className="sia-team-links">{[['speakers','Guest speakers'],['host','Programme hosts and moderators'],['partners','University and institutional partners']].map(([key,title])=><a className="sia-team-link" key={key} href={'/she-leads/asia/'+key}>{title}</a>)}</div></section>
