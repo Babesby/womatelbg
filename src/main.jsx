@@ -367,7 +367,7 @@ useEffect(()=>{if(!formOpen&&!selectedPillar)return;const onKey=e=>{if(e.key==='
 return <>
 <section className="hero hero-she sheHero"><div className="heroTop"><div className="heroCopy"><p className="sheProgrammeEyebrow">Climate Mentorship Programme</p><h1>She Leads <em className="sheRegionAccent">Africa.</em></h1><div className="actions"><a className="pill lime" href="/she-leads/apply">Applications & status <ArrowUpRight size={16}/></a><button className="pill ghost" onClick={scrollPillars}>Explore <ChevronDown size={17}/></button></div></div><HeroVisual type="she"/></div></section>
 <main id="content" className="shePage">
-<nav className="sia-tabs" aria-label="She Leads regional pathways"><a className="active" aria-current="page" href="/she-leads">Africa · Cohort 3 <span>Upcoming</span></a><a href="/she-leads/asia">Asia · Cohort 1 <ArrowUpRight size={14}/></a></nav>
+<nav className="sia-tabs" aria-label="She Leads regional pathways"><a className="active" aria-current="page" href="/she-leads"><span className="sia-tabLabel">Africa · Cohort 3</span><span className="sia-tabMeta">Upcoming</span></a><a href="/she-leads/asia"><span className="sia-tabLabel">Asia · Cohort 1</span><span className="sia-tabMeta">2027</span></a></nav>
 <section className="sheIntro"><div className="sheIntroMark">SHE<br/>LEADS</div><div><h2>Where young women gain the knowledge, skills and courage to lead climate action.</h2></div><p>She Leads Africa is the African edition of the She Leads Climate Mentorship Programme. Climate leadership is not a title. It is the ability to understand the system, find your voice, build with others and enter decision-making spaces prepared.</p></section>
 
 
