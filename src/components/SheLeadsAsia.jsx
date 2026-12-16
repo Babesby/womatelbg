@@ -24,7 +24,7 @@ function AsiaLearningPillars(){
  const current=modules.find(m=>m.n===active);
  return <section className="sia-learning" id="asia-learning">
   <div className="sia-sectionHeading">
-   <h2>Start with your community. Lead with a wider perspective.</h2>
+   <h2>Five Core Learning Pillars</h2>
    <p>Read the climate realities around you, connect them to the wider region, and build the judgement to act with evidence.</p>
   </div>
   <div className="sia-pillarShell">
