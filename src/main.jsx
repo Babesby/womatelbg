@@ -15,6 +15,7 @@ import NewsletterSignupPopup from './components/NewsletterSignupPopup.jsx';
 import SelectionScratchCard from './components/SelectionScratchCard.jsx';
 import SheLeads2027Interest from "./components/SheLeads2027Interest.jsx";
 import SheLeadsAsia from './components/SheLeadsAsia.jsx';
+import SheLeadsHeroMedia from './components/SheLeadsHeroMedia.jsx';
 import AsiaTeamRecruitment,{asiaTeamRoles} from './components/AsiaTeamRecruitment.jsx';
 import AsiaContribute from './components/AsiaContribute.jsx';
 import SheLeadsApplication from './components/SheLeadsApplication.jsx';
@@ -365,7 +366,7 @@ const[selectedPillar,setSelectedPillar]=useState(null);
 const scrollPillars=()=>document.getElementById('she-pillars')?.scrollIntoView({behavior:'smooth',block:'start'});
 useEffect(()=>{if(!formOpen&&!selectedPillar)return;const onKey=e=>{if(e.key==='Escape'){setFormOpen(false);setSelectedPillar(null)}};window.addEventListener('keydown',onKey);document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',onKey);document.body.style.overflow=''}},[formOpen,selectedPillar]);
 return <>
-<section className="hero hero-she sheHero"><div className="heroTop"><div className="heroCopy"><p className="sheProgrammeEyebrow">Climate Mentorship Programme</p><h1>She Leads <em className="sheRegionAccent">Africa.</em></h1><div className="actions"><a className="pill lime" href="/she-leads/apply">Applications & status <ArrowUpRight size={16}/></a><button className="pill ghost" onClick={scrollPillars}>Explore <ChevronDown size={17}/></button></div></div><HeroVisual type="she"/></div></section>
+<section className="hero hero-she sheHero"><div className="heroTop"><div className="heroCopy"><p className="sheProgrammeEyebrow">Climate Mentorship Programme</p><h1>She Leads <em className="sheRegionAccent">Africa.</em></h1><div className="actions"><a className="pill lime" href="/she-leads/apply">Applications & status <ArrowUpRight size={16}/></a><button className="pill ghost" onClick={scrollPillars}>Explore <ChevronDown size={17}/></button></div></div><SheLeadsHeroMedia region="africa"/></div></section>
 <main id="content" className="shePage">
 <nav className="sia-tabs" aria-label="She Leads regional pathways"><a className="active" aria-current="page" href="/she-leads"><span className="sia-tabLabel">Africa · Cohort 3</span><span className="sia-tabMeta">Upcoming</span></a><a href="/she-leads/asia"><span className="sia-tabLabel">Asia · Cohort 1</span><span className="sia-tabMeta">2027</span></a></nav>
 <section className="sheIntro"><div className="sheIntroMark">SHE<br/>LEADS</div><div><h2>Where young women gain the knowledge, skills and courage to lead climate action.</h2></div><p>She Leads Africa is the African edition of the She Leads Climate Mentorship Programme. Climate leadership is not a title. It is the ability to understand the system, find your voice, build with others and enter decision-making spaces prepared.</p></section>
