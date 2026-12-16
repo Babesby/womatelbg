@@ -49,7 +49,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
   <section className="sla-masthead">
    <div className="sla-brandMark">W</div>
    <div className="sla-mastCopy">
-    <span>WOMATE · SHE LEADS · {cohortLabel.toUpperCase()}</span>
+    <span>SHE LEADS CLIMATE MENTORSHIP PROGRAMME · {cohortLabel.toUpperCase()}</span>
     <h1>{mode==='apply'?'Apply':'Application status'}</h1>
     <div className="sla-mastActions"><a href={isAsia?ASIA_BRIEF:AFRICA_BRIEF} target="_blank" rel="noopener noreferrer">{isAsia?"Asia programme brief":"Africa programme brief"} <ExternalLink size={15}/></a><a href="mailto:womatead@gmail.com">womatead@gmail.com</a></div>
    </div>
@@ -94,7 +94,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
        <Field label="University & Program of Study" required={false} hint="If not currently studying, enter your most recent programme or leave blank."><input disabled={!open} value={form.university_program} onChange={e=>change('university_program',e.target.value)} placeholder="University · programme"/></Field>
        <Field label="Year of Study" required={false}><Select disabled={!open} required={false} value={form.year_of_study} onChange={e=>change('year_of_study',e.target.value)}><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Final Year</option><option>Recent Graduate</option><option>Post graduate</option><option>Other</option></Select></Field>
       </div>
-      <Field label="Why are you interested in the She Leads Climate Mentorship Program?" hint="150–200 words."><textarea disabled={!open} required rows={8} value={form.motivation} onChange={e=>change('motivation',e.target.value)} placeholder="Tell us why this programme matters to you, the climate questions you care about and why now."/>{<div className={'sla-wordCount '+(motivationWords>200?'over':motivationWords>=150?'good':'')}><span>{motivationWords} words</span><small>Target: 150–200</small></div>}</Field>
+      <Field label="Why are you interested in the She Leads Climate Mentorship Programme?" hint="150–200 words."><textarea disabled={!open} required rows={8} value={form.motivation} onChange={e=>change('motivation',e.target.value)} placeholder="Tell us why this programme matters to you, the climate questions you care about and why now."/>{<div className={'sla-wordCount '+(motivationWords>200?'over':motivationWords>=150?'good':'')}><span>{motivationWords} words</span><small>Target: 150–200</small></div>}</Field>
       <Field label="What do you hope to gain from this program?"><textarea disabled={!open} required minLength={40} rows={5} value={form.hopes_to_gain} onChange={e=>change('hopes_to_gain',e.target.value)} placeholder="What knowledge, confidence, network, skills or practical outcomes would be meaningful to you?"/></Field>
      </section>}
 

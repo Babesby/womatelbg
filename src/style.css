@@ -1463,3 +1463,8 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
 .climateActorsPlayback{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(8,42,40,.82);color:#fff;cursor:pointer;font-family:inherit;font-size:20px;line-height:1;z-index:2}
 .climateActorsPlayback:focus-visible{outline:3px solid #c6ff52;outline-offset:3px}
 .climateActorsPlayback:hover{background:#103f3c}
+
+/* Shared She Leads programme identity across regional editions. */
+.sheHero .heroCopy .sheProgrammeEyebrow,.atr-hero-copy .sheProgrammeEyebrow{display:block;color:#c6ff52;font-weight:800;font-size:clamp(10px,1vw,13px);line-height:1.55;letter-spacing:.11em;text-transform:uppercase;margin:0 0 16px;max-width:100%}
+.sheHero .heroCopy h1 .sheRegionAccent{color:#c6ff52;font-style:normal}
+@media(max-width:650px){.sheHero .heroCopy .sheProgrammeEyebrow,.atr-hero-copy .sheProgrammeEyebrow{font-size:10px;letter-spacing:.075em;margin-bottom:12px}}

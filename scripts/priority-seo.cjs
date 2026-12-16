@@ -10,13 +10,13 @@ const pages={
     "WOMATE"
   ],
   "/she-leads": [
-    "She Leads | Climate Leadership & Mentorship | WOMATE",
-    "Explore WOMATE's She Leads climate mentorship and leadership programme, with learning pathways in Africa and Asia.",
+    "She Leads Climate Mentorship Programme – Africa | WOMATE",
+    "Explore She Leads Africa, the African edition of WOMATE's She Leads Climate Mentorship Programme for emerging women climate leaders.",
     "She Leads"
   ],
   "/she-leads/asia": [
-    "She Leads Asia | Climate Leadership for Women | WOMATE",
-    "Discover She Leads Asia, a five-week climate leadership programme for emerging women leaders across Asia.",
+    "She Leads Climate Mentorship Programme – Asia | WOMATE",
+    "Explore She Leads Asia, the Asian edition of WOMATE's She Leads Climate Mentorship Programme for emerging women climate leaders.",
     "She Leads Asia"
   ],
   "/circle": [
