@@ -1468,3 +1468,14 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
 .sheHero .heroCopy .sheProgrammeEyebrow,.atr-hero-copy .sheProgrammeEyebrow{display:block;color:#c6ff52;font-weight:800;font-size:clamp(10px,1vw,13px);line-height:1.55;letter-spacing:.11em;text-transform:uppercase;margin:0 0 16px;max-width:100%}
 .sheHero .heroCopy h1 .sheRegionAccent{color:#c6ff52;font-style:normal}
 @media(max-width:650px){.sheHero .heroCopy .sheProgrammeEyebrow,.atr-hero-copy .sheProgrammeEyebrow{font-size:10px;letter-spacing:.075em;margin-bottom:12px}}
+
+/* She Leads Africa — responsive headline matched to Asia. */
+.sheHero:not(.sia-hero) .heroCopy{min-width:0}
+.sheHero:not(.sia-hero) .heroCopy h1{font-size:clamp(62px,8.5vw,122px);line-height:.93;letter-spacing:-.07em;max-width:100%;text-wrap:balance;color:#fff}
+.sheHero:not(.sia-hero) .heroCopy h1 .sheRegionAccent{display:block;white-space:nowrap}
+@media(max-width:680px){
+ .sheHero:not(.sia-hero) .heroCopy h1{font-size:clamp(50px,13vw,78px);max-width:100%;line-height:.95}
+}
+@media(max-width:360px){
+ .sheHero:not(.sia-hero) .heroCopy h1{font-size:clamp(40px,14vw,50px)}
+}
