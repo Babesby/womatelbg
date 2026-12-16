@@ -1479,3 +1479,10 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
 @media(max-width:360px){
  .sheHero:not(.sia-hero) .heroCopy h1{font-size:clamp(40px,14vw,50px)}
 }
+
+/* She Leads Africa — proportionate editorial introduction. */
+.sheIntro:not(.sia-intro){padding:clamp(48px,6vw,84px) clamp(20px,4vw,54px);grid-template-columns:100px minmax(0,1.15fr) minmax(0,.9fr);gap:clamp(24px,3vw,44px)}
+.sheIntro:not(.sia-intro) h2{font-size:clamp(30px,3.5vw,48px);line-height:1.12;letter-spacing:-.045em;text-wrap:pretty}
+.sheIntro:not(.sia-intro) p{font-size:clamp(15px,1.3vw,17px);line-height:1.75}
+@media(max-width:1000px){.sheIntro:not(.sia-intro){grid-template-columns:90px minmax(0,1fr);gap:24px}.sheIntro:not(.sia-intro)>p{grid-column:2}}
+@media(max-width:680px){.sheIntro:not(.sia-intro){grid-template-columns:minmax(0,1fr);gap:18px;padding:44px 20px}.sheIntro:not(.sia-intro) .sheIntroMark{width:90px}.sheIntro:not(.sia-intro)>p{grid-column:auto}.sheIntro:not(.sia-intro) h2{font-size:clamp(28px,6.8vw,36px)}}
