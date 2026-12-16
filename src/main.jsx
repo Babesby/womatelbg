@@ -240,7 +240,7 @@ function ImpactReportStats(){
  return <div className="legacyGrid impactCurrentGrid" aria-label="Current WOMATE impact figures">{metrics.map(m=><div key={m.label}><b>{Number(m.value).toLocaleString()}</b><span>{m.label}</span></div>)}</div>;
 }
 const programs=[
-['She Leads','Our flagship Climate Mentorship Programme for women, with regional editions in Africa and Asia.','/she-leads',<Users size={22}/>,'/assets/hero/she-leads-africa-poster.webp'],
+['She Leads','Our flagship Climate Mentorship Programme for women, with regional editions in Africa and Asia.','/she-leads',<Users size={22}/>,'/assets/hero/she-leads-home-static.png'],
 ['WoK Action','Women’s local knowledge as living climate infrastructure.','/wok-action',<Leaf size={22}/>,heroAssets?.wok],
 ['The WOMATE Circle','A professional climate community built around women.','/circle',<Globe2 size={22}/>,heroAssets?.circle],
 ['Research','Gender-responsive climate evidence for better decisions.','/research',<Microscope size={22}/>,heroAssets?.research],
