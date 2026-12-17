@@ -1,0 +1,1 @@
+do $$ begin if exists(select 1 from private.womate_asia_documents where id='user-guide' and status<>'draft') then raise exception 'Approved guide exists; retirement requires preserving approval history'; end if; delete from private.womate_asia_documents where id='user-guide' and status='draft'; end $$;
