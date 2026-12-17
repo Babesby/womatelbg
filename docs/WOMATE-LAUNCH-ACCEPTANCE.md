@@ -9,7 +9,9 @@ This is an acceptance register, not a declaration that releases 08–14 are comp
 - Security advisor: zero error-level findings; 44 anonymous and 336 authenticated privileged-function warnings, 94 RLS-without-policy information findings, two public extensions, one password-protection warning. Individual risk acceptance or remediation remains outstanding.
 
 ## Human approvals
-- [ ] Academic reviewer approves all 20 lessons, references, assessments, sample submissions, games, Climate Mission, participant and facilitator handbooks.
+- [x] 14.01 Public website manual review — owner approved 17 December 2026.
+- [x] 14.02 Asia curriculum and academic review — all 20 lessons and references approved; owner confirms independent reviewer approval 17 December 2026.
+- [ ] Separate assessment rubrics, sample submissions, games, Climate Mission, participant and facilitator handbooks: approve outstanding items under their own sections.
 - [ ] Programme owner confirms graduation (current configuration 22 April 2027; earlier handoff 12 April), exact live times/timezones and YouTube links.
 - [ ] Recruitment lead approves graphics, videos, copy and recruitment launch schedule; confirms partner outreach and appointments.
 - [ ] Programme lead confirms coordinator, speaker and host assignments and orientation.
@@ -21,3 +23,11 @@ This is an acceptance register, not a declaration that releases 08–14 are comp
 - [ ] Verify final commit deployment and approve launch only after evidence is recorded.
 
 No live applications, payments, programme dates, or historical learner records were deliberately changed.
+
+## Release 14 manual acceptance — Asia Cohort 1, 2027 (17 December 2026)
+
+**14.01 Public website review — COMPLETE / OWNER APPROVED.** The programme owner confirms completion of the public website checklist: homepage and branding; desktop/mobile navigation; Asia landing page; programme description, eligibility, benefits and outcomes; countdown and dates; FAQs; free participation; contacts/social links; privacy and terms; public links and application calls to action; regional imagery, naming and representation.
+
+**14.02 Curriculum and academic review — COMPLETE / OWNER APPROVED.** All five modules and twenty lessons (4/4 each) were critically reviewed and finally approved by the owner. The owner also confirms independent academic reviewer approval of all twenty lessons. Review covered academic accuracy, regional relevance, gender representation, references, objectives, writing, practical relevance, illustrations, learning sequence, knowledge checks and explanations, takeaways and lesson accessibility.
+
+Source: explicit programme-owner confirmation on 17 December 2026. These two manual sections are closed; do not request repeat approval unless substantive changes require targeted re-review. This is owner-reported acceptance, not an independently executed automated or authenticated test by the development agent. Sections 14.03–14.17, separate assessment/game approval, handbook/policy approval, recruitment and admissions end-to-end testing, security, cross-cohort regression and deployment verification remain separately tracked. No blanket launch approval or Africa cohort approval is implied.

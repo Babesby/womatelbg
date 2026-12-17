@@ -78,7 +78,7 @@ Distinguish expression of interest, application, acceptance and enrolment.
 Verify lesson and quiz completion, draft, submission, assigned coordinator receipt, grading, notification, revision, approved portfolio entry, mission/attendance evidence and graduation eligibility.
 
 ### Release 04 — Asian curriculum and interactive learning
-The existing five-module, twenty-lesson foundation includes thirteen educational illustrations, five embedded module welcome videos, brain teasers, matching games, knowledge checks, read-aloud, practical assignments and CanopyCanvas integration according to the handoff. Playback and academic acceptance are not yet established. Do not rewrite unnecessarily or restore removed external microphone controls.
+The existing five-module, twenty-lesson foundation includes thirteen educational illustrations, five embedded module welcome videos, brain teasers, matching games, knowledge checks, read-aloud, practical assignments and CanopyCanvas integration according to the handoff. Playback acceptance remains separate; Asia lesson academic acceptance confirmed by owner on 17 December 2026. Do not rewrite unnecessarily or restore removed external microphone controls.
 - [ ] 04.1 Scientific accuracy of twenty lessons.
 - [ ] 04.2 Asian case studies and regional representation.
 - [ ] 04.3 References, citations and external links.
@@ -88,7 +88,7 @@ The existing five-module, twenty-lesson foundation includes thirteen educational
 - [ ] 04.7 Illustrations, SVG frameworks and infographics.
 - [ ] 04.8 Five embedded video playback tests.
 - [ ] 04.9 Female read-aloud, Listen/Pause/Resume/Stop and browser compatibility.
-- [ ] 04.10 Independent academic review and approval.
+- [x] 04.10 Independent academic review and approval — Asia 2027 twenty lessons; owner confirms independent reviewer approval 17 December 2026.
 
 ### Release 05 — Staff operations and programme delivery
 - [ ] 05.1 Asia programme manager dashboard.
@@ -135,7 +135,7 @@ Public website review: homepage, Asia landing page, expression of interest, appl
 
 ## Release 08 — Academic, creative, recruitment and operational readiness
 
-- [ ] 08.1 Final academic review and regionalisation.
+- [x] 08.1 Final academic review and regionalisation — Asia 2027 owner and independent academic review confirmed 17 December 2026.
 - [ ] 08.2 Assessment rubrics, sample submissions and academic quality.
 - [ ] 08.3 Participant and facilitator handbooks.
 - [ ] 08.4 Public recruitment landing pages and application experience.
@@ -209,7 +209,7 @@ Only technical changes need a production deployment; asset and handbook preparat
 - [x] Asian case studies and regional examples approved.
 - [x] Lesson illustrations and infographics approved.
 
-Specialist review arrangement does not constitute completed independent specialist sign-off. Approved factual edits, references, technical integration and acceptance remain open where not independently verified.
+Superseded on 17 December 2026: owner confirms independent specialist approval of all 20 Asia lessons and final owner review, including references and regional examples. Technical integration and functional acceptance remain separate.
 
 **08.4 — Recruitment infrastructure (manual checklist 1/5):**
 - [x] Public speaker application tested by owner.
@@ -307,11 +307,11 @@ Potential capabilities: Canopy Research Hub, WOMATE Global Climate Leadership Ob
 Release 14 is the master register for ALL outstanding testing and acceptance work from Releases 01–13, including tests deferred from earlier implementation passes. Earlier release checkboxes and references remain for traceability; they are not marked complete merely because implementation was deployed. Unfinished functionality (including cohort-specific Spotlight) remains development work in its original release. Release 14 verifies that functionality once implemented. Critical security checks, deployment smoke checks and pre-launch readiness gates must still pass before affected functionality goes live; do not postpone those gates until after launch.
 
 - [ ] 14.1 Admissions, recruitment, authentication and onboarding (01–02): applications, duplicate prevention, selection codes, offer acceptance/expiry, email verification, password recovery, Google sign-in, membership activation, role assignment, onboarding and notification delivery. Test valid, invalid, expired and repeated requests.
-- [ ] 14.2 Learning and assessments (03–04): all 20 Asia lessons, five modules, lesson unlocks, progress, direct URLs, quizzes, saved scores, assignments, draft persistence, submission attempts, deadlines, revisions, grading and feedback; verify curriculum and academic accuracy, Key Takeaways, Brain Teasers, word searches, concept matching, Myth Busters, Climate Crush, replay, game accessibility and all embedded videos/read-aloud.
+- [ ] 14.2 Learning and assessments (03–04): all 20 Asia lessons, five modules, lesson unlocks, progress, direct URLs, quizzes, saved scores, assignments, draft persistence, submission attempts, deadlines, revisions, grading and feedback; Asia curriculum academic accuracy and lesson Key Takeaways approved 17 December 2026; verify functional delivery, Brain Teasers, word searches, concept matching, Myth Busters, Climate Crush, replay, game accessibility and all embedded videos/read-aloud.
 - [ ] 14.3 Staff operations and programme delivery (05): authorised real-account testing for administrator, programme manager, coordinator, learning fellow, learner and tester; staff invitations/revocation, permissions, cohort scopes, grading, attendance, scheduling, communications, reports and support.
 - [ ] 14.4 Graduation and alumni (06): genuine eligibility and ineligibility cases, issuance/revocation, print and QR verification, consent-based reflections, alumni access, directory, mentorship, regional opportunities and impact reporting. Validate privacy and historical credential continuity.
 - [ ] 14.5 UI/UX and programme parity (07): side-by-side Africa Cohort 2 2026 versus Asia 2027 screen comparison; mobile, tablet and desktop; light/dark themes, keyboard, screen reader, contrast, focus, reduced motion, responsive layouts; CanopyCanvas export/drafts, portfolio, Climate Missions, schedules, Talent Discovery, Spotlight (after implementation), opportunity/funding submissions, administrator review, notifications, profile, Ask Canopy and support. Validate actual accounts and error/retry states.
-- [ ] 14.6 Academic, creative, recruitment and operational acceptance (08): academic review, rubrics, sample submissions, game banks, handbooks, public pages, recruitment links, campaign assets, email delivery, staff and speaker rehearsal, operational readiness sign-off.
+- [ ] 14.6 Academic, creative, recruitment and operational acceptance (08): Asia academic lesson review and public website manual review closed 17 December 2026; remaining rubrics, sample submissions, game banks, handbooks, authenticated recruitment workflows, campaign assets, email delivery, staff and speaker rehearsal, operational readiness sign-off.
 - [ ] 14.7 Cybersecurity and privacy (09): authorised security regression, authentication/session checks, role and cohort isolation, ownership, database RLS/RPC/storage permissions, anonymous access denial, input validation, privacy/consent, abuse prevention and remediation. Run targeted checks before deployment as well as consolidated acceptance; no destructive production tests.
 - [ ] 14.8 Production launch and historical regression (10): real-account end-to-end testing, 2026 record and credential preservation, cross-cohort negative tests, deployment/build/smoke checks, performance, free-tier resource consumption, backups and recovery, error handling and launch readiness. These are mandatory pre-launch gates, even when tracked here.
 - [ ] 14.9 Future capability acceptance (11–13): regional and global programme configuration, multilingual curriculum, university/partner roles, faculty governance, career and employer workflows, talent portfolios, grants, sponsorship, financial workflows, responsible AI grounding, privacy, assessment assistance, research, reporting and impact intelligence. Test only implemented features; record deferred functionality separately.
@@ -385,7 +385,7 @@ Canvas export recovery, portfolio count accuracy, Mission loading/error and subm
 2027 opportunity and funding matching uses active membership, approved modules within the listing cohort and verified individual Mission evidence. Spotlight-required calls remain ineligible until a cohort-specific Spotlight workflow exists. Catalogues display own application status and feedback and support managed applications and external funding review requests. Talent module counts use the maximum completed modules within a single cohort, not pooled progress. Authenticated browser acceptance, full Talent Discovery and reviewer regression, and visual comparison remain open. No new paid dependencies.
 
 ## Spotlight and Release 08.1–08.5 implementation record
-2027 private Spotlight nominations, shortlist, feature/close, five-per-module quota, admin interface, learner portfolio recognition and cohort-specific opportunity/funding eligibility implemented. Public media and consent workflow remains outstanding. Academic review notes for all 20 lesson objectives/checks, five proposed formative rubrics and fictional examples, participant and staff handbook drafts and two editable draft campaign graphics prepared. Academic specialist approval, formal policies and creative approval remain open. Live recruitment page redesign and application acceptance remain outstanding. Comprehensive tests tracked in Release 14. No new paid dependencies.
+2027 private Spotlight nominations, shortlist, feature/close, five-per-module quota, admin interface, learner portfolio recognition and cohort-specific opportunity/funding eligibility implemented. Public media and consent workflow remains outstanding. Academic review notes for all 20 lesson objectives/checks, five proposed formative rubrics and fictional examples, participant and staff handbook drafts and two editable draft campaign graphics prepared. Asia lesson academic specialist approval confirmed by owner 17 December 2026; formal policies and remaining creative approvals remain open. Live recruitment page redesign and application acceptance remain outstanding. Comprehensive tests tracked in Release 14. No new paid dependencies.
 
 ## Release 08.4B recruitment implementation record
 Four Asia role-specific recruitment routes, verified-email private applications, per-role opening/closing controls, admin review and status transitions, manual email drafts, existing email-bound coordinator/fellow staff code integration and speaker scheduling link added. Recruitment defaults closed until administrator approval. Official green/lime design direction reflected in pages. Automatic email delivery, self-service offer acceptance, official binary flyer integration and complete onboarding linkage remain outstanding. See docs/asia-2027/OUTSTANDING_RELEASES_01_08.md for the technical/manual register. No new paid services; comprehensive acceptance in Release 14.
@@ -550,3 +550,11 @@ Approved by WOMATE on 13 December 2026.
 
 Implementation reference: Release 08.6H.5B.
 Database migration prepared locally for consolidated deployment.
+
+## Release 14 manual acceptance — Asia Cohort 1, 2027 (17 December 2026)
+
+**14.01 Public website review — COMPLETE / OWNER APPROVED.** The programme owner confirms completion of the public website checklist: homepage and branding; desktop/mobile navigation; Asia landing page; programme description, eligibility, benefits and outcomes; countdown and dates; FAQs; free participation; contacts/social links; privacy and terms; public links and application calls to action; regional imagery, naming and representation.
+
+**14.02 Curriculum and academic review — COMPLETE / OWNER APPROVED.** All five modules and twenty lessons (4/4 each) were critically reviewed and finally approved by the owner. The owner also confirms independent academic reviewer approval of all twenty lessons. Review covered academic accuracy, regional relevance, gender representation, references, objectives, writing, practical relevance, illustrations, learning sequence, knowledge checks and explanations, takeaways and lesson accessibility.
+
+Source: explicit programme-owner confirmation on 17 December 2026. These two manual sections are closed; do not request repeat approval unless substantive changes require targeted re-review. This is owner-reported acceptance, not an independently executed automated or authenticated test by the development agent. Sections 14.03–14.17, separate assessment/game approval, handbook/policy approval, recruitment and admissions end-to-end testing, security, cross-cohort regression and deployment verification remain separately tracked. No blanket launch approval or Africa cohort approval is implied.

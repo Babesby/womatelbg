@@ -12,7 +12,7 @@ Status: **Shared** = same global component/route, must test scoping. **Implement
 | Welcome dashboard / progress ring | Partial | Refactor 2027 Home to reuse all 2026 dashboard components, not just summary cards |
 | This Week panel and weekly unlock | Partial | Module dates exist; exact 2026 animations and speaker unlock chronology need testing |
 | Speaker graphics on new week | Held | Insert user-supplied assets only; no invented art |
-| Five modules, 20 lessons, separate curriculum | Implemented | Editorial review of all 40 regional lessons |
+| Five modules, 20 lessons, separate curriculum | Implemented | Asia 20 lessons approved by owner and independent reviewer (owner confirmation, 17 December 2026); Africa 20-lesson review remains separately tracked |
 | 2026 activity experiences / interactive tasks | Partial | Verify and map every 2026 activity to the equivalent 2027 lesson |
 | Knowledge checks, feedback sounds | Implemented | Correct/incorrect outcomes, restart, reduced motion |
 | Three-part assignments | Implemented in development | Apply versioned RLS drafts/submission migration before frontend release |

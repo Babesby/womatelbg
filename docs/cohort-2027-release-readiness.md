@@ -32,7 +32,8 @@ No Abena memberships were created or updated by this development change. Verify 
 
 ## P1 — learner learning journey
 - [ ] Welcome/onboarding and learner profile completion, clear start date and region-specific timezone
-- [ ] Five published modules; 20 polished lessons; one applied assignment per module; references and accessibility review
+- [x] Asia 2027 manual academic review of five modules, 20 lessons, references and lesson accessibility — owner approved 17 December 2026.
+- [ ] Africa 2027 academic review and separate functional publication/assignment verification.
 - [ ] Lesson save progress: loading feedback, retry, offline/slow network, no false completion
 - [ ] Knowledge checks: distinguish optional ungraded practice from any recorded competency; decide whether to persist scores
 - [ ] Assignment drafting/autosave, character guidance, file/evidence attachments, safe submission, revision history and deadlines
@@ -61,7 +62,8 @@ No Abena memberships were created or updated by this development change. Verify 
 - [ ] Query performance, caching, pagination, session refresh and recoverable errors for 1,000 learners
 - [ ] RLS/RPC security tests for cross-cohort access and tester escalation, audit logs and secret hygiene
 - [ ] Data backups, migration rollback plan, monitoring, Gmail throttling (200/day), failed-job alerts
-- [ ] Regional QA of examples, language, climate information, dates and live-event communication
+- [x] Asia 2027 lesson regional QA and public website manual review — owner approved 17 December 2026.
+- [ ] Africa regional QA and separate operational live-event communication verification.
 - [ ] Admin runbook, facilitator onboarding, learner FAQ, escalation paths and simulated launch rehearsal
 
 ## Release protocol — conserve Vercel deployments
@@ -70,3 +72,11 @@ No Abena memberships were created or updated by this development change. Verify 
 3. Review the three test accounts and verify migrations/RPCs in a controlled environment before production activation.
 4. Batch approved changes into a **single squash/release commit** on `main` with explicit authorization.
 5. Deploy once; verify Vercel status and critical user journeys; record any rollback procedure.
+
+## Release 14 manual acceptance — Asia Cohort 1, 2027 (17 December 2026)
+
+**14.01 Public website review — COMPLETE / OWNER APPROVED.** The programme owner confirms completion of the public website checklist: homepage and branding; desktop/mobile navigation; Asia landing page; programme description, eligibility, benefits and outcomes; countdown and dates; FAQs; free participation; contacts/social links; privacy and terms; public links and application calls to action; regional imagery, naming and representation.
+
+**14.02 Curriculum and academic review — COMPLETE / OWNER APPROVED.** All five modules and twenty lessons (4/4 each) were critically reviewed and finally approved by the owner. The owner also confirms independent academic reviewer approval of all twenty lessons. Review covered academic accuracy, regional relevance, gender representation, references, objectives, writing, practical relevance, illustrations, learning sequence, knowledge checks and explanations, takeaways and lesson accessibility.
+
+Source: explicit programme-owner confirmation on 17 December 2026. These two manual sections are closed; do not request repeat approval unless substantive changes require targeted re-review. This is owner-reported acceptance, not an independently executed automated or authenticated test by the development agent. Sections 14.03–14.17, separate assessment/game approval, handbook/policy approval, recruitment and admissions end-to-end testing, security, cross-cohort regression and deployment verification remain separately tracked. No blanket launch approval or Africa cohort approval is implied.

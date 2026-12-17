@@ -24,3 +24,13 @@ The Africa Cohort 3 and Asia Cohort 1 administration refresh was merged in commi
 - Require regression checks for historical and current cohorts, authenticated workflow acceptance, responsive accessibility, and verified production deployment. Never describe source inspection as a completed functional test.
 
 The Asia selective-revision workflow uses explicit component selection, retained responses and retained marks; the original 2026 Canopy Drive guide (DxpkYuSxxic) is reused. External access must be checked by a reviewer, not inferred from URL syntax.
+
+## Release 14 manual acceptance — Asia Cohort 1, 2027 (17 December 2026)
+
+**14.01 Public website review — COMPLETE / OWNER APPROVED.** The programme owner confirms completion of the public website checklist: homepage and branding; desktop/mobile navigation; Asia landing page; programme description, eligibility, benefits and outcomes; countdown and dates; FAQs; free participation; contacts/social links; privacy and terms; public links and application calls to action; regional imagery, naming and representation.
+
+**14.02 Curriculum and academic review — COMPLETE / OWNER APPROVED.** All five modules and twenty lessons (4/4 each) were critically reviewed and finally approved by the owner. The owner also confirms independent academic reviewer approval of all twenty lessons. Review covered academic accuracy, regional relevance, gender representation, references, objectives, writing, practical relevance, illustrations, learning sequence, knowledge checks and explanations, takeaways and lesson accessibility.
+
+Source: explicit programme-owner confirmation on 17 December 2026. These two manual sections are closed; do not request repeat approval unless substantive changes require targeted re-review. This is owner-reported acceptance, not an independently executed automated or authenticated test by the development agent. Sections 14.03–14.17, separate assessment/game approval, handbook/policy approval, recruitment and admissions end-to-end testing, security, cross-cohort regression and deployment verification remain separately tracked. No blanket launch approval or Africa cohort approval is implied.
+
+See [Release 14 acceptance register](docs/WOMATE-LAUNCH-ACCEPTANCE.md) for outstanding work.

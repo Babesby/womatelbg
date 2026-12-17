@@ -7,11 +7,11 @@ Updated 8 December 2026. This is a conservative register based on the master roa
 | 01 | Verify and correct admissions delivery/retries, waitlist/selection/offer expiry, capacity and isolation where tests identify defects | Confirm eligibility, selection scoring, reviewer appointments, private capacity and communications |
 | 02 | Account linking, recovery and onboarding acceptance; fix verified defects | Approve participant agreement, privacy and orientation |
 | 03 | End-to-end learning/assessment regression; correct verified draft, progress, attendance, grading and notification defects | Confirm assessment deadlines, review capacity, rubrics and speaker challenge guidance |
-| 04 | Final regional examples, citations and source validation, illustrations/infographics and video asset integration where incomplete | Independent scientific review of 20 lessons; approve 5 module videos, illustrations, games and sources |
+| 04 | Final regional examples, citations and source validation, illustrations/infographics and video asset integration where incomplete | Asia 20-lesson scientific review, lesson illustrations and sources approved 17 December 2026; separate module video and game approval remains |
 | 05 | Actual role assignment and scoped staff operations; fix verified permissions/schedule/review defects | Appoint programme team, combined alumni coordinators, hosts, speakers, assessors; confirm weekly session details |
 | 06 | Verify certificate issue/revoke/QR, alumni access and consent, mentorship, impact workflows and historical regression | Approve certificate wording, graduation agenda, portrait assets, reflection/media consent, alumni plans |
 | 07 | Spotlight public media/consent workflow; verify full Talent Discovery, application reviewer and visual parity; fixes in 14 | Approve UI and recognition rules; consent before publishing learner media |
-| 08.1 | Apply approved factual edits and source/case-study improvements after specialist review; verify integration | Owner review/approvals complete (5/5); independent specialist review arranged, final specialist sign-off pending |
+| 08.1 | Apply approved factual edits and source/case-study improvements after specialist review; verify integration | Owner and independent academic reviewer approval confirmed for all 20 Asia lessons on 17 December 2026 |
 | 08.2 | Apply approved grading policy; final game/content improvements, practice examples and feedback templates | Approve five proposed rubrics and sample submissions; marking calibration |
 | 08.3 | Publish approved handbooks in correct workspaces; full role-specific handbook expansion | Approve programme policies, safeguarding, roles, workload, terms and handbooks |
 | 08.4 | Four role routes, private applications, admin review/opening control implemented in source; automated acknowledgement and decision delivery not wired; manual email drafts provided; applicant acceptance recorded manually; speaker/partner engagement integration pending; participant recruitment page premium refinement pending | Recruitment dates and voluntary unpaid terms approved; four categories opened; owner tested public speaker application; other role tests, eligibility/privacy review, authenticated flow and email acceptance pending |
@@ -20,7 +20,7 @@ Updated 8 December 2026. This is a conservative register based on the master roa
 | 08.7 | Partner review and country outreach tools where required | Identify universities, agree contacts and MoUs, obtain legal review |
 | 08.8 | Appointment acceptance and onboarding linkage, role activation and revocation verification | Select and appoint Programme Manager, Deputy Programme Manager and other staff; confirm terms, orientation and role allocation |
 | 08.9 | Confirmed speaker and schedule/material integration | Confirm speakers, times, meeting links, recording consent and slides |
-| 08.10 | Programme rehearsal and readiness corrections | Rehearsal, academic and operational sign-off |
+| 08.10 | Programme rehearsal and readiness corrections | Rehearsal and operational sign-off; Asia lesson academic sign-off closed 17 December 2026 |
 
 No new paid services. Recruitment defaults to closed; Asia 2027 speaker, host, partner and verified-alumni coordinator categories are now explicitly enabled following administrator approval. Verified Canopy email and alumni eligibility are required only for coordinators; public speaker, host and institutional partner applications do not require sign-in. Staff code issuance is manual and only offered for accepted coordinator applications. No auto-sending or automatic access grants. Comprehensive testing remains Release 14; critical security and launch gates are not postponed.
 
@@ -50,11 +50,11 @@ Asia 2027 role change: public host, speaker and partner recruitment; internal ve
 **08.1 — Academic curriculum review (manual checklist 5/5):**
 - [x] Five-module curriculum structure approved.
 - [x] All 20 lesson contents reviewed by owner.
-- [x] Independent climate specialist review arranged.
+- [x] Independent climate specialist review completed and approved (owner confirmation, 17 December 2026).
 - [x] Asian case studies and regional examples approved.
 - [x] Lesson illustrations and infographics approved.
 
-Specialist review arrangement does not constitute completed independent specialist sign-off. Approved factual edits, references, technical integration and acceptance remain open where not independently verified.
+Superseded on 17 December 2026: the owner confirms independent academic approval and final owner approval of all 20 Asia lessons, including references and regional examples. Technical functional testing remains separate.
 
 **08.4 — Recruitment infrastructure (manual checklist 1/5):**
 - [x] Public speaker application tested by owner.
@@ -69,3 +69,11 @@ Video URLs/files, playback, asset format checks and website/Canopy integration r
 **08.2 — Owner UI direction (not a blanket assessment-policy approval):** display the requested marking allocation for Asia assignments: paragraph 25 marks, practical 25 marks, speaker challenge 50 marks, pass mark 80/100. Existing submission validation, total-score reviewer workflow and graduation rules are unchanged; component-level grading enforcement and formal assessment-policy acceptance remain unverified. Keep internal draft rubrics and fictional examples out of the participant assignment page. No historical learner results changed.
 
 **Canopy presentation:** simplify shared sign-in UI, make Asia lesson concept frameworks interactive, remove redundant inline Myth Busters while retaining the existing activity, add word-search and Climate Crush sound feedback, collapse completed Climate Crush board, simplify Asia assignment presentation. Source implementation and browser acceptance are separate. No technical item is marked verified by these manual approvals.
+
+## Release 14 manual acceptance — Asia Cohort 1, 2027 (17 December 2026)
+
+**14.01 Public website review — COMPLETE / OWNER APPROVED.** The programme owner confirms completion of the public website checklist: homepage and branding; desktop/mobile navigation; Asia landing page; programme description, eligibility, benefits and outcomes; countdown and dates; FAQs; free participation; contacts/social links; privacy and terms; public links and application calls to action; regional imagery, naming and representation.
+
+**14.02 Curriculum and academic review — COMPLETE / OWNER APPROVED.** All five modules and twenty lessons (4/4 each) were critically reviewed and finally approved by the owner. The owner also confirms independent academic reviewer approval of all twenty lessons. Review covered academic accuracy, regional relevance, gender representation, references, objectives, writing, practical relevance, illustrations, learning sequence, knowledge checks and explanations, takeaways and lesson accessibility.
+
+Source: explicit programme-owner confirmation on 17 December 2026. These two manual sections are closed; do not request repeat approval unless substantive changes require targeted re-review. This is owner-reported acceptance, not an independently executed automated or authenticated test by the development agent. Sections 14.03–14.17, separate assessment/game approval, handbook/policy approval, recruitment and admissions end-to-end testing, security, cross-cohort regression and deployment verification remain separately tracked. No blanket launch approval or Africa cohort approval is implied.
