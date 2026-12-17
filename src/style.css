@@ -1522,7 +1522,7 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
 }
 
 
-/* Homepage hero: stable image slot, no loading overlap, Safari-compatible motion. */
+/* Homepage hero: stable image slot, no loading overlap, static globe. */
 .hero-home .hv-home { isolation: isolate; }
 .hero-home .hv-home .heroCharacter { position: relative; z-index: 0; }
 .hero-home .hv-home .communityOverlay { z-index: 1; }
@@ -1533,18 +1533,4 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
   .hero-home .hv-home .heroCharacter { width: min(100%, 410px); height: 100%; max-height: none; object-fit: contain; object-position: center top; }
   .hero-home .hv-home .communityOverlay { bottom: 0; }
 }
-@-webkit-keyframes womateGlobeTilt {
-  0%, 100% { -webkit-transform: perspective(700px) rotateY(-12deg); }
-  50% { -webkit-transform: perspective(700px) rotateY(12deg); }
-}
-@keyframes womateGlobeTilt {
-  0%, 100% { transform: perspective(700px) rotateY(-12deg); }
-  50% { transform: perspective(700px) rotateY(12deg); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-home .hv-home .heroCharacter {
-    -webkit-animation: womateGlobeTilt 8s ease-in-out infinite !important;
-    animation: womateGlobeTilt 8s ease-in-out infinite !important;
-    transform-origin: center center;
-  }
-}
+.hero-home .hv-home .heroCharacter { animation: none !important; -webkit-animation: none !important; transform: none !important; }

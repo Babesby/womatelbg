@@ -37,6 +37,17 @@
     content="Rooted in Africa and expanding across Asia, WOMATE advances women's climate leadership through technology, mentorship, research and community."
   />
 
+  <!-- Start homepage globe download before the React bundle. -->
+  <script>
+    if (location.pathname === '/' && !['localhost','127.0.0.1'].includes(location.hostname)) {
+      const link = document.createElement('link');
+      link.rel = 'preload'; link.as = 'image';
+      link.href = '/_vercel/image?url=%2Fassets%2Fhero%2Fhome-africa-map.png&w=960&q=75';
+      link.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(link);
+    }
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

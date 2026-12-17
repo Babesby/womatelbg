@@ -133,5 +133,23 @@
       "womate-work": false,
       "womate-work/**": false
     }
+  },
+  "images": {
+    "sizes": [
+      960
+    ],
+    "localPatterns": [
+      {
+        "pathname": "^/assets/hero/home-africa-map\\.png$",
+        "search": ""
+      }
+    ],
+    "qualities": [
+      75
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 86400
   }
 }
