@@ -24,14 +24,43 @@ const LOCAL_CHEERS=[
  {countries:['senegal','côte d’ivoire','cote d’ivoire','ivory coast'],cheer:'Félicitations!',locale:'West Africa'}
 ];
 
-function localGreeting(country){
+const ASIA_CHEERS=[
+ {countries:['india'],cheer:'बधाई हो!',locale:'Hindi · India'},
+ {countries:['bangladesh'],cheer:'অভিনন্দন!',locale:'Bengali · Bangladesh'},
+ {countries:['nepal'],cheer:'बधाई छ!',locale:'Nepali · Nepal'},
+ {countries:['pakistan'],cheer:'مبارک ہو!',locale:'Urdu · Pakistan'},
+ {countries:['indonesia'],cheer:'Selamat!',locale:'Indonesian · Indonesia'},
+ {countries:['malaysia'],cheer:'Tahniah!',locale:'Malay · Malaysia'},
+ {countries:['vietnam','viet nam'],cheer:'Chúc mừng!',locale:'Vietnamese · Vietnam'},
+ {countries:['thailand'],cheer:'ยินดีด้วย!',locale:'Thai · Thailand'},
+ {countries:['philippines'],cheer:'Binabati kita!',locale:'Filipino · Philippines'},
+ {countries:['china','taiwan'],cheer:'恭喜！',locale:'Mandarin'},
+ {countries:['japan'],cheer:'おめでとうございます！',locale:'Japanese · Japan'},
+ {countries:['south korea','republic of korea'],cheer:'축하합니다!',locale:'Korean · South Korea'}
+];
+const ASIA_COUNTRIES=['India','Bangladesh','Nepal','Pakistan','Indonesia','Malaysia','Vietnam','Thailand','Philippines','China','Japan','South Korea'];
+const C2_COUNTRIES=['Ghana','Nigeria','Kenya','Botswana','Uganda','Ethiopia','Rwanda','Zimbabwe','South Africa','Malawi','Morocco'];
+const DAY=86400000;
+export function graduationWeek(date){
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
+ const graduation=Date.parse(date+'T00:00:00Z');
+ if(!Number.isFinite(graduation)||new Date(graduation).toISOString().slice(0,10)!==date)return null;
+ const day=new Date(graduation).getUTCDay();
+ const start=graduation-((day+6)%7)*DAY;
+ return {start,end:start+7*DAY,graduation};
+}
+export function isGraduationWeek(date,now=Date.now()){
+ const week=graduationWeek(date);
+ return Boolean(week&&now>=week.start&&now<week.end);
+}
+function localGreeting(country,asia=false){
  const key=String(country||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  if(!key)return {cheer:'Congratulations!',locale:''};
- const found=LOCAL_CHEERS.find(item=>item.countries.some(c=>key===c.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()||key.startsWith(c.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()+' ')));
+ const found=(asia?ASIA_CHEERS:LOCAL_CHEERS).find(item=>item.countries.some(c=>key===c.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()||key.startsWith(c.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()+' ')));
  return found||{cheer:'Congratulations!',locale:''};
 }
-function countdownParts(now){
- const diff=Math.max(0,Date.parse(GRADUATION_DAY)-now);
+function countdownParts(now,day=Date.parse(GRADUATION_DAY)){
+ const diff=Math.max(0,day-now);
  const s=Math.floor(diff/1000);
  return {days:Math.floor(s/86400),hours:Math.floor(s%86400/3600),minutes:Math.floor(s%3600/60),seconds:s%60,ended:diff===0};
 }
@@ -74,7 +103,7 @@ function CircularMeter({value,actual,total,label,subtext,accent='lime'}) {
  </div>;
 }
 
-export default function CanopyCelebration({viewer,progress=[],submissions=[],tester=false,onNavigate}){
+export default function CanopyCelebration({viewer,progress=[],submissions=[],tester=false,onNavigate,asia=null}){
  const [now,setNow]=useState(()=>Date.now());
  const [playing,setPlaying]=useState(false);
  const [sampleCountry,setSampleCountry]=useState('');
@@ -83,8 +112,10 @@ export default function CanopyCelebration({viewer,progress=[],submissions=[],tes
  const [celebrating,setCelebrating]=useState(false);
  const [grades,setGrades]=useState(null);
  const [sampleGrade,setSampleGrade]=useState('actual');
- useEffect(()=>{let cancelled=false;getCanopyMyC2GradeSummary(viewer?.session).then(x=>{if(!cancelled)setGrades(x)}).catch(()=>{if(!cancelled)setGrades(null)});return()=>{cancelled=true}},[viewer?.session?.access_token]);
- const demoGrade=tester&&sampleGrade!=='actual';
+ const previewStartedAt=useRef(Date.now());
+ const isAsia=Boolean(asia);
+ useEffect(()=>{if(isAsia)return;let cancelled=false;getCanopyMyC2GradeSummary(viewer?.session).then(x=>{if(!cancelled)setGrades(x)}).catch(()=>{if(!cancelled)setGrades(null)});return()=>{cancelled=true}},[viewer?.session?.access_token,isAsia]);
+ const demoGrade=!isAsia&&tester&&sampleGrade!=='actual';
  const earned=demoGrade?Number(sampleGrade):Number(grades?.earned||0);
  const gradedCount=demoGrade?5:Number(grades?.graded_modules||0);
  const finalized=demoGrade||Boolean(grades?.finalized);
@@ -92,16 +123,24 @@ export default function CanopyCelebration({viewer,progress=[],submissions=[],tes
  useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),1000);return()=>window.clearInterval(timer)},[]);
  useEffect(()=>{if(!celebrating)return;const timer=window.setTimeout(()=>setCelebrating(false),2600);return()=>window.clearTimeout(timer)},[celebrating]);
  const validLessons=useMemo(()=>new Set(progress.filter(r=>r.completed&&/^0[1-5]\.[1-4]$/.test(String(r.lesson_id||''))&&r.module_id===String(r.lesson_id).split('.')[0]).map(r=>r.lesson_id)),[progress]);
- const actualLessons=Math.min(20,validLessons.size);
- const actualAssignments=useMemo(()=>new Set(submissions.filter(s=>ASSIGNMENT_KEYS.includes(String(s.week_key||''))&&s.submitted_at).map(s=>s.week_key)).size,[submissions]);
+ const legacyAssignments=useMemo(()=>new Set(submissions.filter(s=>ASSIGNMENT_KEYS.includes(String(s.week_key||''))&&s.submitted_at).map(s=>s.week_key)).size,[submissions]);
+ const asiaModuleCounts=isAsia?asia.modules.map(m=>m.lessons.filter(l=>asia.done.has(l.id)).length):[];
+ const asiaApproved=isAsia?asia.modules.map(m=>(asia.submissions||[]).filter(s=>s.module_id===m.id).sort((a,b)=>Number(b.attempt)-Number(a.attempt))[0]).filter(s=>s?.status==='approved'&&typeof s.score==='number'&&Number.isFinite(s.score)&&s.score>=80&&s.score<=100):[];
+ const asiaScore=asiaApproved.reduce((sum,s)=>sum+s.score,0);
+ const actualLessons=isAsia?asiaModuleCounts.reduce((sum,n)=>sum+n,0):Math.min(20,validLessons.size);
+ const actualAssignments=isAsia?asiaApproved.length:legacyAssignments;
  const totalLessons=tester&&sampleLessons!=='actual'?Number(sampleLessons):actualLessons;
  const totalAssignments=tester&&sampleAssignments!=='actual'?Number(sampleAssignments):actualAssignments;
  const firstName=String(viewer?.profile?.full_name||'').trim().split(/\s+/)[0]||'leader';
  const country=tester&&sampleCountry?sampleCountry:viewer?.profile?.country;
- const greeting=localGreeting(country);
- const until=countdownParts(now);
+ const greeting=localGreeting(country,isAsia);
+ const week=isAsia?graduationWeek(asia.graduationDate):null;
+ const countdownNow=isAsia&&tester&&week?week.start+Math.max(0,now-previewStartedAt.current):now;
+ const until=countdownParts(countdownNow,isAsia?(week?.graduation??countdownNow):Date.parse(GRADUATION_DAY));
+ const dateLabel=isAsia?(week?new Date(week.graduation).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'Graduation date to be confirmed'):'29 October 2026';
  const lessonsByModule=ASSIGNMENT_KEYS.map((_,idx)=>{
   if(tester&&sampleLessons!=='actual')return Math.min(4,Math.max(0,totalLessons-idx*4));
+  if(isAsia)return asiaModuleCounts[idx]||0;
   return [...validLessons].filter(id=>id.startsWith('0'+(idx+1)+'.')).length;
  });
  const go=path=>typeof onNavigate==='function'&&onNavigate(path);
@@ -109,22 +148,22 @@ export default function CanopyCelebration({viewer,progress=[],submissions=[],tes
  const {ref:statsRef,progress:reveal}=useInViewCountUp(totalLessons,totalAssignments);
  const animatedLessons=totalLessons*reveal;
  const animatedAssignments=totalAssignments*reveal;
- return <main className="canopyDashboard cce-root">
+ return <main className={"canopyDashboard cce-root"+(isAsia?" cce-asia":"")}>
   {tester&&<section className="cce-tester-controls" aria-label="Celebration visual preview controls">
-   <div><span className="cce-preview-tag">TESTER ONLY · DESIGN PREVIEW</span><p>Simulate different countries and progress levels. These controls do not change learner records.</p></div>
+   <div><span className="cce-preview-tag">{isAsia?'TESTER ONLY · ASIA GRADUATION WEEK':'TESTER ONLY · DESIGN PREVIEW'}</span><p>{isAsia?'Simulated graduation week countdown and optional progress previews. No learner records or eligibility are changed.':'Simulate different countries and progress levels. These controls do not change learner records.'}</p></div>
    <label>Greeting country<select value={sampleCountry} onChange={e=>setSampleCountry(e.target.value)}>
-    <option value="">Your profile / English fallback</option><option>Ghana</option><option>Nigeria</option><option>Kenya</option><option>Botswana</option><option>Uganda</option><option>Ethiopia</option><option>Rwanda</option><option>Zimbabwe</option><option>South Africa</option><option>Malawi</option><option>Morocco</option>
+    <option value="">Your profile / English fallback</option>{(isAsia?ASIA_COUNTRIES:C2_COUNTRIES).map(c=><option key={c}>{c}</option>)}
    </select></label>
    <label>Lessons<select value={sampleLessons} onChange={e=>setSampleLessons(e.target.value)}><option value="actual">Actual progress</option><option value="4">4 / 20</option><option value="12">12 / 20</option><option value="16">16 / 20</option><option value="20">20 / 20</option></select></label>
-   <label>Assignments<select value={sampleAssignments} onChange={e=>setSampleAssignments(e.target.value)}><option value="actual">Actual submissions</option><option value="1">1 / 5</option><option value="3">3 / 5</option><option value="5">5 / 5</option></select></label>
-   <label>Achievement preview<select value={sampleGrade} onChange={e=>setSampleGrade(e.target.value)}><option value="actual">Actual graded scores</option><option value="500">Ruby · 500</option><option value="490">Emerald · 490</option><option value="465">Diamond · 465</option><option value="440">Gold · 440</option><option value="410">Silver · 410</option></select></label>
+   <label>Assignments<select value={sampleAssignments} onChange={e=>setSampleAssignments(e.target.value)}><option value="actual">{isAsia?"Actual approvals":"Actual submissions"}</option><option value="1">1 / 5</option><option value="3">3 / 5</option><option value="5">5 / 5</option></select></label>
+   {!isAsia&&<label>Achievement preview<select value={sampleGrade} onChange={e=>setSampleGrade(e.target.value)}><option value="actual">Actual graded scores</option><option value="500">Ruby · 500</option><option value="490">Emerald · 490</option><option value="465">Diamond · 465</option><option value="440">Gold · 440</option><option value="410">Silver · 410</option></select></label>}
    <button type="button" className="cce-preview-back" onClick={()=>go('/canopy/classroom')}>Back to tester home <ArrowRight size={14}/></button>
   </section>}
   <section className={'cce-hero '+(celebrating?'cce-cheering':'')}>
     <img className="cce-ribbon" src="/assets/canopy/graduation/satin-ribbon.webp" alt="" aria-hidden="true" loading="eager"/>
     <img className="cce-hero-confetti" src="/assets/canopy/graduation/confetti.webp" alt="" aria-hidden="true" loading="lazy"/>
     <div className="cce-hero-inner">
-      <div className="cce-hero-kicker">WOMATE · SHE LEADS CLIMATE · COHORT 2 / 2026</div>
+      <div className="cce-hero-kicker">{isAsia?"WOMATE · SHE LEADS ASIA · COHORT 1 / 2027":"WOMATE · SHE LEADS CLIMATE · COHORT 2 / 2026"}</div>
       <div className="cce-hero-heading"><h1 className="cce-local-cheer">{greeting.cheer}</h1><div className="cce-hero-subtitle">Look at how far you have come.</div></div>
       <p className="cce-hero-lede">Look how far you've come, {firstName}. Five powerful modules, new perspectives, and a community of women ready to make change. You've earned this moment of celebration.</p>
       <div className="cce-hero-actions">
@@ -135,24 +174,29 @@ export default function CanopyCelebration({viewer,progress=[],submissions=[],tes
     </div>
     {celebrating&&<div className="cce-confetti" aria-hidden="true"><img src="/assets/canopy/graduation/confetti.webp" alt=""/></div>}
   </section>
-  {!tester&&<section className="cce-feedback-invite" aria-label="Programme evaluation">
+  {!tester&&!isAsia&&<section className="cce-feedback-invite" aria-label="Programme evaluation">
    <div><strong>Help shape what comes next.</strong><span>Share your She Leads experience with WOMATE.</span></div>
    <a href="https://forms.gle/7pj68kYGBHPnm5mY8" target="_blank" rel="noopener noreferrer">Share feedback <ExternalLink size={15}/></a>
   </section>}
+  {isAsia&&<section className="cce-feedback-invite cce-asia-readiness" aria-label="Graduation readiness"><div><strong>Your graduation journey</strong><span>Check the remaining academic requirements and WOMATE approval. Celebrating your progress does not confirm certificate eligibility.</span></div><button className="cce-primary" type="button" onClick={()=>go('/canopy/graduation')}>Graduation page <ArrowRight size={16}/></button></section>}
   <section className="cce-overview" aria-label="Your actual learning progress">
    <div className="cce-section-heading"><div><span>01 / YOUR JOURNEY IN NUMBERS</span><h2>A little progress. A lot of possibility.</h2></div><button type="button" onClick={()=>go('/canopy/progress')}>Full progress <ArrowRight size={15}/></button></div>
    <div className="cce-performance" ref={statsRef}>
     <div className="cce-performance-rings">
      <CircularMeter value={animatedLessons} actual={totalLessons} total={20} label="Lessons completed" subtext={incomplete?'Your next lesson is waiting.':'Every lesson completed. Beautiful work!'}/>
-     <CircularMeter value={animatedAssignments} actual={totalAssignments} total={5} label="Assignments submitted" subtext="Submitted modules, not grading decisions." accent="teal"/>
+     <CircularMeter value={animatedAssignments} actual={totalAssignments} total={5} label={isAsia?"Assignments approved":"Assignments submitted"} subtext={isAsia?"Each approved assignment must score at least 80/100.":"Submitted modules, not grading decisions."} accent="teal"/>
     </div>
-    <div className="cce-grade-strip" aria-label="Five module achievement score">
+    {isAsia?<div className="cce-grade-strip cce-asia-score" aria-label="Approved assignment scores">
+      <div className="cce-grade-info"><span>APPROVED ASSIGNMENT SCORES</span><strong>{tester?'—':asiaScore}<small> / 500 points</small></strong><p>{tester?'Official marks are not simulated.':asiaApproved.length+' of 5 assignments approved at 80/100 or above.'}</p></div>
+      <div className="cce-grade-meter"><span style={{width:(tester?0:Math.min(100,Math.max(0,asiaScore/5)))+'%'}}/></div>
+      <div className="cce-grade-award"><div className="cce-grade-pending"><strong>Graduation readiness</strong><small>Lessons, assignment marks, attendance, selection code and WOMATE approval are verified separately.</small></div></div>
+    </div>:<div className="cce-grade-strip" aria-label="Five module achievement score">
       <div className="cce-grade-info"><span>YOUR GRADED ACHIEVEMENT</span><strong>{earned}<small> / 500 points</small></strong><p>{finalized?'All five modules graded · Your earned achievement':gradedCount+' of 5 module scores finalised · Badge pending final review'}</p></div>
       <div className="cce-grade-meter"><span style={{width:Math.min(100,Math.max(0,earned/5))+'%'}}/></div>
       <div className={'cce-grade-award '+(tier?'is-'+tier:'is-pending')}>
         {tier?<><span className="cce-grade-medallion" role="img" aria-label={'WOMATE '+tier+' ornamental medallion'}></span><div><strong>{tier.toUpperCase()} BADGE</strong><small>{tier==='ruby'?'Perfect 500 · Distinction':'Verified WOMATE achievement · '+earned+'/500'}</small></div></>:<div className="cce-grade-pending"><strong>Badge awaiting final grades</strong><small>Earned after all 5 module scores are finalised.</small></div>}
       </div>
-    </div>
+    </div>}
    </div>
    <div className="cce-track-heading"><span>YOUR LEARNING JOURNEY</span><b>Five steps toward leadership</b></div>
    <div className="cce-module-track" aria-label="Your lesson completion by module">
@@ -164,7 +208,7 @@ export default function CanopyCelebration({viewer,progress=[],submissions=[],tes
    {incomplete?<div className="cce-action-note"><span className="cce-action-icon"><BookOpen size={20}/></span><p><b>Your story is still unfolding.</b> You have {20-totalLessons} lesson{20-totalLessons===1?'':'s'} left. Complete each one, mark it done and reach 20/20 to stay on track.</p><button type="button" onClick={()=>go('/canopy/course/she-leads')}>Finish my lessons <ArrowRight size={16}/></button></div>:<div className="cce-action-note is-complete"><span className="cce-action-icon"><Check size={20}/></span><p><b>20 out of 20. Every lesson.</b> This is a milestone to be proud of. Keep building on what you've learned.</p><button type="button" onClick={()=>go('/canopy/portfolio')}>My impact profile <ArrowRight size={16}/></button></div>}
   </section>
   <section className="cce-countdown" aria-label="Countdown to graduation day"><img className="cce-countdown-balloons" src="/assets/canopy/graduation/balloons.webp" alt="" aria-hidden="true" loading="lazy"/>
-   <div className="cce-countdown-copy"><span><Clock3 size={16}/> THE NEXT CHAPTER</span><h2>{until.ended?'Graduation day is here.':'The countdown is on.'}</h2><p>{until.ended?'29 October 2026 has arrived. WOMATE will share official graduation and certificate instructions according to the programme process.':'29 October 2026 · The day we celebrate a community of women choosing to lead.'}</p></div>
+   <div className="cce-countdown-copy"><span><Clock3 size={16}/> THE NEXT CHAPTER</span><h2>{until.ended?(isAsia&&week&&countdownNow>=week.graduation+DAY?'Graduation week continues.':'Graduation day is here.'):'The countdown is on.'}</h2><p>{until.ended?dateLabel+' has arrived. WOMATE will share official graduation and certificate instructions according to the programme process.':dateLabel+' · The day we celebrate a community of women choosing to lead.'}</p></div>
    <div className="cce-ticker" role="timer" aria-live="off">{[['DAYS',until.days],['HOURS',until.hours],['MINUTES',until.minutes],['SECONDS',until.seconds]].map(([label,value])=><div key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>
   </section>
   <section className="cce-manifesto">

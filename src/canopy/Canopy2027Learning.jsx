@@ -107,6 +107,7 @@ import {canopyPost2026Runtime} from './canopyCohortRuntime2027';
 import {get2027ModuleSchedule,getCohortWorkspace,completeCohortLesson,getCohortAssignmentDrafts,saveCohortAssignmentDraft,submitCohortAssignmentV2,savePracticeQuiz,getPracticeQuizzes} from './canopyLearningApi';
 import {primeCanopyFeedbackAudio,playCanopyCorrectSound,playCanopyErrorSound} from './canopyFeedbackAudio';
 import './Canopy2027Learning.css';
+import CanopyCelebration,{graduationWeek,isGraduationWeek} from './CanopyCelebration2026';
 
 const go=path=>{const target=String(path||'/canopy/classroom');const current=window.location.pathname+window.location.search+window.location.hash;if(current!==target)window.history.pushState({},'',target);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:target}}));window.scrollTo({top:0,left:0,behavior:'auto'})};
 const fmt=value=>{if(!value)return'Scheduled';const d=new Date(value+'T00:00:00Z');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
@@ -120,7 +121,7 @@ function Waiting({cohort,data}){
  return <main className="canopyDashboard cx-dashboard"><section className="canopyWelcome cx-welcome"><div><span className="canopyEyebrow">MY CANOPY · {cohort.cohortKey==='she-leads-asia-c1-2027'?'ASIA 2027':'AFRICA 2027'}</span><h1>Welcome.</h1><p>Your place in {cohort.name} is confirmed.</p></div><div className="canopyProgressRing" style={{'--p':'0deg'}}><div><strong>0%</strong><span>complete</span></div></div></section><section className="canopyLockedState"><Lock/><div><h2>Awaiting programme opening</h2><p>Learning access opens {fmt(data?.schedule?.programme_open_date)}. Your course will then open week by week with the cohort.</p></div></section></main>;
 }
 
-function Home({cohort,modules,data,done,tester}){
+function Home({cohort,modules,data,done,tester,viewer,previewCelebration=false}){
  const [clock,setClock]=useState(Date.now());
  const [previewModule,setPreviewModule]=useState('');
 
@@ -182,6 +183,11 @@ function Home({cohort,modules,data,done,tester}){
  ];
 
  const asia=cohort.cohortKey==='she-leads-asia-c1-2027';
+ const scheduledGraduation=data.schedule?.graduation_date;
+ const graduationDate=graduationWeek(scheduledGraduation)?scheduledGraduation:canopyPost2026Runtime(cohort.cohortKey)?.graduationDate;
+ // The celebration occupies the calendar week of the cohort's own graduation (UTC).
+ // Tester preview is explicit and local; live membership and programme access stay enforced above.
+ if(asia&&(tester&&previewCelebration||!tester&&isGraduationWeek(graduationDate,clock)))return <CanopyCelebration key={cohort.cohortKey+':celebration'} viewer={viewer} tester={tester} onNavigate={go} asia={{modules,done,submissions:data.submissions||[],graduationDate}}/>;
 
  const poster=session?.poster
   ||(asia&&current?'/assets/canopy/asia/module-'+current.id+'.webp':null);
@@ -258,6 +264,7 @@ function Home({cohort,modules,data,done,tester}){
    <div><strong>{pct}%</strong><span>complete</span></div>
   </div>
  </section>
+ {tester&&asia&&<div className="wd27-graduation-preview"><div><strong>Graduation week preview</strong><p>Preview the Asia celebration homepage without changing your progress.</p></div><button type="button" className="canopySecondary" onClick={()=>go('/canopy/test/celebration-asia')}>Preview celebration <ArrowRight size={16}/></button></div>}
 
  {current?<section className="wd27-week">
   <header className="wd27-weekhead">
@@ -1268,5 +1275,5 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  if(section==='help')return <Canopy2027Help key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='graduation')return <Canopy2027Graduation viewer={viewer} cohortKey={cohortKey} tester={tester} data={data}/>;
  if(section==='certificate')return cohortKey==='she-leads-asia-c1-2027'?<AsiaCertificate viewer={viewer} cohortKey={cohortKey} data={data} tester={tester}/>:<Certificate data={data}/>;
- return <Home cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
+ return <Home cohort={cohort} modules={modules} data={data} done={done} tester={tester} viewer={viewer} previewCelebration={tester&&section==='celebration-preview'}/>;
 }

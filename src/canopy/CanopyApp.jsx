@@ -1476,6 +1476,9 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
   } else if(tester&&path==='/canopy/test/mission-closed'){
     content=<CanopyMissionClosedPreview/>;
+  } else if(tester&&path==='/canopy/test/celebration-asia'){
+    if(testerCohortKey!=='she-leads-asia-c1-2027')return <CanopyRedirect to="/canopy/classroom" replace/>;
+    content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={testerCohortKey} membershipStatus="active" path={path} tester/>;
   } else if(tester&&path==='/canopy/test/celebration-2026'){
    content=<CanopyCelebration viewer={viewer} progress={progress} submissions={submissions} tester onNavigate={go}/>;
  } else if(tester&&path==='/canopy/test/feedback-2026'){

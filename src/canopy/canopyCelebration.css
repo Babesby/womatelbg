@@ -283,3 +283,22 @@ html[data-canopy-theme="dark"] .cce-grade-strip{background:linear-gradient(115de
 html[data-canopy-theme="dark"] .cce-feedback-invite{background:#173e37;border-color:#345e52}
 html[data-canopy-theme="dark"] .cce-feedback-invite strong{color:#e6f8ed}
 html[data-canopy-theme="dark"] .cce-feedback-invite span{color:#b5cfc2}
+
+/* Asia celebration: the shared visual experience, with Asia-specific status and narrow-screen layout. */
+.cce-asia{min-width:0;max-width:100%;container:asia-celebration / inline-size}
+.cce-asia .cce-local-cheer{overflow-wrap:anywhere}
+.cce-asia .cce-asia-readiness>div{min-width:0;flex:1 1 260px}
+.cce-asia .cce-asia-readiness button{flex:none;min-height:44px;white-space:normal}
+.cce-asia .cce-grade-strip{min-width:0;box-sizing:border-box}
+.cce-asia .cce-grade-award{min-width:0}
+.cce-asia .cce-grade-pending small{overflow-wrap:anywhere}
+.wd27-graduation-preview{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 0;border-bottom:1px solid #a8b9af66}
+.wd27-graduation-preview p{margin:4px 0 0;font-size:13px;line-height:1.5}
+.wd27-graduation-preview button{min-height:44px}
+@container asia-celebration (max-width:640px){
+ .cce-asia .cce-grade-strip{grid-template-columns:minmax(0,1fr);gap:16px}
+ .cce-asia .cce-grade-meter,.cce-asia .cce-grade-award{grid-column:1;grid-row:auto}
+ .cce-asia .cce-module-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cce-asia .cce-section-heading,.cce-asia .cce-hero-actions{flex-wrap:wrap}
+ .cce-asia .cce-asia-readiness button{width:100%}
+}
