@@ -1520,3 +1520,23 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
  .sheHero.hero .heroCopy .actions .pill{min-height:44px;width:100%;padding:10px 14px;font-size:clamp(12px,3.35vw,14px);line-height:1.35;gap:8px;font-weight:750}
  .sheHero.hero .heroCopy .actions .pill svg{width:15px;height:15px;flex-shrink:0}
 }
+
+
+/* Homepage hero: compact mobile composition and gentle globe motion. */
+@media (max-width: 650px) {
+  .hero-home { min-height: 0; padding-bottom: 34px; }
+  .hero-home .heroTop { gap: 24px; align-items: start; }
+  .hero-home .hv-home { height: auto; min-height: 0; margin-top: 0; align-items: flex-start; justify-content: center; }
+  .hero-home .hv-home .heroCharacter { width: min(100%, 410px); height: auto; max-height: none; object-position: center top; }
+}
+@keyframes womateHomeGlobeSway {
+  0%, 100% { rotate: y -5deg; }
+  50% { rotate: y 5deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-home .hv-home .heroCharacter {
+    animation: womateHomeGlobeSway 12s ease-in-out infinite !important;
+    transform: perspective(900px) !important;
+    transform-origin: center center;
+  }
+}
