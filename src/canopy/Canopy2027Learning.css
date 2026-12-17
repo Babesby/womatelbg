@@ -1223,3 +1223,20 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
  .canopyQuizResult { flex-wrap: wrap; }
  .canopyQuizResult > div { min-width: 0; overflow-wrap: anywhere; }
 }
+
+/* Asia assessment celebration: media stays inside the green banner at every width. */
+.c27-asiaResult{container-type:inline-size}
+.c27-assessmentCelebration.c27-celebrationWithMedia{grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.5vw,30px)}
+.c27-celebrationMedia{grid-column:1/-1;justify-self:center;width:min(100%,320px);min-width:0;aspect-ratio:16/10;overflow:hidden;border-radius:12px;border:1px solid #d6b56e44;background:#092e25}
+.c27-celebrationMedia iframe{display:block;width:100%;height:100%;border:0;border-radius:inherit;max-width:100%}
+@container (min-width:760px){
+ .c27-assessmentCelebration.c27-celebrationWithMedia{grid-template-columns:clamp(88px,12cqw,132px) minmax(0,1fr) minmax(0,34%);padding:clamp(20px,3cqw,36px)}
+ .c27-celebrationWithMedia .c27-celebrationMedal{width:100%;height:auto;aspect-ratio:1}
+ .c27-celebrationMedia{grid-column:auto;justify-self:end;width:100%;max-width:360px}
+}
+@container (max-width:480px){
+ .c27-assessmentCelebration.c27-celebrationWithMedia{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:22px 16px;gap:14px}
+ .c27-celebrationMedia{grid-column:1}
+ .c27-celebrationWithMedia .c27-celebrationMedal{width:100px;height:100px}
+}
+@media(prefers-reduced-motion:reduce){.c27-celebrationMedia{display:none}}

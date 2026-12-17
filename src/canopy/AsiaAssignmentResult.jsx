@@ -70,11 +70,11 @@ export default function AsiaAssignmentResult({
    <AsiaAssessmentCelebration
     score={score}
     preview={preview}
+    celebrationUrl={motion?celebrationUrl:null}
    />
 
   }
 
-  {passed&&motion&&celebrationUrl&&<div className="ca-archive-celebration ca-result-gif"><iframe loading="lazy" title="Celebrate your module result" src={celebrationUrl} allow="fullscreen" referrerPolicy="no-referrer"/></div>}
   <div className="c27-asiaResultHeading">
 
    <div>

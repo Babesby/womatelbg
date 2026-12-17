@@ -19,7 +19,8 @@ const confetti=Array.from(
 export default function AsiaAssessmentCelebration({
  score,
  allModules=false,
- preview=false
+ preview=false,
+ celebrationUrl=null
 }){
 
  if(!allModules&&
@@ -30,7 +31,8 @@ export default function AsiaAssessmentCelebration({
  return <section
   className={
    'c27-assessmentCelebration'+
-   (allModules?' c27-celebrationAll':'')
+   (allModules?' c27-celebrationAll':'')+
+   (celebrationUrl?' c27-celebrationWithMedia':'')
   }
   aria-label={
    allModules
@@ -126,6 +128,10 @@ export default function AsiaAssessmentCelebration({
    }
 
   </div>
+
+  {celebrationUrl&&<div className="c27-celebrationMedia">
+   <iframe loading="lazy" title="Celebrate your module result" src={celebrationUrl} allow="fullscreen" referrerPolicy="no-referrer"/>
+  </div>}
 
  </section>;
 
