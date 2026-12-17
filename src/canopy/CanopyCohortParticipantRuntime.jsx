@@ -72,7 +72,7 @@ export default function CanopyCohortParticipantRuntime({viewer,cohortKey,path='/
   if(['opportunities','funding'].includes(view)&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(cohortKey))return <CohortOpportunityCatalog key={cohortKey+':'+view+':'+viewer?.user?.id} viewer={viewer} cohortKey={cohortKey} kind={view} tester={tester}/>;
   if(cohortKey==='she-leads-climate-c3-2027'||cohortKey==='she-leads-asia-c1-2027')return <Canopy2027Learning key={cohortKey+':'+(viewer?.user?.id||'')+':'+tester} viewer={viewer} cohortKey={cohortKey} section={view} path={path} tester={tester}/>;
   return <main className="canopyDashboard canopyCohortRuntime">
-    {tester&&<button type="button" className="canopySecondary canopyRuntimeBack" onClick={()=>go('/canopy/test/cohort-preview')}><ArrowLeft/> Back to cohort previews</button>}
+    {tester&&<button type="button" className="canopySecondary canopyRuntimeBack" onClick={()=>go('/canopy/classroom')}><ArrowLeft/> Back to classroom</button>}
     <RuntimeHeader runtime={runtime} tester={tester}/>
     {!tester&&<nav className="canopyRuntimeNav" aria-label={`${runtime.shortName} participant preview`}>
       {[
@@ -96,7 +96,7 @@ export function CanopyTesterRuntimeRouter({viewer}){
   const cohortKey=params.get('cohort');
   const view=params.get('view')||'overview';
   const runtime=canopyPost2026Runtime(cohortKey);
-  if(!runtime)return <main className="canopyDashboard canopyCohortRuntime"><section className="canopyRuntimePlaceholder" role="status"><ShieldCheck/><span className="canopyEyebrow">CANOPY TESTER</span><h2>Choose a cohort to preview.</h2><p>No preview cohort is assumed automatically. Select the exact cohort you want to inspect.</p><button type="button" className="canopySecondary" onClick={()=>go('/canopy/test/cohort-preview')}>Choose cohort</button></section></main>;
+  if(!runtime)return <main className="canopyDashboard canopyCohortRuntime"><section className="canopyRuntimePlaceholder" role="status"><ShieldCheck/><span className="canopyEyebrow">CANOPY TESTER</span><h2>Choose a cohort to preview.</h2><p>Return to the classroom and use the tester cohort selector in the sidebar.</p><button type="button" className="canopySecondary" onClick={()=>go('/canopy/classroom')}>Return to classroom</button></section></main>;
   const fakePath={
     overview:'/canopy/classroom',course:'/canopy/course/she-leads',assignments:'/canopy/assignments',
     schedule:'/canopy/schedule',progress:'/canopy/progress',certificate:'/canopy/certificate',
