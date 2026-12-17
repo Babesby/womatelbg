@@ -8,7 +8,7 @@ const audienceInfo={
  programme_lead:{label:'Programme Managers',location:'Staff workspace → Staff handbook',detail:'Active Asia 2027 Programme Managers only, plus administrators.'},
  programme_operations:{label:'Deputy Programme Managers',location:'Staff workspace → Staff handbook',detail:'Active Asia 2027 deputies only, plus administrators.'},
  staff:{label:'Internal staff only',location:'Staff workspace → Staff handbook / Coordinator handbook',detail:'Active authorised Asia 2027 dashboard staff, plus administrators.'},
- admin:{label:'Administrator only',location:'Admin → Programme documentation',detail:'Approval records an internal final version. No automatic external distribution or email.'}
+ admin:{label:'Administrator only',location:'Admin → Programme documentation',detail:'Approval records an internal final version. The Host Guide is included in a confirmed host appointment email only after offer acceptance and administrator confirmation; approval alone never sends email. Other administrator-only documents remain internal.'}
 };
 function Inline({value}){return <>{String(value).split(/(\*\*[^*]+\*\*)/g).map((part,i)=>part.startsWith('**')?<strong key={i}>{part.slice(2,-2)}</strong>:<React.Fragment key={i}>{part}</React.Fragment>)}</>}
 function Body({body}){return <div style={{overflowWrap:'anywhere'}}>{String(body||'').split('\n').filter(line=>line.trim()).map((line,i)=>/^#{1,3} /.test(line)?<h3 key={i}>{line.replace(/^#+ /,'')}</h3>:<p key={i} style={{whiteSpace:'pre-wrap'}}><Inline value={line.startsWith('- ')?'• '+line.slice(2):line}/></p>)}</div>}

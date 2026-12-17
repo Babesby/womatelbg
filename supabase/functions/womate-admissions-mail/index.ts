@@ -448,7 +448,10 @@ Deno.serve(async function(req){
       const selected2027=selectedAsia||selectedAfrica;
       const testPreview=selected2027&&p.test_preview===true&&p.participant_view!==true;
       if(selected2027&&!p.scratch_path)throw new Error("Missing secure 2027 selection scratch link; delivery held");
-      const subject=testPreview?"[TEST PREVIEW — NOT AN ADMISSION] WOMATE selection":selected2027?"Congratulations — Your WOMATE She Leads "+(selectedAsia?"Asia":"Africa")+" selection":apply(tpl.subject_template,p);
+      const hostSnapshot=row.template_key==="asia_team_staff_onboarding"&&row.cohort_key==="she-leads-asia-c1-2027"&&p.role_label==="Programme Host / Moderator"?p.host_appointment:null;
+      if(row.template_key==="asia_team_staff_onboarding"&&p.role_label==="Programme Host / Moderator"&&(!hostSnapshot?.guide_approved||!hostSnapshot?.html||!hostSnapshot?.subject))throw Error("Approved Host Guide snapshot missing; delivery held");
+      if(hostSnapshot&&String(hostSnapshot.session_schedule).replace(" – "," - ")!==String(p.session_schedule))throw Error("Host session changed after confirmation; delivery held for administrator review");
+      const subject=hostSnapshot?hostSnapshot.subject:testPreview?"[TEST PREVIEW — NOT AN ADMISSION] WOMATE selection":selected2027?"Congratulations — Your WOMATE She Leads "+(selectedAsia?"Asia":"Africa")+" selection":apply(tpl.subject_template,p);
       const heading=testPreview?"Your selection experience — preview":selected2027?"Congratulations. You have been selected.":apply(tpl.heading,p);
       const bodyText=selected2027?[
         testPreview?"TEST PREVIEW ONLY — This message demonstrates the selection and scratch-card experience. It is not an admissions decision or a reserved place.":"We are delighted to offer you a place in She Leads Asia · Cohort 1, 2027.",
@@ -473,7 +476,7 @@ Deno.serve(async function(req){
       ].join("\n"):apply(tpl.body_template,p);
       const ctaLabel=testPreview?"Open test scratch card":selected2027?"Open my secure selection card":apply(tpl.cta_label||"",p);
       const ctaUrl=selected2027?p.scratch_path:apply(tpl.cta_path||"",p);
-      const html=row.template_key==="asia_team_staff_onboarding"
+      const html=hostSnapshot?hostSnapshot.html:row.template_key==="asia_team_staff_onboarding"
         &&row.cohort_key==="she-leads-asia-c1-2027"
         &&recruitment
         ?staffAppointmentEmail(row,p)
@@ -486,7 +489,7 @@ Deno.serve(async function(req){
       // Atomic DB finalization updates the real deadline, selection-card
       // expiry and mail ledger together. Never retry an accepted message.
       if(recruitment){
-        const saved=await rest("womate_admissions_email_queue?id=eq."+row.id+"&status=eq.sending",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:"sent",sent_at:offerTime.toISOString(),gmail_message_id:msg.id,last_error:null,updated_at:new Date().toISOString(),payload:{role_label:p.role_label}})});
+        const saved=await rest("womate_admissions_email_queue?id=eq."+row.id+"&status=eq.sending",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:"sent",sent_at:offerTime.toISOString(),gmail_message_id:msg.id,last_error:null,updated_at:new Date().toISOString(),payload:hostSnapshot?{role_label:p.role_label,host_appointment:hostSnapshot}:{role_label:p.role_label}})});
         if(!Array.isArray(saved)||saved.length!==1)throw new Error("Recruitment mail finalization failed");
       }else await rest("rpc/womate_mail_confirm_offer_delivery",{method:"POST",body:JSON.stringify({
         p_queue:row.id,p_gmail_message_id:msg.id,p_sent_at:offerTime.toISOString(),p_acceptance_days:7
