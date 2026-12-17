@@ -1,3 +1,5 @@
+import useAsiaGraduationReadiness from './useAsiaGraduationReadiness';
+import {get2027Graduation} from './canopyLearningApi';
 import CanopyStaffHandbooks from './CanopyStaffHandbooks';
 import {
  lazy as graduationLazy,
@@ -88,7 +90,7 @@ function Canopy2027Graduation(props){
 import AsiaAssessmentCelebration from './AsiaAssessmentCelebration';
 import AsiaAssignmentResult from './AsiaAssignmentResult';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,Award,BookOpen,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles,Volume2,Square,Pause,Play} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Award,BookOpen,CalendarCheck,Check,CheckCircle2,ClipboardCheck,ExternalLink,FileText,Globe2,GraduationCap,Leaf,Lock,ShieldCheck,Sparkles,Volume2,Square,Pause,Play} from 'lucide-react';
 import {CanopyLessonActivity} from './CanopyExperience';
 import CanopyModuleGames from './CanopyModuleGames';
 import {LessonHero,LessonStepper,PracticeComplete,usePracticeCompletion,ProgressiveLesson} from './CanopyLessonFocus';
@@ -1196,6 +1198,30 @@ function LockedArea({title,copy,icon:Icon=Lock}){
  return <main className="canopyCoursePage"><section className="canopyCourseHero"><div><span className="canopyEyebrow">SHE LEADS CLIMATE MENTORSHIP</span><h1>{title}</h1></div></section><section className="canopyLockedState"><Icon/><div><h2>{title}</h2><p>{copy}</p></div></section></main>;
 }
 
+function AsiaCertificate({viewer,cohortKey,data,tester}){
+ const readiness=useAsiaGraduationReadiness({viewer,cohortKey,tester});
+ const [review,setReview]=useState({loading:!tester,info:null,error:''});
+ const [refresh,setRefresh]=useState(0);
+ useEffect(()=>{let active=true;if(tester)return;setReview({loading:true,info:null,error:''});get2027Graduation(cohortKey,viewer.session).then(info=>{if(!info||typeof info.approved!=='boolean'||typeof info.can_enter!=='boolean')throw Error('Invalid graduation response');if(active)setReview({loading:false,info,error:''})}).catch(()=>{if(active)setReview({loading:false,info:null,error:'WOMATE could not verify your certificate status.'})});return()=>{active=false}},[cohortKey,viewer?.user?.id,viewer?.session?.access_token,tester,refresh]);
+ const verified=tester?{lessons:new Set((data.lessons||[]).filter(id=>/^0[1-5][.][1-4]$/.test(id))).size,assignments:0,attendance:0,required_lessons:20,required_assignments:5,required_attendance:5,selection_code_verified:null,active_membership:null,eligible:false}:readiness.data;
+ const cert=!tester&&!readiness.loading&&!readiness.error&&verified?.eligible===true&&!review.loading&&!review.error&&review.info?.approved===true&&review.info?.can_enter===true&&review.info?.credential_code&&review.info?.certificate_url?{...data.certificate,drive_url:review.info.certificate_url,credential_code:review.info.credential_code}:null;
+ const date=review.info?.graduation_date||data.schedule?.graduation_date||canopyPost2026Runtime(cohortKey)?.graduationDate;
+ const dateLabel=date?new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'To be confirmed';
+ const cards=[
+  ['LEARNING',verified?.lessons,verified?.required_lessons,'lessons',BookOpen,'Complete all twenty lessons in the course.'],
+  ['ASSIGNMENTS',verified?.assignments,verified?.required_assignments,'approved',ClipboardCheck,'All five module assignments must be approved with at least 80/100 each.'],
+  ['LIVE ATTENDANCE',verified?.attendance,verified?.required_attendance,'sessions',CalendarCheck,'Five live sessions, with attendance verified by WOMATE.']
+ ];
+ const reload=()=>{readiness.refresh();setRefresh(x=>x+1)};
+ return <main className="ccert-page"><span className="ccert-kicker">CERTIFICATES · SHE LEADS ASIA 2027</span><h1>Your completion journey.</h1><p className="ccert-lead">Track your graduation readiness and the requirements WOMATE verifies before issuing your certificate.</p>{tester&&<p role="status" className="c27-preview">Tester preview · Lesson progress is from this preview session only. No official eligibility, approval or certificate is simulated.</p>}{!tester&&(readiness.loading||review.loading)&&<p role="status">Verifying your academic and certificate records…</p>}{!tester&&(readiness.error||review.error)&&<div role="alert" className="ccert-empty"><p>{readiness.error||review.error}</p><button type="button" className="canopySecondary" onClick={reload}>Retry verification</button></div>}
+ <section className="ccert-journey">{cards.map(([label,actual,total,unit,Icon,copy])=>{const known=Number.isInteger(actual)&&Number.isInteger(total)&&total>0;const done=known&&actual>=total;return <article key={label} className={done?'is-done':''}><div>{done?<Check/>:<Icon/>}</div><small>{label}</small><h2>{known?actual+'/'+total+' '+unit:'Awaiting verification'}</h2><p>{copy}</p>{known&&<progress aria-label={label} value={Math.min(actual,total)} max={total} style={{width:'100%'}}/>}</article>})}
+ <article className={verified?.selection_code_verified===true?'is-done':'is-admin'}><div>{verified?.selection_code_verified===true?<Check/>:<ShieldCheck/>}</div><small>SELECTION CODE</small><h2>{verified?.selection_code_verified===true?'Verified':verified?.selection_code_verified===false?'Pending':'Awaiting verification'}</h2><p>Your official selection code must be verified.</p></article>
+ <article className={verified?.active_membership===true?'is-done':'is-admin'}><div>{verified?.active_membership===true?<Check/>:<ShieldCheck/>}</div><small>COHORT MEMBERSHIP</small><h2>{verified?.active_membership===true?'Active':verified?.active_membership===false?'Not active':'Awaiting verification'}</h2><p>Active Asia Cohort 1 membership is required.</p></article>
+ <article className={review.info?.approved?'is-done':'is-admin'}><div>{review.info?.approved?<Check/>:<Award/>}</div><small>WOMATE APPROVAL</small><h2>{review.info?.approved?'Approved':review.loading||review.error||tester?'Awaiting verification':'Pending'}</h2><p>WOMATE confirms certificate eligibility separately.</p></article></section>
+ <section className="ccert-empty"><h2>Graduation · {dateLabel}</h2><p>{verified?.eligible===true?'Your academic requirements are verified. Official approval and certificate release remain separate.':'Complete the remaining requirements to prepare for graduation.'}</p><a className="canopySecondary" href="/canopy/graduation">View graduation readiness</a>{!tester&&<button className="canopySecondary" type="button" disabled={readiness.loading||review.loading} onClick={reload}>Refresh readiness</button>}</section>
+ {cert?<><div className="ccert-ready"><Award/><div><small>COMPLETION RECORD ISSUED</small><h2>Your certificate is ready.</h2><p>Use your official WOMATE-issued certificate below.</p></div></div><div className="ccert-grid"><article><small>She Leads Asia · Cohort 1 · 2027</small><h2>{cert.title||'She Leads Climate Mentorship'}</h2>{cert.issued_at&&<p>Issued {new Date(cert.issued_at).toLocaleDateString('en-GB')}</p>}<p><strong>Verification ID:</strong> {cert.credential_code} · <a href={'/verify?id='+encodeURIComponent(cert.credential_code)}>Verify on WOMATE</a></p><a href={cert.drive_url} target="_blank" rel="noopener noreferrer">View certificate <ExternalLink size={15}/></a></article></div></>:<div className="ccert-empty"><h2>{tester?'Certificate preview only':readiness.loading||review.loading||readiness.error||review.error?'Certificate status awaiting verification':'No certificate is available yet.'}</h2><p>{tester?'No certificate is issued or displayed in tester mode.':'Your certificate becomes available after verified eligibility, WOMATE approval, official issuance and the graduation opening date. Your Google Drive certificate link will appear here when released.'}</p></div>}</main>;
+}
+
 function Certificate({data}){
  const cert=data.certificate;
  return <main className="canopyProgressPage"><div className="canopyPageHead"><span className="canopyEyebrow">CREDENTIAL</span><h1>Certificates</h1></div>{cert?.drive_url?<section className="canopyLockedState"><Award/><div><h2>Your verified certificate is ready.</h2><p>WOMATE has issued your cohort certificate.</p>{cert.credential_code&&<p>Credential ID: <strong>{cert.credential_code}</strong> · <a href={'/verify?id='+encodeURIComponent(cert.credential_code)}>Verify credential</a></p>}<a className="canopyPrimary" href={cert.drive_url} target="_blank" rel="noopener noreferrer">Open certificate <ExternalLink size={15}/></a></div></section>:<section className="canopyLockedState"><GraduationCap/><div><h2>Your certificate will appear here.</h2><p>Complete the programme and continue responding to WOMATE feedback. Certificate decisions are issued after programme review.</p></div></section>}</main>;
@@ -1214,7 +1240,7 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  if(!cohort)return null;
  if(error&&loadedScope===scope)return <main className="canopyDashboard"><section className="canopyLockedState"><ShieldCheck/><div><h2>Canopy could not load this cohort.</h2><p>{error}</p><button className="canopySecondary" onClick={load}>Retry</button></div></section></main>;
  if(!data||loadedScope!==scope)return <main className="canopyDashboard" role="status"><section className="canopyLockedState"><BookOpen/><div><h2>Loading your cohort workspace…</h2><p>Retrieving your learning records.</p></div></section></main>;
- if(!tester&&data.programme_open===false)return <Waiting cohort={cohort} data={data}/>;
+ if(!tester&&data.programme_open===false&&!(cohortKey==='she-leads-asia-c1-2027'&&section==='certificate'))return <Waiting cohort={cohort} data={data}/>;
  const match=path.match(/^\/canopy\/course\/she-leads\/([^/]+)\/([^/]+)$/);
  if(match){
    const module=modules.find(m=>m.id===match[1]);
@@ -1233,6 +1259,6 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  if(section==='missions')return <Canopy2027Mission key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='help')return <Canopy2027Help key={scope} viewer={viewer} cohortKey={cohortKey} tester={tester}/>;
  if(section==='graduation')return <Canopy2027Graduation viewer={viewer} cohortKey={cohortKey} tester={tester} data={data}/>;
- if(section==='certificate')return <Certificate data={data}/>;
+ if(section==='certificate')return cohortKey==='she-leads-asia-c1-2027'?<AsiaCertificate viewer={viewer} cohortKey={cohortKey} data={data} tester={tester}/>:<Certificate data={data}/>;
  return <Home cohort={cohort} modules={modules} data={data} done={done} tester={tester}/>;
 }
