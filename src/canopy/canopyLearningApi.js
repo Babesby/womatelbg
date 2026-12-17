@@ -99,3 +99,5 @@ export const reviewAsiaAssignment=(
 
 export const getAsiaGraduationReadiness=(session)=>
  rpc('womate_asia_my_graduation_readiness',{},session);
+
+export const getAsiaStaffHandbooks=(s)=>rpc('womate_asia_staff_handbooks',{},s);
