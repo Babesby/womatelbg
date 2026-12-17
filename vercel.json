@@ -1,6 +1,13 @@
 {
   "routes": [
     {
+      "src": "^/canopy/test/(?:admin-workspace|graduate-opportunities)/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/canopy/classroom"
+      }
+    },
+    {
       "src": "^/research\\.html/?$",
       "status": 308,
       "headers": {
