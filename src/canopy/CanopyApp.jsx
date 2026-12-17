@@ -497,7 +497,7 @@ const manager=canManageCanopy(viewer);
  if(viewer?.profile?.role==='admin'&&selectedAdminKey==='she-leads-asia-c1-2027')managerItems.push(['/canopy/manage/mission-mentorship','Mission mentorship',Heart]);
  const staffRole=viewer?.staffAccess?.role;
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
- const items=manager?managerItems:(tester?[...learnerItems,['/canopy/test/celebration-2026','Preview 2026 celebration',GraduationCap],['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
+ const items=manager?managerItems:(tester?[...learnerItems,['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
  return <><aside
  id="canopy-navigation-drawer"
  className={'canopySidebar '+(open?'open':'')}
@@ -532,7 +532,7 @@ const manager=canManageCanopy(viewer);
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/courses','/canopy/expert-studio','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],
        ['Community & opportunities',UsersRound,['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations']],
        ['Graduation & alumni',GraduationCap,['/canopy/graduation','/canopy/certificate','/canopy/graduate-opportunities','/canopy/alumni-checkin']],
-       ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/celebration-2026','/canopy/test/feedback-2026','/canopy/test/mission-closed']]
+       ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/feedback-2026','/canopy/test/mission-closed']]
      ].map(([label,Icon,paths])=>{
        const children=items.filter(([p])=>paths.includes(p));
        return children.length?<details className="canopyNavGroup" key={label} defaultOpen={children.some(([p])=>route()===p)}>
@@ -686,7 +686,6 @@ function TesterDashboard({viewer,progress,submissions=[]}){
  for(const m of modules){for(const l of m.lessons){if(!done.has(l.id)){next={m,l};break}}if(next)break}
  return <><main className="canopyDashboard canopyTesterDashboard">
   <section className="canopyWelcome canopyTesterWelcome"><div><span className="canopyEyebrow">CANOPY TESTER</span><h1>Everything is open for testing.</h1><p>This account bypasses cohort dates only for WOMATE testing. Participant and admin access rules stay unchanged.</p></div><div className="canopyProgressRing" style={{'--p':`${pct*3.6}deg`}}><div><strong>{pct}%</strong><span>complete</span></div></div></section>
-  <section className="canopyContinue" style={{marginTop:18,marginBottom:18,background:'linear-gradient(110deg,#073b39,#145f51)',color:'#fff',borderRadius:18}}><div><span style={{color:'#c6ff52'}}>NEW · 2026 CELEBRATION DESIGN PREVIEW</span><h2 style={{color:'#fff'}}>See the after-deadline homepage now.</h2><p style={{color:'#d9eee7'}}>Interactive countdown, real progress, country greetings and Beyoncé soundtrack. Tester only; this does not change learner records.</p></div><button className="canopyPrimary" onClick={()=>go('/canopy/test/celebration-2026')}>Preview celebration <ArrowRight size={16}/></button></section>
   <section className="canopyTesterStatus">
    <article><Lock size={18}/><div><small>MODULE ACCESS</small><strong>All 5 modules open</strong></div></article>
    <article><FileText size={18}/><div><small>ASSIGNMENTS</small><strong>All assignments open</strong></div></article>
@@ -1422,7 +1421,7 @@ export default function CanopyApp({path:appPath}){
   window.addEventListener('pageshow',onPageShow);
   return()=>{document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pageshow',onPageShow)};
  },[]);
- if(/^\/canopy\/test\/(admin-workspace|graduate-opportunities|cohort-preview)\/?$/.test(path))return <CanopyRedirect to="/canopy/classroom" replace/>;
+ if(/^\/canopy\/test\/(admin-workspace|graduate-opportunities|cohort-preview|celebration-2026)\/?$/.test(path))return <CanopyRedirect to="/canopy/classroom" replace/>;
  if(path==='/canopy/manage/cohorts-2027'&&viewer?.profile?.role==='admin')return <CanopyRedirect to="/canopy/manage"/>
  const publicRoute=path==='/canopy'||path==='/canopy/';const authRoute=path==='/canopy/login'||path==='/canopy/signup';
  if(path==='/canopy/auth/callback')return <AuthCallback/>;if(path==='/canopy/reset-password')return <ResetPassword/>;
@@ -1478,8 +1477,6 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
   } else if(tester&&path==='/canopy/test/celebration-asia'){
     if(testerCohortKey!=='she-leads-asia-c1-2027')return <CanopyRedirect to="/canopy/classroom" replace/>;
     content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={testerCohortKey} membershipStatus="active" path={path} tester/>;
-  } else if(tester&&path==='/canopy/test/celebration-2026'){
-   content=<CanopyCelebration viewer={viewer} progress={progress} submissions={submissions} tester onNavigate={go}/>;
  } else if(tester&&path==='/canopy/test/feedback-2026'){
    content=<main className="canopyDashboard"><h1>2026 Feedback · Tester verification</h1><p>Test-only feedback verification. Learner dashboards no longer display a mandatory feedback popup.</p><p>This is tester-only verification; no learner completion or certificate record was changed.</p><a href="/canopy/classroom">Return to Canopy classroom</a><GraduationFeedback2026 session={viewer.session} tester/></main>;
   } else if(!manager&&(path==='/canopy/courses'||path.startsWith('/canopy/courses/')||path==='/canopy/expert-studio')){

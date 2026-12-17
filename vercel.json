@@ -1,7 +1,7 @@
 {
   "routes": [
     {
-      "src": "^/canopy/test/(?:admin-workspace|graduate-opportunities|cohort-preview)/?$",
+      "src": "^/canopy/test/(?:admin-workspace|graduate-opportunities|cohort-preview|celebration-2026)/?$",
       "status": 308,
       "headers": {
         "Location": "/canopy/classroom"
