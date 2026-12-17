@@ -108,3 +108,5 @@ Submit one concise report through the approved Canopy workflow: delivery status 
 | After close | Confirm broadcast ended; report technical or conduct issues privately. |
 
 One-time voluntary role; no Canopy dashboard access. Do not change content, policy, deadlines or commitments. Never share private broadcast access. Confirm receipt, availability and successful access test with coordinator by the stated deadline.
+
+**14.04 scope decision — 17 December 2026:** The standalone Staff code of conduct is removed from the Asia 2027 approval register by the programme owner. Its professional-standards paragraph is incorporated into the Speaker Guide, Host Guide and Coordinator Handbook: Treat participants and colleagues respectfully, fairly and without discrimination or harassment. Use inclusive language and maintain professional boundaries. No separate conduct document or approval is required. Existing operational safeguards, role permissions and other guide approvals are unaffected. The documentation centre now contains 13 distinct documents (including the Deputy Programme Manager handbook); the earlier count of 14 is superseded.
