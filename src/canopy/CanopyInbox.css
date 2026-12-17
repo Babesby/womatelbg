@@ -1,55 +1,65 @@
-/* Canopy inbox — quiet, editorial feed rather than stacked cards. */
-.canopyInbox{--inbox-ink:#123d32;--inbox-muted:#526b60;--inbox-line:#d5e5db;--inbox-accent:#0e6555;--inbox-soft:#edf5ef;--inbox-danger:#9c3730;width:100%;max-width:1060px;min-width:0;margin:0 auto;padding:clamp(18px,3vw,36px) clamp(16px,3vw,34px) 56px;box-sizing:border-box;color:var(--inbox-ink);container:canopy-inbox / inline-size}
+/* Canopy notification cards — compact and independently readable. */
+.canopyInbox{--inbox-ink:#123d32;--inbox-muted:#526b60;--inbox-line:#d5e5db;--inbox-accent:#0e6555;--inbox-soft:#edf5ef;--inbox-danger:#9c3730;width:100%;max-width:1120px;min-width:0;margin:0 auto;padding:clamp(18px,3vw,36px) clamp(16px,3vw,34px) 56px;box-sizing:border-box;color:var(--inbox-ink);container:canopy-inbox / inline-size}
 .canopyInbox *{box-sizing:border-box;min-width:0}
 .canopyInbox button{font-family:inherit;cursor:pointer;color:inherit}
 .canopyInbox button:disabled{opacity:.55;cursor:default}
 .canopyInbox button:focus-visible{outline:2px solid var(--inbox-accent);outline-offset:3px}
-.canopyInboxHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:22px}
-.canopyInboxHead h1{margin:0 0 6px;font-size:clamp(29px,4vw,41px);line-height:1.12;letter-spacing:-.035em;color:inherit;font-weight:750}
-.canopyInboxHead p{margin:0;font-size:14px;color:var(--inbox-muted)}
-.canopyInboxRefresh,.canopyInboxActions button,.canopyInboxVideoToggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:transparent;font-size:12px;font-weight:700;padding:9px 11px;border-radius:5px;line-height:1.4}
-.canopyInboxRefresh{border:1px solid var(--inbox-line)}
 .canopyInbox svg{flex:none}
-.canopyInboxToolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--inbox-line)}
-.canopyInboxFilters{display:flex;align-items:center;gap:20px;max-width:100%}
-.canopyInboxFilters button{background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:9px 0;display:flex;align-items:center;gap:7px;font-weight:650;font-size:14px;color:var(--inbox-muted);white-space:nowrap}
-.canopyInboxFilters button[aria-pressed=true]{border-color:var(--inbox-accent);color:var(--inbox-ink);font-weight:750}
-.canopyInboxFilters span{font-size:11px;font-variant-numeric:tabular-nums;color:var(--inbox-muted)}
+.canopyInboxHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.canopyInboxHead h1{margin:0 0 5px;font-size:clamp(29px,4vw,41px);line-height:1.12;letter-spacing:-.035em;color:inherit;font-weight:750}
+.canopyInboxHead p{margin:0;font-size:13px;color:var(--inbox-muted)}
+.canopyInboxRefresh,.canopyInboxActions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:transparent;font-size:12px;font-weight:700;padding:8px 11px;border-radius:7px;line-height:1.4}
+.canopyInboxRefresh{border:1px solid var(--inbox-line)}
+.canopyInboxToolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--inbox-line)}
+.canopyInboxFilters{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}
+.canopyInboxFilters button{background:transparent;border:1px solid transparent;border-radius:7px;min-height:42px;padding:8px 11px;display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:13px;color:var(--inbox-muted);white-space:nowrap}
+.canopyInboxFilters button[aria-pressed=true]{border-color:var(--inbox-accent);background:var(--inbox-accent);color:#fff;font-weight:750}
+.canopyInboxFilters span{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
 .canopyInboxActions{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
-.canopyInboxActions .canopyInboxDanger,.canopyInboxClear{color:var(--inbox-danger)}
+.canopyInboxActions .canopyInboxDanger{color:var(--inbox-danger)}
 .canopyInboxMessage{margin:14px 0;padding:10px 12px;border-left:3px solid var(--inbox-accent);font-size:13px;line-height:1.55;background:var(--inbox-soft);overflow-wrap:anywhere}
 .canopyInboxGroup{margin:0;padding:0}
-.canopyInboxGroup>h2{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--inbox-muted);padding:19px 0 8px;margin:0}
-.canopyInboxRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border-bottom:1px solid var(--inbox-line);margin:0;padding:0;transition:background .15s}
-.canopyInboxRow.is-unread{background:var(--inbox-soft)}
-.canopyInboxOpen{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:start;gap:13px;width:100%;border:0;background:none;padding:17px 12px;text-align:left;color:inherit;line-height:1.5}
-.canopyInboxDot{width:8px;height:8px;border-radius:50%;margin-top:7px;background:transparent}
-.is-unread .canopyInboxDot{background:var(--inbox-accent)}
-.canopyInboxCopy h3{margin:0 0 5px;font-weight:650;font-size:15px;line-height:1.45;color:inherit;overflow-wrap:anywhere}
-.is-unread .canopyInboxCopy h3{font-weight:750}
-.canopyInboxCopy p{margin:0;color:var(--inbox-muted);font-size:13px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
-.canopyInboxLink{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;color:var(--inbox-accent);font-weight:700}
-.canopyInboxOpen time{font-size:11px;color:var(--inbox-muted);line-height:1.55;text-align:right;max-width:130px;white-space:normal}
-.canopyInboxClear{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--inbox-muted)!important;border-radius:6px;margin:8px 4px 0 0}
-.canopyInboxClear:hover{color:var(--inbox-danger)!important;background:var(--inbox-soft)}
+.canopyInboxGroup>h2{font-size:12px;font-weight:700;color:var(--inbox-muted);padding:20px 0 11px;margin:0}
+.canopyInboxGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.canopyInboxCard{--card-bg:#fff5d7;--card-border:#ecdba1;--card-accent:#7d5705;--card-ink:#453a20;--card-muted:#675838;display:flex;flex-direction:column;gap:7px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:clamp(15px,2vw,21px);color:var(--card-ink);overflow-wrap:anywhere}
+.canopyInboxCard.tone-green{--card-bg:#eaf5e3;--card-border:#d0e3c5;--card-accent:#246342;--card-ink:#123d32;--card-muted:#47664e}
+.canopyInboxCard.tone-red{--card-bg:#ffece8;--card-border:#f2c9c1;--card-accent:#a33930;--card-ink:#532a25;--card-muted:#75483e}
+.canopyInboxCardHead,.canopyInboxCardTools,.canopyInboxType{display:flex;align-items:center;gap:8px}
+.canopyInboxCardHead{justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:2px}
+.canopyInboxType{font-size:11px;font-weight:750;color:var(--card-accent)}
+.canopyInboxTypeIcon{width:31px;height:31px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--card-accent) 11%,transparent)}
+.canopyInboxCardTools{margin-left:auto;gap:5px}
+.canopyInboxUnread{display:inline-flex;gap:5px;align-items:center;color:var(--card-accent);font-size:11px;font-weight:700;white-space:nowrap}
+.canopyInboxUnread i{width:7px;height:7px;background:currentColor;border-radius:50%}
+.canopyInboxClear{display:grid;place-items:center;flex:none;width:36px;height:36px;min-width:36px;padding:0;border:0;background:transparent;color:var(--card-muted)!important;border-radius:6px}
+.canopyInboxClear:hover,.canopyInboxCard button:hover{background:color-mix(in srgb,var(--card-accent) 9%,transparent)}
+.canopyInboxCard h3{font-weight:700;font-size:16px;line-height:1.35;letter-spacing:-.01em;margin:0;color:var(--card-ink)}
+.canopyInboxCard.is-unread{border-color:var(--card-accent)}
+.canopyInboxCard time{font-size:11px;color:var(--card-muted);line-height:1.4}
+.canopyInboxBody{margin:2px 0 0;color:var(--card-muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.canopyInboxBody.is-full{white-space:pre-line}
+.canopyInboxCardFoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:3px}
+.canopyInboxCardFoot:empty{display:none}
+.canopyInboxTextAction,.canopyInboxMark{display:inline-flex;align-items:center;gap:5px;padding:6px 3px;min-height:40px;background:transparent;border:0;border-radius:5px;font-size:12px;font-weight:750;color:var(--card-accent)!important;text-align:left}
+.canopyInboxMark{margin-left:auto}
 .canopyInboxEmpty{padding:56px 12px;text-align:center;color:var(--inbox-muted);display:grid;justify-items:center;gap:7px}
 .canopyInboxEmpty svg{color:var(--inbox-accent)}
 .canopyInboxEmpty h2{font-size:17px;margin:4px 0;font-weight:700;color:var(--inbox-ink)}
 .canopyInboxEmpty p{font-size:13px;margin:0}
-.canopyInboxMedia{grid-column:1/-1;padding:0 35px 15px;min-width:0}
-.canopyInboxVideoToggle{justify-content:flex-start;padding-left:0;color:var(--inbox-accent)!important}
-.canopyInboxVideo{width:100%;max-width:580px;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#092e25}
+.canopyInboxVideo{width:100%;max-width:580px;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#092e25;margin-top:8px}
 .canopyInboxVideo iframe{display:block;width:100%;height:100%;border:0}
 html[data-canopy-theme="dark"] .canopyInbox{--inbox-ink:#e2f4e9;--inbox-muted:#b3c9c0;--inbox-line:#3c5d51;--inbox-accent:#bce775;--inbox-soft:#1c4035;--inbox-danger:#ffb3a7}
-@container canopy-inbox (max-width:540px){
- .canopyInboxToolbar{gap:4px;align-items:stretch}
- .canopyInboxActions{flex:1 1 100%;border-top:1px solid var(--inbox-line);justify-content:space-between}
+html[data-canopy-theme="dark"] .canopyInboxFilters button[aria-pressed=true]{color:#123d32}
+html[data-canopy-theme="dark"] .canopyInboxCard{--card-bg:#39331d;--card-border:#78622b;--card-accent:#f4d778;--card-ink:#fff3d2;--card-muted:#ddcba1}
+html[data-canopy-theme="dark"] .canopyInboxCard.tone-green{--card-bg:#203e2d;--card-border:#466744;--card-accent:#c0ec8b;--card-ink:#e4f4e1;--card-muted:#c0d9bd}
+html[data-canopy-theme="dark"] .canopyInboxCard.tone-red{--card-bg:#452d29;--card-border:#82534b;--card-accent:#ffb6a8;--card-ink:#ffe8e4;--card-muted:#e4c0b8}
+@container canopy-inbox (min-width: 790px){.canopyInboxGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}
+@container canopy-inbox (max-width: 540px){
+ .canopyInboxToolbar{gap:9px}
+ .canopyInboxFilters{gap:4px}
+ .canopyInboxFilters button{padding:7px 8px}
+ .canopyInboxActions{flex:1 1 100%;justify-content:space-between}
  .canopyInboxActions button{padding:8px 2px}
- .canopyInboxOpen{grid-template-columns:8px minmax(0,1fr);padding:14px 8px;gap:5px 10px}
- .canopyInboxOpen time{grid-column:2;text-align:left;max-width:none}
- .canopyInboxDot{margin-top:7px}
- .canopyInboxClear{margin-right:0}
- .canopyInboxMedia{padding:0 18px 14px}
+ .canopyInboxCardFoot{gap:4px 9px}
+ .canopyInboxMark{margin-left:0}
 }
-@media(max-width:540px){.canopyInboxOpen{grid-template-columns:8px minmax(0,1fr);padding:14px 8px;gap:5px 10px}.canopyInboxOpen time{grid-column:2;text-align:left;max-width:none}}
-@media(prefers-reduced-motion:reduce){.canopyInboxRow{transition:none}}

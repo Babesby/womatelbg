@@ -1,21 +1,38 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {ArrowUpRight,Bell,CheckCheck,RefreshCw,Trash2,Play} from 'lucide-react';
+import {ArrowUpRight,Bell,CheckCheck,RefreshCw,Trash2,Play,AlertTriangle,Clock3,Sparkles,Info,Check,Star} from 'lucide-react';
 import './CanopyInbox.css';
 import {getCanopyNotifications,markNotificationRead,markAllNotificationsRead,clearNotification,clearAllNotifications,refreshLearningAutomation} from './canopyApi';
+
+// Use the existing notification type and explicit title cues; no database changes or guessed urgency from body text.
+const urgentTypes=new Set(['warning','assignment_grace','assignment_grace_window','revision_resubmission_fix','graduation_final_action','graduation_attendance_makeup','mission_name_required','mission_team_action','mission_invite_expired','certificate_correction']);
+const positiveTypes=new Set(['assignment_distinction','certificate','certificate_issued','cohort_rollover_approved','completed_appreciation_music','mission_completion','special_recognition','spotlight_featured','spotlight_nominated','spotlight_photo_approved','spotlight_photo_received','spotlight_shortlisted','talent_discovery_approval','talent_discovery_live']);
+const importantTypes=new Set(['access','assignment_score','certificate','certificate_issued','cohort_rollover_invite','collaboration_request','external_collaboration_request','graduation','graduation_final_reminder','graduate_opportunity','mission_invite','mission_review','programme_review','complaint_response']);
+function notificationTone(n){
+ const type=String(n.type||'').toLowerCase(),title=String(n.title||'').toLowerCase();
+ if(urgentTypes.has(type)||/\b(urgent|action required|final warning|overdue|revision required|deadline passed|access revoked|rejected|not approved)\b/.test(title))return {tone:'red',label:'Needs attention',important:true};
+ if(positiveTypes.has(type)||/\b(congratulations|shortlisted|achievement|well done|approved|certificate ready|celebrat(?:e|ion))\b/.test(title))return {tone:'green',label:'Achievement',important:importantTypes.has(type)};
+ if(/reminder|checkin|grace|invite|request/.test(type)||/\b(reminder|deadline|check-in|invitation)\b/.test(title))return {tone:'yellow',label:'Reminder',important:importantTypes.has(type)||/\b(final|deadline|important)\b/.test(title)};
+ return {tone:'yellow',label:'Update',important:importantTypes.has(type)||/\b(important|deadline)\b/.test(title)};
+}
+function shortMessage(body){const full=String(body||'').trim();const compact=full.replace(/\s+/g,' ');if(compact.length<=190)return {full,preview:compact,long:/[\r\n]/.test(full)};const slice=compact.slice(0,190);const boundary=slice.lastIndexOf(' ');return {full,preview:(boundary>130?slice.slice(0,boundary):slice)+'…',long:true};}
 
 export default function CanopyNotifications({viewer}){
   const[items,setItems]=useState([]);const [loading,setLoading]=useState(true);const seq=useRef(0);
   const[busy,setBusy]=useState(false);
   const[msg,setMsg]=useState('');const[loadFailed,setLoadFailed]=useState(false);
   async function load(refresh=false){const id=++seq.current;try{if(refresh&&!viewer?.runtimeCohort?.cohort_key){try{await refreshLearningAutomation(viewer.session)}catch{}}const rows=await getCanopyNotifications(viewer.session);if(id===seq.current){setItems(Array.isArray(rows)?rows:[]);setLoadFailed(false);setMsg('')}}catch(e){if(id===seq.current){setLoadFailed(true);setMsg(e?.message||'Unable to load notifications.')}}finally{if(id===seq.current)setLoading(false)}}
-  useEffect(()=>{setItems([]);setExpanded({});setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,viewer?.runtimeCohort?.cohort_key,viewer?.session?.access_token]);
-  async function open(n){try{if(!n.read_at)await markNotificationRead(viewer.session,n.id);if(n.link&&String(n.link).startsWith('/canopy/')){window.history.pushState({},'',n.link);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:n.link}}));window.scrollTo({top:0,behavior:'smooth'})}else if(n.link){const u=new URL(n.link,window.location.origin);if(u.protocol!=='https:')throw Error('This notification link is not supported.');window.location.assign(u.href)}else await load()}catch(e){setMsg(e?.message||'Unable to update this notification.')}}
+  useEffect(()=>{setItems([]);setExpanded({});setFullMessages({});setFilter('all');setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,viewer?.runtimeCohort?.cohort_key,viewer?.session?.access_token]);
+  async function markRead(n){if(n.read_at)return;await markNotificationRead(viewer.session,n.id);setItems(v=>v.map(x=>x.id===n.id?{...x,read_at:new Date().toISOString()}:x))}
+  async function markOne(n){setBusy(true);setMsg('');try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}finally{setBusy(false)}}
+  async function open(n){try{await markRead(n);if(n.link&&String(n.link).startsWith('/canopy/')){window.history.pushState({},'',n.link);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:n.link}}));window.scrollTo({top:0,behavior:'smooth'})}else if(n.link){const u=new URL(n.link,window.location.origin);if(u.protocol!=='https:')throw Error('This notification link is not supported.');window.location.assign(u.href)}else await load()}catch(e){setMsg(e?.message||'Unable to update this notification.')}}
   async function markAll(){setBusy(true);setMsg('');try{await markAllNotificationsRead(viewer.session);await load();setMsg('All notifications marked as read.')}catch(e){setMsg(e?.message||'Unable to mark notifications as read.')}finally{setBusy(false)}}
   async function clearOne(e,n){e.stopPropagation();if(!window.confirm('Clear this notification from your list?'))return;setBusy(true);setMsg('');try{await clearNotification(viewer.session,n.id);setItems(v=>v.filter(x=>x.id!==n.id));setMsg('Notification cleared.')}catch(err){setMsg(err?.message||'Unable to clear this notification.')}finally{setBusy(false)}}
   async function clearAll(){if(!items.length)return;if(!window.confirm('Clear all notifications from your list?'))return;setBusy(true);setMsg('');try{await clearAllNotifications(viewer.session);setItems([]);setMsg('All notifications cleared.')}catch(err){setMsg(err?.message||'Unable to clear notifications.')}finally{setBusy(false)}}
-  const [filter,setFilter]=useState('all'),[expanded,setExpanded]=useState({});
+  const [filter,setFilter]=useState('all'),[expanded,setExpanded]=useState({}),[fullMessages,setFullMessages]=useState({});
   const unread=items.filter(n=>!n.read_at).length;
-  const visible=items.filter(n=>filter==='all'||!n.read_at).slice().sort((a,b)=>(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0));
+  const important=items.filter(n=>notificationTone(n).important).length;
+  const filters=[['all','All',items.length],['unread','Unread',unread],['read','Read',items.length-unread],['important','Important',important]];
+  const visible=items.filter(n=>filter==='all'||(filter==='unread'&&!n.read_at)||(filter==='read'&&Boolean(n.read_at))||(filter==='important'&&notificationTone(n).important)).slice().sort((a,b)=>(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0));
   const today=new Date(),yesterday=new Date(today);yesterday.setDate(today.getDate()-1);
   const dayKey=value=>{const date=new Date(value);return Number.isFinite(date.getTime())?date.toDateString():''};
   const buckets=[{label:'Today',rows:[]},{label:'Yesterday',rows:[]},{label:'Earlier',rows:[]}];
@@ -27,25 +44,33 @@ export default function CanopyNotifications({viewer}){
     <button type="button" className="canopyInboxRefresh" disabled={loading||busy} onClick={()=>{setLoading(true);load()}}><RefreshCw size={16}/> Refresh</button>
    </header>
    <div className="canopyInboxToolbar">
-    <div className="canopyInboxFilters" aria-label="Filter notifications"><button type="button" aria-pressed={filter==='all'} onClick={()=>setFilter('all')}>All <span>{items.length}</span></button><button type="button" aria-pressed={filter==='unread'} onClick={()=>setFilter('unread')}>Unread <span>{unread}</span></button></div>
+    <div className="canopyInboxFilters" aria-label="Filter notifications">{filters.map(([id,label,count])=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{id==='important'&&<Star size={14}/>} {label} <span>{count}</span></button>)}</div>
     <div className="canopyInboxActions">
      {unread>0&&<button type="button" disabled={busy||loading} onClick={markAll}><CheckCheck size={16}/> Mark all as read</button>}
      {items.length>0&&<button type="button" className="canopyInboxDanger" disabled={busy||loading} onClick={clearAll}><Trash2 size={15}/> Clear all</button>}
     </div>
    </div>
    {msg&&<p className="canopyInboxMessage" role="status">{msg}</p>}
-   {loading?<div className="canopyInboxEmpty" role="status">Loading notifications…</div>:!visible.length&&loadFailed?<div className="canopyInboxEmpty"><p>Notifications could not be loaded. Use Refresh to try again.</p></div>:!visible.length?<div className="canopyInboxEmpty"><Bell size={25}/><h2>{filter==='unread'?'No unread notifications':items.length===0?'No notifications yet':'No notifications to show'}</h2><p>{filter==='unread'?'You’re up to date.':'Updates from WOMATE will appear here.'}</p></div>:
+   {loading?<div className="canopyInboxEmpty" role="status">Loading notifications…</div>:!visible.length&&loadFailed?<div className="canopyInboxEmpty"><p>Notifications could not be loaded. Use Refresh to try again.</p></div>:!visible.length?<div className="canopyInboxEmpty"><Bell size={25}/><h2>{filter==='unread'?'No unread notifications':filter==='read'?'No read notifications':filter==='important'?'No important notifications':items.length===0?'No notifications yet':'No notifications to show'}</h2><p>{filter==='unread'?'You’re up to date.':filter==='important'?'Priority alerts and significant programme updates will appear here.':'Updates from WOMATE will appear here.'}</p></div>:
     buckets.filter(bucket=>bucket.rows.length>0).map(bucket=><section className="canopyInboxGroup" key={bucket.label} aria-label={bucket.label}>
      <h2>{bucket.label}</h2>
-     <div>{bucket.rows.map(n=>{const music=n.type==='completed_appreciation_music';return <article key={n.id} className={'canopyInboxRow'+(!n.read_at?' is-unread':'')}>
-      <button type="button" className="canopyInboxOpen" onClick={()=>open(music?{...n,link:null}:n)}>
-       <span className="canopyInboxDot" aria-label={n.read_at?'Read':'Unread'}/>
-       <div className="canopyInboxCopy"><h3>{n.title}</h3><p>{n.body}</p>{n.link&&!music&&<span className="canopyInboxLink">Open notification <ArrowUpRight size={13}/></span>}</div>
+     <div className="canopyInboxGrid">{bucket.rows.map(n=>{
+      const music=n.type==='completed_appreciation_music',meta=notificationTone(n),body=shortMessage(n.body),isFull=Boolean(fullMessages[n.id]);
+      const Icon=meta.tone==='red'?AlertTriangle:meta.tone==='green'?Sparkles:meta.label==='Reminder'?Clock3:Info;
+      return <article key={n.id} className={'canopyInboxCard tone-'+meta.tone+(!n.read_at?' is-unread':'')}>
+       <header className="canopyInboxCardHead"><div className="canopyInboxType"><span className="canopyInboxTypeIcon"><Icon size={17}/></span><span>{meta.label}</span>{meta.important&&<Star size={12} fill="currentColor" aria-label="Important"/>}</div><div className="canopyInboxCardTools">{!n.read_at&&<span className="canopyInboxUnread"><i/> Unread</span>}<button type="button" className="canopyInboxClear" aria-label={'Clear notification: '+n.title} title="Clear notification" disabled={busy||loading} onClick={e=>clearOne(e,n)}><Trash2 size={16}/></button></div></header>
+       <h3>{n.title}</h3>
        <time dateTime={n.created_at}>{formatTime(n.created_at)}</time>
-      </button>
-      <button type="button" className="canopyInboxClear" aria-label={'Clear notification: '+n.title} title="Clear notification" disabled={busy||loading} onClick={e=>clearOne(e,n)}><Trash2 size={16}/></button>
-      {music&&<div className="canopyInboxMedia"><button type="button" className="canopyInboxVideoToggle" aria-expanded={Boolean(expanded[n.id])} onClick={()=>setExpanded(v=>({...v,[n.id]:!v[n.id]}))}><Play size={16}/> {expanded[n.id]?'Hide video':'Watch appreciation video'}</button>{expanded[n.id]&&<div className="canopyInboxVideo"><iframe title="African Woman by Becca" src="https://www.youtube.com/embed/XnDdJkoEyAk" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div>}</div>}
-     </article>})}</div>
+       <p className={'canopyInboxBody'+(isFull?' is-full':'')}>{isFull?body.full:body.preview}</p>
+       <footer className="canopyInboxCardFoot">
+        {body.long&&<button type="button" className="canopyInboxTextAction" aria-expanded={isFull} onClick={()=>setFullMessages(v=>({...v,[n.id]:!v[n.id]}))}>{isFull?'Show less':'Read more'}</button>}
+        {n.link&&!music&&<button type="button" className="canopyInboxTextAction" onClick={()=>open(n)}>Open <ArrowUpRight size={14}/></button>}
+        {music&&<button type="button" className="canopyInboxTextAction" aria-expanded={Boolean(expanded[n.id])} onClick={()=>setExpanded(v=>({...v,[n.id]:!v[n.id]}))}><Play size={14}/> {expanded[n.id]?'Hide video':'Watch video'}</button>}
+        {!n.read_at&&<button type="button" className="canopyInboxMark" disabled={busy||loading} onClick={()=>markOne(n)}><Check size={15}/> Mark as read</button>}
+       </footer>
+       {music&&expanded[n.id]&&<div className="canopyInboxVideo"><iframe title="African Woman by Becca" src="https://www.youtube.com/embed/XnDdJkoEyAk" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div>}
+      </article>
+     })}</div>
     </section>)}
   </main>
 }

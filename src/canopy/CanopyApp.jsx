@@ -1531,7 +1531,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(path==='/canopy/rollover')content=<CanopyRolloverOffer viewer={viewer}/>;
  else if(path==='/canopy/help')content=<Suspense fallback={<main className="canopyHelp"><div className="canopyHelpLazyState">Opening Help & complaints…</div></main>}><CanopyHelp viewer={viewer}/></Suspense>;
  else if(path==='/canopy/graduation')content=<CanopyGraduationPortal viewer={viewer} tester={tester}/>;
- else if(path==='/canopy/alumni-checkin')content=<CanopyAlumniCheckin key={(viewer?.user?.id||'')+':'+tester} viewer={viewer} tester={tester}/>;
+ else if(path==='/canopy/alumni-checkin')content=<CanopyAlumniCheckin key={(viewer?.user?.id||'')+':'+tester+':'+(tester?testerCohortKey:learnerRuntimeCohort?.cohort_key||'')} viewer={viewer} tester={tester} cohortKey={tester?testerCohortKey:learnerRuntimeCohort?.cohort_key||''}/>;
  else if(path==='/canopy/certificate')content=<CanopyCertificate viewer={viewer} progress={progress} submissions={submissions}/>;
  else if(path==='/canopy/assignments')content=<CanopyAssignmentsV2 viewer={viewer}/>;
  else if(path==='/canopy/progress')content=<Progress progress={progress} submissions={submissions}/>;
