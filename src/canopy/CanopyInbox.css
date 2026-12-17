@@ -38,10 +38,11 @@
 .canopyInboxCard time{font-size:11px;color:var(--card-muted);line-height:1.4}
 .canopyInboxBody{margin:2px 0 0;color:var(--card-muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .canopyInboxBody.is-full{white-space:pre-line}
-.canopyInboxCardFoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:3px}
+.canopyInboxCardFoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:2px 16px;margin:2px 0 0;padding:0;background:none;border:0;min-height:0;width:auto;box-shadow:none}
 .canopyInboxCardFoot:empty{display:none}
-.canopyInboxTextAction,.canopyInboxMark{display:inline-flex;align-items:center;gap:5px;padding:6px 3px;min-height:40px;background:transparent;border:0;border-radius:5px;font-size:12px;font-weight:750;color:var(--card-accent)!important;text-align:left}
-.canopyInboxMark{margin-left:auto}
+.canopyInbox .canopyInboxCardFoot>button{appearance:none;display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;padding:4px 0;margin:0;min-height:32px;height:auto;width:auto;max-width:100%;background:none!important;box-shadow:none!important;border:0;border-radius:0;font-size:12px;font-weight:750;color:var(--card-accent)!important;text-align:left;text-decoration:none;line-height:1.4;white-space:normal}
+.canopyInbox .canopyInboxCardFoot>button:hover:not(:disabled){background:none!important;text-decoration:underline;text-underline-offset:3px}
+.canopyInbox .canopyInboxCardFoot>.canopyInboxMark{margin-left:auto}
 .canopyInboxEmpty{padding:56px 12px;text-align:center;color:var(--inbox-muted);display:grid;justify-items:center;gap:7px}
 .canopyInboxEmpty svg{color:var(--inbox-accent)}
 .canopyInboxEmpty h2{font-size:17px;margin:4px 0;font-weight:700;color:var(--inbox-ink)}
@@ -61,5 +62,6 @@ html[data-canopy-theme="dark"] .canopyInboxCard.tone-red{--card-bg:#452d29;--car
  .canopyInboxActions{flex:1 1 100%;justify-content:space-between}
  .canopyInboxActions button{padding:8px 2px}
  .canopyInboxCardFoot{gap:4px 9px}
- .canopyInboxMark{margin-left:0}
+ .canopyInbox .canopyInboxCardFoot>.canopyInboxMark{margin-left:0}
+ .canopyInbox .canopyInboxCardFoot>button{min-height:44px}
 }

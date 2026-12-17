@@ -62,12 +62,12 @@ export default function CanopyNotifications({viewer}){
        <h3>{n.title}</h3>
        <time dateTime={n.created_at}>{formatTime(n.created_at)}</time>
        <p className={'canopyInboxBody'+(isFull?' is-full':'')}>{isFull?body.full:body.preview}</p>
-       <footer className="canopyInboxCardFoot">
+       <div className="canopyInboxCardFoot" role="group" aria-label="Notification actions">
         {body.long&&<button type="button" className="canopyInboxTextAction" aria-expanded={isFull} onClick={()=>setFullMessages(v=>({...v,[n.id]:!v[n.id]}))}>{isFull?'Show less':'Read more'}</button>}
         {n.link&&!music&&<button type="button" className="canopyInboxTextAction" onClick={()=>open(n)}>Open <ArrowUpRight size={14}/></button>}
         {music&&<button type="button" className="canopyInboxTextAction" aria-expanded={Boolean(expanded[n.id])} onClick={()=>setExpanded(v=>({...v,[n.id]:!v[n.id]}))}><Play size={14}/> {expanded[n.id]?'Hide video':'Watch video'}</button>}
         {!n.read_at&&<button type="button" className="canopyInboxMark" disabled={busy||loading} onClick={()=>markOne(n)}><Check size={15}/> Mark as read</button>}
-       </footer>
+       </div>
        {music&&expanded[n.id]&&<div className="canopyInboxVideo"><iframe title="African Woman by Becca" src="https://www.youtube.com/embed/XnDdJkoEyAk" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div>}
       </article>
      })}</div>
