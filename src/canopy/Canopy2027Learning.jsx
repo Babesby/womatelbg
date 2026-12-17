@@ -1186,7 +1186,7 @@ function Resources2027({cohortKey,modules,viewer,tester}){
  const matches=r=>!term||[r.title,r.type,r.note,r.author].some(v=>String(v||'').toLowerCase().includes(term));
  const visible=groups.filter(m=>moduleFilter==='all'||m.id===moduleFilter).map(m=>({...m,items:m.items.filter(matches)})).filter(m=>m.items.length);
  const total=groups.reduce((sum,m)=>sum+m.items.length,0);
- const guides=isAsia?[{title:'Participant handbook',type:'Programme guide',note:'Your programme journey, expectations and participation guidance.',url:'/assets/canopy/asia/participant-handbook.html'},{title:'Academic review and assessment guide',type:'Academic review',note:'Lesson review notes. All 20 Asia lessons approved on 17 December 2026; separate assessment approvals remain tracked.',url:'/assets/canopy/asia/academic-review.html'}]:[];
+ const guides=isAsia?[{title:'Participant handbook',type:'Programme guide',note:'Your programme journey, expectations and participation guidance.',url:'/assets/canopy/asia/participant-handbook.html'},{title:'Academic review and assessment guide',type:'Academic review',note:'Lesson review notes. All 20 Asia lessons and the assessment/game manual review approved on 17 December 2026.',url:'/assets/canopy/asia/academic-review.html'}]:[];
  const shownGuides=moduleFilter==='all'?guides.filter(matches):[];
  const count=visible.reduce((sum,m)=>sum+m.items.length,0)+shownGuides.length;
  function ResourceRow({item}){return <li><a href={item.url} target="_blank" rel="noopener noreferrer"><span>{item.title}</span><ExternalLink size={15} aria-hidden="true"/><span className="c27-library-sr"> (opens in a new tab)</span></a></li>}
