@@ -101,3 +101,6 @@ export const getAsiaGraduationReadiness=(session)=>
  rpc('womate_asia_my_graduation_readiness',{},session);
 
 export const getAsiaStaffHandbooks=(s)=>rpc('womate_asia_staff_handbooks',{},s);
+
+export const getAsiaDocuments=s=>rpc('womate_asia_document_list',{},s);
+export const changeAsiaDocument=(id,version,action,body,s)=>rpc('womate_asia_document_change',{p_id:id,p_version:version,p_action:action,p_body:body??null},s);
