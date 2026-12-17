@@ -1240,3 +1240,41 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
  .c27-celebrationWithMedia .c27-celebrationMedal{width:100px;height:100px}
 }
 @media(prefers-reduced-motion:reduce){.c27-celebrationMedia{display:none}}
+
+/* Asia certificate: editorial progress dashboard, no individual cards. */
+.c27-cert{width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,36px);box-sizing:border-box;color:var(--canopy-ink,#123d32);min-width:0}
+.c27-cert *{box-sizing:border-box;min-width:0}
+.c27-cert h1,.c27-cert h2,.c27-cert p{margin:0}
+.c27-cert-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:28px}
+.c27-cert-header small,.c27-cert-graduation small{font-size:10px;font-weight:800;letter-spacing:.1em}
+.c27-cert-header h1{font-size:clamp(27px,3vw,40px);line-height:1.12;margin:9px 0}
+.c27-cert p{font-size:13px;line-height:1.65;color:var(--canopy-muted,#526b60)}
+.c27-cert-refresh,.c27-cert-notice button{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--canopy-line,#d5e5db);background:transparent;color:inherit;border-radius:7px;padding:10px 14px;cursor:pointer}
+.c27-cert-refresh:disabled{opacity:.5;cursor:default}
+.c27-cert-notice{font-size:12px!important;margin:0 0 18px!important}
+.c27-cert-progress,.c27-cert-checks{padding:24px 0;border-top:1px solid var(--canopy-line,#d5e5db)}
+.c27-cert h2{font-size:17px;font-weight:750;line-height:1.3}
+.c27-cert-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
+.c27-cert-metric+ .c27-cert-metric{border-left:1px solid var(--canopy-line,#d5e5db);padding-left:24px}
+.c27-cert-metric-label{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.075em;color:var(--canopy-muted,#526b60)}
+.c27-cert-count{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:12px 0 9px}
+.c27-cert-count strong{font-size:clamp(28px,3.5vw,42px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.c27-cert-count strong span{font-size:.65em;font-weight:550;opacity:.65}
+.c27-cert-count small{font-size:12px}
+.c27-cert-metric progress{display:block;width:100%;height:5px;appearance:none;border:0;background:#dce8df;border-radius:8px;overflow:hidden;margin-bottom:12px;accent-color:#0e6555}
+.c27-cert-metric progress::-webkit-progress-bar{background:#dce8df;border-radius:8px}
+.c27-cert-metric progress::-webkit-progress-value{background:#0e6555;border-radius:8px}
+.c27-cert-metric progress::-moz-progress-bar{background:#0e6555;border-radius:8px}
+.c27-cert-checks h2{margin-bottom:10px}
+.c27-cert-check{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--canopy-line,#d5e5db);font-size:13px}
+.c27-cert-check:last-child{border-bottom:0}
+.c27-cert-check-name,.c27-cert-status{display:flex;align-items:center;gap:8px}
+.c27-cert-status{font-size:12px;color:var(--canopy-muted,#526b60);text-align:right}
+.c27-cert-status.is-verified{color:#0e6555;font-weight:700}
+.c27-cert-graduation{display:flex;align-items:center;gap:18px;background:#092e25;color:#fff;padding:clamp(18px,3vw,28px);border-radius:10px;margin:6px 0 24px}
+.c27-cert-grad-icon{color:#cbf36b;flex:none}.c27-cert-graduation>div:nth-child(2){flex:1}
+.c27-cert-graduation small{color:#cbf36b}.c27-cert-graduation h2{font-size:clamp(20px,2.4vw,27px);margin:5px 0}
+.c27-cert-graduation p{color:#d5e6dc}.c27-cert-graduation a{display:inline-flex;align-items:center;gap:8px;color:#cbf36b;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap}
+.c27-cert-issued{display:flex;align-items:flex-start;gap:15px;padding:18px 0;border-top:1px solid var(--canopy-line,#d5e5db)}
+.c27-cert-issued>svg{flex:none;color:var(--canopy,#0e6555)}.c27-cert-issued h2{margin-bottom:5px}.c27-cert-issued a{color:var(--canopy,#0e6555);font-weight:700}
+@media(max-width:650px){.c27-cert-header{flex-wrap:wrap}.c27-cert-metrics{grid-template-columns:1fr;gap:0;margin-top:10px}.c27-cert-metric{padding:16px 0}.c27-cert-metric+ .c27-cert-metric{border-left:0;border-top:1px solid var(--canopy-line,#d5e5db);padding:16px 0}.c27-cert-graduation{flex-wrap:wrap}.c27-cert-graduation a{margin-left:48px;white-space:normal}.c27-cert-check{align-items:flex-start}.c27-cert-status{max-width:48%}}
