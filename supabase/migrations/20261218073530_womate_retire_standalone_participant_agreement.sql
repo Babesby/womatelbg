@@ -1,0 +1,1 @@
+do $$ begin if exists(select 1 from private.womate_asia_documents where id='agreement' and status<>'draft') then raise exception 'Approved participant agreement history exists; preserve before retirement'; end if; delete from private.womate_asia_documents where id='agreement' and status='draft'; end $$;
