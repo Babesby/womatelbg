@@ -1,0 +1,24 @@
+.hostSheet{box-sizing:border-box;width:100%;max-width:900px;margin:24px auto;background:#fff;border:1px solid #d8e6e0;border-radius:4px;padding:clamp(16px,4vw,48px);color:#26483f;overflow-wrap:anywhere;line-height:1.65;font-size:15px}
+.hostSheetBrand{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:0 0 28px;color:#0e4d4a}
+.hostSheetBrand img{width:clamp(120px,24vw,215px);height:auto;max-width:50%;object-fit:contain}
+.hostSheetBrand span{text-align:right;font-size:12px;font-weight:750;line-height:1.4;text-transform:uppercase}
+.hostSheetKicker{color:#0e4d4a;font-size:11px;letter-spacing:.07em;font-weight:750;margin-bottom:8px}
+.hostSheet .hostSheetTitle{font-size:clamp(22px,3.5vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.025em;color:#073b39;margin:0 0 18px}
+.hostSheet .hostSheetTitle+p{background:#eef5f1;border-left:7px solid #c6ff52;color:#073b39;font-size:13px;font-weight:700;padding:10px 12px;margin:12px 0 18px}
+.hostSheet .hostSheetSection{background:#0e4d4a;color:#fff;font-size:15px;letter-spacing:.03em;text-transform:uppercase;line-height:1.4;padding:10px 14px;margin:28px 0 14px;border-radius:2px}
+.hostSheet h4{color:#0e4d4a;font-size:16px;margin:20px 0 9px}
+.hostSheet p{font-size:15px;line-height:1.65;margin:8px 0;color:inherit}
+.hostSheet .hostSheetBullet{position:relative;padding-left:17px;margin:7px 0}
+.hostSheetBullet:before{content:'•';position:absolute;left:0;color:#0e4d4a;font-weight:800}
+.hostSheetStep{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;background:#f2f7f3;margin:8px 0;padding:10px 12px;border-radius:3px}
+.hostSheetStep span{font-weight:800;background:#dcece3;color:#073b39;text-align:center;padding:2px 0}
+.hostSheetStep p{margin:0}
+.hostSheet blockquote{border-left:6px solid #c6ff52;background:#f2f8e9;margin:16px 0;padding:12px 16px;color:#173d35}
+.hostSheetTableWrap{width:100%;min-width:0;margin:14px 0 22px;overflow-x:auto}
+.hostSheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:1.5}
+.hostSheet table th,.hostSheet table td{border:1px solid #c1d9d0;text-align:left;vertical-align:top;padding:9px 12px;white-space:normal;overflow-wrap:anywhere;color:#26483f}
+.hostSheet table thead th{background:#0e4d4a;color:white;font-weight:700}
+.hostSheet table th:first-child{width:34%}
+.hostSheet table tbody th{background:#e8f2ef;color:#0e4d4a;font-weight:650}
+.hostSheetEnd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #c1d9d0;margin:32px 0 0;padding-top:14px;font-size:11px;color:#0e4d4a}
+@media(max-width:520px){.hostSheet{padding:16px;margin:16px 0}.hostSheetBrand{gap:10px;margin-bottom:20px}.hostSheetBrand span{font-size:9px}.hostSheet table th,.hostSheet table td{padding:7px;font-size:12px}.hostSheet table th:first-child{width:31%}.hostSheet p{font-size:14px}.hostSheet .hostSheetSection{font-size:13px}.hostSheetStep{grid-template-columns:25px minmax(0,1fr);gap:8px;padding:8px}}
