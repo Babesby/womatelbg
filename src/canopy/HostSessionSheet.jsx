@@ -2,7 +2,7 @@ import React from 'react';
 import './hostSessionSheet.css';
 
 const splitRow=line=>line.trim().slice(1,-1).split('|').map(cell=>cell.trim());
-export default function HostSessionSheet({body,module}){
+export default function HostSessionSheet({body,module,role='HOST COORDINATOR'}){
  const lines=String(body||'').split(/\r?\n/).filter(line=>line.trim());
  const blocks=[];
  for(let i=0;i<lines.length;){
@@ -25,5 +25,5 @@ export default function HostSessionSheet({body,module}){
   else if(/^\d+\. /.test(line)){const [n,...rest]=line.split(' ');blocks.push(<div className="hostSheetStep" key={key}><span>{n.slice(0,-1)}</span><p>{rest.join(' ')}</p></div>);}
   else blocks.push(<p key={key}>{line}</p>);
  }
- return <article className="hostSheet"><div className="hostSheetBrand"><img src="/assets/img/logo.svg" alt="WOMATE — Women in Climate"/><span>Driving inclusive climate action<br/>with technology</span></div><div className="hostSheetKicker">SHE LEADS ASIA 2027 · MODULE {module} · HOST COORDINATOR</div>{blocks}<div className="hostSheetEnd"><strong>WOMATE — Women in Climate</strong><span>Knowledge · Technology · Community</span></div></article>
+ return <article className="hostSheet"><div className="hostSheetBrand"><img src="/assets/img/logo.svg" alt="WOMATE — Women in Climate"/><span>Driving inclusive climate action<br/>with technology</span></div><div className="hostSheetKicker">SHE LEADS ASIA 2027{module?' · MODULE '+module:''} · {role}</div>{blocks}<div className="hostSheetEnd"><strong>WOMATE — Women in Climate</strong><span>Knowledge · Technology · Community</span></div></article>
 }
