@@ -7,7 +7,7 @@ export default function VerifyCertificate(){
  const initial=new URLSearchParams(window.location.search).get('id')||'';
  const [id,setId]=useState(initial.toUpperCase()),[record,setRecord]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  async function verify(e){e?.preventDefault();setError('');setRecord(null);const code=id.trim().toUpperCase();
- if(!/^(?:SLCMPC02-\d{3,10}|SLCMP-C2-(?:PMM|DPMM)-[A-Z]{2}|SL(?:AS01|AF03)-2027-[A-F0-9]{32})$/.test(code)){setError('Enter the complete certificate ID printed on your credential.');return}
+ if(!/^(?:SLCMPC02-\d{3,10}|SLCMP-C2-(?:(?:PMM|DPMM)-[A-Z]{2}|(?:LEF|LEC)-M0[1-5]-\d{3})|SL(?:AS01|AF03)-2027-[A-F0-9]{32})$/.test(code)){setError('Enter the complete certificate ID printed on your credential.');return}
  if(!URL||!KEY){setError('Verification service is temporarily unavailable.');return}
  setBusy(true);try{
  const res=await fetch(URL+'/rest/v1/rpc/'+((code.startsWith('SLCMPC02-')||code.startsWith('SLCMP-C2-'))?'womate_verify_certificate':'womate_verify_certificate_2027'),{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
