@@ -397,7 +397,7 @@ export default function CanopyStaffWorkspace({viewer,path,onSignOut}){
       <div className="cstaffSideFoot"><small>She Leads Climate Mentorship</small><b>Cohort 2 · 2026</b></div>
     </aside>
     <div className="cstaffMain">
-      <header className="cstaffTop"><button className="cstaffMenu" onClick={()=>setOpen(true)}><Menu/></button><div><small>{moduleId?moduleLabel(moduleId):'CANOPY DELIVERY TEAM'}</small><b>{nameFrom(viewer)}</b></div>{!isPreview&&<button className="cstaffSignout" onClick={onSignOut}><LogOut/><span>Sign out</span></button>}</header>
+      <header className="cstaffTop"><button className="cstaffMenu" onClick={()=>setOpen(true)}><Menu/></button><div><small>{moduleId?moduleLabel(moduleId):'CANOPY DELIVERY TEAM'}</small><b>{nameFrom(viewer)}</b></div>{!isPreview&&viewer?.cohortStaff?.some(a=>a.status==='active')&&<a className="cstaffSignout" href="/canopy/cohort-staff">Asia 2027 workspace</a>}{!isPreview&&<button className="cstaffSignout" onClick={onSignOut}><LogOut/><span>Sign out</span></button>}</header>
       <main className="cstaffContent"><div className="cstaffPageHead"><span>{ROLE_LABELS[role]}</span><h1>{(NAV[role].find(x=>x[0]===view)||[])[1]||'Workspace'}</h1><p>{isPreview?'Review this role’s workspace and available functions.':'Your Canopy workspace for She Leads Cohort 2.'}</p></div>{content}</main>
     </div>
   </div>;

@@ -497,7 +497,8 @@ const manager=canManageCanopy(viewer);
  if(viewer?.profile?.role==='admin'&&selectedAdminKey==='she-leads-asia-c1-2027')managerItems.push(['/canopy/manage/mission-mentorship','Mission mentorship',Heart]);
  const staffRole=viewer?.staffAccess?.role;
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
- const items=manager?managerItems:(tester?[...learnerItems,['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
+ const baseItems=manager?managerItems:(tester?[...learnerItems,['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
+ const items=viewer?.staffAccess&&viewer?.cohortStaff?.some(a=>a.status==='active')?[['/canopy/cohort-staff','Asia 2027 staff workspace',Globe2],...baseItems]:baseItems;
  return <><aside
  id="canopy-navigation-drawer"
  className={'canopySidebar '+(open?'open':'')}
@@ -1429,7 +1430,7 @@ export default function CanopyApp({path:appPath}){
  if(authRoute)return <><Auth mode={path.endsWith('signup')?'signup':'login'}/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(loading)return <div className="canopyLoading"><Leaf/><span>Opening Canopy…</span></div>;
  if(!viewer)return <CanopyRedirect to="/canopy/login"/>
- if(viewer.cohortStaff?.length&&!viewer.staffAccess&&!canManageCanopy(viewer))return <CohortStaffWorkspace viewer={viewer} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
+ if(viewer.cohortStaff?.some(a=>a.status==='active')&&(path==='/canopy/cohort-staff'||(!viewer.staffAccess&&!canManageCanopy(viewer))))return <CohortStaffWorkspace viewer={viewer} onLegacy={viewer.staffAccess?()=>go(canManageCanopy(viewer)?'/canopy/manage':'/canopy/operations'):null} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
 
 /* WOMATE_PROGRAMME_MANAGER_LIVE_ROUTER_DEEP_FIX_20260921 */
 const __womatePreviewPath=
