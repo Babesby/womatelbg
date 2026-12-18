@@ -342,6 +342,40 @@ async function sendGmail(accessToken,to,subject,html){
  return data;
 }
 
+
+function managementExtensionHtml(row){
+  const larona=row.staff_role==='programme_lead';
+  const first=larona?'Larona':'Makaria';
+  const role=larona?'Programme & Monitoring Manager':'Deputy Programme & Monitoring Manager';
+  const appreciative=larona?'Your leadership, dedication and voluntary service throughout the 2026 programme have been deeply appreciated.':'Your commitment, professionalism and voluntary service throughout the 2026 programme have been deeply appreciated.';
+  const intro=larona?'Following your outstanding contribution as ':'Following your dedicated contribution as ';
+  const rows=[['Position',role],['Programme','She Leads Asia 2027 · Cohort 1'],['Duration','March – 22 April 2027'],['Work arrangement','Remote'],['Appreciation stipend','GHS 500']].map(([label,value])=>'<tr><td style="padding:10px 12px;border-bottom:1px solid #dfe8df;font-size:13px;color:#476459;vertical-align:top;width:35%">'+esc(label)+'</td><td style="padding:10px 12px;border-bottom:1px solid #dfe8df;font-size:14px;font-weight:700;color:#073B39">'+esc(value)+'</td></tr>').join('');
+  const para=(value)=>'<p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#38584e">'+esc(value)+'</p>';
+  return '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extension of Appointment</title></head><body style="margin:0;padding:0;background:#f3f7f3;font-family:Arial,Helvetica,sans-serif;color:#073B39"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f7f3"><tr><td align="center" style="padding:22px 10px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:white;border:1px solid #dce8df"><tr><td style="padding:24px;background:#073B39;color:white"><div style="font-size:28px;font-weight:800;letter-spacing:.7px;color:white">WOMATE<span style="color:#C6FF52">.</span></div><div style="font-size:11px;letter-spacing:1.5px;margin-top:4px;color:#d5e8de">WOMEN IN CLIMATE</div></td></tr><tr><td style="background:#0e4d4a;padding:24px;color:#fff;border-bottom:4px solid #C6FF52"><div style="font-size:11px;letter-spacing:1.2px;font-weight:bold;color:#C6FF52">SHE LEADS ASIA · COHORT 1 · 2027</div><h1 style="font:700 30px/1.15 Georgia,serif;margin:12px 0 0;color:#fff">Extension of Appointment</h1></td></tr><tr><td style="padding:24px"><p style="font-size:16px;font-weight:bold;margin:0 0 16px">Dear '+esc(first)+',</p>'+para(intro+role+' during the She Leads Climate Mentorship Programme 2026, we are delighted to invite you to continue in the same capacity for our upcoming Asia 2027 cohort.')+para(appreciative)+'<h2 style="font:700 19px/1.4 Arial,sans-serif;color:#073B39;margin:24px 0 12px">Your 2027 appointment</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2f7ed;margin:0 0 24px">'+rows+'</table>'+para('Your role and responsibilities will remain consistent with your 2026 appointment. Your existing Canopy account will also provide access to the dedicated Asia 2027 staff workspace.')+para('In recognition of your time and contribution to the upcoming programme, the appreciation stipend will be payable upon completion of the 2027 programme.')+para('As WOMATE continues to grow and expand its operations, we hope to explore opportunities for permanent staff appointments with competitive remuneration. We greatly value your contribution and would be delighted to have you grow with us.')+para('Kindly confirm your acceptance and availability by responding to this email.')+para('We look forward to another successful programme together.')+'<p style="font-size:15px;line-height:1.7;margin:24px 0 0;color:#38584e">Warm regards,<br><strong style="color:#073B39">Phillipa Aidoo</strong><br>Co-founder &amp; Chief Operating Officer<br>WOMATE (Women in Climate)</p></td></tr><tr><td style="padding:22px 24px;background:#073B39;color:#d5e8de;font-size:12px;line-height:1.7"><a href="https://www.womate.org" style="color:#C6FF52;text-decoration:none;font-weight:700">www.womate.org</a><br>Knowledge · Technology · Community</td></tr></table></td></tr></table></body></html>';
+}
+async function dispatchManagementExtensions(){
+ if(WOMATE_GMAIL_FROM.toLowerCase()!=='womatead@gmail.com')return json({ok:false,error:'Unexpected sender; dispatch held'},409);
+ const token=await gmailAccessToken();
+ const rows=await rest('rpc/womate_claim_asia_management_extensions',{method:'POST',body:'{}'});
+ const results=[];
+ for(const row of rows){
+  let accepted=false;let msgId=null;
+  try{
+   const msg=await sendGmail(token,row.recipient_email,'Extension of Appointment | She Leads Asia 2027',managementExtensionHtml(row));
+   accepted=true;msgId=msg.id;
+   if(!msgId)throw Error('Gmail did not return a message ID');
+   const saved=await rest('rpc/womate_finish_asia_management_extension',{method:'POST',body:JSON.stringify({p_assignment:row.assignment_id,p_status:'sent',p_message_id:msgId,p_error:null})});
+   if(saved!==true)throw Error('Mail accepted, ledger finalization uncertain');
+   results.push({assignment_id:row.assignment_id,status:'sent',message_id:msgId});
+  }catch(e){
+   const status=accepted||!e?.gmailStatus||e.gmailStatus>=500?'uncertain':'failed';
+   try{await rest('rpc/womate_finish_asia_management_extension',{method:'POST',body:JSON.stringify({p_assignment:row.assignment_id,p_status:status,p_message_id:msgId,p_error:String(e?.message||e).slice(0,400)})});}catch{}
+   results.push({assignment_id:row.assignment_id,status});
+  }
+ }
+ return json({ok:results.every(r=>r.status==='sent'),processed:results.length,results,admissions_queue_unchanged:true});
+}
+
 Deno.serve(async function(req){
   if(req.method!=="POST")return json({error:"POST required"},405);
   if(!SUPABASE_URL||!SERVICE_KEY)return json({error:"Supabase service configuration missing"},503);
@@ -353,6 +387,9 @@ Deno.serve(async function(req){
   // Isolated, authenticated diagnostics never touch the admissions queue.
   // All test mail goes to the configured WOMATE sender, never arbitrary recipients.
   const diagnostic=await req.json().catch(()=>({}));
+  if(diagnostic?.action==='send_management_extensions'){
+    try{return await dispatchManagementExtensions()}catch(e){return json({ok:false,stage:'management_extension',error:String(e?.message||e).slice(0,400)},502)}
+  }
   if(diagnostic?.action==="check_oauth"||diagnostic?.action==="send_self_test"){
     try{
       const accessToken=await gmailAccessToken();
