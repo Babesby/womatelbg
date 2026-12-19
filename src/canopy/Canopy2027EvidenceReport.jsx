@@ -1,5 +1,6 @@
-import React,{useMemo} from 'react';
+import React,{useMemo,useState} from 'react';
 import {BarChart3,Download,Globe2,GraduationCap,CalendarCheck2,ClipboardCheck,UsersRound,BookOpen,Award,ShieldCheck} from 'lucide-react';
+import {OperationsSearch,OperationsPages} from './CanopyOperationsUI';
 import './CanopyProgrammeReport.css';
 
 const csvCell=value=>{
@@ -10,8 +11,9 @@ const csvCell=value=>{
 const percent=(part,total)=>total?Math.round(100*part/total)+'%':'0%';
 const sum=(rows,predicate)=>rows.filter(predicate).length;
 
-export default function Canopy2027EvidenceReport({cohort,members=[],submissions=[],progress=[]}){
+export default function Canopy2027EvidenceReport({cohort,members=[],submissions=[],progress=[],requirements={lessons:20,approved_assignments:5,attendance:5}}){
  const cohortKey=cohort?.cohort_key||'2027';
+ const [view,setView]=useState('summary'),[query,setQuery]=useState(''),[page,setPage]=useState(0);
  const active=sum(members,m=>m.status==='active');
  const completedLessons=progress.reduce((n,p)=>n+Number(p.lessons||0),0);
  const acceptedAssessments=submissions.filter(s=>s.status==='approved');
@@ -20,7 +22,7 @@ export default function Canopy2027EvidenceReport({cohort,members=[],submissions=
  const attendedLearners=sum(progress,p=>Number(p.attendance||0)>0);
  const approvedCertificates=sum(progress,p=>p.approved_certificate===true);
  const issuedCertificates=sum(progress,p=>Boolean(p.certificate_url));
- const eligible=sum(progress,p=>Number(p.lessons)>=10&&Number(p.approved_assignments)>=3&&Number(p.attendance)>=3&&Boolean(p.selection_code));
+ const eligible=sum(progress,p=>Number(p.lessons)>=requirements.lessons&&Number(p.approved_assignments)>=requirements.approved_assignments&&Number(p.attendance)>=requirements.attendance&&Boolean(p.selection_code));
  const countries=useMemo(()=>{
   const map=new Map();
   members.forEach(m=>{const k=(m.country||'Not recorded').trim()||'Not recorded';map.set(k,(map.get(k)||0)+1)});
@@ -52,25 +54,14 @@ export default function Canopy2027EvidenceReport({cohort,members=[],submissions=
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='WOMATE-'+cohortKey+'-evidence-report.csv';a.click();URL.revokeObjectURL(url);
  };
- return <section className="cpr-root" aria-label="Cohort-specific programme evidence">
-  <header className="cpr-hero"><div><span>PROGRAMME EVIDENCE & REPORTING · 2027</span><h1>Reports</h1><p>Live evidence for {cohort?.display_name||cohortKey}. Counts are restricted to the selected cohort, never merged with Cohort 2 or another region.</p></div><div className="cpr-actions"><button type="button" onClick={exportCSV}><Download size={16}/>Download CSV</button><button type="button" onClick={()=>window.print()}><BarChart3 size={16}/>Print / Save PDF</button></div></header>
-  <section className="cpr-summary">
-   <article><UsersRound/><strong>{members.length}</strong><span>People enrolled</span><small>{active} active</small></article>
-   <article><BookOpen/><strong>{completedLessons}</strong><span>Lessons completed</span><small>Across this cohort</small></article>
-   <article><Globe2/><strong>{countries.length}</strong><span>Countries represented</span><small>From cohort member profiles</small></article>
-   <article><GraduationCap/><strong>{issuedCertificates}</strong><span>Certificates issued</span><small>{percent(issuedCertificates,members.length)} of cohort members</small></article>
-  </section>
-  <div className="cpr-grid">
-   <ReportGroup icon={<UsersRound/>} title="Participation" rows={[['Enrolled',members.length],['Active',active],['Other membership statuses',members.length-active],['Countries represented',countries.length]]}/>
-   <ReportGroup icon={<BookOpen/>} title="Lessons & assessment" rows={[['Lessons completed',completedLessons],['Assignment attempts',submissions.length],['Approved attempts',acceptedAssessments.length],['Pending review',sum(submissions,s=>s.status==='submitted')],['Needs revision',revisionAssessments.length]]}/>
-   <ReportGroup icon={<CalendarCheck2/>} title="Live attendance" rows={[['Attendance records',attendance],['Learners with attendance',attendedLearners],['Learners meeting three-session minimum',sum(progress,p=>Number(p.attendance)>=3)]]}/>
-   <ReportGroup icon={<Award/>} title="Graduation & certificates" rows={[['Graduation minimum met',eligible],['Eligibility approved',approvedCertificates],['Certificates issued',issuedCertificates],['Issued share',percent(issuedCertificates,members.length)]]}/>
-  </div>
-  <section className="cpr-breakdowns">
-   <article><header><Globe2/><div><small>GEOGRAPHIC REACH</small><h2>Learners by country</h2></div></header><div className="cpr-table">{countries.map(([name,n])=><div key={name}><span>{name}</span><strong>{n}</strong></div>)}{!countries.length&&<p>No learners enrolled yet.</p>}</div></article>
-   <article><header><ClipboardCheck/><div><small>ASSESSMENT EVIDENCE</small><h2>Module outcomes</h2></div></header><div className="cpr-module-table"><div className="head"><span>Module</span><span>Attempts</span><span>Approved</span><span>Review</span></div>{moduleRows.map(r=><div key={r.module}><span>{r.module}</span><strong>{r.attempts}</strong><strong>{r.approved}</strong><strong>{r.pending+ r.revision}</strong></div>)}</div></article>
-  </section>
-  <p className="cpr-foot"><ShieldCheck size={14}/> These metrics use cohort-scoped learner, lesson, assignment, attendance and certificate records. Complaints, Talent Discovery, opportunities, funding, Mission groups, Spotlight and alumni evidence require cohort-linked records before trustworthy cohort totals can be published; this report deliberately does not invent or mix those totals.</p>
+ const countryRows=countries.filter(([name])=>name.toLowerCase().includes(query.trim().toLowerCase()));
+ const current=Math.min(page,Math.max(0,Math.ceil(countryRows.length/25)-1));
+ return <section className="co-report" aria-label="Programme reports">
+  <div className="co-sectionHead"><div><h2>Programme evidence</h2></div><div className="co-actions"><button className="co-button" type="button" onClick={exportCSV}><Download size={16}/> Export CSV</button><button className="co-button" type="button" onClick={()=>window.print()}>Print / Save PDF</button></div></div>
+  <div className="co-metrics">{[[members.length,'Learners'],[completedLessons,'Lessons completed'],[countries.length,'Countries'],[issuedCertificates,'Certificates issued']].map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+  <div className="co-tabs" role="group" aria-label="Report category">{[['summary','Overview'],['countries','Countries'],['modules','Module outcomes']].map(([id,label])=><button type="button" key={id} aria-pressed={view===id} onClick={()=>setView(id)}>{label}</button>)}</div>
+  {view==='summary'&&<section className="c27-list"><div className="c27-listHead"><h2>Programme totals</h2></div><div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>Category</th><th>Metric</th><th>Value</th></tr></thead><tbody>{groups.map(([category,metric,value])=><tr key={category+metric}><td>{category}</td><td>{metric}</td><td><strong>{value}</strong></td></tr>)}</tbody></table></div></section>}
+  {view==='countries'&&<section className="c27-list"><div className="c27-listHead"><h2>Learners by country</h2><span className="c27-total">{countryRows.length} matching</span></div><div className="c27-filterBar"><OperationsSearch label="Search country" placeholder="Search countries" value={query} onChange={v=>{setQuery(v);setPage(0)}}/></div><div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>Country</th><th>Learners</th></tr></thead><tbody>{countryRows.slice(current*25,current*25+25).map(([name,n])=><tr key={name}><td>{name}</td><td><strong>{n}</strong></td></tr>)}{!countryRows.length&&<tr className="c27-emptyRow"><td colSpan={2}><div className="c27-empty"><strong>{countries.length?'No matching countries':'No learners yet'}</strong></div></td></tr>}</tbody></table></div><OperationsPages page={current} setPage={setPage} total={countryRows.length}/></section>}
+  {view==='modules'&&<section className="c27-list"><div className="c27-listHead"><h2>Module outcomes</h2></div><div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>Module</th><th>Attempts</th><th>Approved</th><th>Pending review</th><th>Revision</th></tr></thead><tbody>{moduleRows.map(r=><tr key={r.module}><td>Module {r.module}</td><td>{r.attempts}</td><td>{r.approved}</td><td>{r.pending}</td><td>{r.revision}</td></tr>)}</tbody></table></div></section>}
  </section>;
 }
-function ReportGroup({icon,title,rows}){return <article className="cpr-group"><header>{icon}<h2>{title}</h2></header>{rows.map(([k,v])=><div key={k}><span>{k}</span><strong>{v}</strong></div>)}</article>}

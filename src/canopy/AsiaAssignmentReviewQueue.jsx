@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
 import AsiaAssignmentReview from './AsiaAssignmentReview';
+import {OperationsSearch,OperationsPages} from './CanopyOperationsUI';
 import './Canopy2027Learning.css';
 import './Canopy2027AdminTables.css';
 
@@ -17,7 +18,7 @@ export default function AsiaAssignmentReviewQueue({
  const [search,setSearch]=useState('');
 
  const [expanded,setExpanded]=useState(null);
- const [limit,setLimit]=useState(30);
+ const [limit,setLimit]=useState(0);
 
  const latest=useMemo(()=>{
 
@@ -77,6 +78,7 @@ export default function AsiaAssignmentReviewQueue({
 
  });
 
+ const current=Math.min(limit,Math.max(0,Math.ceil(visible.length/25)-1));
  const label=value=>({
 
   submitted:'Awaiting review',
@@ -91,7 +93,7 @@ export default function AsiaAssignmentReviewQueue({
 
  return <section className="c27-asiaReviewQueue">
 
-  <header className="c27-listHead"><h2>Assignment reviews</h2><span className="c27-total">{Math.min(limit,visible.length)} of {visible.length} shown · {latest.length} total</span></header>
+  <header className="c27-listHead"><h2>Assignment reviews</h2><span className="c27-total">{visible.length} of {visible.length} shown · {latest.length} total</span></header>
 
   {tester&&<p role="status" className="c27-policyNote">
 
@@ -100,107 +102,16 @@ export default function AsiaAssignmentReviewQueue({
 
   </p>}
 
-  <div className="c27-reviewQueueMetrics">
-
-   {[
-    ['Awaiting review',counts.submitted],
-    ['Passed',counts.approved],
-    ['Revision requested',counts.needs_revision],
-    ['Not approved',counts.rejected]
-   ].map(([title,value])=>
-
-    <div key={title}>
-     <strong>{value}</strong>
-     <span>{title}</span>
-    </div>
-
-   )}
-
+  <div className="c27-statusTabs" role="group" aria-label="Assessment status">{[['all','All',latest.length],['submitted','Awaiting review',counts.submitted],['approved','Passed',counts.approved],['needs_revision','Revision requested',counts.needs_revision],['rejected','Not approved',counts.rejected]].map(([id,title,count])=><button type="button" key={id} className={status===id?'is-selected':''} aria-pressed={status===id} onClick={()=>{setStatus(id);setExpanded(null);setLimit(0)}}>{title}<span>{count}</span></button>)}</div>
+  <div className="c27-filterBar">
+   <OperationsSearch label="Search learner name" placeholder="Search learner" value={search} disabled={busy} onChange={v=>{setSearch(v);setLimit(0);setExpanded(null)}}/>
+   <select aria-label="Module" value={module} disabled={busy} onChange={e=>{setModule(e.target.value);setExpanded(null);setLimit(0)}}><option value="all">All modules</option>{['01','02','03','04','05'].map(id=><option key={id} value={id}>Module {id}</option>)}</select>
   </div>
-
-  <div className="c27-reviewQueueFilters">
-
-   <label>
-
-    Module
-
-    <select
-     value={module}
-     disabled={busy}
-     onChange={event=>{
-
-      setModule(event.target.value);
-
-      setExpanded(null);setLimit(30);
-
-     }}
-    >
-
-     <option value="all">All modules</option>
-
-     {['01','02','03','04','05'].map(id=>
-
-      <option key={id} value={id}>
-       Module {id}
-      </option>
-
-     )}
-
-    </select>
-
-   </label>
-
-   <label>
-
-    Assessment status
-
-    <select
-     value={status}
-     disabled={busy}
-     onChange={event=>{
-
-      setStatus(event.target.value);
-
-      setExpanded(null);
-
-     }}
-    >
-
-     <option value="submitted">Awaiting review</option>
-
-     <option value="approved">Passed</option>
-
-     <option value="needs_revision">Revision requested</option>
-
-     <option value="rejected">Not approved</option>
-
-     <option value="all">All statuses</option>
-
-    </select>
-
-   </label>
-
-   <label>
-
-    Find a learner
-
-    <input
-     type="search"
-     value={search}
-     disabled={busy}
-     onChange={event=>{setSearch(event.target.value);setLimit(30);setExpanded(null)}}
-     placeholder="Search learner name"
-    />
-
-   </label>
-
-  </div>
-
   <div className="c27-reviewTableHead" aria-hidden="true"><span>Participant / Module</span><span>Status</span><span>Score</span><span>Action</span></div>
   {!visible.length&&<div className="c27-empty" role="status"><strong>{busy?'Loading assignments…':latest.length?'No matching assignments':'No assignments yet'}</strong></div>}
   <div className="c27-reviewQueueRows">
 
-   {visible.slice(0,limit).map(row=>
+   {visible.slice(current*25,current*25+25).map(row=>
 
     <section key={row.id} className="c27-reviewQueueRow">
 
@@ -305,7 +216,7 @@ export default function AsiaAssignmentReviewQueue({
 
   </div>
 
-  <div className="c27-pagination"><span>Showing {Math.min(limit,visible.length)} of {visible.length}</span><button type="button" disabled={limit>=visible.length} onClick={()=>setLimit(n=>n+30)}>Show 30 more</button></div>
+  <OperationsPages page={current} setPage={v=>{setLimit(v);setExpanded(null)}} total={visible.length}/>
 
  </section>;
 
