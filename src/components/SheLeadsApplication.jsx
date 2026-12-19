@@ -4,6 +4,7 @@ import {acceptCohortOffer,getAdmissionsState,getApplicationStatus,submitCohortAp
 import {canopyPost2026Runtime} from '../canopy/canopyCohortRuntime2027';
 import './she-leads-application.css';
 import './she-leads-asia.css';
+import {useApplicationReceipt,ApplicationReceipt} from './applicationReceipt';
 import {useRecruitmentState,RecruitmentClock,recruitmentLabels} from './RecruitmentDates';
 
 const AFRICA_BRIEF='https://docs.google.com/document/d/15BxTdNxJvFcWr0-stuOUL1yibeSQHrnnD6YgpYjUO5Q/edit?usp=sharing';
@@ -25,11 +26,13 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
  const cohortLabel=isAsia?'Cohort 1 · 2027 · Asia':'Cohort 3 · 2027 · Africa';
  const {state,error:loadError,phase,seconds,retry}=useRecruitmentState(cohortKey);
  const [mode,setMode]=useState('apply'),[step,setStep]=useState(1),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[result,setResult]=useState(null);
+ const {receipt,checking,error:receiptError,begin,save}=useApplicationReceipt(cohortKey);
+ const [editing,setEditing]=useState(false);
  const [commitChoice,setCommitChoice]=useState('');
  const [form,setForm]=useState(initial),[lookup,setLookup]=useState({reference:'',email:'',code:''});
  useEffect(()=>{setForm(initial);setCommitChoice('');setLookup({reference:'',email:'',code:''});setResult(null);setMessage('');setMode('apply');setStep(1)},[cohortKey]);
  const change=(k,v)=>setForm(p=>({...p,[k]:v}));
- const open=phase==='open';
+ const open=phase==='open'||editing;
  const loading=state===null&&!loadError;
  const schedule=canopyPost2026Runtime(cohortKey)?.admissions;
  const dateLabel=value=>{if(!value)return null;const d=/^\d{4}-\d{2}-\d{2}$/.test(value)?new Date(value+'T12:00:00Z'):new Date(value);return Number.isNaN(d.getTime())?null:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
@@ -41,7 +44,8 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
  const stepTwoValid=form.motivation&&motivationWords>=150&&motivationWords<=200&&form.hopes_to_gain.trim().length>=40;
  const stepThreeValid=form.committed_all_sessions&&form.commitment.trim().length>=20&&form.heard_about&&form.accuracy_confirmed&&form.consent&&form.privacy_accepted;
  const next=()=>{setMessage('');if(!open)return;if(step===1&&stepOneValid)setStep(2);else if(step===2&&stepTwoValid)setStep(3)};
- const submit=async e=>{e.preventDefault();if(!open||!stepOneValid||!stepTwoValid||!stepThreeValid){setMessage('Please complete all three sections before submitting.');return;}setBusy(true);setMessage('');try{const r=await submitCohortApplication(cohortKey,form);if(!r?.reference)throw new Error(r?.message||'Application reference was not returned. Please contact WOMATE before submitting again.');setResult(r);setLookup(x=>({...x,reference:r.reference,email:form.email,code:''}));setMode('status');setMessage('Application received. Save your application reference.')}catch(e){setMessage(e.message)}finally{setBusy(false)}};
+ const submit=async e=>{e.preventDefault();if(busy||!open||!stepOneValid||!stepTwoValid||!stepThreeValid){setMessage('Please complete all three sections before submitting.');return;}setBusy(true);setMessage('');try{const r=await save(form,editing);if(!r?.received)throw new Error('Application was not recorded.');setLookup(x=>({...x,reference:r.reference||'',email:form.email,code:''}));setEditing(false);setStep(1);setForm(initial);setCommitChoice('');setMessage('')}catch(e){setMessage(e.message)}finally{setBusy(false)}};
+ const startEdit=()=>{setForm({...initial,...receipt.fields});setCommitChoice(receipt.fields?.committed_all_sessions?'Yes':'');setStep(1);setEditing(true);setMessage('')};
  const check=async e=>{e?.preventDefault?.();if(!lookup.reference.trim()||!lookup.email.trim()){setMessage('Enter your application reference and email address.');return;}setBusy(true);setMessage('');setResult(null);try{const r=await getApplicationStatus(lookup.reference.trim(),lookup.email.trim());if(r?.ok&&r.cohort_key&&r.cohort_key!==cohortKey){setMessage('This reference belongs to another cohort. Use its regional application page.');return;}if(r?.ok){setResult(r);setMessage('Application found.')}else{setMessage(r?.message||'We could not find an application matching those details.')}}catch(e){setMessage(e.message||'Could not check application status. Please try again.')}finally{setBusy(false)}};
  const offer=async accept=>{setBusy(true);setMessage('');try{const r=await acceptCohortOffer(lookup.reference,lookup.email,lookup.code,accept);if(!r?.ok)throw new Error(r?.message||'Unable to record your decision.');setResult(r);if(accept){localStorage.setItem('womate_admission_reference',lookup.reference.toUpperCase());localStorage.setItem('womate_admission_email',lookup.email.toLowerCase());setMessage('Offer accepted. Create or sign in to Canopy with this same email to continue.')}else setMessage('Offer declined. WOMATE has recorded your decision.')}catch(e){setMessage(e.message)}finally{setBusy(false)}};
 
@@ -70,14 +74,14 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
    </aside>
 
    <section className="sla-formCard">
-    {open&&<div className="sla-progress" aria-label={'Application step '+step+' of 3'}>{[1,2,3].map(n=><div key={n} aria-current={step===n?'step':undefined} className={step===n?'active':step>n?'done':''}><span>{step>n?<Check size={14}/>:n}</span><small>{n===1?'About you':n===2?'Study & motivation':'Commitment'}</small></div>)}</div>}
+    {open&&(!receipt?.received||editing)&&!checking&&<div className="sla-progress" aria-label={'Application step '+step+' of 3'}>{[1,2,3].map(n=><div key={n} aria-current={step===n?'step':undefined} className={step===n?'active':step>n?'done':''}><span>{step>n?<Check size={14}/>:n}</span><small>{n===1?'About you':n===2?'Study & motivation':'Commitment'}</small></div>)}</div>}
 
-    {!open?<div className="sla-closedMessage" role="status"><span className="sla-closedEyebrow">{recruitmentLabels[phase].toUpperCase()}</span><h2>{loading?'Loading…':loadError?'Application details unavailable':phase==='closed'?'Applications have closed':phase==='paused'?'Applications are currently paused':'Applications are not open yet'}</h2><p>{loadError?'Please try again shortly.':opensOn&&closesOn?`Applications run from ${opensOn} to ${closesOn}.`:'Application dates will be announced here.'}</p>{loadError&&<button type="button" onClick={retry}>Retry</button>}<button type="button" onClick={()=>{setMode('status');setMessage('')}}>Check existing application status</button></div>:<form onSubmit={submit}>
+    {checking?<p role="status">Checking application…</p>:receipt?.received&&!editing?<ApplicationReceipt receipt={receipt} onEdit={startEdit}/>:!open?<div className="sla-closedMessage" role="status"><span className="sla-closedEyebrow">{recruitmentLabels[phase].toUpperCase()}</span><h2>{loading?'Loading…':loadError?'Application details unavailable':phase==='closed'?'Applications have closed':phase==='paused'?'Applications are currently paused':'Applications are not open yet'}</h2><p>{loadError?'Please try again shortly.':opensOn&&closesOn?`Applications run from ${opensOn} to ${closesOn}.`:'Application dates will be announced here.'}</p>{loadError&&<button type="button" onClick={retry}>Retry</button>}<button type="button" onClick={()=>{setMode('status');setMessage('')}}>Check existing application status</button></div>:<form onFocusCapture={begin} onSubmit={submit}>
      {step===1&&<section className="sla-step">
       <div className="sla-stepHead"><span>01 · ABOUT YOU</span><h2>Tell us who you are.</h2><p>Use the email you plan to use for Canopy.</p></div>
       <div className="sla-grid two">
        <Field label="Full Name"><input disabled={!open} required autoComplete="name" value={form.full_name} onChange={e=>change('full_name',e.target.value)} placeholder="Your full name"/></Field>
-       <Field label="Email Address"><input disabled={!open} required type="email" autoComplete="email" value={form.email} onChange={e=>change('email',e.target.value)} placeholder="you@example.com"/></Field>
+       <Field label="Email Address"><input disabled={!open} readOnly={editing} required type="email" autoComplete="email" value={form.email} onChange={e=>change('email',e.target.value)} placeholder="you@example.com"/></Field>
        <Field label="Phone / WhatsApp Number"><input disabled={!open} required type="tel" autoComplete="tel" value={form.phone_whatsapp} onChange={e=>change('phone_whatsapp',e.target.value)} placeholder="+country code and number"/></Field>
        <Field label="Gender"><Select disabled={!open} value={form.gender} onChange={e=>change('gender',e.target.value)}><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></Select></Field>
        <Field label="Nationality"><input disabled={!open} required value={form.nationality} onChange={e=>change('nationality',e.target.value)} placeholder="Nationality"/></Field>
@@ -113,9 +117,9 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
 
      <div className="sla-formNav">
       <button type="button" className="secondary" disabled={step===1} onClick={()=>{setMessage('');setStep(s=>Math.max(1,s-1))}}><ArrowLeft size={16}/> Back</button>
-      {step<3?<button type="button" disabled={step===1?!stepOneValid:!stepTwoValid} onClick={next}>Continue <ArrowRight size={16}/></button>:<button type="submit" disabled={!open||busy||!stepThreeValid}>{busy?'Submitting…':'Submit application'} <ArrowRight size={16}/></button>}
+      {step<3?<button type="button" disabled={step===1?!stepOneValid:!stepTwoValid} onClick={next}>Continue <ArrowRight size={16}/></button>:<button type="submit" disabled={!open||busy||!stepThreeValid}>{busy?'Submitting…':editing?'Save changes':'Submit application'} <ArrowRight size={16}/></button>}
      </div>
-    </form>}
+    {editing&&<button type="button" onClick={()=>{setEditing(false);setMessage('')}}>Cancel edit</button>}</form>}
    </section>
   </div>}
 
@@ -125,6 +129,6 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
    {result?.ok&&result.status&&<article className="sla-statusCard"><small>APPLICATION {result.reference}</small><h3>{String(result.status).replaceAll('_',' ')}</h3>{result.decision_note&&<p>{result.decision_note}</p>}{result.status==='selected'&&<><p className="sla-scratchHint">Your selection email has the private link to your scratch card. Reveal your unique code there before accepting your offer. If you have already revealed it, you may enter it below.</p><Field label="Offer / selection code"><input value={lookup.code} onChange={e=>setLookup(x=>({...x,code:e.target.value.toUpperCase()}))} placeholder="Enter your code"/></Field><div className="sla-statusActions"><button disabled={busy||lookup.code.length<6} onClick={()=>offer(true)}>Accept offer</button><button className="secondary" disabled={busy||lookup.code.length<6} onClick={()=>offer(false)}>Decline</button></div></>}{result.status==='offer_accepted'&&<div className="sla-next"><CheckCircle2/><div><strong>Offer accepted</strong><p>Continue to Canopy using this same email address.</p><a href="/canopy/signup">Create Canopy account <ArrowRight size={15}/></a><a href="/canopy/login">Already have an account? Sign in</a></div></div>}</article>}
   </section>}
 
-  {message&&<p className="sla-message" role="status">{message}</p>}
+  {receiptError&&<p role="alert">{receiptError}</p>}{message&&<p className="sla-message" role="status">{message}</p>}
  </main>;
 }

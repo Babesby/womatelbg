@@ -1,4 +1,5 @@
 import React,{useState,useEffect} from 'react';
+import {useApplicationReceipt,ApplicationReceipt} from '../components/applicationReceipt';
 import {Helmet} from 'react-helmet-async';
 import {getStoredSession,getViewer} from '../canopy/canopyApi';
 import {ArrowUpRight,ArrowRight,ShieldCheck,ChevronDown} from 'lucide-react';
@@ -15,24 +16,30 @@ const Studio=React.lazy(()=>import('../canopy/CanopyCourses.jsx').then(m=>({defa
 function TeachingEntry({submitForm}){
  const [open,setOpen]=useState(false),[applicationOpen,setApplicationOpen]=useState(false),[status,setStatus]=useState('idle'),[viewer,setViewer]=useState(null);
  useEffect(()=>{let live=true;const session=getStoredSession();if(session)getViewer(session).then(v=>{if(live)setViewer(v)}).catch(()=>{});return()=>{live=false}},[]);
+ const {receipt,checking,error,begin,save}=useApplicationReceipt('instructor');
+ const [editing,setEditing]=useState(false);
+ const showForm=applicationOpen&&(!receipt?.received||editing);
+ const submitApplication=async e=>{e.preventDefault();if(status==='sending')return;const payload=Object.fromEntries(new FormData(e.currentTarget));payload.consent=payload.consent==='Yes';setStatus('sending');try{const result=await save(payload,editing);if(!result?.received)throw Error('Application not recorded');setApplicationOpen(false);setEditing(false);setStatus('success')}catch(err){setStatus(err.message||'Unable to send. Please retry.')}};
  const tester=String(viewer?.user?.email||'').trim().toLowerCase()==='p.viewmultimedia@gmail.com';
  const eligible=viewer&&!viewer.withdrawal?.active&&(tester||viewer.teaching?.allowed);
  return <section className="wl-teach" id="teach">
-  <div className="wl-teachIntro"><h2>Teach with WOMATE.</h2><div className="wl-teachActions"><button type="button" className="wl-button wl-teachToggle" aria-expanded={applicationOpen} aria-controls="wl-teach-application" onClick={()=>setApplicationOpen(v=>!v)}>{applicationOpen?'Close application':'Build a course'} <ChevronDown size={18}/></button>{eligible&&<button type="button" className="wl-button wl-studioToggle" aria-expanded={open} aria-controls="wl-teach-workspace" onClick={()=>setOpen(v=>!v)}>{open?'Close course builder':'Open course builder'} <ArrowUpRight size={17}/></button>}</div></div>
-  <form id="wl-teach-application" className="wl-teachForm" hidden={!applicationOpen} onSubmit={e=>submitForm(e,'WOMATE instructor application',setStatus)}>
-   <label>Full name<input name="name" autoComplete="name" required/></label>
-   <label>Email address<input name="email" type="email" autoComplete="email" required/></label>
-   <label>Country<input name="country" autoComplete="country-name" required/></label>
-   <label>Professional role or area of expertise<input name="expertise" required/></label>
-   <label className="wl-wide">Proposed course title<input name="course_title" required/></label>
-   <label className="wl-wide">Course proposal<textarea name="message" rows={4} required placeholder="What would learners learn, and what practical skills would they gain?"/></label>
-   <label className="wl-wide">Relevant experience<textarea name="experience" rows={3} required/></label>
-   <label className="wl-wide">Portfolio or professional profile (optional)<input name="portfolio" type="url" placeholder="https://"/></label>
-   <label className="wl-wide wl-consent"><input type="checkbox" name="consent" value="Yes" required/><span>I agree to WOMATE processing my application in accordance with its <a href="/privacy">privacy policy</a>.</span></label>
-   <div className="wl-wide"><button className="wl-button" disabled={status==='sending'}>{status==='sending'?'Sending…':'Submit application'} <ArrowUpRight size={17}/></button></div>
-   {status==='success'&&<p className="wl-wide" role="status">Application sent. WOMATE will contact you after review.</p>}
-   {status==='error'&&<p className="wl-wide" role="alert">Unable to send. Please try again or email womatead@gmail.com.</p>}
-  </form>
+  <div className="wl-teachIntro"><h2>Teach with WOMATE.</h2><div className="wl-teachActions">{!receipt?.received||editing?<button type="button" className="wl-button wl-teachToggle" aria-expanded={applicationOpen} aria-controls="wl-teach-application" onClick={()=>setApplicationOpen(v=>!v)}>{applicationOpen?'Close application':'Build a course'} <ChevronDown size={18}/></button>:null}{eligible&&<button type="button" className="wl-button wl-studioToggle" aria-expanded={open} aria-controls="wl-teach-workspace" onClick={()=>setOpen(v=>!v)}>{open?'Close course builder':'Open course builder'} <ArrowUpRight size={17}/></button>}</div></div>
+  {checking?<p role="status">Checking application…</p>:receipt?.received&&!editing?<ApplicationReceipt receipt={receipt} onEdit={()=>{setEditing(true);setApplicationOpen(true)}}/>:null}
+  {showForm&&!checking&&<form id="wl-teach-application" className="wl-teachForm" onFocusCapture={begin} onSubmit={submitApplication}>
+   <label>Full name<input name="name" defaultValue={editing?(receipt?.fields?.name||''):''} autoComplete="name" required/></label>
+   <label>Email address<input name="email" defaultValue={editing?(receipt?.fields?.email||''):''} readOnly={editing} type="email" autoComplete="email" required/></label>
+   <label>Country<input name="country" defaultValue={editing?(receipt?.fields?.country||''):''} autoComplete="country-name" required/></label>
+   <label>Professional role or area of expertise<input name="expertise" defaultValue={editing?(receipt?.fields?.expertise||''):''} required/></label>
+   <label className="wl-wide">Proposed course title<input name="course_title" defaultValue={editing?(receipt?.fields?.course_title||''):''} required/></label>
+   <label className="wl-wide">Course proposal<textarea name="message" defaultValue={editing?(receipt?.fields?.message||''):''} rows={4} required placeholder="What would learners learn, and what practical skills would they gain?"/></label>
+   <label className="wl-wide">Relevant experience<textarea name="experience" defaultValue={editing?(receipt?.fields?.experience||''):''} rows={3} required/></label>
+   <label className="wl-wide">Portfolio or professional profile (optional)<input name="portfolio" defaultValue={editing?(receipt?.fields?.portfolio||''):''} type="url" placeholder="https://"/></label>
+   <label className="wl-wide wl-consent"><input type="checkbox" name="consent" value="Yes" defaultChecked={editing&&receipt?.fields?.consent} required/><span>I agree to WOMATE processing my application in accordance with its <a href="/privacy">privacy policy</a>.</span></label>
+   <div className="wl-wide"><button className="wl-button" disabled={status==='sending'}>{status==='sending'?'Sending…':editing?'Save changes':'Submit application'} <ArrowUpRight size={17}/></button></div>
+   {!['idle','sending','success'].includes(status)&&<p className="wl-wide" role="alert">{status}</p>}
+   {editing&&<button type="button" onClick={()=>{setEditing(false);setApplicationOpen(false)}}>Cancel edit</button>}
+  </form>}
+  {error&&<p role="alert">{error}</p>}
   {eligible&&open&&<div className="wl-teachWorkspace" id="wl-teach-workspace"><React.Suspense fallback={<p role="status">Opening your course-building workspace…</p>}><Studio viewer={viewer} tester={tester} publicMode/></React.Suspense></div>}
  </section>;
 }
