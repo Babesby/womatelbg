@@ -1,35 +1,55 @@
-import React,{useState} from 'react';
+import React,{useState,useEffect} from 'react';
 import {Helmet} from 'react-helmet-async';
-import ExpertPublicCourses from './ExpertPublicCourses';
-import {ArrowUpRight,ArrowRight,BookOpen,CheckCircle2,Clock3,Globe2,ShieldCheck,Sparkles} from 'lucide-react';
+import {getStoredSession,getViewer} from '../canopy/canopyApi';
+import {ArrowUpRight,ArrowRight,ShieldCheck} from 'lucide-react';
 import './WomateLearningPages.css';
 
-const catalogue=[
- {slug:'climate-innovation-digital-growth',title:'Climate Innovation & Digital Growth',summary:'From locally grounded green innovation to digital execution. Build the foundations of a climate initiative people can understand, support and join.',duration:'2 weeks',price:'$5 · Upcoming',mode:'Online',hero:'/assets/courses/climate-innovation-digital-growth-hero.gif',heroAlt:'Woman using climate technology and digital tools',outcome:'A climate intervention concept and digital launch brief',weeks:[{name:'Green mobility & climate biotechnology',topics:['Green transport and low-carbon value chains','Practical climate biotechnology and local feasibility','Define a relevant community climate intervention']},{name:'Digital execution & growth',topics:['Responsible AI for environmental data and advocacy','Brand positioning and digital campaigning','Develop a lean launch and landing-page brief']}]},
- {slug:'gender-responsive-adaptation-finance',title:'Gender-Responsive Climate Adaptation & Finance',summary:'Understand local climate risks, gender-responsive adaptation and practical pathways to funding and policy influence.',duration:'2 weeks',price:'$5 · Upcoming',mode:'Online',hero:'/assets/courses/gender-adaptation-finance-hero.gif',heroAlt:'Woman working on climate adaptation and green growth',outcome:'A community adaptation proposal or policy brief',weeks:[{name:'Regional risk & gender-smart adaptation',topics:['Mapping local climate vulnerability','Gendered climate impacts and inclusive planning','Community-centred response design']},{name:'Climate finance & policy pathways',topics:['Finding and assessing relevant funding opportunities','Developing a credible adaptation proposal','Translating evidence into policy advocacy']}]}
-];
 const cohorts=[
  {year:'2026',number:'02',region:'AFRICA & GLOBAL PARTICIPANTS',title:'She Leads Climate Mentorship · Cohort 2',state:'Current cohort',text:'The existing 2026 programme and learner experience remain in Canopy. Learning records, assignments, graduation and certificates continue in their existing spaces.',focus:['Climate leadership foundations','Gender and climate justice','Community action and mentorship'],href:'/canopy/login',cta:'Open current cohort'},
  {year:'2027',number:'03',region:'AFRICA',title:'She Leads Climate Mentorship · Cohort 3',state:'Upcoming · Free',text:'Applications target mid-September 2027, with five weeks of sessions beginning October 2027. The free cohort retains Cohort 2 learning and certification standards with clearer assignments and better access.',focus:['Applications: mid-September 2027 (planned)','Five weeks: sessions from October 2027 (planned)','Cohort 2 certificate standard: 20 lessons, five assignments, five live sessions'],href:'/she-leads#she-leads-2027-interest',cta:'Explore 2027 interest'},
  {year:'2027',number:'01',region:'ASIA',title:'She Leads Asia · Cohort 1',state:'Upcoming · Free',text:'Applications are expected from mid-March through April 2027. This free five-week programme will hold its learning sessions at dates to be confirmed, with Asian facilitators, regional climate cases and Africa–Asia exchange.',focus:['Applications: mid-March through April 2027 (planned)','Five weeks: exact session dates to be confirmed','South and Southeast Asia plus Africa–Asia learning exchange'],href:'/she-leads',cta:'Explore She Leads'}
 ];
 const ArrowLink=({href,children,className=''})=><a className={'wl-button '+className} href={href}>{children}<ArrowUpRight size={17}/></a>;
-function Detail({course}){
- const[open,setOpen]=useState(0);
- return <div className="wl-wrap"><a className="wl-back" href="/courses">← All courses</a><header className="wl-hero wl-detailHero wl-heroSplit"><div className="wl-heroCopy"><h1>{course.title}</h1><p>{course.summary}</p><div className="wl-meta"><span><Clock3 size={16}/>{course.duration}</span><span><BookOpen size={16}/>Online</span><span>Upcoming</span></div></div><div className="wl-heroMedia"><img src={course.hero} alt={course.heroAlt}/></div></header><section className="wl-section"><div className="wl-sectionLabel">LEARNING JOURNEY</div><h2>What you will explore</h2><div className="wl-weeks">{course.weeks.map((week,i)=><article className="wl-week" key={week.name}><button type="button" aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}><span>WEEK 0{i+1}</span><strong>{week.name}</strong><span>{open===i?'−':'+'}</span></button>{open===i&&<ul>{week.topics.map(t=><li key={t}>{t}</li>)}</ul>}</article>)}</div><div className="wl-outcome"><CheckCircle2 size={22}/><div><strong>Practical outcome</strong><p>{course.outcome}</p></div></div></section><section className="wl-splitInfo"><div><span className="wl-sectionLabel">COURSE DETAILS</span><h2>Short, purposeful, applied.</h2><p>Two-week specialist learning designed for women and emerging climate professionals across Africa and Asia. Each learner produces a practical output.</p></div><div className="wl-detailFacts"><div><span>Duration</span><b>{course.duration}</b></div><div><span>Programme fee</span><b>{course.price}</b></div><div><span>Delivery</span><b>{course.mode}</b></div><div><span>Availability</span><b>Upcoming</b></div></div></section></div>;
+const Studio=React.lazy(()=>import('../canopy/CanopyCourses.jsx').then(m=>({default:m.ExpertStudio})));
+
+function TeachingEntry(){
+ const [open,setOpen]=useState(()=>window.location.hash==='#teach');
+ const [state,setState]=useState({loading:false,viewer:null,error:false});
+ useEffect(()=>{
+  if(!open)return;
+  let live=true;
+  const session=getStoredSession();
+  if(!session){setState({loading:false,viewer:null,error:false});return;}
+  setState({loading:true,viewer:null,error:false});
+  getViewer(session).then(viewer=>{if(live)setState({loading:false,viewer,error:false})}).catch(()=>{if(live)setState({loading:false,viewer:null,error:true})});
+  return()=>{live=false};
+ },[open]);
+ const viewer=state.viewer;
+ const tester=String(viewer?.user?.email||'').trim().toLowerCase()==='p.viewmultimedia@gmail.com';
+ const eligible=viewer&&!viewer.withdrawal?.active&&(tester||viewer.teaching?.allowed);
+ return <section className="wl-teach" id="teach">
+  <div className="wl-teachIntro"><div><h2>Teach with WOMATE.</h2><p>Share your expertise and build a course. Instructor applications and course materials are reviewed by WOMATE before publication.</p></div><button type="button" className="wl-button" aria-expanded={open} aria-controls="wl-teach-workspace" onClick={()=>setOpen(v=>!v)}>{open?'Close workspace':'Build a course'} <ArrowUpRight size={17}/></button></div>
+  {open&&<div className="wl-teachWorkspace" id="wl-teach-workspace">
+   {state.loading?<p role="status">Checking your instructor access…</p>:state.error?<p role="status">Unable to verify instructor access. <a href="/canopy/login?next=courses">Sign in again</a>.</p>:!viewer?<div><p>Sign in with your WOMATE account to apply or continue building your course.</p><a className="wl-button" href="/canopy/login?next=courses">Sign in <ArrowUpRight size={17}/></a></div>:!eligible?<p>Course authoring is available to eligible WOMATE graduates and approved or invited experts. Your account does not currently have instructor access.</p>:<React.Suspense fallback={<p role="status">Opening your course-building workspace…</p>}><Studio viewer={viewer} tester={tester} publicMode/></React.Suspense>}
+  </div>}
+ </section>;
 }
 function Courses(){
- return <div className="wl-wrap"><header className="wl-hero wl-heroSplit"><div className="wl-heroCopy"><h1>Learn something that moves the world forward.</h1><p>Short, applied climate courses designed to build practical skills for climate action.</p><div className="wl-actions"><a href="#courses" className="wl-button">Explore courses <ArrowUpRight size={17}/></a></div></div><div className="wl-heroMedia wl-heroMediaLanding"><img src="/assets/courses/courses-learning-hero.gif" alt="Woman learning about climate technology with renewable energy"/></div></header><section className="wl-section" id="courses"><div className="wl-heading"><div><h2>Courses</h2></div><span className="wl-count">02 upcoming courses</span></div><div className="wl-grid">{catalogue.map((course,i)=><article className="wl-card" key={course.slug}><div className={'wl-art wl-art-'+i}><div className="wl-artIcon">{i===0?<Sparkles size={38}/>:<Globe2 size={38}/>}</div><span>WOMATE / {i===0?'01':'02'}</span></div><div className="wl-cardContent"><h3>{course.title}</h3><p>{course.summary}</p><div className="wl-cardMeta"><span>{course.duration}</span><span>{course.price}</span></div><a href={'/courses/'+course.slug} className="wl-cardLink">Explore course <ArrowUpRight size={17}/></a></div></article>)}</div></section><ExpertPublicCourses/></div>;
+ return <div className="wl-wrap wl-comingPage">
+  <header className="wl-hero wl-comingHero"><div className="wl-heroCopy"><h1>Learn something that moves the world forward.</h1><p>Short, applied climate courses designed to build practical skills for climate action.</p></div></header>
+  <section className="wl-coming" aria-labelledby="wl-coming-title"><div className="wl-comingInner"><h2 id="wl-coming-title">Coming soon.</h2><div className="wl-battery" aria-hidden="true">{Array.from({length:10},(_,i)=><span key={i} className={i<7?'wl-batteryFilled':'wl-batteryPending'} style={{'--bar-index':i}}/>)}</div><p>New courses are in preparation.</p></div></section>
+  <TeachingEntry/>
+ </div>;
 }
 function Cohorts(){
  return <div className="wl-wrap"><header className="wl-hero"><div className="wl-eyebrow">SHE LEADS · COHORT PATHWAYS</div><h1>One mission. Distinct cohorts. A wider world.</h1><p>Continue in the current She Leads cohort or explore the separate free programmes being prepared for Africa and Asia. Specialist WOMATE Courses are a different learning pathway.</p><div className="wl-actions"><ArrowLink href="/courses">Explore short courses</ArrowLink><a className="wl-textLink" href="/she-leads">About She Leads <ArrowRight size={17}/></a></div></header><section className="wl-section"><div className="wl-sectionLabel">COHORT DIRECTORY</div><h2>Choose your programme</h2><div className="wl-cohortGrid">{cohorts.map((item,i)=><article className="wl-cohort" key={item.number+item.region}><div className="wl-cohortTop"><span>{item.region}</span><span>{item.year}</span></div><div className="wl-cohortNo">{item.number}</div><div className="wl-status">{item.state}</div><h3>{item.title}</h3><p>{item.text}</p><ul>{item.focus.map(s=><li key={s}>{s}</li>)}</ul><a href={item.href} className="wl-cardLink">{item.cta}<ArrowUpRight size={17}/></a></article>)}</div></section><div className="wl-note"><ShieldCheck size={22}/><p><strong>Current cohort protected.</strong> The 2026 cohort continues within its existing Canopy records and deadlines. Future cohorts are separate planning spaces; registration dates, places and participant selection will be announced through WOMATE.</p></div></div>;
 }
 export default function WomateLearningPages({path}){
- const slug=path.startsWith('/courses/')?path.slice('/courses/'.length):'';
- const course=catalogue.find(c=>c.slug===slug);
  const cohortPage=path==='/she-leads';
- const title=cohortPage?'She Leads Cohorts: Africa & Asia | WOMATE':course?course.title+' | WOMATE Courses':'WOMATE Courses | Specialist Climate Learning';
- const description=cohortPage?'Explore She Leads climate leadership cohorts across Africa and Asia.':course?course.summary:'Explore WOMATE climate and leadership short courses designed for practical learning and action.';
- const content=cohortPage?<Cohorts/>:course?<Detail course={course}/>:slug?<ExpertPublicCourses key={slug} slug={slug}/>:<Courses/>;
- return <><Helmet><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={'https://www.womate.org'+(course||cohortPage?path:'/courses')}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta name="robots" content="index,follow"/></Helmet>{content}</>;
+ const retired=path.startsWith('/courses/');
+ useEffect(()=>{if(retired)window.location.replace('/courses')},[retired]);
+ const title=cohortPage?'She Leads Cohorts: Africa & Asia | WOMATE':'WOMATE Courses | Specialist Climate Learning';
+ const description=cohortPage?'Explore She Leads climate leadership cohorts across Africa and Asia.':'Short, applied climate courses designed to build practical skills for climate action. New courses are coming soon.';
+ if(retired)return <div role="status" className="wl-wrap">Opening WOMATE Courses…</div>;
+ return <><Helmet><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={'https://www.womate.org'+(cohortPage?path:'/courses')}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta name="robots" content="index,follow"/></Helmet>{cohortPage?<Cohorts/>:<Courses/>}</>;
 }

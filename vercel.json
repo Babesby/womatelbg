@@ -1,6 +1,20 @@
 {
   "routes": [
     {
+      "src": "^/canopy/expert-studio/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/courses#teach"
+      }
+    },
+    {
+      "src": "^/courses/.+$",
+      "status": 308,
+      "headers": {
+        "Location": "/courses"
+      }
+    },
+    {
       "src": "^/canopy/test/(?:admin-workspace|graduate-opportunities|cohort-preview|celebration-2026)/?$",
       "status": 308,
       "headers": {

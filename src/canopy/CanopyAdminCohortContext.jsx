@@ -30,7 +30,7 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
     if(!session?.access_token){setCatalog({courses:[],loading:false,error:true});return;}
     getCourseWorkspace(session).then(data=>{
       if(!live)return;
-      const courses=(data?.courses||[]).filter(c=>c.slug&&c.title&&(c.category!=='expert_masterclass'||c.expert_review_status==='approved'||c.owner||data.role==='admin'));
+      const courses=(data?.courses||[]).filter(c=>c.slug&&c.title&&!['climate-innovation-digital-growth','gender-responsive-adaptation-finance'].includes(c.slug)&&(c.category!=='expert_masterclass'||c.expert_review_status==='approved'||c.owner||data.role==='admin'));
       setCatalog({courses:[...new Map(courses.map(c=>[c.slug,c])).values()],loading:false,error:false});
     }).catch(()=>{if(live)setCatalog({courses:[],loading:false,error:true})});
     return()=>{live=false};
