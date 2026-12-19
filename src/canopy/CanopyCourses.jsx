@@ -845,6 +845,6 @@ function CourseAdmin({viewer}){
 export default function CanopyCourses({viewer,path,tester=false}){
  if(path==='/canopy/expert-studio')return <ExpertStudio viewer={viewer} tester={tester}/>;
  if(path==='/canopy/manage/courses')return <CourseAdmin viewer={viewer}/>;
- if(path.startsWith('/canopy/courses/'))return <CourseReader viewer={viewer} slug={decodeURIComponent(path.slice('/canopy/courses/'.length))}/>;
+ if(path.startsWith('/canopy/courses/'))return <CourseReader key={path} viewer={viewer} slug={decodeURIComponent(path.slice('/canopy/courses/'.length))}/>;
  return <CourseLibrary viewer={viewer}/>;
 }

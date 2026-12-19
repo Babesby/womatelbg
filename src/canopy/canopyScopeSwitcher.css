@@ -2,7 +2,7 @@
 .canopyScopeHeading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}
 .canopyScopeHeading strong{font-size:.92rem;font-weight:650}
 .canopyScopeHeading small{color:#577365;font-size:.78rem}
-.canopyScopeGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.canopyScopeGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:.75rem}
 .canopyScopePicker{display:flex;flex-direction:column;gap:.3rem;min-width:0;margin:0}
 .canopyScopePicker>span{font-size:.76rem;font-weight:650;color:#577365}
 .canopyScopeControl{position:relative;min-width:0}
@@ -27,7 +27,7 @@
 /* Workspace switcher belongs to the identity header for admin and tester. */
 .canopyAppTop.canopyAppTopWithScope{height:auto;min-height:72px;flex-wrap:wrap;gap:10px 14px;padding-block:9px}
 .canopyAppTop .canopyScopeSwitcherHeader{flex:1 1 540px;min-width:0;margin:0;padding:7px 10px 8px;border:1px solid #cfe2d4;border-inline-start:4px solid #16856b;border-radius:10px;background:#edf6ed;color:#12382d}
-.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:8px}
 .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker{gap:3px}
 .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker>span{font-size:.73rem;font-weight:650;color:#315b4c}
 .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeControl>select,.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses{height:44px;min-height:44px;background:#fff;border-color:#cfe2d4;font-size:.81rem;padding-left:.55rem}
@@ -48,3 +48,5 @@
 [data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker>span,[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses>span{color:#b4d7bd}
 [data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeControl>select,[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses{background:#122c25;border-color:#426256;color:#e5f2e9}
 [data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker.is-current select,[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker.is-current button{background:#314e29;border-color:#a4d76d;color:#e1f6c4}
+
+@media(max-width:640px){.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCoursePicker{grid-column:1/-1}}
