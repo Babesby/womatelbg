@@ -168,7 +168,7 @@
     ],
     "localPatterns": [
       {
-        "pathname": "^/assets/hero/home-africa-map\\.png$",
+        "pathname": "^/assets/hero/.*\\.png$",
         "search": ""
       }
     ],

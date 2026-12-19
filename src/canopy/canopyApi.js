@@ -205,16 +205,18 @@ export async function getViewer(session){
   const announcements=announcementResult.status==='fulfilled'?announcementResult.value:[];
   if(enrollmentResult.status==='rejected')console.warn('Canopy enrolments unavailable:',enrollmentResult.reason);
   if(announcementResult.status==='rejected')console.warn('Canopy announcements unavailable:',announcementResult.reason);
-  let withdrawal=null;
-  try{withdrawal=await rest('rpc/canopy_get_own_withdrawal_status',{token:fresh.access_token,method:'POST',body:{}})}catch{}
-  let alumni={eligible:false};
-  try{alumni=await rest('rpc/womate_my_alumni_status',{token:fresh.access_token,method:'POST',body:{}})||{eligible:false}}catch{}
-  let teaching={allowed:false,graduate:false,existing:false,status:null};
-  try{teaching=await rest('rpc/womate_my_teaching_status',{token:fresh.access_token,method:'POST',body:{}})||teaching}catch{}
-  let cohorts=[];let activeCohort=null;let runtimeCohort=null;
-  try{const rows=await rest('rpc/canopy_my_cohorts',{token:fresh.access_token,method:'POST',body:{}});cohorts=Array.isArray(rows)?rows:[]}catch{}
-  try{activeCohort=await rest('rpc/canopy_my_active_cohort',{token:fresh.access_token,method:'POST',body:{}})}catch{}
-  try{runtimeCohort=await rest('rpc/canopy_my_runtime_cohort',{token:fresh.access_token,method:'POST',body:{}})}catch{}
+  const [withdrawalResult,alumniResult,teachingResult,cohortsResult,activeResult,runtimeResult]=await Promise.allSettled([
+    rest('rpc/canopy_get_own_withdrawal_status',{token:fresh.access_token,method:'POST',body:{}}),
+    rest('rpc/womate_my_alumni_status',{token:fresh.access_token,method:'POST',body:{}}),
+    rest('rpc/womate_my_teaching_status',{token:fresh.access_token,method:'POST',body:{}}),
+    rest('rpc/canopy_my_cohorts',{token:fresh.access_token,method:'POST',body:{}}),
+    rest('rpc/canopy_my_active_cohort',{token:fresh.access_token,method:'POST',body:{}}),
+    rest('rpc/canopy_my_runtime_cohort',{token:fresh.access_token,method:'POST',body:{}})
+  ]);
+  const value=(result,fallback)=>result.status==='fulfilled'?(result.value??fallback):fallback;
+  const withdrawal=value(withdrawalResult,null),alumni=value(alumniResult,{eligible:false}),teaching=value(teachingResult,{allowed:false,graduate:false,existing:false,status:null});
+  const rows=value(cohortsResult,[]),cohorts=Array.isArray(rows)?rows:[];
+  const activeCohort=value(activeResult,null);let runtimeCohort=value(runtimeResult,null);
   // Cohort switching never grants membership; the server returns only this user's enrolments.
   try{
     const saved=sessionStorage.getItem('canopy_learner_cohort_key_'+userId);
