@@ -22,3 +22,13 @@
 [data-canopy-theme="dark"] .canopyScopeControl>select,[data-canopy-theme="dark"] .canopyScopeCourses{color:#e5f2e9;background:#19372d;border-color:#426256;color-scheme:dark}
 [data-canopy-theme="dark"] .canopyScopePicker.is-current>span,[data-canopy-theme="dark"] .canopyScopeControl>svg,[data-canopy-theme="dark"] .canopyScopeCourses>span{color:#a7dfb3}
 [data-canopy-theme="dark"] .canopyScopePicker.is-current select,[data-canopy-theme="dark"] .canopyScopePicker.is-current button{color:#d5f4dd;background:#254b38;border-color:#71b787}
+
+/* Tester navigation uses compact full-width controls inside the sidebar. */
+.canopyScopeSwitcherTester{margin:.65rem .75rem 1rem;padding:.75rem;max-width:100%;box-sizing:border-box}
+.canopyScopeSwitcherTester .canopyScopeHeading{margin-bottom:.55rem}
+.canopyScopeSwitcherTester .canopyScopeGrid{grid-template-columns:minmax(0,1fr);gap:.45rem}
+.canopyScopeSwitcherTester .canopyScopePicker{display:grid;grid-template-columns:3.4rem minmax(0,1fr);align-items:center;gap:.45rem}
+.canopyScopeSwitcherTester .canopyScopeControl>select,.canopyScopeSwitcherTester .canopyScopeCourses{height:44px;min-height:44px;font-size:.77rem;padding-left:.5rem}
+.canopyScopeSwitcherTester .canopyScopeControl>select{padding-right:1.55rem}
+.canopyScopeSwitcherTester .canopyScopeControl>svg{right:.45rem}
+@media(max-width:420px){.canopyScopeSwitcherTester{margin:.5rem .65rem .8rem}}

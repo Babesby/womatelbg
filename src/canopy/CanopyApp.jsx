@@ -190,7 +190,12 @@ const route=()=>window.location.pathname.replace(/\/$/,'')||'/canopy';
 
 const CANOPY_TESTER_EMAIL='p.viewmultimedia@gmail.com';
 const CANOPY_TESTER_COHORT_KEY='canopy_tester_cohort';
-const CANOPY_TESTER_COHORTS=new Set(['2026','she-leads-climate-c3-2027','she-leads-asia-c1-2027']);
+const CANOPY_TESTER_WORKSPACES=[
+ {cohort_key:'she-leads-asia-c1-2027',region:'Asia',cohort_number:1,cohort_year:2027},
+ {cohort_key:'2026',region:'Africa',cohort_number:2,cohort_year:2026},
+ {cohort_key:'she-leads-climate-c3-2027',region:'Africa',cohort_number:3,cohort_year:2027},
+];
+const CANOPY_TESTER_COHORTS=new Set(CANOPY_TESTER_WORKSPACES.map(c=>c.cohort_key));
 function isCanopyTester(viewer){return String(viewer?.user?.email||'').trim().toLowerCase()===CANOPY_TESTER_EMAIL}
 function getCanopyTesterCohort(){try{const value=sessionStorage.getItem(CANOPY_TESTER_COHORT_KEY)||'2026';return CANOPY_TESTER_COHORTS.has(value)?value:'2026'}catch{return'2026'}}
 function setCanopyTesterCohort(value){const next=CANOPY_TESTER_COHORTS.has(value)?value:'2026';try{sessionStorage.setItem(CANOPY_TESTER_COHORT_KEY,next)}catch{}return next}
@@ -525,7 +530,10 @@ const manager=canManageCanopy(viewer);
       </select>
       <small>Progress and assignments stay separate for each cohort.</small>
     </div>}
-  {tester&&<div className="canopyTesterCohortContext"><label htmlFor="canopyTesterCohortSelect">Tester cohort</label><select id="canopyTesterCohortSelect" value={testerCohort} onChange={e=>{const value=setCanopyTesterCohort(e.target.value);go('/canopy/classroom');setOpen(false)}}><option value="2026">She Leads Climate Mentorship · Cohort 2 · 2026</option><option value="she-leads-climate-c3-2027">She Leads Climate Mentorship · Cohort 3 · 2027</option><option value="she-leads-asia-c1-2027">She Leads Climate Mentorship · Cohort 1 · 2027 · Asia</option></select><small>This switches your full tester workspace. Tester access remains unrestricted.</small></div>}
+  {tester&&<CanopyAdminCohortBar tester cohorts={CANOPY_TESTER_WORKSPACES} value={testerCohort}
+    coursesActive={route()==='/canopy/courses'||route().startsWith('/canopy/courses/')||route()==='/canopy/expert-studio'}
+    onCourses={()=>{go('/canopy/courses');setOpen(false)}}
+    onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key))return;setCanopyTesterCohort(key);setOpen(false);window.location.assign('/canopy/classroom')}}/>}
   <nav id="canopy-workspace-nav" aria-label={manager?'WOMATE admin navigation':'Canopy navigation'}>
    {manager?<CanopyAdminNavigation items={items} path={route()} onNavigate={p=>{go(p);setOpen(false)}}/>:(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
      {items.filter(([p])=>p==='/canopy/classroom'||p==='/canopy/notifications').map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}

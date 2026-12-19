@@ -21,7 +21,7 @@ function cohortOptionLabel(cohort){
   return [number?'Cohort '+number:cohort.display_name,year].filter(Boolean).join(' · ');
 }
 
-export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,coursesActive=false}){
+export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,coursesActive=false,tester=false}){
   const selected=cohorts.find(x=>x.cohort_key===value)||null;
   const activeSegment=coursesActive?'courses':selected?cohortSegment(selected):null;
   const group=(segment)=>cohorts.filter(c=>cohortSegment(c)===segment).sort((a,b)=>Number(a.cohort_number||0)-Number(b.cohort_number||0)||Number(a.cohort_year||0)-Number(b.cohort_year||0));
@@ -32,7 +32,7 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
       <span>{label}</span>
       <div className="canopyScopeControl">
         <select aria-label={label+' cohort'} value={activeSegment===segment?selected?.cohort_key||'':''} disabled={!cohorts.length||(!rows.length&&!futureAsia)} onChange={e=>{if(e.target.value)onChange?.(e.target.value)}}>
-          <option value="" disabled>{segment==='segment'?'Choose programme':'Choose cohort'}</option>
+          <option value="" disabled>{segment==='segment'?(rows.length?'Choose programme':'Not available'):'Choose cohort'}</option>
           {rows.map(c=><option key={c.cohort_key} value={c.cohort_key}>{cohortOptionLabel(c)}</option>)}
           {futureAsia&&<option disabled value="future-asia-c2">Cohort 2 · Not configured</option>}
         </select>
@@ -40,14 +40,14 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
       </div>
     </label>;
   };
-  return <section className="canopyScopeSwitcher" aria-label="Switch programme or cohort">
-    <div className="canopyScopeHeading"><strong>Switch workspace</strong>{selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>
+  return <section className={'canopyScopeSwitcher'+(tester?' canopyScopeSwitcherTester':'')} aria-label={tester?'Switch tester workspace':'Switch programme or cohort'}>
+    <div className="canopyScopeHeading"><strong>{tester?'Tester workspace':'Switch workspace'}</strong>{!tester&&selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>
     <div className="canopyScopeGrid">
       {selectGroup('asia','Asia')}
       {selectGroup('africa','Africa')}
       <div className={'canopyScopePicker '+(coursesActive?'is-current':'')}>
         <span>Courses</span>
-        <button type="button" className="canopyScopeCourses" onClick={onCourses} aria-current={coursesActive?'page':undefined}>Manage courses <span aria-hidden="true">→</span></button>
+        <button type="button" className="canopyScopeCourses" onClick={onCourses} aria-current={coursesActive?'page':undefined}>{tester?'View courses':'Manage courses'} <span aria-hidden="true">→</span></button>
       </div>
       {selectGroup('segment','Segment')}
     </div>
