@@ -1554,7 +1554,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
   // admissions screens just because the selected cohort has no enrolled learners.
   const requiresMembers=['/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates'];
   if(!legacy&&empty&&requiresMembers.includes(path))content=<CanopyAdminCohortEmpty cohort={selected} section="This management area"/>;
-  content=<><CanopyAdminCohortBar cohorts={adminCohorts} value={selected?.cohort_key||adminCohortKey} onChange={selectAdminCohort}/>{content}</>;
+  content=<><CanopyAdminCohortBar cohorts={adminCohorts} value={selected?.cohort_key||adminCohortKey} coursesActive={path==='/canopy/manage/courses'} onCourses={()=>go('/canopy/manage/courses')} onChange={key=>{selectAdminCohort(key);if(path==='/canopy/manage/courses')go('/canopy/manage')}}/>{content}</>;
  }
  return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} adminCohort={selectedAdminCohort}>{content}</LearnerShell></>
 }

@@ -1,27 +1,56 @@
 import React from 'react';
-import {ChevronDown,FolderKanban,UsersRound} from 'lucide-react';
+import {ChevronDown,FolderKanban} from 'lucide-react';
+import './canopyScopeSwitcher.css';
 
 export const LEGACY_CANOPY_COHORT='she-leads-climate-c2-2026';
 
-export function CanopyAdminCohortBar({cohorts=[],value,onChange}){
+function cohortSegment(cohort){
+  if(cohort.cohort_key===LEGACY_CANOPY_COHORT)return 'africa';
+  const region=String(cohort.region||'').trim().toLowerCase();
+  if(region==='asia'||region==='africa')return region;
+  return 'segment';
+}
+
+function cohortOptionLabel(cohort){
+  const number=cohort.cohort_number;
+  const year=cohort.cohort_year;
+  if(cohortSegment(cohort)==='segment'){
+    const programme=String(cohort.display_name||'').split(' · ')[0].replace(/^She Leads\s+/i,'')||'Programme';
+    return [programme,number?'C'+number:null,year].filter(Boolean).join(' · ');
+  }
+  return [number?'Cohort '+number:cohort.display_name,year].filter(Boolean).join(' · ');
+}
+
+export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,coursesActive=false}){
   const selected=cohorts.find(x=>x.cohort_key===value)||null;
-  return <section className="canopyAdminCohortBar" aria-label="Admin cohort context">
-    <div className="canopyAdminCohortIdentity">
-      <span><FolderKanban size={17}/> MANAGING COHORT</span>
-      <strong>{selected?.display_name||'Loading cohort context…'}</strong>
-      {selected&&<small>{selected.region} · {selected.access_model==='paid'?'Paid':'Free'} · {String(selected.status||'').replaceAll('_',' ')}</small>}
-    </div>
-    <label className="canopyAdminCohortSelect">
-      <span>Switch cohort</span>
-      <div>
-        <select value={selected?.cohort_key||''} onChange={e=>onChange?.(e.target.value)} disabled={!cohorts.length}>
-          {!selected&&<option value="" disabled>Select a cohort</option>}
-          {cohorts.map(c=><option key={c.cohort_key} value={c.cohort_key}>{c.display_name}</option>)}
+  const activeSegment=coursesActive?'courses':selected?cohortSegment(selected):null;
+  const group=(segment)=>cohorts.filter(c=>cohortSegment(c)===segment).sort((a,b)=>Number(a.cohort_number||0)-Number(b.cohort_number||0)||Number(a.cohort_year||0)-Number(b.cohort_year||0));
+  const selectGroup=(segment,label)=>{
+    const rows=group(segment);
+    const futureAsia=segment==='asia'&&!rows.some(c=>Number(c.cohort_number)===2);
+    return <label className={'canopyScopePicker '+(activeSegment===segment?'is-current':'')}>
+      <span>{label}</span>
+      <div className="canopyScopeControl">
+        <select aria-label={label+' cohort'} value={activeSegment===segment?selected?.cohort_key||'':''} disabled={!cohorts.length||(!rows.length&&!futureAsia)} onChange={e=>{if(e.target.value)onChange?.(e.target.value)}}>
+          <option value="" disabled>{segment==='segment'?'Choose programme':'Choose cohort'}</option>
+          {rows.map(c=><option key={c.cohort_key} value={c.cohort_key}>{cohortOptionLabel(c)}</option>)}
+          {futureAsia&&<option disabled value="future-asia-c2">Cohort 2 · Not configured</option>}
         </select>
-        <ChevronDown size={17}/>
+        <ChevronDown size={16} aria-hidden="true"/>
       </div>
-    </label>
-    {selected&&<div className="canopyAdminCohortCount"><UsersRound size={17}/><span><b>{Number(selected.member_count||0)}</b> member{Number(selected.member_count||0)===1?'':'s'}</span></div>}
+    </label>;
+  };
+  return <section className="canopyScopeSwitcher" aria-label="Switch programme or cohort">
+    <div className="canopyScopeHeading"><strong>Switch workspace</strong>{selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>
+    <div className="canopyScopeGrid">
+      {selectGroup('asia','Asia')}
+      {selectGroup('africa','Africa')}
+      <div className={'canopyScopePicker '+(coursesActive?'is-current':'')}>
+        <span>Courses</span>
+        <button type="button" className="canopyScopeCourses" onClick={onCourses} aria-current={coursesActive?'page':undefined}>Manage courses <span aria-hidden="true">→</span></button>
+      </div>
+      {selectGroup('segment','Segment')}
+    </div>
   </section>;
 }
 

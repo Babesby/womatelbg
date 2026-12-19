@@ -1,0 +1,24 @@
+.canopyScopeSwitcher{margin:0 0 1.3rem;padding:1rem 1.2rem;border:1px solid #dce5df;border-radius:12px;background:#fff;color:#12382d;min-width:0}
+.canopyScopeHeading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}
+.canopyScopeHeading strong{font-size:.92rem;font-weight:650}
+.canopyScopeHeading small{color:#577365;font-size:.78rem}
+.canopyScopeGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.canopyScopePicker{display:flex;flex-direction:column;gap:.3rem;min-width:0;margin:0}
+.canopyScopePicker>span{font-size:.76rem;font-weight:650;color:#577365}
+.canopyScopeControl{position:relative;min-width:0}
+.canopyScopeControl>svg{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);pointer-events:none;color:#315b4c}
+.canopyScopeControl>select,.canopyScopeCourses{width:100%;min-width:0;box-sizing:border-box;height:44px;min-height:44px;border:1px solid #dce5df;border-radius:8px;font:inherit;font-size:.84rem;font-weight:600;background:#f8faf8;color:#12382d;text-align:left;padding:0 .72rem;line-height:1.2}
+.canopyScopeControl>select{appearance:none;padding-right:2rem;text-overflow:ellipsis;cursor:pointer}
+.canopyScopeCourses{display:flex;align-items:center;justify-content:space-between;gap:.25rem;cursor:pointer}
+.canopyScopeCourses>span{flex:none;color:#315b4c;font-size:1rem}
+.canopyScopePicker.is-current>span{color:#12654d}
+.canopyScopePicker.is-current select,.canopyScopePicker.is-current button{border-color:#65a789;background:#e8f4eb;color:#174e38}
+.canopyScopeControl>select:focus-visible,.canopyScopeCourses:focus-visible{outline:2px solid #12654d;outline-offset:2px}
+.canopyScopeControl>select:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:900px){.canopyScopeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.canopyScopeSwitcher{padding:.85rem}.canopyScopeGrid{gap:.65rem}.canopyScopeControl>select,.canopyScopeCourses{font-size:.78rem;padding-left:.55rem}.canopyScopeControl>select{padding-right:1.65rem}.canopyScopeControl>svg{right:.45rem}}
+[data-canopy-theme="dark"] .canopyScopeSwitcher{background:#122c25;border-color:#345448;color:#e5f2e9}
+[data-canopy-theme="dark"] .canopyScopePicker>span,[data-canopy-theme="dark"] .canopyScopeHeading small{color:#b4c9bd}
+[data-canopy-theme="dark"] .canopyScopeControl>select,[data-canopy-theme="dark"] .canopyScopeCourses{color:#e5f2e9;background:#19372d;border-color:#426256;color-scheme:dark}
+[data-canopy-theme="dark"] .canopyScopePicker.is-current>span,[data-canopy-theme="dark"] .canopyScopeControl>svg,[data-canopy-theme="dark"] .canopyScopeCourses>span{color:#a7dfb3}
+[data-canopy-theme="dark"] .canopyScopePicker.is-current select,[data-canopy-theme="dark"] .canopyScopePicker.is-current button{color:#d5f4dd;background:#254b38;border-color:#71b787}
