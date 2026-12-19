@@ -55,7 +55,7 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
   };
   const programmes=group('segment');
   const courseOptions=catalog.courses.map(c=>({path:'/canopy/courses/'+encodeURIComponent(c.slug),title:c.title}));
-  const courseValue=coursesActive?(['/canopy/courses','/canopy/manage/courses',...courseOptions.map(c=>c.path)].includes(coursePath)?coursePath:''):activeSegment==='segment'?'cohort:'+selected.cohort_key:'';
+  const courseValue=coursesActive?([...(tester?[]:['/canopy/courses','/canopy/manage/courses']),...courseOptions.map(c=>c.path)].includes(coursePath)?coursePath:''):activeSegment==='segment'?'cohort:'+selected.cohort_key:'';
   return <section className={'canopyScopeSwitcher'+(header?' canopyScopeSwitcherHeader':tester?' canopyScopeSwitcherTester':'')} aria-label={tester?'Switch tester workspace':'Switch programme or cohort'}>
     {!header&&<div className="canopyScopeHeading"><strong>{tester?'Tester workspace':'Switch workspace'}</strong>{!tester&&selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>}
     <div className="canopyScopeGrid">
@@ -70,7 +70,7 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
             else if(target)onCourses?.(target);
           }}>
             <option value="" disabled>Choose course</option>
-            <option value="/canopy/courses">All courses</option>
+            {!tester&&<option value="/canopy/courses">All courses</option>}
             {!tester&&<option value="/canopy/manage/courses">Manage courses</option>}
             {courseOptions.map(c=><option key={c.path} value={c.path}>{c.title}</option>)}
             {catalog.loading&&<option disabled value="loading-courses">Loading courses…</option>}
