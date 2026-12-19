@@ -1,6 +1,13 @@
 {
   "routes": [
     {
+      "src": "^/canopy/manage/complaints/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/canopy/manage/communications#complaints"
+      }
+    },
+    {
       "src": "^/canopy/expert-studio/?$",
       "status": 308,
       "headers": {
