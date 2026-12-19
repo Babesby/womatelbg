@@ -1,7 +1,7 @@
 import React,{useState,useEffect} from 'react';
 import {Helmet} from 'react-helmet-async';
 import {getStoredSession,getViewer} from '../canopy/canopyApi';
-import {ArrowUpRight,ArrowRight,ShieldCheck} from 'lucide-react';
+import {ArrowUpRight,ArrowRight,ShieldCheck,ChevronDown} from 'lucide-react';
 import './WomateLearningPages.css';
 
 const cohorts=[
@@ -13,13 +13,13 @@ const ArrowLink=({href,children,className=''})=><a className={'wl-button '+class
 const Studio=React.lazy(()=>import('../canopy/CanopyCourses.jsx').then(m=>({default:m.ExpertStudio})));
 
 function TeachingEntry({submitForm}){
- const [open,setOpen]=useState(false),[status,setStatus]=useState('idle'),[viewer,setViewer]=useState(null);
+ const [open,setOpen]=useState(false),[applicationOpen,setApplicationOpen]=useState(false),[status,setStatus]=useState('idle'),[viewer,setViewer]=useState(null);
  useEffect(()=>{let live=true;const session=getStoredSession();if(session)getViewer(session).then(v=>{if(live)setViewer(v)}).catch(()=>{});return()=>{live=false}},[]);
  const tester=String(viewer?.user?.email||'').trim().toLowerCase()==='p.viewmultimedia@gmail.com';
  const eligible=viewer&&!viewer.withdrawal?.active&&(tester||viewer.teaching?.allowed);
  return <section className="wl-teach" id="teach">
-  <div className="wl-teachIntro"><h2>Teach with WOMATE.</h2>{eligible&&<button type="button" className="wl-button" aria-expanded={open} aria-controls="wl-teach-workspace" onClick={()=>setOpen(v=>!v)}>{open?'Close course builder':'Open course builder'} <ArrowUpRight size={17}/></button>}</div>
-  <form className="wl-teachForm" onSubmit={e=>submitForm(e,'WOMATE instructor application',setStatus)}>
+  <div className="wl-teachIntro"><h2>Teach with WOMATE.</h2><div className="wl-teachActions"><button type="button" className="wl-button wl-teachToggle" aria-expanded={applicationOpen} aria-controls="wl-teach-application" onClick={()=>setApplicationOpen(v=>!v)}>{applicationOpen?'Close application':'Build a course'} <ChevronDown size={18}/></button>{eligible&&<button type="button" className="wl-button wl-studioToggle" aria-expanded={open} aria-controls="wl-teach-workspace" onClick={()=>setOpen(v=>!v)}>{open?'Close course builder':'Open course builder'} <ArrowUpRight size={17}/></button>}</div></div>
+  <form id="wl-teach-application" className="wl-teachForm" hidden={!applicationOpen} onSubmit={e=>submitForm(e,'WOMATE instructor application',setStatus)}>
    <label>Full name<input name="name" autoComplete="name" required/></label>
    <label>Email address<input name="email" type="email" autoComplete="email" required/></label>
    <label>Country<input name="country" autoComplete="country-name" required/></label>
