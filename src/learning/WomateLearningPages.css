@@ -38,3 +38,9 @@
 
 /* Keep the public teaching invitation compact until requested. */
 .wl-teachIntro{margin-bottom:0;align-items:center}.wl-teachIntro h2{margin:0}.wl-teachActions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}.wl-teachToggle svg{transition:transform .18s ease}.wl-teachToggle[aria-expanded=true] svg{transform:rotate(180deg)}.wl-teachForm[hidden]{display:none!important}.wl-teachForm:not([hidden]){margin-top:24px}.wl-teach .wl-studioToggle{background:#edf5ee;color:#073b39;border:1px solid #d5e5d8}.wl-teachActions .wl-button:focus-visible{outline:2px solid #397f68;outline-offset:3px}@media(max-width:600px){.wl-teachIntro{gap:16px}.wl-teachActions{width:100%;justify-content:stretch}.wl-teachActions .wl-button{width:100%;box-sizing:border-box}}@media(prefers-reduced-motion:reduce){.wl-teachToggle svg{transition:none}}
+
+/* Isolate consent controls from generic full-width form input sizing. */
+.wl-teachForm label.wl-consent{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:12px;min-width:0;line-height:1.55;font-size:14px;font-weight:400;cursor:pointer}
+.wl-teachForm .wl-consent input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;display:block;width:18px!important;min-width:18px!important;max-width:18px!important;height:18px!important;min-height:18px!important;max-height:18px!important;box-sizing:border-box;margin:2px 0 0!important;padding:0!important;flex:none;align-self:start;justify-self:start;accent-color:#073b39;cursor:pointer}
+.wl-teachForm .wl-consent>span{display:block;width:auto;min-width:0;max-width:100%;margin:0;white-space:normal;overflow-wrap:break-word;line-height:1.55;text-align:left}
+.wl-teachForm .wl-consent>span a{display:inline;white-space:normal}
