@@ -45,7 +45,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
  const cohortExtra=extra.cohortKey===key?extra:{mail:null,mailStatus:null,missions:[],funding:[]};
  const selected=adminTabs.some(([id])=>id===view)?view:'overview';
  const update=(setter,id,val)=>setter(s=>({...s,[id]:val}));
- const act=async fn=>{if(tester){setNotice('Read-only tester preview. No administrator action was performed.');return;}setBusy(true);setNotice('');try{await fn();await load();setNotice('Saved for the selected cohort. The update has been saved.')}catch(e){setError(e.message)}finally{setBusy(false)}};
+ const act=async fn=>{if(tester){setNotice('Read-only tester preview. No administrator action was performed.');return;}setBusy(true);setNotice('');try{await fn();await load();setNotice('Update saved.')}catch(e){setError(e.message)}finally{setBusy(false)}};
  const counts={active:members.filter(m=>m.status==='active').length,pending:members.filter(m=>m.status!=='active').length,review:subs.filter(s=>s.status==='submitted').length,approved:progress.filter(p=>p.approved_certificate).length};
  const requirements=data.graduation_requirements||{lessons:20,approved_assignments:5,attendance:5,selection_code:true};
  const certificateReady=x=>x.lessons>=requirements.lessons&&x.approved_assignments>=requirements.approved_assignments&&x.attendance>=requirements.attendance&&Boolean(x.selection_code);
@@ -56,12 +56,12 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
  const onApprove=row=>act(()=>approveCohortCertificate(key,row.user_id,true,notes[row.user_id],viewer.session));
  const onIssue=row=>{if(!window.confirm('Issue a certificate to '+row.name+' using this Drive link?'))return;act(()=>issueCohortCertificate(key,row.user_id,urls[row.user_id],viewer.session))};
 
- return <main className="canopyManager canopyOps">
+ return <main className="canopyManager canopyOps c27-adminWorkspace">
   {tester&&<p className="cgo-test"><ShieldCheck size={16}/> Tester · simulated, read-only administrator experience. No live learner data or records are shown.</p>}
-  <header className="c27-opsHeader"><div><h1>{({overview:'Operations',schedule:'Weekly sessions & speakers',access:'Learner access',reviews:'Assignment reviews',attendance:'Live attendance',certificates:'Certificates',registry:'Graduate registry',graduation:'Graduation 2027',communications:'Communications',reminders:'Reminders',inactivity:'Inactivity review',mission:'Mission groups',funding:'Funding opportunities',reports:'Programme reports'})[selected]||'Cohort management'}</h1></div><span className="c27-currentCohort">{cohort?.region||'Regional cohort'} · {String(cohort?.status||'planning').replaceAll('_',' ')}</span></header>
+  <header className="c27-opsHeader"><div><h1>{({overview:'Operations',schedule:'Weekly sessions & speakers',access:'Manage cohort',reviews:'Assignment reviews',attendance:'Live attendance',certificates:'Certificates',registry:'Graduate registry',graduation:'Graduation 2027',communications:'Communications',reminders:'Reminders',inactivity:'Inactivity review',mission:'Mission groups',funding:'Funding opportunities',reports:'Programme reports'})[selected]||'Cohort management'}</h1></div><span className="c27-currentCohort">{cohort?.region||'Regional cohort'} · {String(cohort?.status||'planning').replaceAll('_',' ')}</span></header>
 
   {error&&<p className="canopyFormMsg error" role="alert">{error}</p>}{notice&&<p className="canopyFormMsg" role="status">{notice}</p>}
-  {loading&&<div className="c27-loading" role="status">Loading cohort records…</div>}
+  {loading&&<div className="c27-opsLoading" role="status">Refreshing cohort records…</div>}{error&&!loading&&<button type="button" className="canopySecondary" onClick={load}>Retry loading records</button>}
   {selected==='overview'&&<section className="c27-opsOverview" aria-label="Cohort dashboard">
     {key==='she-leads-asia-c1-2027'?<>
     <section className="canopyManagerStats" aria-label="Cohort totals">
@@ -71,6 +71,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
       {[
         [UsersRound,'Learner access','Activate or deactivate participants.','/canopy/manage/access'],
         [FileText,'Reviews','Assess submissions and learner progress.','/canopy/manage/reviews'],
+        [Radio,'Live attendance','Record verified session attendance.','/canopy/manage/attendance'],
         [Sparkles,'Canopy Spotlight','Select up to five learners each week.','/canopy/manage/spotlight'],
         [MessageSquare,'Communications','Warnings, feedback & complaints.','/canopy/manage/communications'],
         [Award,'Certificates','Issue completion records.','/canopy/manage/certificates'],
@@ -92,7 +93,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
     <details className="c27-opsSchedule"><summary><span><CalendarDays size={19}/> Programme timeline</span><span>Milestones and module releases</span></summary>{(()=>{const s=canopyPost2026Runtime(key);if(!s)return <p>Schedule unavailable.</p>;const dates=[['Applications open',s.admissions.opens],['Applications close',s.admissions.closes],['Decisions',s.admissions.decision],['Offer acceptance',s.admissions.acceptanceDaysAfterEmail+' days after each email'],['Orientation',s.programmeOpenDate],['Onboarding deadline',s.admissions.onboardingDeadline],['Graduation',s.graduationDate]];const pretty=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d))?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):d;return <div className="c27-timelineBody"><dl>{dates.map(([label,date])=><div key={label}><dt>{label}</dt><dd>{pretty(date)}</dd></div>)}</dl><h3>Weekly module releases</h3><div className="c27-weeklyReleases">{Object.entries(s.moduleReleaseDates||{}).map(([week,date])=><span key={week}>Module {week}<strong>{pretty(date)}</strong></span>)}</div></div>})()}</details>
   </section>}
   {selected==='schedule'&&<Canopy2027ScheduleAdmin viewer={viewer} cohortKey={key} tester={tester}/>}
-  {selected==='access'&&<AdminList key={key+'-access'} title="Learner access" description="Search by learner or country, filter cohort membership and manage access." kind="access" rows={members} cohortKey={key} busy={busy} onAccess={onAccess} requirements={requirements} update={updateField}/>}
+  {selected==='access'&&<AdminList key={key+'-access'} title="Learner access" description="Search by learner or country, filter cohort membership and manage access." kind="access" rows={members} cohortKey={key} busy={busy||loading} onAccess={onAccess} requirements={requirements} update={updateField}/>}
   {selected==='reviews'&&(
  key==='she-leads-asia-c1-2027'?
 
@@ -121,7 +122,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
   kind="reviews"
   rows={subs}
   cohortKey={key}
-  busy={busy}
+  busy={busy||loading}
   scores={scores}
   notes={notes}
   onReview={onReview}
@@ -130,8 +131,8 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
  />
 
 )}
-  {selected==='attendance'&&<AdminList key={key+'-attendance'} title="Live attendance" description="Find an active learner, choose a session and record verified attendance." kind="attendance" rows={members} cohortKey={key} busy={busy} modules={module} onAttendance={onAttendance} requirements={requirements} update={updateField}/>}
-  {selected==='certificates'&&<AdminList key={key+'-certificates'} title="Eligibility & certificates" description="Review graduation minimums, approve eligible learners, and issue their certificate links." kind="certificates" rows={progress} cohortKey={key} busy={busy} requirements={requirements} notes={notes} urls={urls} onApprove={onApprove} onIssue={onIssue} update={updateField}/>}
+  {selected==='attendance'&&<AdminList key={key+'-attendance'} title="Live attendance" description="Find an active learner, choose a session and record verified attendance." kind="attendance" rows={members} cohortKey={key} busy={busy||loading} modules={module} onAttendance={onAttendance} requirements={requirements} update={updateField}/>}
+  {selected==='certificates'&&<AdminList key={key+'-certificates'} title="Eligibility & certificates" description="Review graduation minimums, approve eligible learners, and issue their certificate links." kind="certificates" rows={progress} cohortKey={key} busy={busy||loading} requirements={requirements} notes={notes} urls={urls} onApprove={onApprove} onIssue={onIssue} update={updateField}/>}
   {selected==='registry'&&<Canopy2027GraduateRegistry cohort={cohort} members={members} progress={progress} requirements={requirements} tester={tester}/>}
   {selected==='graduation'&&(tester?<section className="c27-gradAdmin"><h2>Graduation & reflection wall</h2><p>Tester preview: milestone criteria, eligibility approval and moderated reflection queue will appear here for the administrator. No real learner records are shown.</p></section>:<Canopy2027GraduationAdmin viewer={viewer} cohort={cohort} progress={progress} requirements={requirements}/>)}
   {selected==='reports'&&<Canopy2027EvidenceReport cohort={cohort} members={members} submissions={subs} progress={progress}/>}

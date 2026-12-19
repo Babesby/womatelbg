@@ -114,10 +114,15 @@ export async function signOut(){
   try{if(session?.access_token&&canopyConfigured)await fetch(`${URL}/auth/v1/logout`,{method:'POST',headers:headers(session.access_token)})}catch{}
   storeSession(null);
 }
-async function rest(path,{token,method='GET',body,prefer}={}){
+async function rest(path,{token,method='GET',body,prefer,timeoutMs}={}){
   if(!canopyConfigured)throw new Error('Canopy database is not configured yet.');
-  const r=await fetch(`${URL}/rest/v1/${path}`,{method,headers:{...headers(token),...(prefer?{Prefer:prefer}:{})},body:body?JSON.stringify(body):undefined});
-  return parse(r);
+  const controller=timeoutMs?new AbortController():null;
+  const timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
+  try{
+    const r=await fetch(`${URL}/rest/v1/${path}`,{method,headers:{...headers(token),...(prefer?{Prefer:prefer}:{})},body:body?JSON.stringify(body):undefined,signal:controller?.signal});
+    return await parse(r);
+  }catch(error){if(controller?.signal.aborted)throw new Error('Canopy data request timed out. Please retry.');throw error}
+  finally{if(timer!==null)clearTimeout(timer)}
 }
 
 async function restAll(path,{token,method='GET',body,prefer,pageSize=500,maxPages=40}={}){
@@ -268,6 +273,35 @@ async function managerRead(path,options){
     await new Promise(resolve=>setTimeout(resolve,450));
     return restAll(path,options);
   }
+}
+
+// Page-specific historical operations feed. No browser pagination of unrelated data.
+export async function getManagerOperationsSnapshot(session,view,{isAdmin=false}={}){
+  const s=await refreshSession(session||getStoredSession());
+  if(!s?.access_token)throw new Error('Your Canopy session has expired. Sign in again.');
+  const rpc=(name,body={})=>rest('rpc/'+name,{token:s.access_token,method:'POST',body,timeoutMs:20000});
+  const withAudience=['communications','reminders'].includes(view);
+  const wantsWithdrawals=view==='access'||withAudience;
+  const wantsSpotlight=isAdmin&&(view==='spotlight'||withAudience);
+  const requests=[
+    rpc('canopy_manager_operations_snapshot',{p_view:view}),
+    wantsWithdrawals?rpc('canopy_admin_list_withdrawals').catch(error=>{if(isAdmin)throw error;return []}):Promise.resolve([]),
+    wantsSpotlight?rpc('canopy_admin_spotlight_dashboard'):Promise.resolve({}),
+    isAdmin&&view==='spotlight'?rpc('canopy_admin_spotlight_recognition_assets',{p_module_id:null}):Promise.resolve([]),
+    isAdmin&&view==='spotlight'?rpc('canopy_admin_spotlight_media_queue',{p_module_id:null}):Promise.resolve([])
+  ];
+  const [data,withdrawals,spotlight,recognition,media]=await Promise.all(requests);
+  if(!data||typeof data!=='object'||!Array.isArray(data.profiles))throw new Error('Canopy returned an invalid operations response.');
+  return {...data,withdrawals:Array.isArray(withdrawals)?withdrawals:[],spotlight:{...spotlight,nominations:spotlight?.nominations||[],weekly:spotlight?.weekly||[],recognition_assets:recognition||[],media_queue:media||[]},evidenceOnDemand:view==='reviews'||view==='spotlight'};
+}
+
+export async function getManagerReviewParagraphs(session,ids){
+  const s=await refreshSession(session||getStoredSession());
+  if(!s?.access_token)throw new Error('Your Canopy session has expired. Sign in again.');
+  const unique=[...new Set(ids)].filter(Boolean);
+  const groups=[];for(let i=0;i<unique.length;i+=100)groups.push(unique.slice(i,i+100));
+  const results=await Promise.all(groups.map(group=>rest('rpc/canopy_manager_review_paragraphs',{token:s.access_token,method:'POST',body:{p_ids:group},timeoutMs:15000})));
+  return Object.assign({},...results);
 }
 
 export async function getManagerSnapshot(session){

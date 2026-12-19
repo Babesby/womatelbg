@@ -53,3 +53,31 @@
 .c27-list :is(input,select,textarea,button):focus-visible{outline:2px solid #398a73;outline-offset:2px}
 @media(max-width:700px){.c27-listHead{padding:20px 17px;gap:12px}.c27-filterBar{padding:13px;gap:9px}.c27-search{flex-basis:100%}.c27-control{flex:1 1 110px}.c27-control select{max-width:100%;width:100%}.c27-listTable th,.c27-listTable td{padding:13px 12px}.c27-listTable{min-width:570px}.c27-expanded{padding:18px 17px}.c27-pagination{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.c27-rowAction svg{transition:none}}
+
+/* Compact, responsive operations table including the pre-enrolment state. */
+.c27-list{border-radius:12px;box-shadow:none}
+.c27-listHead{padding:18px 22px;align-items:center}
+.c27-listHead h2{margin:0;font-size:1.15rem;letter-spacing:-.025em}
+.c27-total{background:transparent;padding:0;color:#557267}
+.c27-statusTabs{display:flex;flex-wrap:wrap;gap:7px;padding:0 22px 15px}
+.c27-statusTabs button{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:36px;border:1px solid #d5e4d9;background:#fff;color:#365b4c;font:inherit;font-size:.79rem;font-weight:650;padding:7px 12px;border-radius:7px;cursor:pointer}
+.c27-statusTabs button span{font-size:.72rem;font-variant-numeric:tabular-nums;color:#506e62}
+.c27-statusTabs button.is-selected{background:#073b39;color:#fff;border-color:#073b39}
+.c27-statusTabs button.is-selected span{color:#d7f0d7}
+.c27-filterBar{padding:12px 22px;align-items:end;background:#f8faf8}
+.c27-listTable .c27-emptyRow td{padding:0;text-align:center}
+.c27-listTable .c27-emptyRow:hover{background:#fff!important}
+.c27-empty{padding:32px 16px;gap:7px;color:#527868}.c27-empty p:empty{display:none}
+.c27-pagination button:disabled{opacity:.42;cursor:not-allowed}
+.c27-listTable .c27-emptyRow .c27-empty{min-height:130px;align-content:center}
+@media(max-width:700px){.c27-listHead{padding:16px;flex-wrap:wrap;gap:7px}.c27-statusTabs{padding:0 16px 13px;gap:6px}.c27-statusTabs button{font-size:.73rem;padding:7px 9px}.c27-filterBar{padding:12px 16px}.c27-listTable{min-width:440px}.c27-listTable th,.c27-listTable td{padding:11px 10px}.c27-listTable td strong{overflow-wrap:anywhere}.c27-pagination{padding:13px 16px}}
+
+.c27-adminWorkspace .c27-opsHeader{margin-bottom:20px;align-items:center;gap:12px;flex-wrap:wrap}
+.c27-adminWorkspace .c27-opsHeader h1{letter-spacing:-.04em}
+.c27-opsLoading{font-size:.8rem;color:#59786b;margin:0 0 12px}
+.c27-adminWorkspace .canopyOpsGrid>button{min-width:0}
+
+.c27-reviewTableHead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.15fr) minmax(0,.55fr) minmax(80px,.65fr);gap:12px;padding:12px 18px;font-size:.68rem;text-transform:uppercase;letter-spacing:.045em;font-weight:750;color:#557267;border-block:1px solid #dfeae3}
+.c27-reviewQueueSummary{grid-template-columns:minmax(0,2fr) minmax(0,1.15fr) minmax(0,.55fr) minmax(80px,.65fr)!important}
+.c27-reviewTableHead span:last-child{text-align:right}
+@media(max-width:600px){.c27-reviewTableHead{grid-template-columns:1fr 1fr;gap:6px}.c27-reviewQueueSummary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px}.c27-reviewQueueSummary button{justify-self:end}}

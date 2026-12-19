@@ -1,6 +1,7 @@
 import React,{useMemo,useState} from 'react';
 import AsiaAssignmentReview from './AsiaAssignmentReview';
 import './Canopy2027Learning.css';
+import './Canopy2027AdminTables.css';
 
 export default function AsiaAssignmentReviewQueue({
  rows=[],
@@ -16,6 +17,7 @@ export default function AsiaAssignmentReviewQueue({
  const [search,setSearch]=useState('');
 
  const [expanded,setExpanded]=useState(null);
+ const [limit,setLimit]=useState(30);
 
  const latest=useMemo(()=>{
 
@@ -89,16 +91,7 @@ export default function AsiaAssignmentReviewQueue({
 
  return <section className="c27-asiaReviewQueue">
 
-  <header className="c27-reviewQueueHead">
-
-   <h2>Asia assignment reviews</h2>
-
-   <p>
-    Review each learner's latest submission
-    using the approved three-part marking structure.
-   </p>
-
-  </header>
+  <header className="c27-listHead"><h2>Assignment reviews</h2><span className="c27-total">{Math.min(limit,visible.length)} of {visible.length} shown · {latest.length} total</span></header>
 
   {tester&&<p role="status" className="c27-policyNote">
 
@@ -138,7 +131,7 @@ export default function AsiaAssignmentReviewQueue({
 
       setModule(event.target.value);
 
-      setExpanded(null);
+      setExpanded(null);setLimit(30);
 
      }}
     >
@@ -195,7 +188,7 @@ export default function AsiaAssignmentReviewQueue({
      type="search"
      value={search}
      disabled={busy}
-     onChange={event=>setSearch(event.target.value)}
+     onChange={event=>{setSearch(event.target.value);setLimit(30);setExpanded(null)}}
      placeholder="Search learner name"
     />
 
@@ -203,19 +196,11 @@ export default function AsiaAssignmentReviewQueue({
 
   </div>
 
-  <small>
-   {visible.length} current learner-module records
-  </small>
-
-  {!visible.length&&<p role="status">
-
-   No assignments match these filters.
-
-  </p>}
-
+  <div className="c27-reviewTableHead" aria-hidden="true"><span>Participant / Module</span><span>Status</span><span>Score</span><span>Action</span></div>
+  {!visible.length&&<div className="c27-empty" role="status"><strong>{busy?'Loading assignments…':latest.length?'No matching assignments':'No assignments yet'}</strong></div>}
   <div className="c27-reviewQueueRows">
 
-   {visible.map(row=>
+   {visible.slice(0,limit).map(row=>
 
     <section key={row.id} className="c27-reviewQueueRow">
 
@@ -238,11 +223,7 @@ export default function AsiaAssignmentReviewQueue({
 
       <span>{label(row.status)}</span>
 
-      {row.score!=null&&
-
-       <strong>{row.score}/100</strong>
-
-      }
+      <strong>{row.score==null?'—':row.score+'/100'}</strong>
 
       <button
        type="button"
@@ -324,13 +305,7 @@ export default function AsiaAssignmentReviewQueue({
 
   </div>
 
-  <p className="c27-policyNote">
-
-   Earlier attempts remain in the academic records.
-   This queue displays the latest attempt for each
-   learner and module.
-
-  </p>
+  <div className="c27-pagination"><span>Showing {Math.min(limit,visible.length)} of {visible.length}</span><button type="button" disabled={limit>=visible.length} onClick={()=>setLimit(n=>n+30)}>Show 30 more</button></div>
 
  </section>;
 

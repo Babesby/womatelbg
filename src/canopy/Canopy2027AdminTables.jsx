@@ -4,17 +4,19 @@ import './Canopy2027AdminTables.css';
 
 const clean=x=>String(x??'').toLowerCase().trim();
 const label=x=>String(x||'').replaceAll('_',' ');
-const badge=status=><span className={'c27-badge c27-badge-'+(status==='active'||status==='approved'||status==='issued'?'success':status==='submitted'||status==='paused'||status==='needs_revision'?'warning':status==='withdrawn'||status==='rejected'?'danger':'neutral')}>{label(status)}</span>;
+const accessLabel=x=>({all:'All',active:'Given access',pending:'Pending',paused:'Paused',withdrawn:'Withdrawn',inactive:'Inactive',completed:'Completed'})[x]||label(x);
+const badge=status=><span className={'c27-badge c27-badge-'+(status==='active'||status==='approved'||status==='issued'?'success':status==='submitted'||status==='paused'||status==='needs_revision'?'warning':status==='withdrawn'||status==='rejected'?'danger':'neutral')}>{status==='active'?'Given access':label(status)}</span>;
 function Empty({title,description}){return <div className="c27-empty"><ClipboardCheck size={27}/><strong>{title}</strong><p>{description}</p></div>}
 export function AdminList({title,description,rows=[],kind,cohortKey,busy,onAccess,onReview,onAttendance,onApprove,onIssue,requirements,notes,scores,modules,urls,update}){
  const [query,setQuery]=useState('');
  const [filter,setFilter]=useState('all');
  const [moduleFilter,setModuleFilter]=useState('all');
- const [shown,setShown]=useState(25);
+ const [shown,setShown]=useState(50);
+ const [country,setCountry]=useState('all');
  const [expanded,setExpanded]=useState('');
  const [sort,setSort]=useState('name');
- useEffect(()=>{setQuery('');setFilter('all');setModuleFilter('all');setShown(25);setExpanded('')},[kind,cohortKey]);
- const statuses=kind==='access'?['all','active','paused','withdrawn']:kind==='reviews'?['all','submitted','approved','needs_revision','rejected']:kind==='certificates'?['all','ready','not_ready','approved','issued']:['all','active','paused','withdrawn'];
+ useEffect(()=>{setQuery('');setFilter('all');setModuleFilter('all');setShown(50);setCountry('all');setExpanded('')},[kind,cohortKey]);
+ const statuses=kind==='access'?['all','active','pending','paused','withdrawn','inactive','completed']:kind==='reviews'?['all','submitted','approved','needs_revision','rejected']:kind==='certificates'?['all','ready','not_ready','approved','issued']:['all','active','pending','paused','withdrawn','inactive','completed'];
  const getStatus=row=>{
    if(kind==='certificates'){
      if(row.certificate_url)return 'issued';
@@ -25,27 +27,29 @@ export function AdminList({title,description,rows=[],kind,cohortKey,busy,onAcces
    return row.status||'unknown';
  };
  const moduleOptions=kind==='reviews'?['all','01','02','03','04','05']:[];
+ const countries=[...new Set(rows.map(r=>r.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const statusCounts=Object.fromEntries(statuses.map(status=>[status,status==='all'?rows.length:rows.filter(r=>getStatus(r)===status).length]));
  const filtered=useMemo(()=>rows.filter(row=>{
   const match=!query||[row.name,row.country,row.status,row.module_id,row.response].some(x=>clean(x).includes(clean(query)));
   const status=filter==='all'||getStatus(row)===filter;
   const mod=moduleFilter==='all'||String(row.module_id||'').padStart(2,'0')===moduleFilter;
-  return match&&status&&mod;
- }).sort((a,b)=>sort==='recent'&&kind==='reviews'?new Date(b.created_at||0)-new Date(a.created_at||0):String(a.name||'').localeCompare(String(b.name||''))),[rows,query,filter,moduleFilter,sort,kind,requirements]);
+  return match&&status&&mod&&(country==='all'||row.country===country);
+ }).sort((a,b)=>sort==='recent'&&kind==='reviews'?new Date(b.created_at||0)-new Date(a.created_at||0):String(a.name||'').localeCompare(String(b.name||''))),[rows,query,filter,moduleFilter,sort,kind,requirements,country]);
  const visible=filtered.slice(0,shown);
  const rowKey=r=>kind==='reviews'?r.id:r.user_id;
  return <section className="c27-list" aria-label={title}>
-  <div className="c27-listHead"><div><h2>{title}</h2><p>{description}</p></div><span className="c27-total">{filtered.length} of {rows.length}</span></div>
+  <div className="c27-listHead"><div><h2>{title}</h2></div><span className="c27-total">{visible.length} of {filtered.length} shown · {rows.length} total</span></div>
+  <div className="c27-statusTabs" role="group" aria-label="Filter by status">{statuses.map(status=><button type="button" className={filter===status?'is-selected':''} aria-pressed={filter===status} key={status} onClick={()=>{setFilter(status);setShown(50);setExpanded('')}}>{kind==='access'||kind==='attendance'?accessLabel(status):status==='all'?'All':label(status)} <span>{statusCounts[status]}</span></button>)}</div>
   <div className="c27-filterBar" role="search" aria-label={'Filter '+title}>
-   <label className="c27-search"><Search size={17} aria-hidden="true"/><span className="sr-only">Search learner, country or response</span><input type="search" value={query} onChange={e=>{setQuery(e.target.value);setShown(25)}} placeholder={kind==='reviews'?'Search learner or submission':'Search name or country'}/></label>
-   <label className="c27-control"><span>Status</span><select value={filter} onChange={e=>{setFilter(e.target.value);setShown(25)}}>{statuses.map(status=><option value={status} key={status}>{status==='all'?'All statuses':label(status)}</option>)}</select></label>
-   {moduleOptions.length>0&&<label className="c27-control"><span>Module</span><select value={moduleFilter} onChange={e=>{setModuleFilter(e.target.value);setShown(25)}}>{moduleOptions.map(m=><option key={m} value={m}>{m==='all'?'All modules':'Module '+m}</option>)}</select></label>}
+   <label className="c27-search"><Search size={17} aria-hidden="true"/><span className="sr-only">Search learner, country or response</span><input type="search" value={query} onChange={e=>{setQuery(e.target.value);setShown(50)}} placeholder={kind==='reviews'?'Search learner or submission':'Search name or country'}/></label>
+   {(kind==='access'||kind==='attendance')&&<label className="c27-control"><span>Country</span><select value={country} onChange={e=>{setCountry(e.target.value);setShown(50);setExpanded('')}}><option value="all">All countries</option>{countries.map(c=><option key={c} value={c}>{c}</option>)}</select></label>}
+   {moduleOptions.length>0&&<label className="c27-control"><span>Module</span><select value={moduleFilter} onChange={e=>{setModuleFilter(e.target.value);setShown(50)}}>{moduleOptions.map(m=><option key={m} value={m}>{m==='all'?'All modules':'Module '+m}</option>)}</select></label>}
    <label className="c27-control"><span>Order</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="name">Name A–Z</option>{kind==='reviews'&&<option value="recent">Most recent</option>}</select></label>
-   {(query||filter!=='all'||moduleFilter!=='all')&&<button type="button" className="c27-reset" onClick={()=>{setQuery('');setFilter('all');setModuleFilter('all')}}>Clear filters</button>}
+   {(query||filter!=='all'||moduleFilter!=='all'||country!=='all')&&<button type="button" className="c27-reset" onClick={()=>{setQuery('');setFilter('all');setModuleFilter('all');setCountry('all');setShown(50);setExpanded('')}}>Clear filters</button>}
   </div>
-  {rows.length===0?<Empty title="No records in this cohort yet" description="Records will appear when participants join and programme activities begin."/>:filtered.length===0?<Empty title="No matching records" description="Try another search or clear your filters."/>:
   <div className="c27-listTableWrap"><table className="c27-listTable">
-   <thead><tr><th scope="col">Participant</th>{kind==='reviews'?<><th scope="col">Module</th><th scope="col">Attempt</th></>:kind==='certificates'?<><th scope="col">Lessons</th><th scope="col">Assignments</th><th scope="col">Sessions</th></>:kind==='attendance'?<th scope="col">Country</th>:<th scope="col">Country</th>}<th scope="col">Status</th><th scope="col" className="c27-actionHeader">Action</th></tr></thead>
-   <tbody>{visible.map(row=>{
+   <thead><tr><th scope="col">Participant</th>{kind==='reviews'?<><th scope="col">Module</th><th scope="col">Attempt</th></>:kind==='certificates'?<><th scope="col">Lessons</th><th scope="col">Assignments</th><th scope="col">Sessions</th></>:kind==='attendance'?<th scope="col">Country</th>:<th scope="col">Country</th>}<th scope="col">{kind==='access'?'Access':'Status'}</th><th scope="col" className="c27-actionHeader">Action</th></tr></thead>
+   <tbody>{visible.length===0&&<tr className="c27-emptyRow"><td colSpan={kind==='certificates'?6:kind==='reviews'?5:4}><Empty title={busy?'Loading records…':rows.length?'No matching records':kind==='access'||kind==='attendance'?'No participants yet':kind==='certificates'?'No eligibility records yet':'No submissions yet'}/></td></tr>}{visible.map(row=>{
     const open=expanded===rowKey(row),status=getStatus(row);
     return <React.Fragment key={rowKey(row)}>
      <tr className={open?'is-open':''}>
@@ -56,7 +60,7 @@ export function AdminList({title,description,rows=[],kind,cohortKey,busy,onAcces
      </tr>
      {open&&<tr className="c27-expandedRow"><td colSpan={kind==='certificates'?6:kind==='reviews'?5:4}>
       <div className="c27-expanded" role="region" aria-label={'Manage '+row.name}>
-       {kind==='access'&&<><p className="c27-detailTitle">Learner access · {row.country||'Country not specified'}</p><p>Changes apply only to the selected 2027 cohort. Withdrawn records are retained.</p><div className="c27-inlineActions">{['active','paused','withdrawn'].map(s=><button type="button" key={s} disabled={busy||row.status===s} className={s==='withdrawn'?'c27-danger':''} onClick={()=>onAccess(row,s)}>{s==='active'?'Activate':s==='paused'?'Pause':'Withdraw'}</button>)}</div></>}
+       {kind==='access'&&<><p className="c27-detailTitle">Learner access · {row.country||'Country not specified'}</p><div className="c27-inlineActions">{['active','paused','withdrawn'].map(s=><button type="button" key={s} disabled={busy||row.status===s} className={s==='withdrawn'?'c27-danger':''} onClick={()=>onAccess(row,s)}>{s==='active'?'Activate':s==='paused'?'Pause':'Withdraw'}</button>)}</div></>}
        {kind==='reviews'&&<><p className="c27-detailTitle">Module {String(row.module_id||'').padStart(2,'0')} · Attempt {row.attempt||1}</p><div className="c27-submissionText">{row.response||'No written response'}</div>{row.evidence_url&&/^https:\/\/[^\s]+$/i.test(row.evidence_url)&&<a href={row.evidence_url} target="_blank" rel="noopener noreferrer" className="c27-evidenceLink">View practical evidence <ArrowUpRight size={15}/></a>}{row.speaker_url&&/^https:\/\/[^\s]+$/i.test(row.speaker_url)&&<a href={row.speaker_url} target="_blank" rel="noopener noreferrer" className="c27-evidenceLink">View speaker challenge <ArrowUpRight size={15}/></a>}{row.feedback&&<p className="c27-oldFeedback"><strong>Recorded feedback:</strong> {row.feedback}</p>}
         {row.status==='submitted'?<div className="c27-editPanel"><label>Score (0–100)<input type="number" min="0" max="100" value={scores[row.id]??''} placeholder="Enter score" required onChange={e=>update('score',row.id,e.target.value===''?null:Number(e.target.value))}/></label><label>Constructive feedback<textarea rows={4} placeholder="What was strong? What needs more evidence? What should they improve?" value={notes[row.id]||''} onChange={e=>update('note',row.id,e.target.value)}/></label><div className="c27-inlineActions">{[['approved','Approve'],['needs_revision','Request revision'],['rejected','Reject']].map(([decision,label])=><button type="button" key={decision} disabled={busy||String(notes[row.id]||'').trim().length<20||!Number.isInteger(scores[row.id])||scores[row.id]<0||scores[row.id]>100} onClick={()=>onReview(row,decision)}>{label}</button>)}</div><small>Feedback of at least 20 characters is required for each decision.</small></div>:<p>Decision recorded. This submission remains available for review history.</p>}
        </>}
@@ -69,8 +73,8 @@ export function AdminList({title,description,rows=[],kind,cohortKey,busy,onAcces
      </td></tr>}
     </React.Fragment>
    })}</tbody>
-  </table></div>}
-  {shown<filtered.length&&<div className="c27-pagination"><span>Showing {visible.length} of {filtered.length} matching records</span><button type="button" onClick={()=>setShown(v=>Math.min(v+25,filtered.length))}>Show 25 more <ChevronDown size={16}/></button></div>}
+  </table></div>
+  <div className="c27-pagination"><span>Showing {visible.length} of {filtered.length} matching records</span><button type="button" disabled={shown>=filtered.length} onClick={()=>setShown(v=>Math.min(v+50,filtered.length))}>Show 50 more <ChevronDown size={16}/></button></div>
  </section>;
 }
 
@@ -85,9 +89,9 @@ export function AdminResourceList({title,description,rows=[],kind='missions',bus
   return (!query||words.includes(clean(query)))&&(status==='all'||state===status);
  });
  return <section className="c27-list" aria-label={title}>
-  <div className="c27-listHead"><div><h2>{title}</h2><p>{description}</p></div><span className="c27-total">{filtered.length} of {rows.length}</span></div>
+  <div className="c27-listHead"><div><h2>{title}</h2>{description&&<p>{description}</p>}</div><span className="c27-total">{filtered.length} of {rows.length}</span></div>
   <div className="c27-filterBar"><label className="c27-search"><Search size={17}/><span className="sr-only">Search {title}</span><input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(30)}} placeholder={kind==='funding'?'Search funding opportunities':'Search mission groups'}/></label><label className="c27-control"><span>Status</span><select value={status} onChange={e=>{setStatus(e.target.value);setLimit(30)}}><option value="all">All statuses</option>{options.map(s=><option value={s} key={s}>{label(s)}</option>)}</select></label><button type="button" className="c27-refresh" disabled={busy||loading} onClick={onRefresh}>{loading?'Refreshing…':'Refresh records'}</button></div>
-  {rows.length===0?<Empty title={'No '+(kind==='funding'?'funding calls':'mission groups')+' yet'} description="Only records linked to this selected cohort will appear here."/>:filtered.length===0?<Empty title="No matching records" description="Try another keyword or status filter."/>:<div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>{kind==='funding'?'Opportunity':'Mission group'}</th><th>Status</th><th>{kind==='funding'?'Applications':'Cohort'}</th></tr></thead><tbody>{filtered.slice(0,limit).map((r,i)=><tr key={r.id||i}><td><strong>{r.title||r.name||r.group_name||'Untitled'}</strong>{r.summary&&<small>{String(r.summary).slice(0,170)}</small>}</td><td>{badge(kind==='funding'?(r.archived?'archived':r.published?'published':'draft'):(r.status||'not recorded'))}</td><td>{kind==='funding'?Number(r.application_count||0):(r.cohort_key||'Selected cohort')}</td></tr>)}</tbody></table></div>}
+  <div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>{kind==='funding'?'Opportunity':'Mission group'}</th><th>Status</th><th>{kind==='funding'?'Applications':'Cohort'}</th></tr></thead><tbody>{!filtered.length&&<tr className="c27-emptyRow"><td colSpan={3}><Empty title={loading?'Loading records…':rows.length?'No matching records':'No records yet'}/></td></tr>}{filtered.slice(0,limit).map((r,i)=><tr key={r.id||i}><td><strong>{r.title||r.name||r.group_name||'Untitled'}</strong>{r.summary&&<small>{String(r.summary).slice(0,170)}</small>}</td><td>{badge(kind==='funding'?(r.archived?'archived':r.published?'published':'draft'):(r.status||'not recorded'))}</td><td>{kind==='funding'?Number(r.application_count||0):(r.cohort_key||'Selected cohort')}</td></tr>)}</tbody></table></div>
   {limit<filtered.length&&<div className="c27-pagination"><span>Showing {limit} of {filtered.length}</span><button onClick={()=>setLimit(x=>x+30)}>Show more <ChevronDown size={15}/></button></div>}
  </section>;
 }
@@ -95,9 +99,9 @@ export function AdminMailList({rows=[],busy=false}){
  const [query,setQuery]=useState(''),[status,setStatus]=useState('all'),[limit,setLimit]=useState(25);
  const filtered=rows.filter(r=>(status==='all'||r.status===status)&&(!query||clean(r.recipient_email).includes(clean(query))||clean(r.template_key).includes(clean(query))));
  return <section className="c27-list" aria-label="Recent admissions emails">
-  <div className="c27-listHead"><div><h2>Admissions delivery ledger</h2><p>Messages and retry outcomes are scoped to the selected cohort.</p></div><span className="c27-total">{filtered.length} of {rows.length}</span></div>
+  <div className="c27-listHead"><div><h2>Admissions delivery ledger</h2></div><span className="c27-total">{filtered.length} of {rows.length}</span></div>
   <div className="c27-filterBar"><label className="c27-search"><Search size={17}/><span className="sr-only">Search recipient or message template</span><input type="search" placeholder="Search recipient or template" value={query} onChange={e=>{setQuery(e.target.value);setLimit(25)}}/></label><label className="c27-control"><span>Delivery status</span><select value={status} onChange={e=>{setStatus(e.target.value);setLimit(25)}}>{['all','pending','sent','failed','retrying'].map(s=><option value={s} key={s}>{s==='all'?'All statuses':label(s)}</option>)}</select></label></div>
-  {rows.length===0?<Empty title="No delivery records" description="Messages queued or delivered for this cohort will appear here."/>:filtered.length===0?<Empty title="No matching messages" description="Change the search or status."/>:<div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>Recipient</th><th>Message</th><th>Status</th><th>Attempts</th></tr></thead><tbody>{filtered.slice(0,limit).map(r=><tr key={r.id}><td>{r.recipient_email}</td><td>{label(r.template_key)}</td><td>{badge(r.status)}</td><td>{Number(r.attempts||0)}{r.last_error&&<small title={r.last_error}>Delivery error recorded</small>}</td></tr>)}</tbody></table></div>}
+  <div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>Recipient</th><th>Message</th><th>Status</th><th>Attempts</th></tr></thead><tbody>{!filtered.length&&<tr className="c27-emptyRow"><td colSpan={4}><Empty title={rows.length?'No matching messages':'No delivery records'}/></td></tr>}{filtered.slice(0,limit).map(r=><tr key={r.id}><td>{r.recipient_email}</td><td>{label(r.template_key)}</td><td>{badge(r.status)}</td><td>{Number(r.attempts||0)}{r.last_error&&<small title={r.last_error}>Delivery error recorded</small>}</td></tr>)}</tbody></table></div>}
   {limit<filtered.length&&<div className="c27-pagination"><span>Showing {limit} of {filtered.length}</span><button type="button" onClick={()=>setLimit(n=>n+25)}>Show more <ChevronDown size={16}/></button></div>}
  </section>;
 }
