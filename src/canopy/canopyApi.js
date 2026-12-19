@@ -888,10 +888,12 @@ export const applyGraduatePlacement=(session,details)=>graduateRpc('womate_apply
  p_portfolio:details.portfolio_url||null,p_cv:details.cv_url||null,
  p_remote:Boolean(details.remote_only),p_consent:Boolean(details.consent_share)
 },session);
-export const getAdminGraduatePlacements=session=>graduateRpc('womate_admin_graduate_placements',{},session);
-export const reviewAdminGraduatePlacement=(session,userId,status,note,partner)=>graduateRpc('womate_admin_review_graduate_placement',{
- p_user:userId,p_state:status,p_notes:note||'',p_partner:partner||null
+export const getAdminGraduatePlacements=(session,cohortKey=COHORT2_KEY)=>graduateRpc('womate_admin_graduate_placements_for_cohort',{p_cohort:cohortKey},session);
+export const reviewAdminGraduatePlacement=(session,userId,status,note,partner,cohortKey=COHORT2_KEY)=>graduateRpc('womate_admin_review_graduate_placement_for_cohort',{
+ p_cohort:cohortKey,p_user:userId,p_state:status,p_notes:note||'',p_partner:partner||null
 },session);
+export const getWomateRecruitmentShortlist=session=>graduateRpc('womate_admin_recruitment_shortlist',{},session);
+export const setWomateRecruitmentShortlist=(session,{userId,sourceCohort,role,selected})=>graduateRpc('womate_admin_set_recruitment_shortlist',{p_user:userId,p_source_cohort:sourceCohort,p_role:role,p_selected:Boolean(selected)},session);
 
 // Read-only eligibility check shared by Cohort 2 and both certified 2027 cohorts.
 export const getGraduateEligibility=session=>graduateRpc('womate_my_graduate_eligibility',{},session);
