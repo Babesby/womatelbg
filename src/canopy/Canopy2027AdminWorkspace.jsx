@@ -1,6 +1,6 @@
 import AsiaAssignmentReviewQueue from './AsiaAssignmentReviewQueue';
 import React,{useEffect,useMemo,useState} from 'react';
-import {ArrowRight,ShieldCheck,UsersRound,ClipboardCheck,Radio,GraduationCap,BarChart3,CalendarDays} from 'lucide-react';
+import {ArrowRight,ShieldCheck,UsersRound,ClipboardCheck,Radio,GraduationCap,BarChart3,CalendarDays,FileText,Sparkles,MessageSquare,Award} from 'lucide-react';
 import {getCohortAdminWorkspace,reviewCohortAssignment,reviewAsiaAssignment,approveCohortCertificate,issueCohortCertificate,setCohortAttendance,getCohortMissionGroups,getCohortFundingCalls} from './canopyLearningApi';
 import {getAdmissionsEmailQueue,getAdmissionsMailStatus,queueAdmissionsReminders} from './canopyAdmissionsApi';
 import {setAdminCohortMembership} from './canopyApi';
@@ -20,7 +20,7 @@ const validate=x=>String(x||'').trim().length>=12;
 export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',tester=false}){
  const key=cohort?.cohort_key||'';const [commFilter,setCommFilter]=useState(()=>window.location.hash==='#complaints'?'complaints':'warnings');
  useEffect(()=>{if(view==='communications')setCommFilter(window.location.hash==='#complaints'?'complaints':'warnings')},[view,key]);const [data,setData]=useState({members:[],submissions:[],progress:[]}),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[notes,setNotes]=useState({}),[scores,setScores]=useState({}),[module,setModule]=useState({}),[urls,setUrls]=useState({}),[loading,setLoading]=useState(true);
- const load=async()=>{if(!key)return;setLoading(true);if(tester){setData({cohortKey:key,graduation_requirements:{lessons:20,approved_assignments:5,attendance:5,selection_code:true},members:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',country:'Sample',status:'active'}],submissions:[{id:'sample-submission',user_id:'demo-only',name:'Sample Learner · Tester Preview',module_id:'01',response:'Sample response for read-only administrative layout testing.',evidence_url:null,status:'submitted',attempt:1,score:null}],progress:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',lessons:0,approved_assignments:0,attendance:0,selection_code:false,approved_certificate:false}]});setLoading(false);return;}try{const result=await getCohortAdminWorkspace(key,viewer.session);setData({...result,cohortKey:key});setError('')}catch(e){setError(e.message)}finally{setLoading(false)}};
+ const load=async()=>{if(!key)return;setLoading(true);if(tester){setData({cohortKey:key,open_actions:1,graduation_requirements:{lessons:20,approved_assignments:5,attendance:5,selection_code:true},members:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',country:'Sample',status:'active'}],submissions:[{id:'sample-submission',user_id:'demo-only',name:'Sample Learner · Tester Preview',module_id:'01',response:'Sample response for read-only administrative layout testing.',evidence_url:null,status:'submitted',attempt:1,score:null}],progress:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',lessons:0,approved_assignments:0,attendance:0,selection_code:false,approved_certificate:false}]});setLoading(false);return;}try{const result=await getCohortAdminWorkspace(key,viewer.session);setData({...result,cohortKey:key});setError('')}catch(e){setError(e.message)}finally{setLoading(false)}};
  useEffect(()=>{load()},[key,viewer.session?.access_token]);
  const [extra,setExtra]=useState({mail:null,mailStatus:null,missions:[],funding:[]}),[extraLoading,setExtraLoading]=useState(false);
  const validCohortData=data.cohortKey===key;
@@ -58,21 +58,38 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
 
  return <main className="canopyManager canopyOps">
   {tester&&<p className="cgo-test"><ShieldCheck size={16}/> Tester · simulated, read-only administrator experience. No live learner data or records are shown.</p>}
-  <header className="c27-opsHeader"><div><h1>{({overview:'Cohort overview',schedule:'Weekly sessions & speakers',access:'Learner access',reviews:'Assignment reviews',attendance:'Live attendance',certificates:'Certificates',registry:'Graduate registry',graduation:'Graduation 2027',communications:'Communications',reminders:'Reminders',inactivity:'Inactivity review',mission:'Mission groups',funding:'Funding opportunities',reports:'Programme reports'})[selected]||'Cohort management'}</h1></div><span className="c27-currentCohort">{cohort?.region||'Regional cohort'} · {String(cohort?.status||'planning').replaceAll('_',' ')}</span></header>
+  <header className="c27-opsHeader"><div><h1>{({overview:'Operations',schedule:'Weekly sessions & speakers',access:'Learner access',reviews:'Assignment reviews',attendance:'Live attendance',certificates:'Certificates',registry:'Graduate registry',graduation:'Graduation 2027',communications:'Communications',reminders:'Reminders',inactivity:'Inactivity review',mission:'Mission groups',funding:'Funding opportunities',reports:'Programme reports'})[selected]||'Cohort management'}</h1></div><span className="c27-currentCohort">{cohort?.region||'Regional cohort'} · {String(cohort?.status||'planning').replaceAll('_',' ')}</span></header>
 
   {error&&<p className="canopyFormMsg error" role="alert">{error}</p>}{notice&&<p className="canopyFormMsg" role="status">{notice}</p>}
   {loading&&<div className="c27-loading" role="status">Loading cohort records…</div>}
   {selected==='overview'&&<section className="c27-opsOverview" aria-label="Cohort dashboard">
+    {key==='she-leads-asia-c1-2027'?<>
+    <section className="canopyManagerStats" aria-label="Cohort totals">
+      {[[members.length,'learners'],[counts.active,'active access'],[subs.length,'submissions'],[validCohortData?(data.open_actions??'—'):'—','open actions']].map(([value,label])=><article key={label}><strong>{loading&&!validCohortData?'—':value}</strong><span>{label}</span></article>)}
+    </section>
+    <section className="canopyOpsGrid" aria-label="Operations workflows">
+      {[
+        [UsersRound,'Learner access','Activate or deactivate participants.','/canopy/manage/access'],
+        [FileText,'Reviews','Assess submissions and learner progress.','/canopy/manage/reviews'],
+        [Sparkles,'Canopy Spotlight','Select up to five learners each week.','/canopy/manage/spotlight'],
+        [MessageSquare,'Communications','Warnings, feedback & complaints.','/canopy/manage/communications'],
+        [Award,'Certificates','Issue completion records.','/canopy/manage/certificates'],
+        [BarChart3,'Reports','Monitor delivery and completion.','/canopy/manage/reports']
+      ].map(([Icon,title,description,path])=><button type="button" key={path} onClick={()=>go(path)}><Icon/><span><b>{title}</b><small>{description}</small></span><ArrowRight/></button>)}
+    </section>
+    </>:<>
     <div className="c27-opsMetrics">
       {[['Members',members.length],['Active',counts.active],['Needs review',counts.review],['Eligibility approved',counts.approved],['Issued certificates',progress.filter(p=>p.certificate_url).length]].map(([label,value])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}
     </div>
     <div className="c27-opsNext">
-      <div><span className="c27-kicker">COHORT OPERATIONS</span><h2>What needs attention</h2><p>Review your live queues and open the relevant workflow. Each record belongs to this cohort only.</p></div>
+      <div><h2>What needs attention</h2></div>
       <div className="c27-opsQueue">
        {[[counts.review,'Assignments awaiting assessment','/canopy/manage/reviews'],[counts.pending,'Memberships to review','/canopy/manage/access'],[progress.filter(p=>certificateReady(p)&&!p.approved_certificate).length,'Learners ready for eligibility review','/canopy/manage/certificates']].map(([value,label,path])=><button type="button" key={path} onClick={()=>go(path)}><strong>{value}</strong><span>{label}</span><ArrowRight size={17}/></button>)}
       </div>
     </div>
-    <details className="c27-opsSchedule"><summary><span><CalendarDays size={19}/> Programme timeline</span><span>Milestones and module releases</span></summary>{(()=>{const s=canopyPost2026Runtime(key);if(!s)return <p>Schedule unavailable.</p>;const dates=[['Applications open',s.admissions.opens],['Applications close',s.admissions.closes],['Decisions',s.admissions.decision],['Offer acceptance',s.admissions.acceptanceDaysAfterEmail+' days after each email'],['Orientation',s.programmeOpenDate],['Onboarding deadline',s.admissions.onboardingDeadline],['Graduation',s.graduationDate]];const pretty=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d))?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):d;return <div className="c27-timelineBody"><p>Planning dates only; live session times and assignment grace periods await coordination.</p><dl>{dates.map(([label,date])=><div key={label}><dt>{label}</dt><dd>{pretty(date)}</dd></div>)}</dl><h3>Weekly module releases</h3><div className="c27-weeklyReleases">{Object.entries(s.moduleReleaseDates||{}).map(([week,date])=><span key={week}>Module {week}<strong>{pretty(date)}</strong></span>)}</div></div>})()}</details>
+
+    </>}
+    <details className="c27-opsSchedule"><summary><span><CalendarDays size={19}/> Programme timeline</span><span>Milestones and module releases</span></summary>{(()=>{const s=canopyPost2026Runtime(key);if(!s)return <p>Schedule unavailable.</p>;const dates=[['Applications open',s.admissions.opens],['Applications close',s.admissions.closes],['Decisions',s.admissions.decision],['Offer acceptance',s.admissions.acceptanceDaysAfterEmail+' days after each email'],['Orientation',s.programmeOpenDate],['Onboarding deadline',s.admissions.onboardingDeadline],['Graduation',s.graduationDate]];const pretty=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d))?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):d;return <div className="c27-timelineBody"><dl>{dates.map(([label,date])=><div key={label}><dt>{label}</dt><dd>{pretty(date)}</dd></div>)}</dl><h3>Weekly module releases</h3><div className="c27-weeklyReleases">{Object.entries(s.moduleReleaseDates||{}).map(([week,date])=><span key={week}>Module {week}<strong>{pretty(date)}</strong></span>)}</div></div>})()}</details>
   </section>}
   {selected==='schedule'&&<Canopy2027ScheduleAdmin viewer={viewer} cohortKey={key} tester={tester}/>}
   {selected==='access'&&<AdminList key={key+'-access'} title="Learner access" description="Search by learner or country, filter cohort membership and manage access." kind="access" rows={members} cohortKey={key} busy={busy} onAccess={onAccess} requirements={requirements} update={updateField}/>}
@@ -129,6 +146,6 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
   {selected==='funding'&&<AdminResourceList key={key+'-funding'} title="Funding opportunities" description="Funding calls linked to this cohort, with publication status and applicant totals." kind="funding" rows={cohortExtra.funding||[]} onRefresh={loadExtra} loading={extraLoading} busy={busy}/>}
 
 
-  <div className="canopyFormMsg"><ShieldCheck size={19}/><span>Admissions and module dates are listed in the cohort schedule. Live session times and assignment grace periods remain to be confirmed. Certificate issuance requires a complete eligibility review.</span></div>
+
  </main>;
 }

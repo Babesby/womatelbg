@@ -1,3 +1,4 @@
+import {assignmentWindowState,ASIA_COHORT} from './canopyAssignmentWindows';
 import useAsiaGraduationReadiness from './useAsiaGraduationReadiness';
 import {get2027Graduation} from './canopyLearningApi';
 import CanopyStaffHandbooks from './CanopyStaffHandbooks';
@@ -920,9 +921,9 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
 
    }
 
-   if(Date.now()>deadlineTime){
+   if(!assignmentWindowState(cohort.cohortKey,data.schedule,m.id,Date.now()).open){
 
-    setMessage('The submission window has closed.');
+    setMessage('The submission window is closed. Check the scheduled grace periods.');
 
     return;
 
@@ -1022,6 +1023,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
  };
  return <section className="ca-page">
   <div className="ca-head"><h1>Assignments</h1>{cohort.cohortKey==='she-leads-asia-c1-2027'?<div className="c27-marking-summary"><span>Paragraph <strong>25</strong></span><span>Practical <strong>25</strong></span><span>Speaker challenge <strong>50</strong></span><span>Pass mark <strong>80/100</strong></span></div>:<p>Complete your paragraph response, practical evidence and speaker challenge.</p>}</div>
+  {cohort.cohortKey===ASIA_COHORT&&Array.isArray(data.schedule?.assignment_grace_windows)&&data.schedule.assignment_grace_windows.length>0&&<div className="c27-graceWindows"><strong>24-hour grace periods · UTC</strong>{data.schedule.assignment_grace_windows.map(w=><div key={w.starts_at}><span>Modules {w.modules.map(Number).join(', ')}</span><span>{new Date(w.starts_at).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})} – {new Date(w.ends_at).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})}</span></div>)}</div>}
   {preview&&<div className="ca-feedback" style={{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}><label>Asia tester scenario <select value={scenario} onChange={e=>{dirty.current.clear();setUnsavedModules([]);setSavedModules({});setDrafts({});setSample({});setScenario(e.target.value);setMessage('')}}>{scenarios.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><small>Actual assignment interface · local preview only</small></div>}
   {cohort.cohortKey==='she-leads-asia-c1-2027'
  &&['01','02','03','04','05'].every(id=>{
@@ -1048,7 +1050,8 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
    const approved=sub?.status==='approved'||sub?.status==='completed';
    const revision=sub?.status==='needs_revision'||sub?.status==='revision_required';
    const speakerScheduled=Boolean(speakerDates[m.id]&&dueDates[m.id]);
-   const speakerOpen=preview||speakerScheduled&&clock>=Date.parse(speakerDates[m.id]);const deadline=data?.schedule?.assignment_grace_dates?.[m.id]||dueDates[m.id];const expired=preview?['graded','missing','closed'].includes(scenario):Boolean(deadline&&clock>Date.parse(deadline));const grace=preview?scenario==='grace':Boolean(dueDates[m.id]&&deadline&&clock>Date.parse(dueDates[m.id])&&clock<=Date.parse(deadline));const canWrite=(!tester||preview)&&!expired&&(!sub||(revision&&sub.attempt<3));const parts=[wordCount(m.id)>=80,validUrl(d.evidence_url),speakerOpen&&validUrl(d.speaker_url)];const count=parts.filter(Boolean).length;const ready=canWrite&&wordCount(m.id)>=80&&String(d.paragraph_response||'').length<=10000&&validUrl(d.evidence_url)&&validUrl(d.speaker_url)&&speakerOpen&&!expired;
+   const windowState=assignmentWindowState(cohort.cohortKey,data.schedule,m.id,clock);
+   const speakerOpen=preview||speakerScheduled&&clock>=Date.parse(speakerDates[m.id]);const deadline=preview?(data?.schedule?.assignment_grace_dates?.[m.id]||dueDates[m.id]):Number.isFinite(windowState.end)?new Date(windowState.end).toISOString():dueDates[m.id];const expired=preview?['graded','missing','closed'].includes(scenario):windowState.expired;const grace=preview?scenario==='grace':windowState.grace;const blocked=!preview&&cohort.cohortKey===ASIA_COHORT&&Boolean(dueDates[m.id])&&!windowState.open&&!expired;const canWrite=(!tester||preview)&&!expired&&(!sub||(revision&&sub.attempt<3));const parts=[wordCount(m.id)>=80,validUrl(d.evidence_url),speakerOpen&&validUrl(d.speaker_url)];const count=parts.filter(Boolean).length;const ready=canWrite&&wordCount(m.id)>=80&&String(d.paragraph_response||'').length<=10000&&validUrl(d.evidence_url)&&validUrl(d.speaker_url)&&speakerOpen&&!expired&&(preview||windowState.open);
    if(
     cohort.cohortKey==='she-leads-asia-c1-2027'
     &&approved&&sub.score!=null
@@ -1091,6 +1094,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
    return <article className="ca-card" key={m.id}>
     <div className="ca-card-head"><div><small>MODULE {m.id}</small><h2>{m.assignment.title}</h2></div><div className="ca-dates"><span>{dueDates[m.id]?'Due '+new Date(dueDates[m.id]).toLocaleString('en-GB',{timeZone:'UTC'})+' GMT':'Week '+Number(m.id)}</span>{sub&&<strong>Attempt {sub.attempt} of 3</strong>}</div></div>
     {grace&&<div className="ca-feedback ca-revision"><span style={{display:"block",marginBottom:6}}>Grace period open</span><strong style={{display:"block"}}>Submit before the published grace deadline: {deadline?new Date(deadline).toLocaleString('en-GB',{timeZone:'UTC'})+' GMT':'Not published'}. {preview?'Simulated lifecycle state.':''}</strong></div>}
+    {blocked&&<div className="ca-feedback" role="status"><strong>Submission temporarily closed</strong><p>{windowState.next?'Next grace period: '+new Date(windowState.next.start).toLocaleString('en-GB',{timeZone:'UTC'})+' – '+new Date(windowState.next.end).toLocaleString('en-GB',{timeZone:'UTC'})+' UTC. You may save your draft until submissions reopen.':'Check your published schedule.'}</p></div>}
     {revision&&
  <div className="ca-feedback ca-revision"
   role="status">
