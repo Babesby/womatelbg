@@ -1,10 +1,9 @@
 import React,{useEffect,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,CheckCircle2,ExternalLink,GraduationCap,LockKeyhole,ShieldCheck} from 'lucide-react';
-import {getCourseWorkspace,readCourse,completeCourseLesson,submitCourseAssessment,applyExpert,createExpertCourse,saveExpertLesson,saveExpertLayout,saveExpertAssessment,submitExpertCourse,adminCourseQueue,adminReviewExpert,adminReviewCourse,adminReviewAssessment} from './canopyLearningApi';
+import {getCourseWorkspace,readCourse,completeCourseLesson,submitCourseAssessment,applyExpert,createExpertCourse,saveExpertLesson,saveExpertLayout,saveExpertAssessment,submitExpertCourse} from './canopyLearningApi';
 import './CanopyCourses.css';
-import {teamRpc} from '../components/asiaTeamApi';
 import CourseCompletionSurvey from './CourseCompletionSurvey.jsx';
-import CanopyCourseCertificateAdmin from './CanopyCourseCertificateAdmin';
+import CourseAdminWorkspace from './CanopyCourseAdminWorkspace';
 
 const go=path=>{const current=window.location.pathname+window.location.search+window.location.hash;if(current!==path)window.history.pushState({},'',path);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path}}));window.scrollTo({top:0,left:0,behavior:'auto'})};
 const Status=({text})=>text?<p className="wcl-status" role="status">{text}</p>:null;
@@ -841,31 +840,9 @@ export function ExpertStudio({viewer,tester=false,publicMode=false}){
  </>:<><p>Each module needs an original applied assignment with measurable assessment instructions.</p>{field('assessmentTitle','Assessment title')}{field('assessmentInstructions','Assessment instructions (120+ characters)','textarea',{rows:5})}<button className="primary" disabled={disabled||!f.course||(f.assessmentInstructions||'').trim().length<120} onClick={()=>act(()=>saveExpertAssessment(f.course,Number(f.module||1),f.assessmentTitle||'',f.assessmentInstructions||'',viewer.session))}>Save module assessment</button></>}</section>}
  </>}</>}</main>;
 }
-const adminSections=[['applications','Instructor applications','instructors'],['proposals','Course proposals','proposals'],['masterclasses','Masterclass review','courses'],['assessments','Assessment review','submissions'],['certificates','Certificates','certificates']];
-function CourseAdmin({viewer,path}){
- const section=path.split('/')[4]||'overview';
- const [proposals,setProposals]=useState([]),[proposalError,setProposalError]=useState(''),[data,setData]=useState({instructors:[],courses:[],submissions:[]}),[notes,setNotes]=useState({}),[scores,setScores]=useState({}),[error,setError]=useState(''),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[page,setPage]=useState(0);
- const note=id=>(notes[id]||'').trim();
- const load=async()=>{setLoading(true);setError('');setProposalError('');try{const results=await Promise.allSettled([adminCourseQueue(viewer.session),teamRpc('womate_admin_public_course_proposals',{},viewer.session)]);if(results[0].status==='fulfilled')setData(results[0].value||{});else setError(results[0].reason.message);if(results[1].status==='fulfilled')setProposals(results[1].value||[]);else setProposalError(results[1].reason.message)}finally{setLoading(false)}};
- useEffect(()=>{load()},[viewer.session?.access_token]);
- useEffect(()=>{setQuery('');setFilter('all');setPage(0)},[section]);
- const act=async fn=>{if(busy)return;setBusy(true);try{await fn();await load()}catch(e){setError(e.message)}finally{setBusy(false)}};
- const input=id=><label>Review note<textarea rows={3} value={notes[id]||''} onChange={e=>setNotes(x=>({...x,[id]:e.target.value}))} placeholder="Evidence-based review note (20+ characters)"/></label>;
- const collections={...data,proposals},current=adminSections.find(x=>x[0]===section),rows=collections[current?.[2]]||[];
- const statuses=[...new Set(rows.map(x=>x.status).filter(Boolean))];
- const filtered=rows.filter(x=>(filter==='all'||x.status===filter)&&Object.values(x.payload||x).filter(v=>typeof v==='string').join(' ').toLowerCase().includes(query.trim().toLowerCase()));
- const last=Math.max(0,Math.ceil(filtered.length/10)-1),index=Math.min(page,last);
- const label=x=>String(x||'').replaceAll('_',' ');
- const action=(id,title,fn)=><button type="button" disabled={busy||note(id).length<20} onClick={()=>act(fn)}>{title}</button>;
- return <main className="canopyManager wcl-root wcl-admin"><header className="canopyPageHead"><h1>{current?.[1]||'Courses overview'}</h1><p>WOMATE Courses</p></header><Status text={error}/>{proposalError&&<p role="alert">{proposalError}</p>}
- {section==='overview'?<><div className="wcl-admin-metrics">{adminSections.map(([key,title,source])=><button key={key} onClick={()=>go('/canopy/manage/courses/'+key)}><small>{title}</small><strong>{source==='certificates'?'View':loading?'…':(collections[source]||[]).length}</strong><span>Open workspace <ArrowRight size={14}/></span></button>)}</div><h2>Review queue</h2><p>{loading?'Loading…':(data.instructors||[]).filter(x=>x.status==='pending').length+' pending instructor applications · '+(data.courses||[]).filter(x=>x.status==='submitted').length+' submitted masterclasses · '+(data.submissions||[]).filter(x=>x.status==='submitted').length+' submitted assessments'}</p></>:section==='certificates'?<CanopyCourseCertificateAdmin viewer={viewer}/>:current&&<section className="wcl-admin-queue"><div className="wcl-admin-tools"><label>Search<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}} placeholder="Search records"/></label>{statuses.length>0&&<label>Status<select value={filter} onChange={e=>{setFilter(e.target.value);setPage(0)}}><option value="all">All statuses</option>{statuses.map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label>}<button disabled={loading||busy} onClick={load}>Refresh</button></div><p role="status">{loading?'Loading records…':filtered.length+' of '+rows.length+' records'}</p>
- {!loading&&filtered.slice(index*10,index*10+10).map(x=><details key={x.id||x.user_id} className="wcl-admin-record"><summary><div><strong>{x.display_name||x.payload?.course_title||x.title||[x.course,x.assessment].filter(Boolean).join(' · ')}</strong><small>{x.headline||x.payload?.name||x.instructor||x.learner}</small></div><span>{label(x.status||'Received')}</span></summary><div className="wcl-admin-detail">
- {section==='proposals'?<><p>{x.payload.email} · {x.payload.country} · {x.payload.expertise}</p><p>{x.payload.message}</p><p>{x.payload.experience}</p><p>{x.payload.portfolio}</p><small>Received {new Date(x.submitted_at).toLocaleString()}</small></>:section==='applications'?<><p>{x.bio}</p>{x.portfolio_url&&urlSafe(x.portfolio_url)&&<a href={x.portfolio_url} target="_blank" rel="noopener noreferrer">Professional portfolio</a>}{x.status==='pending'&&<>{input(x.user_id)}<div className="wcl-admin-actions">{action(x.user_id,'Approve instructor',()=>adminReviewExpert(x.user_id,true,note(x.user_id),viewer.session))}{action(x.user_id,'Reject',()=>adminReviewExpert(x.user_id,false,note(x.user_id),viewer.session))}</div></>}</>:section==='masterclasses'?<><p>{x.lesson_count} lessons</p><button onClick={()=>go('/canopy/courses/'+x.slug)}>Inspect draft</button>{x.status==='submitted'&&<>{input(x.id)}<div className="wcl-admin-actions">{['approved','changes_requested','rejected'].map(d=><React.Fragment key={d}>{action(x.id,label(d),()=>adminReviewCourse(x.id,d,note(x.id),viewer.session))}</React.Fragment>)}</div></>}</>:<><p>{x.response}</p>{x.status==='submitted'&&<><label>Score<input type="number" min={0} max={100} value={scores[x.id]??80} onChange={e=>setScores(s=>({...s,[x.id]:e.target.value}))}/></label>{input(x.id)}<div className="wcl-admin-actions">{['approved','needs_revision','rejected'].map(d=><React.Fragment key={d}>{action(x.id,label(d),()=>adminReviewAssessment(x.id,d,Number(scores[x.id]??80),note(x.id),viewer.session))}</React.Fragment>)}</div></>}</>}
- </div></details>)}{!loading&&!filtered.length&&<p>No matching records.</p>}<footer className="wcl-admin-actions"><button disabled={index===0||loading} onClick={()=>setPage(index-1)}>Previous</button><span>Page {index+1} of {last+1}</span><button disabled={index>=last||loading} onClick={()=>setPage(index+1)}>Next</button></footer></section>}</main>;
-}
 export default function CanopyCourses({viewer,path,tester=false}){
  
- if(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))return <CourseAdmin viewer={viewer} path={path}/>;
+ if(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))return <CourseAdminWorkspace key={path} viewer={viewer} path={path}/>;
  if(path.startsWith('/canopy/courses/'))return <CourseReader key={path} viewer={viewer} slug={decodeURIComponent(path.slice('/canopy/courses/'.length))}/>;
  return <CourseLibrary viewer={viewer}/>;
 }

@@ -9,7 +9,7 @@ const groups=[
  ['Climate Missions',Globe2,['missions','mission-mentorship']],
  ['Opportunities & funding',BriefcaseBusiness,['opportunities','funding']],
  ['Team management',ShieldCheck,['team-access','asia-team-recruitment','selection-codes']],
- ['Learning & growth',Layers,['courses','asia-interest','rollover-2027']],
+ ['Programme transitions',Layers,['asia-interest','rollover-2027']],
  ['Reports',BarChart3,['reports']]
 ];
 const url=s=>'/canopy/manage'+(s?'/'+s:'');
