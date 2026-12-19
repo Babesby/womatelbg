@@ -21,7 +21,7 @@ function cohortOptionLabel(cohort){
   return [number?'Cohort '+number:cohort.display_name,year].filter(Boolean).join(' · ');
 }
 
-export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,coursesActive=false,tester=false}){
+export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,coursesActive=false,tester=false,header=false}){
   const selected=cohorts.find(x=>x.cohort_key===value)||null;
   const activeSegment=coursesActive?'courses':selected?cohortSegment(selected):null;
   const group=(segment)=>cohorts.filter(c=>cohortSegment(c)===segment).sort((a,b)=>Number(a.cohort_number||0)-Number(b.cohort_number||0)||Number(a.cohort_year||0)-Number(b.cohort_year||0));
@@ -40,8 +40,8 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
       </div>
     </label>;
   };
-  return <section className={'canopyScopeSwitcher'+(tester?' canopyScopeSwitcherTester':'')} aria-label={tester?'Switch tester workspace':'Switch programme or cohort'}>
-    <div className="canopyScopeHeading"><strong>{tester?'Tester workspace':'Switch workspace'}</strong>{!tester&&selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>
+  return <section className={'canopyScopeSwitcher'+(header?' canopyScopeSwitcherHeader':tester?' canopyScopeSwitcherTester':'')} aria-label={tester?'Switch tester workspace':'Switch programme or cohort'}>
+    {!header&&<div className="canopyScopeHeading"><strong>{tester?'Tester workspace':'Switch workspace'}</strong>{!tester&&selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>}
     <div className="canopyScopeGrid">
       {selectGroup('asia','Asia')}
       {selectGroup('africa','Africa')}

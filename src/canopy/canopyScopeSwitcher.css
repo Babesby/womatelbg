@@ -23,12 +23,28 @@
 [data-canopy-theme="dark"] .canopyScopePicker.is-current>span,[data-canopy-theme="dark"] .canopyScopeControl>svg,[data-canopy-theme="dark"] .canopyScopeCourses>span{color:#a7dfb3}
 [data-canopy-theme="dark"] .canopyScopePicker.is-current select,[data-canopy-theme="dark"] .canopyScopePicker.is-current button{color:#d5f4dd;background:#254b38;border-color:#71b787}
 
-/* Tester navigation uses compact full-width controls inside the sidebar. */
-.canopyScopeSwitcherTester{margin:.65rem .75rem 1rem;padding:.75rem;max-width:100%;box-sizing:border-box}
-.canopyScopeSwitcherTester .canopyScopeHeading{margin-bottom:.55rem}
-.canopyScopeSwitcherTester .canopyScopeGrid{grid-template-columns:minmax(0,1fr);gap:.45rem}
-.canopyScopeSwitcherTester .canopyScopePicker{display:grid;grid-template-columns:3.4rem minmax(0,1fr);align-items:center;gap:.45rem}
-.canopyScopeSwitcherTester .canopyScopeControl>select,.canopyScopeSwitcherTester .canopyScopeCourses{height:44px;min-height:44px;font-size:.77rem;padding-left:.5rem}
-.canopyScopeSwitcherTester .canopyScopeControl>select{padding-right:1.55rem}
-.canopyScopeSwitcherTester .canopyScopeControl>svg{right:.45rem}
-@media(max-width:420px){.canopyScopeSwitcherTester{margin:.5rem .65rem .8rem}}
+
+/* Workspace switcher belongs to the identity header for admin and tester. */
+.canopyAppTop.canopyAppTopWithScope{height:auto;min-height:72px;flex-wrap:wrap;gap:10px 14px;padding-block:9px}
+.canopyAppTop .canopyScopeSwitcherHeader{flex:1 1 540px;min-width:0;margin:0;padding:7px 10px 8px;border:1px solid #cfe2d4;border-inline-start:4px solid #16856b;border-radius:10px;background:#edf6ed;color:#12382d}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker{gap:3px}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker>span{font-size:.73rem;font-weight:650;color:#315b4c}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeControl>select,.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses{height:44px;min-height:44px;background:#fff;border-color:#cfe2d4;font-size:.81rem;padding-left:.55rem}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeControl>select{padding-right:1.55rem}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeControl>svg{right:.45rem}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker.is-current select,.canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker.is-current button{background:#d9f3b2;border-color:#8fbe62;color:#173c26}
+.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses>span{color:#315b4c;font-size:1rem}
+@media(max-width:1400px){
+ .canopyAppTop.canopyAppTopWithScope .canopyScopeSwitcherHeader{order:10;flex:0 0 100%;width:100%;box-sizing:border-box}
+}
+@media(max-width:640px){
+ .canopyAppTop.canopyAppTopWithScope{gap:6px 9px;padding-block:5px}
+ .canopyAppTop .canopyScopeSwitcherHeader{padding:6px 8px 7px}
+ .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+ .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeControl>select,.canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses{font-size:.77rem}
+}
+[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader{background:#193b2e;border-color:#426256;border-inline-start-color:#a4d76d;color:#e5f2e9}
+[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker>span,[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses>span{color:#b4d7bd}
+[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeControl>select,[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopeCourses{background:#122c25;border-color:#426256;color:#e5f2e9}
+[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker.is-current select,[data-canopy-theme="dark"] .canopyAppTop .canopyScopeSwitcherHeader .canopyScopePicker.is-current button{background:#314e29;border-color:#a4d76d;color:#e1f6c4}

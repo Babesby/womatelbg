@@ -530,10 +530,7 @@ const manager=canManageCanopy(viewer);
       </select>
       <small>Progress and assignments stay separate for each cohort.</small>
     </div>}
-  {tester&&<CanopyAdminCohortBar tester cohorts={CANOPY_TESTER_WORKSPACES} value={testerCohort}
-    coursesActive={route()==='/canopy/courses'||route().startsWith('/canopy/courses/')||route()==='/canopy/expert-studio'}
-    onCourses={()=>{go('/canopy/courses');setOpen(false)}}
-    onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key))return;setCanopyTesterCohort(key);setOpen(false);window.location.assign('/canopy/classroom')}}/>}
+
   <nav id="canopy-workspace-nav" aria-label={manager?'WOMATE admin navigation':'Canopy navigation'}>
    {manager?<CanopyAdminNavigation items={items} path={route()} onNavigate={p=>{go(p);setOpen(false)}}/>:(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
      {items.filter(([p])=>p==='/canopy/classroom'||p==='/canopy/notifications').map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}
@@ -551,10 +548,10 @@ const manager=canManageCanopy(viewer);
      })}
    </>)}
   </nav>
-  <div className="canopySideBottom"><small>{manager?'WOMATE OPERATIONS':isCanopyOperationsStaff(viewer)?'WOMATE DELIVERY TEAM':tester?(testerRuntime?'TESTER · SHE LEADS CLIMATE MENTORSHIP':'PROGRAMME EXPLORATION'):runtimeCohort?'SHE LEADS CLIMATE MENTORSHIP':CANOPY_BRAND.programme}</small><b>{manager?'All WOMATE programmes · Select your cohort above':isCanopyOperationsStaff(viewer)?teamRoleLabel(viewer.staffAccess?.role):tester?(testerRuntime?canopyTesterCohortLabel(testerCohort)+' · unrestricted':'All modules · all assignments · unrestricted'):runtimeCohort?(runtimeCohort.cohort_key==='she-leads-asia-c1-2027'?'Cohort 1 · 2027 · Asia':'Cohort 3 · 2027 · Africa'):CANOPY_BRAND.cohort}</b></div>
+  <div className="canopySideBottom"><small>{manager?'WOMATE OPERATIONS':isCanopyOperationsStaff(viewer)?'WOMATE DELIVERY TEAM':tester?(testerRuntime?'TESTER · SHE LEADS CLIMATE MENTORSHIP':'PROGRAMME EXPLORATION'):runtimeCohort?'SHE LEADS CLIMATE MENTORSHIP':CANOPY_BRAND.programme}</small><b>{manager?'All WOMATE programmes · Switch workspace in header':isCanopyOperationsStaff(viewer)?teamRoleLabel(viewer.staffAccess?.role):tester?(testerRuntime?canopyTesterCohortLabel(testerCohort)+' · unrestricted':'All modules · all assignments · unrestricted'):runtimeCohort?(runtimeCohort.cohort_key==='she-leads-asia-c1-2027'?'Cohort 1 · 2027 · Asia':'Cohort 3 · 2027 · Africa'):CANOPY_BRAND.cohort}</b></div>
  </aside>{focusLesson&&<nav className="clf-rail" aria-label="Compact Canopy navigation"><button type="button" onClick={()=>setOpen(true)} aria-label="Expand navigation" title="Expand navigation"><Leaf size={25}/></button>{learnerItems.filter(([p])=>['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources','/canopy/portfolio','/canopy/help'].includes(p)).map(([p,n,I])=><button type="button" key={p} aria-label={n} title={n} aria-current={p==='/canopy/course/she-leads'?'page':undefined} onClick={()=>{go(p);setOpen(false)}}><I size={22}/></button>)}<button type="button" aria-label="Expand full navigation" title="Expand full navigation" onClick={()=>setOpen(true)}><ChevronRight size={22}/></button></nav>}</>
 }
-function LearnerShell({viewer,progress,children,onReload,adminCohort=null}){
+function LearnerShell({viewer,progress,children,onReload,adminCohort=null,workspaceSwitcher=null}){
  const[open,setOpen]=useState(false);
  const[unread,setUnread]=useState(0);
 
@@ -644,14 +641,14 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null}){
 
  </a>
 
- <header className="canopyAppTop"><button
+ <header className={"canopyAppTop"+(workspaceSwitcher?" canopyAppTopWithScope":"")}><button
  type="button"
  className="canopyMenu"
  onClick={()=>setOpen(true)}
  aria-expanded={drawerMode?open:undefined}
  aria-controls="canopy-navigation-drawer"
  aria-label="Open navigation"
-><Menu/></button>{focusLesson&&<div className="clf-top-brand"><Brand compact/><span>She Leads Climate Mentorship</span></div>}{!staff&&<button type="button" className="canopyMobileProfileAvatar" onClick={()=>go('/canopy/profile')} aria-label="Open profile and settings" title="Profile & settings">{initials}</button>}<div className={staff?'canopyTopIdentity':'canopyTopIdentity canopyLearnerIdentity'}>{staff&&<span>WOMATE · CANOPY OPERATIONS</span>}{staff?<><b>{name}</b>{viewer?.staffAccess?.role&&<small className="canopyTopRole">{teamRoleLabel(viewer.staffAccess.role)}</small>}</>:<button type="button" className="canopyProfileTrigger" onClick={()=>go('/canopy/profile')} title="Open profile settings"><UserRound size={18}/><span><small>PROFILE</small><b>{name}</b></span></button>}</div><button className="canopyTopNotification" aria-label={unread?`${unread} unread notification${unread===1?'':'s'}`:'Notifications'} onClick={()=>go('/canopy/notifications')}><Bell size={18}/>{unread>0&&<span className="canopyNotificationBadge">{unread>99?'99+':unread}</span>}</button><button className="canopySignout" onClick={async()=>{await signOut();go('/canopy/login')}}><LogOut size={17}/><span>Sign out</span></button></header>
+><Menu/></button>{focusLesson&&<div className="clf-top-brand"><Brand compact/><span>She Leads Climate Mentorship</span></div>}{!staff&&<button type="button" className="canopyMobileProfileAvatar" onClick={()=>go('/canopy/profile')} aria-label="Open profile and settings" title="Profile & settings">{initials}</button>}{workspaceSwitcher}<div className={staff?'canopyTopIdentity':'canopyTopIdentity canopyLearnerIdentity'}>{staff&&<span>WOMATE · CANOPY OPERATIONS</span>}{staff?<><b>{name}</b>{viewer?.staffAccess?.role&&<small className="canopyTopRole">{teamRoleLabel(viewer.staffAccess.role)}</small>}</>:<button type="button" className="canopyProfileTrigger" onClick={()=>go('/canopy/profile')} title="Open profile settings"><UserRound size={18}/><span><small>PROFILE</small><b>{name}</b></span></button>}</div><button className="canopyTopNotification" aria-label={unread?`${unread} unread notification${unread===1?'':'s'}`:'Notifications'} onClick={()=>go('/canopy/notifications')}><Bell size={18}/>{unread>0&&<span className="canopyNotificationBadge">{unread>99?'99+':unread}</span>}</button><button className="canopySignout" onClick={async()=>{await signOut();go('/canopy/login')}}><LogOut size={17}/><span>Sign out</span></button></header>
 
 <div
  id="canopy-workspace-content"
@@ -1562,7 +1559,16 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
   // admissions screens just because the selected cohort has no enrolled learners.
   const requiresMembers=['/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates'];
   if(!legacy&&empty&&requiresMembers.includes(path))content=<CanopyAdminCohortEmpty cohort={selected} section="This management area"/>;
-  content=<><CanopyAdminCohortBar cohorts={adminCohorts} value={selected?.cohort_key||adminCohortKey} coursesActive={path==='/canopy/manage/courses'} onCourses={()=>go('/canopy/manage/courses')} onChange={key=>{selectAdminCohort(key);if(path==='/canopy/manage/courses')go('/canopy/manage')}}/>{content}</>;
+
  }
- return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} adminCohort={selectedAdminCohort}>{content}</LearnerShell></>
+ const workspaceSwitcher=viewer?.profile?.role==='admin'?<CanopyAdminCohortBar header cohorts={adminCohorts} value={selectedAdminCohort?.cohort_key||adminCohortKey}
+    coursesActive={path==='/canopy/manage/courses'||path.startsWith('/canopy/courses/')}
+    onCourses={()=>go('/canopy/manage/courses')}
+    onChange={key=>{selectAdminCohort(key);if(!path.startsWith('/canopy/manage')||path==='/canopy/manage/courses')go('/canopy/manage')}}/>
+  :tester?<CanopyAdminCohortBar header tester cohorts={CANOPY_TESTER_WORKSPACES} value={testerCohortKey}
+    coursesActive={path==='/canopy/courses'||path.startsWith('/canopy/courses/')||path==='/canopy/expert-studio'}
+    onCourses={()=>go('/canopy/courses')}
+    onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key))return;setCanopyTesterCohort(key);window.location.assign('/canopy/classroom')}}/>
+  :null;
+ return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} adminCohort={selectedAdminCohort} workspaceSwitcher={workspaceSwitcher}>{content}</LearnerShell></>
 }
