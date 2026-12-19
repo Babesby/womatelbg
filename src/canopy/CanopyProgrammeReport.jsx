@@ -1,3 +1,4 @@
+import {OperationsMetrics,OperationsRecords,OperationsTabs} from './CanopyOperationsUI';
 import React,{useEffect,useMemo,useState}from'react';
 import{BarChart3,Download,FileText,Globe2,GraduationCap,ShieldCheck,UsersRound,Award,BookOpen,ClipboardCheck,CalendarCheck2,BriefcaseBusiness,Heart,Handshake}from'lucide-react';
 import{getAdminProgrammeEvidenceReport}from'./canopyApi';
@@ -7,7 +8,7 @@ const pct=(a,b)=>b?Math.round((Number(a||0)/Number(b))*100):0;
 const csvCell=v=>'"'+String(v??'').replaceAll('"','""')+'"';
 
 export default function CanopyProgrammeReport({viewer,snapshot,cohort}){
- const[data,setData]=useState(null),[msg,setMsg]=useState('');
+ const[data,setData]=useState(null),[msg,setMsg]=useState(''),[view,setView]=useState('overview'),[category,setCategory]=useState('all');
  const key=cohort?.cohort_key||'she-leads-climate-c2-2026';
  useEffect(()=>{let live=true;getAdminProgrammeEvidenceReport(viewer.session,key).then(x=>live&&setData(x)).catch(e=>live&&setMsg(e.message));return()=>{live=false}},[viewer?.session?.access_token,key]);
 
@@ -34,32 +35,7 @@ export default function CanopyProgrammeReport({viewer,snapshot,cohort}){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WOMATE-'+key+'-programme-report.csv';a.click();URL.revokeObjectURL(a.href);
  };
 
- return <section className="cpr-root">
-  <header className="cpr-hero"><div><span>PROGRAMME EVIDENCE & REPORTING</span><h1>Reports</h1><p>Document delivery, participation, learning, outcomes and post-programme evidence for programme management, funders, partners and audits.</p></div><div className="cpr-actions"><button onClick={download}><Download size={16}/>Download CSV</button><button onClick={()=>window.print()}><FileText size={16}/>Print / Save PDF</button></div></header>
-  {msg&&<p className="canopyFormMsg">{msg}</p>}
-  <section className="cpr-summary">
-   <article><UsersRound/><strong>{learners.length}</strong><span>Cohort learners</span><small>{active} currently active</small></article>
-   <article><GraduationCap/><strong>{certificates}</strong><span>Certificates issued</span><small>{pct(certificates,learners.length)}% of cohort</small></article>
-   <article><Globe2/><strong>{countries.length}</strong><span>Countries represented</span><small>Based on learner profiles</small></article>
-   <article><Heart/><strong>{data?.alumni?.alumni_checked_in||0}</strong><span>Alumni checked in</span><small>Post-programme follow-up</small></article>
-  </section>
-
-  <div className="cpr-grid">
-   <ReportGroup icon={<BookOpen/>} title="Learning & assessment" rows={[['Completed lessons',completedLessons],['Unique weekly assignments',uniqueAssignments],['Completed assessment records',completedAssignments],['Revision/manual review',revisionAssignments]]}/>
-   <ReportGroup icon={<CalendarCheck2/>} title="Participation & attendance" rows={[['Active learners',active],['Attendance records',data?.attendance?.attended_records||0],['Learners with attendance',data?.attendance?.learners_attended||0],['Modules with attendance data',data?.attendance?.modules_recorded||0]]}/>
-   <ReportGroup icon={<Award/>} title="Graduation & recognition" rows={[['Certificates issued',certificates],['Mission completed',data?.mission_completed||0],['Spotlight features',data?.spotlight_featured||0],['Completion rate',pct(certificates,learners.length)+'%']]}/>
-   <ReportGroup icon={<ShieldCheck/>} title="Talent Discovery" rows={[['Approved',data?.talent?.approved||0],['Profile ready',data?.talent?.profile_ready||0],['Profile needed',data?.talent?.profile_needed||0],['Live profiles',data?.talent?.live||0]]}/>
-   <ReportGroup icon={<BriefcaseBusiness/>} title="Opportunities & funding" rows={[['Open opportunities',data?.opportunities?.open||0],['Opportunity applications',data?.opportunities?.applications||0],['Open funding calls',data?.funding?.open||0],['Funding applications',data?.funding?.applications||0]]}/>
-   <ReportGroup icon={<Handshake/>} title="Alumni, collaboration & continuation" rows={[['Alumni checked in',data?.alumni?.alumni_checked_in||0],['Story follow-up opt-ins',data?.alumni?.story_opt_in||0],['Collaboration requests',Number(data?.collaboration?.internal_requests||0)+Number(data?.collaboration?.public_requests||0)],['2027 rollover eligible',data?.rollover?.eligible||0]]}/>
-   <ReportGroup icon={<ClipboardCheck/>} title="Safeguarding & complaints" rows={[['Complaints recorded',complaints.length],['Open complaints',openComplaints],['Resolved complaints',resolvedComplaints],['Resolution rate',pct(resolvedComplaints,complaints.length)+'%']]}/>
-  </div>
-
-  <section className="cpr-breakdowns">
-   <article><header><BarChart3/><div><small>GEOGRAPHIC REACH</small><h2>Learners by country</h2></div></header><div className="cpr-table">{countries.map(([name,n])=><div key={name}><span>{name}</span><strong>{n}</strong></div>)}</div></article>
-   <article><header><ClipboardCheck/><div><small>ASSESSMENT EVIDENCE</small><h2>Module submission record</h2></div></header><div className="cpr-module-table"><div className="head"><span>Module</span><span>Submitted</span><span>Completed</span><span>Review</span></div>{moduleRows.map(r=><div key={r.module}><span>{r.module.replaceAll('-',' ')}</span><strong>{r.submissions}</strong><strong>{r.completed}</strong><strong>{r.revision}</strong></div>)}</div></article>
-  </section>
-  <footer className="cpr-foot">Generated from live Canopy programme records. Figures should be interpreted alongside cohort selection criteria, programme timelines and WOMATE's assessment policies.</footer>
- </section>
+ return <section className="co-compactWorkspace cpr-root"><div className="co-sectionHead"><h1>Reports</h1><div className="co-actions"><button className="co-button" onClick={download}><Download size={15}/> Export CSV</button><button className="co-button" onClick={()=>window.print()}>Print / Save PDF</button></div></div>{msg&&<p role="alert">{msg}</p>}<OperationsMetrics items={[[ 'Cohort learners',learners.length],['Active',active],['Countries',countries.length],['Certificates',certificates]]}/><OperationsTabs items={[[ 'overview','Overview'],['countries','Countries'],['modules','Module outcomes']]} value={view} onChange={setView}/>{view==='overview'?<OperationsRecords rows={metrics.filter(r=>category==='all'||r[0]===category).map(([group,metric,value])=>({id:group+metric,group,metric,value}))} columns={[{label:'Category',key:'group'},{label:'Metric',key:'metric'},{label:'Value',key:'value'}]} filters={<select aria-label="Report category" value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All categories</option>{[...new Set(metrics.map(r=>r[0]))].map(x=><option key={x}>{x}</option>)}</select>}/>:view==='countries'?<OperationsRecords rows={countries.map(([country,n])=>({id:country,country,n}))} columns={[{label:'Country',key:'country'},{label:'Learners',key:'n'}]}/>:<OperationsRecords rows={moduleRows} rowKey={r=>r.module} columns={[{label:'Module',key:'module'},{label:'Submissions',key:'submissions'},{label:'Completed',key:'completed'},{label:'Revision/manual review',key:'revision'}]}/>}</section>
 }
 
 function ReportGroup({icon,title,rows}){return <article className="cpr-group"><header>{icon}<h2>{title}</h2></header>{rows.map(([k,v])=><div key={k}><span>{k}</span><strong>{v}</strong></div>)}</article>}

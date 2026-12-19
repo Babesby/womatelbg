@@ -268,3 +268,46 @@
  .co-mobileRole{width:100%;margin-bottom:13px;font-size:16px}
  .co-reviewQueue .co-metrics strong{font-size:23px}
 }
+
+
+.co-compactWorkspace{display:grid;gap:18px;min-width:0;font:inherit;color:#12382d}
+.co-compactWorkspace h1{font-size:clamp(1.7rem,2.4vw,2.25rem);line-height:1.15;letter-spacing:-.03em;margin:0;font-weight:700}
+.co-compactWorkspace h2{font-size:1.15rem;line-height:1.3;margin:0 0 10px}
+.co-compactMetrics{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #dce5df;padding:0 0 16px}
+.co-compactMetrics>div{flex:1 1 124px;padding:8px 18px;border-right:1px solid #dce5df;min-width:0}
+.co-compactMetrics>div:first-child{padding-left:0}.co-compactMetrics>div:last-child{border:0}
+.co-compactMetrics strong{display:block;font-size:clamp(1.1rem,2.1vw,1.8rem);line-height:1.1;overflow-wrap:anywhere;letter-spacing:-.035em;color:#103c2d}
+.co-compactMetrics span{display:block;color:#567065;font-size:.78rem;margin-top:6px}
+.co-compactTabs{display:flex;flex-wrap:wrap;gap:6px;padding:0;background:transparent;border-bottom:1px solid #dbe5df}
+.co-compactTabs button{border:0;border-radius:7px 7px 0 0;background:transparent;color:#486457;padding:10px 12px;font:inherit;font-weight:600}
+.co-compactTabs button[aria-pressed=true]{background:#e5f1e7;color:#103e2e;border-bottom:2px solid #146746}
+.co-compactWorkspace .co-button,.co-records .co-button,.co-compactWorkspace button:not(.co-composeToggle){border-radius:7px;min-height:34px;font-size:.83rem}
+.co-records .c27-listTableWrap{overflow-x:auto;max-width:100%}.co-records .c27-listTable{min-width:560px}
+.co-records td,.co-records th{padding:10px 12px;vertical-align:middle}.co-records td{font-size:.86rem}
+.co-records .c27-expanded{max-width:100%;overflow-wrap:anywhere;display:grid;gap:10px}.co-records .c27-expanded p{white-space:pre-wrap;margin:0}
+.co-compactWorkspace .co-help{font-size:.79rem;margin:0;color:#526b60}
+.co-compactWorkspace select,.co-compactWorkspace input:not([type=checkbox]),.co-records select{min-height:36px;border:1px solid #cbd9d0;border-radius:7px;padding:7px 9px;background:#fff;color:#12382d;font:inherit;font-size:.84rem;max-width:100%}
+.co-compactWorkspace input[type=checkbox]{width:16px;height:16px;flex-shrink:0;accent-color:#126341}
+.co-compactWorkspace .co-fields{gap:10px}
+@media(max-width:600px){.co-compactMetrics>div{flex-basis:45%;padding:8px 12px;border:0}.co-compactMetrics>div:first-child{padding-left:12px}.co-compactWorkspace{gap:14px}.co-records .c27-listTableWrap{max-width:calc(100vw - 42px)}}
+
+
+
+.co-compactWorkspace,.co-records{font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--co-ink:#073b39;--co-muted:#557267;--co-line:#dce7e1}
+.co-compactWorkspace .canopyOpsForm,.co-compactWorkspace .canopyOpsList,.co-compactWorkspace .canopyTeamPack,.co-compactWorkspace .canopy2027-directory-admin{box-shadow:none;border-radius:8px!important;padding:14px!important;margin:0!important}
+.co-compactWorkspace .canopyOpsList>article,.co-compactWorkspace .ccertAdminList>article,.canopyAdminSpotlight .canopySpotlightAdminList>article,.canopyAdminSpotlight .canopySpotlightMediaList>article{border:0;border-bottom:1px solid #dce7e1;border-radius:0;box-shadow:none;padding:12px 8px;background:transparent}
+.co-compactWorkspace .ct-adminRows>article{border:0;border-bottom:1px solid #dce7e1;border-radius:0;box-shadow:none}
+.co-compactWorkspace .canopyPrimary,.co-compactWorkspace .canopySecondary,.canopyAdminSpotlight :is(.canopyPrimary,.canopySecondary){border-radius:7px!important;min-height:36px;font-size:13px;padding:8px 12px}
+.co-records .c27-listTable td small{display:block;color:#567065;overflow-wrap:anywhere}
+.co-records .c27-listTable td{overflow-wrap:anywhere}
+.co-compactWorkspace .wca-tools{flex-wrap:wrap}
+.co-compactWorkspace .c27-filterBar{flex-wrap:wrap}
+.canopyAdminSpotlight .canopySpotlightTop,.canopyAdminSpotlight .canopySpotlightEligibility,.canopyAdminSpotlight .canopySpotlightQueuePrimary,.canopyAdminSpotlight .canopySpotlightMediaDesk{background:transparent!important;border-radius:0!important;box-shadow:none!important;border-width:0 0 1px!important;padding:12px 0!important}
+.canopyAdminSpotlight .canopySpotlightWeekTabs button{border-radius:7px!important;min-height:42px}
+@media(max-width:600px){.co-records .c27-listTable{min-width:520px}.co-compactWorkspace .canopyOpsForm{padding:10px!important}.co-compactWorkspace .co-compactTabs button{padding:9px 10px}}
+
+.co-compactMetrics{font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.co-compactMetrics>div{box-sizing:border-box}
+.co-compactWorkspace .c27-list,.co-records{font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.co-registry .c27-listTableWrap{overflow-x:auto}.co-registry .c27-listTable{min-width:820px}.co-registry .c27-filterBar select{font:inherit;font-size:13px;border:1px solid #cbd9d0;border-radius:7px;padding:8px;min-height:36px;color:#073b39;background:#fff}
+@media(max-width:600px){.co-compactMetrics>div{flex:1 1 50%;padding:8px 12px}.co-compactMetrics strong{font-size:1.3rem}}

@@ -1,3 +1,4 @@
+import {OperationsRecords,OperationsTabs} from './CanopyOperationsUI';
 ﻿import React,{useEffect,useState}from'react';
 
 const U=(
@@ -48,7 +49,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
     expires_at:''
   });
 
-  const[rows,setRows]=useState([]);
+  const[rows,setRows]=useState([]);const[filter,setFilter]=useState('all');const[tab,setTab]=useState('register');
   const[generated,setGenerated]=useState(null);
   const[busy,setBusy]=useState('');
   const[msg,setMsg]=useState('');
@@ -205,30 +206,18 @@ export default function CanopySelectionCodes({session,cohort=null}){
   };
 
   return(
-    <main className="canopyManager canopyOps">
+    <main className="canopyManager canopyOps co-compactWorkspace">
 
-      <div className="canopyPageHead">
-        <span className="canopyEyebrow">
-          WOMATE · SELECTED
-        </span>
-
-        <h1>Selection codes</h1>{cohort&&<p><b>{cohort.display_name}</b></p>}
-
-        <p>
-          Generate secure verification codes for learners
-          officially selected for She Leads.
-        </p>
-      </div>
-
+      <h1>Selection codes</h1><OperationsTabs items={[[ 'register','Code register'],['create','Create code'],...(is2027Directory?[['showcase','Participant showcase']]:[])]} value={tab} onChange={setTab}/>
       {msg&&(
         <p className="canopyFormMsg" role="status">
           {msg}
         </p>
       )}
 
-      {is2027Directory&&(
+      {is2027Directory&&tab==='showcase'&&(
         <section className="canopy2027-directory-admin" style={{background:'#f7fbf6',border:'1px solid #c8dfca',borderRadius:18,padding:'24px',marginBottom:'24px'}}>
-          <span className="canopyEyebrow">PUBLIC SELECTED-PARTICIPANT SHOWCASE · 2027</span>
+
           <h2 style={{margin:'10px 0'}}>Publish selected participants</h2>
           <p>The showcase reads verified selections directly from WOMATE’s admissions database. A learner’s name and country are visible only after they accept their offer, explicitly choose to be listed, and you publish this cohort. Private selection codes, emails and phone numbers are never published.</p>
           <div style={{display:'flex',gap:20,flexWrap:'wrap',margin:'16px 0',fontSize:13}}>
@@ -317,11 +306,11 @@ export default function CanopySelectionCodes({session,cohort=null}){
         </section>
       )}
 
-      <section
+      {tab==='create'&&(<section
         style={{
           background:'#fff',
-          borderRadius:'22px',
-          padding:'28px',
+          borderRadius:'8px',
+          padding:'16px',
           marginBottom:'32px'
         }}
       >
@@ -412,106 +401,10 @@ export default function CanopySelectionCodes({session,cohort=null}){
           </div>
 
         </form>
-      </section>
+      </section>)}
 
-      <section
-        style={{
-          background:'#fff',
-          borderRadius:'22px',
-          padding:'28px'
-        }}
-      >
-        <div style={{
-          display:'flex',
-          justifyContent:'space-between',
-          gap:'20px',
-          alignItems:'center',
-          marginBottom:'22px'
-        }}>
-          <div>
-            <small className="canopyEyebrow">
-              SELECTED LEARNERS
-            </small>
-            <h2>Generated codes</h2>
-          </div>
+      {tab==='register'&&<OperationsRecords rows={displayRows.filter(r=>filter==='all'||r.status===filter)} columns={[{label:'Learner',key:'full_name'},{label:'Email',key:'email'},{label:'Status',key:'status'},{label:'Code hint',key:'code_hint'},{label:'Action',render:row=>row.status==='active'&&<div className="co-actions"><button className="co-button" disabled={busy===row.id} onClick={()=>regenerate(row)}>Regenerate</button><button className="co-button" disabled={busy===row.id} onClick={()=>revoke(row)}>Revoke</button></div>}]} filters={<select aria-label="Status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All statuses</option>{[...new Set(displayRows.map(r=>r.status))].map(x=><option key={x}>{x}</option>)}</select>} toolbar={<button className="co-button" onClick={load}>Refresh</button>}/>}
 
-          <button
-            className="canopySecondary"
-            onClick={load}
-          >
-            Refresh
-          </button>
-        </div>
-
-        {!displayRows.length?(
-          <p>No selection codes have been generated yet.</p>
-        ):(
-          <div style={{display:'grid',gap:'12px'}}>
-            {displayRows.map(row=>(
-              <article
-                key={row.id}
-                style={{
-                  border:'1px solid rgba(23,56,43,.12)',
-                  borderRadius:'16px',
-                  padding:'18px',
-                  display:'grid',
-                  gridTemplateColumns:
-                    'minmax(220px,1fr) auto',
-                  gap:'18px',
-                  alignItems:'center'
-                }}
-              >
-                <div>
-                  <strong>{row.full_name}</strong>
-                  <div style={{
-                    marginTop:'4px',
-                    fontSize:'14px',
-                    opacity:.68
-                  }}>
-                    {row.email}
-                  </div>
-
-                  <div style={{
-                    marginTop:'8px',
-                    fontSize:'12px'
-                  }}>
-                    {row.status.toUpperCase()}
-                    {row.code_hint
-                      ?` · CODE ENDS ${row.code_hint}`
-                      :''}
-                  </div>
-                </div>
-
-                <div style={{
-                  display:'flex',
-                  flexWrap:'wrap',
-                  gap:'8px'
-                }}>
-                  {row.status==='active'&&(
-                    <>
-                      <button
-                        className="canopySecondary"
-                        disabled={busy===row.id}
-                        onClick={()=>regenerate(row)}
-                      >
-                        Regenerate
-                      </button>
-
-                      <button
-                        className="canopySecondary"
-                        disabled={busy===row.id}
-                        onClick={()=>revoke(row)}
-                      >
-                        Revoke
-                      </button>
-                    </>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
 
     </main>
   );

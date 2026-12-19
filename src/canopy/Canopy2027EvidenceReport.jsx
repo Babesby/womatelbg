@@ -1,6 +1,6 @@
 import React,{useMemo,useState} from 'react';
 import {BarChart3,Download,Globe2,GraduationCap,CalendarCheck2,ClipboardCheck,UsersRound,BookOpen,Award,ShieldCheck} from 'lucide-react';
-import {OperationsSearch,OperationsPages} from './CanopyOperationsUI';
+import {OperationsSearch,OperationsPages,OperationsMetrics} from './CanopyOperationsUI';
 import './CanopyProgrammeReport.css';
 
 const csvCell=value=>{
@@ -56,9 +56,9 @@ export default function Canopy2027EvidenceReport({cohort,members=[],submissions=
  };
  const countryRows=countries.filter(([name])=>name.toLowerCase().includes(query.trim().toLowerCase()));
  const current=Math.min(page,Math.max(0,Math.ceil(countryRows.length/25)-1));
- return <section className="co-report" aria-label="Programme reports">
+ return <section className="co-report co-compactWorkspace" aria-label="Programme reports">
   <div className="co-sectionHead"><div><h2>Programme evidence</h2></div><div className="co-actions"><button className="co-button" type="button" onClick={exportCSV}><Download size={16}/> Export CSV</button><button className="co-button" type="button" onClick={()=>window.print()}>Print / Save PDF</button></div></div>
-  <div className="co-metrics">{[[members.length,'Learners'],[completedLessons,'Lessons completed'],[countries.length,'Countries'],[issuedCertificates,'Certificates issued']].map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+  <OperationsMetrics items={[[ 'Learners',members.length],['Lessons completed',completedLessons],['Countries',countries.length],['Certificates issued',issuedCertificates]]}/>
   <div className="co-tabs" role="group" aria-label="Report category">{[['summary','Overview'],['countries','Countries'],['modules','Module outcomes']].map(([id,label])=><button type="button" key={id} aria-pressed={view===id} onClick={()=>setView(id)}>{label}</button>)}</div>
   {view==='summary'&&<section className="c27-list"><div className="c27-listHead"><h2>Programme totals</h2></div><div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>Category</th><th>Metric</th><th>Value</th></tr></thead><tbody>{groups.map(([category,metric,value])=><tr key={category+metric}><td>{category}</td><td>{metric}</td><td><strong>{value}</strong></td></tr>)}</tbody></table></div></section>}
   {view==='countries'&&<section className="c27-list"><div className="c27-listHead"><h2>Learners by country</h2><span className="c27-total">{countryRows.length} matching</span></div><div className="c27-filterBar"><OperationsSearch label="Search country" placeholder="Search countries" value={query} onChange={v=>{setQuery(v);setPage(0)}}/></div><div className="c27-listTableWrap"><table className="c27-listTable"><thead><tr><th>Country</th><th>Learners</th></tr></thead><tbody>{countryRows.slice(current*25,current*25+25).map(([name,n])=><tr key={name}><td>{name}</td><td><strong>{n}</strong></td></tr>)}{!countryRows.length&&<tr className="c27-emptyRow"><td colSpan={2}><div className="c27-empty"><strong>{countries.length?'No matching countries':'No learners yet'}</strong></div></td></tr>}</tbody></table></div><OperationsPages page={current} setPage={setPage} total={countryRows.length}/></section>}

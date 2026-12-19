@@ -4,12 +4,12 @@ import './CanopyAdminNavigation.css';
 const groups=[
  ['Programme operations',ClipboardCheck,['','admissions','schedule-2027','access']],
  ['Academic management',BookOpen,['reviews','attendance','communications','inactivity']],
- ['Graduation & alumni',GraduationCap,['certificates','credentials','graduation-2026','graduation-2027','alumni-checkins','graduate-placements']],
+ ['Graduation & alumni',GraduationCap,['certificates','credentials','graduation','alumni-checkins','graduate-placements']],
  ['Talent Discovery',UsersRound,['talent','talent-collaborations','talent-finance','spotlight']],
  ['Climate Missions',Globe2,['missions','mission-mentorship']],
  ['Opportunities & funding',BriefcaseBusiness,['opportunities','funding']],
  ['Team management',ShieldCheck,['team-access','asia-team-recruitment','recruitment','selection-codes']],
- ['Programme transitions',Layers,['asia-interest','rollover-2027']],
+ ['Programme transitions',Layers,['rollover-2027']],
  ['Reports',BarChart3,['reports']]
 ];
 const url=s=>'/canopy/manage'+(s?'/'+s:'');

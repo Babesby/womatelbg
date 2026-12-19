@@ -1,3 +1,4 @@
+import {OperationsPages,OperationsTabs,OperationsMetrics,OperationsSearch} from './CanopyOperationsUI';
 import React,{useEffect,useState} from 'react';
 import {getAdminCollaborationOverview,getAdminFacilitationAgreements,proposeAdminFacilitationTerms,getAdminCollaborationSafetyQueue,reviewAdminCollaborationSafety,getAdminVisitorSafetyQueue,reviewAdminVisitorSafety,getAdminRequesterVerificationQueue,reviewAdminRequesterOrganisation,reportCollaborationSafety,recordCollaborationMilestone} from './canopyApi';
 
@@ -164,13 +165,17 @@ export default function CanopyCollaborationOversight({session}){
  const[agreements,setAgreements]=useState([]),[agreementError,setAgreementError]=useState('');
  const loadAgreements=async()=>{try{const a=await getAdminFacilitationAgreements(session);setAgreements(Array.isArray(a)?a:[]);setAgreementError('')}catch(e){setAgreementError(e.message)}};
  useEffect(()=>{loadAgreements()},[session?.access_token]);
+ const [view,setView]=useState('requests'),[page,setPage]=useState(0),[registryQuery,setRegistryQuery]=useState('');
  const rows=(data?.rows||[]).filter(r=>(status==='all'||r.status===status)&&(!query||[r.learner,r.requester,r.organisation].some(s=>safeText(s).toLowerCase().includes(query.toLowerCase()))));
- return <section className="ct-directory" style={{marginBottom:32}}>
-  <div className="ct-sectionHead"><div><small>PRIVACY-FIRST OVERSIGHT</small><h2>Collaborations and safety</h2><p>Request metadata only. Private messages and contact details are not shown.</p></div><button type="button" className="ghost" onClick={load} disabled={loading}>Refresh</button></div>
-  {error?<p role="alert" className="ct-msg">Administrative overview unavailable: {error}</p>:<div>
-   {agreementInfo&&<p role="status">{agreementInfo}</p>}<div className="ct-adminSummary"><span><b>{data?.total??'—'}</b> requests</span><span><b>{data?.unique_learners??'—'}</b> learners contacted</span><span><b>{data?.pending??'—'}</b> pending</span><span><b>{data?.accepted??'—'}</b> accepted</span><span><b>{data?.open_safety_cases??'—'}</b> flagged</span></div>
+ const register=view==='requests'?rows:view==='agreements'?agreements:view==='organisations'?organisations:view==='safety'?cases:visitorCases;
+ const matches=register.filter(r=>view==='requests'||Object.values(r).filter(v=>typeof v==='string').join(' ').toLowerCase().includes(registryQuery.toLowerCase()));
+ const current=Math.min(page,Math.max(0,Math.ceil(matches.length/15)-1)),visible=matches.slice(current*15,current*15+15);
+ return <section className="co-compactWorkspace">
+  <h1>Collaborations and safety</h1><OperationsMetrics items={[[ 'Requests',data?.total],['Learners contacted',data?.unique_learners],['Pending',data?.pending],['Accepted',data?.accepted],['Flagged',data?.open_safety_cases]]}/><OperationsTabs items={[[ 'requests','Requests'],['agreements','Agreements'],['organisations','Organisation evidence'],['safety','Learner reports'],['visitor','Visitor reports']]} value={view} onChange={v=>{setView(v);setPage(0);setRegistryQuery('')}}/>{view!=='requests'&&<OperationsSearch value={registryQuery} onChange={v=>{setRegistryQuery(v);setPage(0)}}/>}
+  {view==='requests'&&<>  {error?<p role="alert" className="ct-msg">Administrative overview unavailable: {error}</p>:<div>
+   {agreementInfo&&<p role="status">{agreementInfo}</p>}<div style={{display:"none"}} className="ct-adminSummary"><span><b>{data?.total??'—'}</b> requests</span><span><b>{data?.unique_learners??'—'}</b> learners contacted</span><span><b>{data?.pending??'—'}</b> pending</span><span><b>{data?.accepted??'—'}</b> accepted</span><span><b>{data?.open_safety_cases??'—'}</b> flagged</span></div>
    <div className="ct-filterBar"><input aria-label="Search collaborations" placeholder="Search learner, requester, organisation" value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Filter collaboration status" value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All requests</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></div>
-   <div className="ct-adminRows">{rows.map(r=><article key={r.channel+':'+r.id}>
+   <div className="ct-adminRows">{visible.map(r=><article key={r.channel+':'+r.id}>
      <div><b>{r.learner}</b><span>From {r.requester} · {r.organisation||r.channel} · {date(r.created_at)}</span>
      <small>{r.channel==='public'?'Public visitor':'WOMATE member'} · {r.status} · {r.milestone}{r.flagged?' · Safety review required':''}</small>
      {r.channel==='public'&&<p style={{fontSize:12}}>Requester email: {r.email_verified?'Ownership confirmed':'Unconfirmed'} · Organisation: {r.organisation_review||'Not submitted'}</p>}
@@ -187,24 +192,24 @@ export default function CanopyCollaborationOversight({session}){
       </div>}
      </div>}
     </article>)} {!rows.length&&<div className="ct-empty">No collaborations match this view.</div>}</div>
-  </div>}
-  <div style={{marginTop:24}}>
+  </div>}<button className="co-button" onClick={load} disabled={loading}>Refresh</button></>}
+  {view==='agreements'&&<div>
    <h3>Prospective facilitation agreements</h3>
    <p>Audit-only register of proposals and consent from both parties. No automatic charges or payments.</p>
    {agreementError&&<p role="alert">{agreementError}</p>}
    <button type="button" className="ghost" onClick={loadAgreements}>Refresh agreements</button>
-   {agreements.map(a=><article key={a.id} style={{padding:14,border:'1px solid #d6e6dc',borderRadius:12,marginTop:10}}>
+   {visible.map(a=><article key={a.id} style={{padding:14,borderBottom:'1px solid #d6e6dc',borderRadius:0,marginTop:0}}>
      <b>{a.learner} · {a.requester}</b>
      <p>{a.scope}</p><small>{a.currency} {Number(a.deal_value).toLocaleString()} · {a.fee_rate}% prospective organisation-paid fee · {a.status}</small>
      <p style={{fontSize:12}}>Learner consent: {a.learner_accepted_at?'Recorded':'Not recorded'} · Requester consent: {a.requester_accepted_at?'Recorded':'Not recorded'}</p>
    </article>)}
    {!agreements.length&&<p>No commercial terms have been proposed.</p>}
-  </div>
-  <div style={{marginTop:24}}>
+  </div>}
+  {view==='organisations'&&<div>
    <h3>Organisation evidence review</h3>
    <p>Review public organisation information submitted voluntarily. Marking an organisation reviewed does not verify its requester's personal identity or email ownership.</p>
    {organisationError&&<p role="alert">{organisationError}</p>}
-   {organisations.map(x=><article key={x.request_id} style={{border:'1px solid #d6e6dc',padding:16,borderRadius:12,marginBottom:12}}>
+   {visible.map(x=><article key={x.request_id} style={{borderBottom:'1px solid #d6e6dc',padding:12,borderRadius:0,marginBottom:0}}>
     <strong>{x.requester} · {x.organisation||'Organisation not given'}</strong><p>For {x.learner}</p>
     <p>{safeEvidenceUrl(x.website)?
  <a href={safeEvidenceUrl(x.website)}
@@ -227,11 +232,11 @@ export default function CanopyCollaborationOversight({session}){
     </div>
    </article>)}
    {!organisations.length&&<p>No organisation evidence submitted yet.</p>}
-  </div>
-  <div style={{marginTop:24}}>
+  </div>}
+  {view==='safety'&&<div>
    <h3>Confidential safety reviews</h3><p>Only learner-submitted reports are shown. Report descriptions are provided voluntarily, not copied from private conversations.</p>
    {reviewError&&<p role="alert" className="ct-msg">{reviewError}</p>}
-   {cases.map(x=><article key={x.id} style={{border:'1px solid #d6e6dc',borderRadius:12,padding:16,marginBottom:12}}>
+   {visible.map(x=><article key={x.id} style={{borderBottom:'1px solid #d6e6dc',borderRadius:0,padding:12,marginBottom:0}}>
     <strong>{x.learner} · {x.reason}</strong><p>{x.description}</p><small>{x.channel} request · {x.status} · {date(x.created_at)}</small>
     <div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:10}}>
      <select aria-label={'Case status for '+x.learner} value={caseStatus[x.id]||x.status} onChange={e=>setCaseStatus(s=>({...s,[x.id]:e.target.value}))}>
@@ -242,10 +247,11 @@ export default function CanopyCollaborationOversight({session}){
     </div>
    </article>)}
    {!cases.length&&<p>No signed-in learner reports submitted yet.</p>}
-   <h3 style={{marginTop:24}}>External requester reports</h3>
+  </div>}
+  {view==='visitor'&&<div><h3>External requester reports</h3>
    <p>Confidential reports from visitors using their private request access. No automatic chat disclosure.</p>
    {visitorError&&<p role="alert">{visitorError}</p>}
-   {visitorCases.map(x=><article key={x.id} style={{border:'1px solid #d6e6dc',padding:16,borderRadius:12,marginBottom:12}}>
+   {visible.map(x=><article key={x.id} style={{borderBottom:'1px solid #d6e6dc',padding:12,borderRadius:0,marginBottom:0}}>
      <strong>{x.requester} → {x.learner}</strong>
      <p>{x.reason}: {x.description}</p><small>{x.status} · {date(x.created_at)}</small>
      <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:10}}>
@@ -257,6 +263,6 @@ export default function CanopyCollaborationOversight({session}){
      </div>
    </article>)}
    {!visitorCases.length&&<p>No external requester reports submitted yet.</p>}
-  </div>
+  </div>}<OperationsPages page={current} setPage={setPage} total={matches.length} size={15}/>
  </section>
 }
