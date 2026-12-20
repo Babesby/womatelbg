@@ -61,7 +61,7 @@ export default function Canopy2027ScheduleAdmin({viewer,cohortKey,tester=false,s
  {staffMode&&<header className="co-head"><h2>Weekly sessions & speakers</h2></header>}
  {msg&&<p className="co-feedback" role="status">{msg}</p>}
  {tester&&<p className="co-help"><ShieldCheck size={16}/> Read-only preview.</p>}
- <div className="co-sectionHead"><div><h2>Module schedules</h2><p>{loading?'Loading…':loaded?configured+' of '+modules.length+' live sessions scheduled':'Schedule unavailable'}</p></div><button type="button" className="co-button" disabled={busy||loading} onClick={load} aria-label="Refresh schedule" title="Refresh schedule"><RefreshCw size={16}/></button></div>
+ <div className="co-sectionHead"><div><h2>Module schedules</h2>{!loading&&!loaded&&<p>Schedule unavailable</p>}</div><button type="button" className="co-button" disabled={busy||loading} onClick={load} aria-label="Refresh schedule" title="Refresh schedule"><RefreshCw size={16}/></button></div>
  <div className="co-tabs" role="group" aria-label="Schedule view"><button type="button" aria-pressed={mode==='schedule'} onClick={()=>setMode('schedule')}><CalendarCheck2 size={16}/> Manage modules</button><button type="button" aria-pressed={mode==='calendar'} onClick={()=>setMode('calendar')}><CalendarDays size={16}/> Calendar</button></div>
  {mode==='schedule'?<section className="co-surface co-scheduleSurface">
   <nav className="co-moduleTabs" aria-label="Select module">{modules.map(m=><button type="button" key={m.id} disabled={busy} onClick={()=>setModule(m.id)} aria-pressed={module===m.id}><span>Module {m.id}</span><small>{schedule.live_sessions?.[m.id]?.starts_at?'Scheduled':'Not scheduled'}</small></button>)}</nav>

@@ -43,22 +43,22 @@ export function CollaborationControls({session,channel,requestId,status}){
   {notice&&<p className="cc-safetyNotice" role="status">{notice}</p>}
  </div>
 }
-export default function CanopyCollaborationOversight({session}){
+export default function CanopyCollaborationOversight({session,cohortKey}){
  const [data,setData]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
- const load=async()=>{setLoading(true);try{setData(await getAdminCollaborationOverview(session));setError('')}catch(e){setError(e.message)}finally{setLoading(false)}};
+ const load=async()=>{setLoading(true);try{setData(await getAdminCollaborationOverview(session,cohortKey));setError('')}catch(e){setError(e.message)}finally{setLoading(false)}};
  useEffect(()=>{load()},[session?.access_token]);
  const [cases,setCases]=useState([]),[caseStatus,setCaseStatus]=useState({}),[caseNotes,setCaseNotes]=useState({}),[reviewError,setReviewError]=useState('');
- const loadCases=async()=>{try{const x=await getAdminCollaborationSafetyQueue(session);setCases(Array.isArray(x)?x:[]);setReviewError('')}catch(e){setReviewError(e.message)}};
+ const loadCases=async()=>{try{const x=await getAdminCollaborationSafetyQueue(session,cohortKey);setCases(Array.isArray(x)?x:[]);setReviewError('')}catch(e){setReviewError(e.message)}};
  const review=async item=>{const next=caseStatus[item.id]||'reviewing',note=(caseNotes[item.id]||'').trim();if(note.length<12){setReviewError('Enter at least 12 characters explaining the decision.');return}
  try{await reviewAdminCollaborationSafety(session,item.id,next,note);setReviewError('');await loadCases();await load()}catch(e){setReviewError(e.message)}};
  useEffect(()=>{loadCases()},[session?.access_token]);
  const [visitorCases,setVisitorCases]=useState([]),[visitorNotes,setVisitorNotes]=useState({}),[visitorStatus,setVisitorStatus]=useState({}),[visitorError,setVisitorError]=useState('');
- const loadVisitorCases=async()=>{try{const x=await getAdminVisitorSafetyQueue(session);setVisitorCases(Array.isArray(x)?x:[]);setVisitorError('')}catch(e){setVisitorError(e.message)}};
+ const loadVisitorCases=async()=>{try{const x=await getAdminVisitorSafetyQueue(session,cohortKey);setVisitorCases(Array.isArray(x)?x:[]);setVisitorError('')}catch(e){setVisitorError(e.message)}};
  useEffect(()=>{loadVisitorCases()},[session?.access_token]);
  const reviewVisitor=async x=>{const note=(visitorNotes[x.id]||'').trim(),status=visitorStatus[x.id]||x.status;if(note.length<12||!['reviewing','resolved','dismissed'].includes(status)){setVisitorError('Select a review decision and enter 12 or more characters.');return}
  try{await reviewAdminVisitorSafety(session,x.id,status,note);setVisitorError('');await loadVisitorCases()}catch(e){setVisitorError(e.message)}};
  const[organisations,setOrganisations]=useState([]),[organisationStatus,setOrganisationStatus]=useState({}),[organisationNotes,setOrganisationNotes]=useState({}),[organisationError,setOrganisationError]=useState('');
- const loadOrganisations=async()=>{try{const x=await getAdminRequesterVerificationQueue(session);setOrganisations(Array.isArray(x)?x:[]);setOrganisationError('')}catch(e){setOrganisationError(e.message)}};
+ const loadOrganisations=async()=>{try{const x=await getAdminRequesterVerificationQueue(session,cohortKey);setOrganisations(Array.isArray(x)?x:[]);setOrganisationError('')}catch(e){setOrganisationError(e.message)}};
  useEffect(()=>{loadOrganisations()},[session?.access_token]);
  const reviewOrganisation=async x=>{const next=organisationStatus[x.request_id]||x.status,note=(organisationNotes[x.request_id]||'').trim();if(!['reviewing','verified','rejected'].includes(next)||note.length<12){setOrganisationError('Select a decision and explain it in at least 12 characters.');return}
  try{await reviewAdminRequesterOrganisation(session,x.request_id,next,note);setOrganisationError('');await loadOrganisations()}catch(e){setOrganisationError(e.message)}};
@@ -164,7 +164,7 @@ export default function CanopyCollaborationOversight({session}){
 
  };
  const[agreements,setAgreements]=useState([]),[agreementError,setAgreementError]=useState('');
- const loadAgreements=async()=>{try{const a=await getAdminFacilitationAgreements(session);setAgreements(Array.isArray(a)?a:[]);setAgreementError('')}catch(e){setAgreementError(e.message)}};
+ const loadAgreements=async()=>{try{const a=await getAdminFacilitationAgreements(session,cohortKey);setAgreements(Array.isArray(a)?a:[]);setAgreementError('')}catch(e){setAgreementError(e.message)}};
  useEffect(()=>{loadAgreements()},[session?.access_token]);
  const [view,setView]=useState('requests'),[status,setStatus]=useState('all'),[channel,setChannel]=useState('all'),[flagged,setFlagged]=useState('all');
  const [smallScreen,setSmallScreen]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 600px)').matches);

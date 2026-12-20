@@ -173,9 +173,9 @@ export default function AsiaGraduationReadiness({
 
    required_lessons:20,
 
-   required_assignments:5,
+   required_assignments:3,
 
-   required_attendance:5,
+   required_attendance:3,
 
    assignment_pass_mark:80,
 
@@ -331,8 +331,7 @@ export default function AsiaGraduationReadiness({
 
   <p className="agr27-passStandard">
 
-   Each of the five module assessments
-   requires a minimum score of 80%.
+   At least three module assignments must be approved, each with a minimum score of 80%.
 
   </p>
 

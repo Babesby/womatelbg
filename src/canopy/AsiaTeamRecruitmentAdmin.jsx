@@ -7,7 +7,7 @@ import {downloadSessionGuide} from './sessionGuideDownload';
 import AsiaPartnerOutreach from './AsiaPartnerOutreach.jsx';
 import './AsiaRecruitmentWorkspace.css';
 
-const roles={coordinators:'Coordinators',speakers:'Guest speakers',hosts:'Hosts / moderators',partners:'Institutional partners',fellows:'Archived fellows'};
+const roles={coordinators:'Coordinators',speakers:'Guest speakers',hosts:'Hosts / moderators',partners:'Institutional partners'};
 const transitions={received:['shortlisted','rejected','closed'],shortlisted:['selected','rejected','closed'],selected:['closed'],accepted:['appointed','closed'],appointed:['closed']};
 const decisionLabels={shortlisted:'Shortlist',selected:'Select',rejected:'Reject',closed:'Close application',accepted:'Record acceptance',appointed:'Record appointment'};
 const statusLabel=s=>String(s||'received').replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());

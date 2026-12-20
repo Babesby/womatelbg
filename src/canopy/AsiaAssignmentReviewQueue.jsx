@@ -47,6 +47,6 @@ export default function AsiaAssignmentReviewQueue({rows=[],members=[],busy=false
    </tbody></table></div>
    <OperationsPages page={current} setPage={v=>{setPage(v);setExpanded(null)}} total={visible.length}/>
   </section>
-  <p className="co-help">Only the latest learner/module attempt is editable. Earlier attempts remain in the history totals.</p>
+
  </section>;
 }

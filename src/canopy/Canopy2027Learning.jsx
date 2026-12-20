@@ -1214,14 +1214,14 @@ function AsiaCertificate({viewer,cohortKey,data,tester}){
  const [review,setReview]=useState({loading:!tester,info:null,error:''});
  const [refresh,setRefresh]=useState(0);
  useEffect(()=>{let active=true;if(tester)return;setReview({loading:true,info:null,error:''});get2027Graduation(cohortKey,viewer.session).then(info=>{if(!info||typeof info.approved!=='boolean'||typeof info.can_enter!=='boolean')throw Error('Invalid graduation response');if(active)setReview({loading:false,info,error:''})}).catch(()=>{if(active)setReview({loading:false,info:null,error:'WOMATE could not verify your certificate status.'})});return()=>{active=false}},[cohortKey,viewer?.user?.id,viewer?.session?.access_token,tester,refresh]);
- const verified=tester?{lessons:new Set((data.lessons||[]).filter(id=>/^0[1-5][.][1-4]$/.test(id))).size,assignments:0,attendance:0,required_lessons:20,required_assignments:5,required_attendance:5,selection_code_verified:null,active_membership:null,eligible:false}:readiness.data;
+ const verified=tester?{lessons:new Set((data.lessons||[]).filter(id=>/^0[1-5][.][1-4]$/.test(id))).size,assignments:0,attendance:0,required_lessons:20,required_assignments:3,required_attendance:3,selection_code_verified:null,active_membership:null,eligible:false}:readiness.data;
  const cert=!tester&&!readiness.loading&&!readiness.error&&verified?.eligible===true&&!review.loading&&!review.error&&review.info?.approved===true&&review.info?.can_enter===true&&review.info?.credential_code&&review.info?.certificate_url?{...data.certificate,drive_url:review.info.certificate_url,credential_code:review.info.credential_code}:null;
  const date=review.info?.graduation_date||data.schedule?.graduation_date||canopyPost2026Runtime(cohortKey)?.graduationDate;
  const dateLabel=date?new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'To be confirmed';
  const cards=[
   ['LEARNING',verified?.lessons,verified?.required_lessons,'lessons',BookOpen,'Complete all twenty lessons in the course.'],
-  ['ASSIGNMENTS',verified?.assignments,verified?.required_assignments,'approved',ClipboardCheck,'All five module assignments must be approved with at least 80/100 each.'],
-  ['LIVE ATTENDANCE',verified?.attendance,verified?.required_attendance,'sessions',CalendarCheck,'Five live sessions, with attendance verified by WOMATE.']
+  ['ASSIGNMENTS',verified?.assignments,verified?.required_assignments,'approved',ClipboardCheck,'At least three module assignments must be approved with at least 80/100 each.'],
+  ['LIVE ATTENDANCE',verified?.attendance,verified?.required_attendance,'sessions',CalendarCheck,'At least three live sessions, with attendance verified by WOMATE.']
  ];
  const reload=()=>{readiness.refresh();setRefresh(x=>x+1)};
  const checks=[

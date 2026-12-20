@@ -1596,7 +1596,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&path==='/canopy/manage/opportunities')content=<CanopyOpportunityAdmin viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohort={selectedAdminCohort}/>;
  else if(manager&&path==='/canopy/manage/funding')content=<CanopyFundingAdmin viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohort={selectedAdminCohort}/>;
  else if(manager&&path==='/canopy/manage/talent')content=<CanopyTalentAdmin viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohort={selectedAdminCohort}/>;
- else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/talent-collaborations')content=<CanopyCollaborationOversight session={viewer.session}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/talent-collaborations')content=<CanopyCollaborationOversight key={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} session={viewer.session}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/talent-finance')content=<CanopyTalentFinance session={viewer.session}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/admissions'&&selectedAdminCohort?.cohort_year>=2027)content=<CanopyAdmissionsAdmin key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/recruitment')content=<CanopyGraduatePlacementAdmin key="womate-recruitment" viewer={viewer} recruitment/>;

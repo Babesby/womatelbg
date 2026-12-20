@@ -221,7 +221,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
         <section className="canopy2027-directory-admin" style={{background:'#f7fbf6',border:'1px solid #c8dfca',borderRadius:18,padding:'24px',marginBottom:'24px'}}>
 
           <h2 style={{margin:'10px 0'}}>Publish selected participants</h2>
-          <p>The showcase reads verified selections directly from WOMATE’s admissions database. A learner’s name and country are visible only after they accept their offer, explicitly choose to be listed, and you publish this cohort. Private selection codes, emails and phone numbers are never published.</p>
+
           <div style={{display:'flex',gap:20,flexWrap:'wrap',margin:'16px 0',fontSize:13}}>
             <span><b>{directoryState?.selected_notified??'—'}</b> selected and notified</span>
             <span><b>{directoryState?.opted_in??'—'}</b> opted in</span>
@@ -233,7 +233,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
             <button type="button" className="canopySecondary" disabled={directoryBusy||!directoryState?.published} onClick={()=>publishDirectory(false)}>Unpublish cohort showcase</button>
             <button type="button" className="canopySecondary" disabled={directoryBusy} onClick={loadDirectoryState}>Refresh status</button>
           </div>
-          <p style={{fontSize:12,marginTop:14,color:'#537465'}}>Publication is manual and separate for Africa and Asia. Historical 2026 records are unchanged.</p>
+
         </section>
       )}
 
