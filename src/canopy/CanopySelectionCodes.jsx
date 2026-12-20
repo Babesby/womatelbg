@@ -1,3 +1,4 @@
+import {RefreshCw} from "lucide-react";
 import {OperationsRecords,OperationsTabs} from './CanopyOperationsUI';
 ﻿import React,{useEffect,useState}from'react';
 
@@ -49,7 +50,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
     expires_at:''
   });
 
-  const[rows,setRows]=useState([]);const[filter,setFilter]=useState('all');const[tab,setTab]=useState('register');
+  const[rows,setRows]=useState([]);const[loading,setLoading]=useState(true);const[filter,setFilter]=useState('all');const[tab,setTab]=useState('register');
   const[generated,setGenerated]=useState(null);
   const[busy,setBusy]=useState('');
   const[msg,setMsg]=useState('');
@@ -75,6 +76,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
 
 
   const load=async()=>{
+    setLoading(true);
     try{
       const data=await rpc(
         session,
@@ -83,7 +85,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
       setRows(Array.isArray(data)?data:[]);
     }catch(e){
       setMsg(e.message);
-    }
+    }finally{setLoading(false)}
   };
 
   useEffect(()=>{
@@ -206,7 +208,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
   };
 
   return(
-    <main className="canopyManager canopyOps co-compactWorkspace">
+    <main className="canopyManager canopyOps co-compactWorkspace co-selectionWorkspace">
 
       <h1>Selection codes</h1><OperationsTabs items={[[ 'register','Code register'],['create','Create code'],...(is2027Directory?[['showcase','Participant showcase']]:[])]} value={tab} onChange={setTab}/>
       {msg&&(
@@ -235,175 +237,30 @@ export default function CanopySelectionCodes({session,cohort=null}){
         </section>
       )}
 
-      {generated&&(
-        <section
-          style={{
-            background:'#17382b',
-            color:'#fff',
-            padding:'28px',
-            borderRadius:'22px',
-            marginBottom:'28px'
-          }}
-        >
-          <small
-            style={{
-              color:'#CAFF58',
-              fontWeight:800,
-              letterSpacing:'.12em'
-            }}
-          >
-            NEW SELECTION CODE
-          </small>
+      {generated&&<section className="co-issuedSelection" aria-label="Generated selection code">
+        <div><h2>{generated.full_name}</h2><p>{generated.email}</p></div>
+        <div className="co-issuedSelectionActions"><code>{generated.selection_code}</code><button type="button" className="canopySecondary" onClick={copy}>Copy code</button></div>
+        <p className="co-issuedSelectionNote">Include this code in the learner’s official WOMATE selection email.</p>
+      </section>}
 
-          <h2 style={{margin:'10px 0 4px'}}>
-            {generated.full_name}
-          </h2>
-
-          <p style={{opacity:.75}}>
-            {generated.email}
-          </p>
-
-          <div
-            style={{
-              display:'flex',
-              flexWrap:'wrap',
-              alignItems:'center',
-              gap:'14px',
-              marginTop:'20px'
-            }}
-          >
-            <strong
-              style={{
-                background:'#CAFF58',
-                color:'#17382b',
-                padding:'14px 20px',
-                borderRadius:'12px',
-                fontSize:'24px',
-                letterSpacing:'.12em'
-              }}
-            >
-              {generated.selection_code}
-            </strong>
-
-            <button
-              className="canopySecondary"
-              onClick={copy}
-            >
-              Copy code
-            </button>
-          </div>
-
-          <p
-            style={{
-              marginTop:'16px',
-              opacity:.7,
-              fontSize:'13px'
-            }}
-          >
-            Include this code in the learner's official
-            WOMATE selection email.
-          </p>
-        </section>
-      )}
-
-      {tab==='create'&&(<section
-        style={{
-          background:'#fff',
-          borderRadius:'8px',
-          padding:'16px',
-          marginBottom:'32px'
-        }}
-      >
+      {tab==='create'&&<section className="co-selectionPanel">
         <h2>Generate learner code</h2>
-
-        <form
-          onSubmit={create}
-          style={{
-            display:'grid',
-            gridTemplateColumns:
-              'repeat(auto-fit,minmax(230px,1fr))',
-            gap:'18px',
-            marginTop:'22px'
-          }}
-        >
-
-          <label>
-            Full name
-            <input
-              required
-              value={form.full_name}
-              onChange={e=>setForm({
-                ...form,
-                full_name:e.target.value
-              })}
-            />
-          </label>
-
-          <label>
-            Email address
-            <input
-              required
-              type="email"
-              value={form.email}
-              onChange={e=>setForm({
-                ...form,
-                email:e.target.value
-              })}
-            />
-          </label>
-
-          <label>
-            Programme
-            <input
-              readOnly={Boolean(cohort)}
-              value={form.programme_name}
-              onChange={e=>setForm({
-                ...form,
-                programme_name:e.target.value
-              })}
-            />
-          </label>
-
-          <label>
-            Cohort
-            <input
-              readOnly={Boolean(cohort)}
-              value={form.cohort_label}
-              onChange={e=>setForm({
-                ...form,
-                cohort_label:e.target.value
-              })}
-            />
-          </label>
-
-          <label>
-            Code expiry
-            <input
-              type="datetime-local"
-              value={form.expires_at}
-              onChange={e=>setForm({
-                ...form,
-                expires_at:e.target.value
-              })}
-            />
-          </label>
-
-          <div style={{display:'flex',alignItems:'end'}}>
-            <button
-              className="canopyPrimary"
-              disabled={busy==='create'}
-              type="submit"
-            >
-              {busy==='create'
-                ?'Generating…'
-                :'Generate selection code'}
-            </button>
-          </div>
-
+        <form className="co-fields co-selectionForm" onSubmit={create}>
+          {cohort?<dl className="co-codeScope co-wide">
+            <div><dt>Programme</dt><dd>{form.programme_name}</dd></div>
+            <div><dt>Cohort</dt><dd>{form.cohort_label.startsWith(form.programme_name+' · ')?form.cohort_label.slice(form.programme_name.length+3):form.cohort_label}</dd></div>
+          </dl>:<>
+            <label>Programme<input required value={form.programme_name} onChange={e=>setForm(v=>({...v,programme_name:e.target.value}))}/></label>
+            <label>Cohort<input required value={form.cohort_label} onChange={e=>setForm(v=>({...v,cohort_label:e.target.value}))}/></label>
+          </>}
+          <label>Full name<input required autoComplete="name" value={form.full_name} onChange={e=>setForm(v=>({...v,full_name:e.target.value}))}/></label>
+          <label>Email address<input required type="email" autoComplete="email" value={form.email} onChange={e=>setForm(v=>({...v,email:e.target.value}))}/></label>
+          <label><span className="co-fieldLabel">Code expiry <span className="co-optional">(optional)</span></span><input type="datetime-local" value={form.expires_at} onChange={e=>setForm(v=>({...v,expires_at:e.target.value}))}/></label>
+          <div className="co-selectionSubmit co-wide"><button className="canopyPrimary" disabled={busy==='create'} type="submit">{busy==='create'?'Generating…':'Generate selection code'}</button></div>
         </form>
-      </section>)}
+      </section>}
 
-      {tab==='register'&&<OperationsRecords rows={displayRows.filter(r=>filter==='all'||r.status===filter)} columns={[{label:'Learner',key:'full_name'},{label:'Email',key:'email'},{label:'Status',key:'status'},{label:'Code hint',key:'code_hint'},{label:'Action',render:row=>row.status==='active'&&<div className="co-actions"><button className="co-button" disabled={busy===row.id} onClick={()=>regenerate(row)}>Regenerate</button><button className="co-button" disabled={busy===row.id} onClick={()=>revoke(row)}>Revoke</button></div>}]} filters={<select aria-label="Status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All statuses</option>{[...new Set(displayRows.map(r=>r.status))].map(x=><option key={x}>{x}</option>)}</select>} toolbar={<button className="co-button" onClick={load}>Refresh</button>}/>}
+      {tab==='register'&&<OperationsRecords className="co-teamRecords" key={filter} loading={loading} empty={displayRows.length?'No matching codes':'No learner codes yet'} searchLabel="Search learner codes" rows={displayRows.filter(r=>filter==='all'||r.status===filter)} columns={[{label:'Learner',key:'full_name'},{label:'Email',key:'email'},{label:'Status',key:'status'},{label:'Code hint',key:'code_hint'},{label:'Action',render:row=>row.status==='active'&&<div className="co-actions"><button className="co-button" disabled={busy===row.id} onClick={()=>regenerate(row)}>Regenerate</button><button className="co-button" disabled={busy===row.id} onClick={()=>revoke(row)}>Revoke</button></div>}]} filters={<select aria-label="Status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All statuses</option>{[...new Set(displayRows.map(r=>r.status))].map(x=><option key={x}>{x}</option>)}</select>} toolbar={<div className="co-toolbarActions"><button type="button" className="co-button co-iconButton" title="Refresh codes" aria-label="Refresh codes" onClick={load} disabled={loading}><RefreshCw size={17}/></button></div>}/>}
 
 
     </main>

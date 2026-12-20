@@ -122,7 +122,8 @@ function canopyDeferred(loader){
 
 }
 
-const AsiaTeamRecruitmentAdmin = canopyDeferred(() => import('./AsiaTeamRecruitmentAdmin'));
+const loadAsiaTeamRecruitment=()=>import('./AsiaTeamRecruitmentAdmin');
+const AsiaTeamRecruitmentAdmin = canopyDeferred(loadAsiaTeamRecruitment);
 const CanopyCredentialAdmin = canopyDeferred(() => import('./CanopyCredentialAdmin'));
 const CanopyAlumniAdmin = canopyDeferred(() => import('./CanopyAlumniAdmin'));
 const CanopyProgrammeReport = canopyDeferred(() => import('./CanopyProgrammeReport'));
@@ -590,6 +591,13 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
    document.removeEventListener('visibilitychange',run);
   };
  },[viewer?.session?.access_token]);
+ // Warm only the authorized Asia recruitment JavaScript while the admin is idle.
+ useEffect(()=>{
+  if(!manager||viewer?.profile?.role!=='admin'||adminCohort?.cohort_key!=='she-leads-asia-c1-2027')return;
+  const warm=()=>{loadAsiaTeamRecruitment().catch(()=>{})};
+  if(window.requestIdleCallback){const id=window.requestIdleCallback(warm,{timeout:1600});return()=>window.cancelIdleCallback(id)}
+  const id=window.setTimeout(warm,450);return()=>window.clearTimeout(id);
+ },[manager,viewer?.profile?.role,adminCohort?.cohort_key]);
  const focusLesson=!staff&&/^\/canopy\/course\/she-leads\/[^/]+\/[^/]+$/.test(route());
 
  const {drawerMode,modalOpen}=
@@ -1601,7 +1609,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/asia-staff-preview')content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<AsiaStaffRolePreview viewer={viewer}/>:<main className="canopyManager"><h1>Select Asia 2027 to preview staff dashboards.</h1></main>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/staff-handbooks')content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyStaffHandbooks key={selectedAdminCohort.cohort_key} viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to view staff handbooks.</h1></main>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/asia-team-recruitment')content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<AsiaTeamRecruitmentAdmin viewer={viewer}/>:<main className="canopyManager"><h1>Select Asia 2027 to review team recruitment.</h1></main>;
- else if(manager&&path.startsWith('/canopy/manage')){const sub=path.split('/').pop();const view=path==='/canopy/manage'?'overview':sub;content=view==='attendance'?<CanopyAttendance key={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT}/>:view==='selection-codes'?<CanopySelectionCodes session={viewer.session} cohort={selectedAdminCohort}/>:<ManagerOperations {...managerSnapshotProps(view)}/>}
+ else if(manager&&path.startsWith('/canopy/manage')){const sub=path.split('/').pop();const view=path==='/canopy/manage'?'overview':sub;content=view==='attendance'?<CanopyAttendance key={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT}/>:view==='selection-codes'?<CanopySelectionCodes key={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} session={viewer.session} cohort={selectedAdminCohort}/>:<ManagerOperations {...managerSnapshotProps(view)}/>}
  else if(operational&&['/canopy/operations','/canopy/coordinator','/canopy/fellow'].includes(path))content=<CanopyStaffDashboard viewer={viewer} access={viewer.staffAccess} data={staffDashboard} onReload={async()=>{try{setStaffDashboard(await getStaffDashboard(viewer.session))}catch(err){console.error(err)}}}/>;
  else if(path==='/canopy/classroom')content=tester?<TesterDashboard viewer={viewer} progress={progress} submissions={submissions}/>:<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;
  else if(!active&&!['/canopy/profile','/canopy/notifications','/canopy/help','/canopy/certificate','/canopy/rollover','/canopy/graduate-opportunities','/canopy/alumni-checkin'].includes(path))content=<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;
