@@ -46,7 +46,6 @@ Admissions events automatically enter the mail queue for:
 - application received
 - under review
 - selected
-- waitlisted
 - not selected
 - offer accepted
 - Canopy account linked
@@ -55,6 +54,20 @@ Admissions events automatically enter the mail queue for:
 - incomplete-onboarding reminder
 
 The worker uses branded HTML mail, Gmail message-ID tracking, exponential retry/backoff, and queue status tracking.
+
+## Permanent email design standard — owner approved 20 December 2026
+
+The programme owner confirmed receipt and approved the revised non-selection email design on 20 December 2026. This is the permanent WOMATE/Canopy email identity; use it for all future non-selection email templates, previews and transactional communications.
+
+- Send only from the authorized WOMATE mailbox and brand identity (WOMATE/Canopy); never send WOMATE programme mail from Dr. Samuel K. Boateng's account.
+- White header with the official WOMATE logo centered, with adequate clear space.
+- Deep WOMATE green (`#073B39`) main body with readable white text; retain meaningful content, links, programme-specific appointment details and accessibility.
+- Use the existing selection-email footer artwork on every non-selection email: `https://www.womate.org/assets/asia/selection-email-footer.jpg`. Retain the WOMATE website and contact details.
+- Responsive, email-client-compatible layout; preserve the approved selection email artwork, format and delivery workflow as the sole design exception.
+- Reuse `emailHtml`, `standardHeaderRow`, `standardFooterRow` and the `brandEmailHtml` send-time guard in `supabase/functions/womate-admissions-mail/index.ts`; do not introduce independent decorative identities. Any detailed template must retain its programme-specific content within the approved branding.
+- Waitlist communication is permanently retired; do not restore its template, enqueue or send notices. Unsuccessful applicant communication remains private email only.
+
+This design approval is final. Future technical maintenance must preserve it unless the programme owner expressly approves a change. Design confirmation is not blanket acceptance of all admissions delivery or security workflows.
 
 ## Sending limits
 

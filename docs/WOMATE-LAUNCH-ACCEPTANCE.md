@@ -17,7 +17,8 @@ This is an acceptance register, not a declaration that releases 08–14 are comp
 - [ ] Programme owner confirms graduation (current configuration 22 April 2027; earlier handoff 12 April), exact live times/timezones and YouTube links.
 - [ ] Recruitment lead approves graphics, videos, copy and recruitment launch schedule; confirms partner outreach and appointments.
 - [ ] Programme lead confirms coordinator, speaker and host assignments and orientation.
-- [ ] Communications lead approves templates and verifies actual test email delivery; do not send live campaign mail as a test.
+- [x] Non-selection email design and receipt of the revised test email — owner confirmed 20 December 2026; permanent standard approved.
+- [ ] Verify remaining communications delivery scenarios and template-specific content where not already accepted; do not send live campaign mail as a test.
 - [ ] Authorized test users exercise application, offer acceptance/decline, account claim, onboarding, five-module learning, draft/submission, selective revision and grading, Drive access, attendance, graduation, certificate and alumni.
 - [ ] Authorized staff exercise role boundaries, Programme Operations, Expert Studio authoring/review/publishing, Talent Discovery and financial consent/invoice workflows using test data only.
 - [ ] Test mobile layout, keyboard navigation, accessibility, performance and 2026 cohort regression.
@@ -58,3 +59,5 @@ Source: explicit programme-owner confirmation on 17 December 2026. These three m
 
 
 **14.05 Complete graphics and creative asset register — COMPLETE / OWNER APPROVED (20 December 2026).** The programme owner explicitly confirms full completion of the Asia Cohort 1, 2027 graphics and creative asset register. This is final manual owner acceptance of 14.05; do not reopen or request repeat approval. Scope decisions include retiring waitlist communication, retaining unsuccessful applicant communication as private email only, and removing unnecessary standalone communication graphics from launch requirements. Separate technical maintenance, email delivery, other manual sections, cross-cohort regression and deployment checks remain independently tracked. No additional manual or automated design audit is implied by this owner confirmation.
+
+**Permanent WOMATE/Canopy email design — OWNER APPROVED (20 December 2026).** The programme owner confirms the revised test email design and directs that it remain the permanent standard: centered official logo on a white header, deep WOMATE green body with white text, and the existing selection-email footer artwork on every non-selection email. The already-approved selection design is explicitly exempt and must remain unchanged. All programme communications must use the authorized WOMATE/Canopy sender, never Dr. Samuel K. Boateng's account. Waitlist communication remains permanently retired; unsuccessful applicant communication is private email only. See [WOMATE Gmail admissions mail standard](WOMATE-Gmail-Admissions-Mail.md). Do not request repeat approval of this design; separate technical delivery and other acceptance checks remain independently tracked.
