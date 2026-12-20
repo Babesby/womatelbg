@@ -1428,7 +1428,7 @@ function CanopyLearningGuide({path,viewer}){
  const publicHelpRoute=['/canopy','/canopy/','/canopy/login','/canopy/signup'].includes(path);
  const learnerArea=Boolean(viewer)&&!manager&&path.startsWith('/canopy/');
  if((!publicHelpRoute&&!learnerArea)||knowledgeCheck)return null;
- const cohortKey=viewer?(isCanopyTester(viewer)?getCanopyTesterCohort(viewer):viewer?.runtimeCohort?.cohort_key):null;
+ const cohortKey=viewer?(isCanopyTester(viewer)?getCanopyTesterCohort(viewer):(viewer?.runtimeCohort?.cohort_key||viewer?.selectionPreviewCohort||(viewer?.enrollments?.length?'2026':null))):null;
  return <Suspense fallback={null}><AskCanopyWidget path={path} cohortKey={cohortKey}/></Suspense>;
 }
 

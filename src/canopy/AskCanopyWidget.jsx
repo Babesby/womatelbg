@@ -4,14 +4,14 @@ import {CANOPY_HELP_COPY,CANOPY_HELP_QUICK_TOPICS} from './canopyHelpData';
 import {matchCanopyHelpQuestion} from './canopyHelpMatcher';
 import {matchCanopy2027HelpQuestion} from './canopyHelp2027';
 
-const firstMessage={role:'assistant',title:'Canopy Help',text:CANOPY_HELP_COPY.welcome};
+const welcomeFor=key=>({role:'assistant',title:'Canopy Help',text:key==='she-leads-asia-c1-2027'?'Welcome to She Leads Asia 2027. Ask me about your programme, learning, assignments, live sessions or graduation.':key==='she-leads-climate-c3-2027'?'Welcome to She Leads 2027. Ask about your assigned programme.':key?CANOPY_HELP_COPY.welcome:'Welcome to Canopy. Ask about signing in or finding your assigned programme.'});
 
 export default function AskCanopyWidget({path=window.location.pathname,cohortKey=null}){
   const[open,setOpen]=useState(false);
   const[question,setQuestion]=useState('');
-  const[messages,setMessages]=useState([firstMessage]);
+  const[messages,setMessages]=useState(()=>[welcomeFor(cohortKey)]);
   const transcriptRef=useRef(null);
-  useEffect(()=>{setMessages([firstMessage]);setQuestion('')},[cohortKey]);
+  useEffect(()=>{setMessages([welcomeFor(cohortKey)]);setQuestion('')},[cohortKey]);
 
   useEffect(()=>{if(open)transcriptRef.current?.scrollTo({top:transcriptRef.current.scrollHeight,behavior:'smooth'})},[messages,open]);
 
@@ -68,7 +68,7 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
     const text=String(raw||'').trim().slice(0,1000);
     if(!text)return;
     const effectiveKey=cohortKey||(/\basia\b/i.test(text)?'she-leads-asia-c1-2027':null);
-    const result=['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(effectiveKey)?matchCanopy2027HelpQuestion(text,effectiveKey):matchCanopyHelpQuestion(text);
+    const result=['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(effectiveKey)?matchCanopy2027HelpQuestion(text,effectiveKey):effectiveKey?matchCanopyHelpQuestion(text):{title:'Programme support',answer:'Sign in with your application email to access your assigned programme guide, or contact WOMATE support.',route:'/canopy/help',actionLabel:'Get support'};
     setMessages(current=>[...current.slice(-7),{role:'user',text},{role:'assistant',title:result.title,text:result.answer,route:result.route,actionLabel:result.actionLabel}]);
     setQuestion('');
   }
@@ -77,7 +77,7 @@ export default function AskCanopyWidget({path=window.location.pathname,cohortKey
     {open&&<section id="ask-canopy-panel" className="askCanopyPanel" aria-label="Ask Canopy help assistant">
       <header className="askCanopyHead">
         <div className="askCanopyAvatar" aria-hidden="true"><img src="/assets/canopy/canopy-help-avatar.webp" alt="" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}}/></div>
-        <div><small>WOMATE · CANOPY</small><strong>Ask Canopy</strong><em>Verified programme guide</em></div>
+        <div><small>WOMATE · CANOPY</small><strong>Ask Canopy</strong><em>{cohortKey==='she-leads-asia-c1-2027'?'Asia 2027 · Verified programme guide':'Verified programme guide'}</em></div>
         <button type="button" className="askCanopyClose" onClick={()=>setOpen(false)} aria-label="Close Ask Canopy"><ChevronDown size={20}/></button>
       </header>
 
