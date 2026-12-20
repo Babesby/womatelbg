@@ -1511,7 +1511,7 @@ export default function CanopyApp({path:appPath}){
  if(authRoute)return <><Auth mode={path.endsWith('signup')?'signup':'login'}/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(loading)return <div className="canopyLoading"><Leaf/><span>Opening Canopy…</span></div>;
  if(!viewer)return <CanopyRedirect to="/canopy/login"/>
- if(viewer.cohortStaff?.some(a=>a.status==='active')&&(path==='/canopy/cohort-staff'||(!viewer.staffAccess&&!canManageCanopy(viewer))))return <CohortStaffWorkspace viewer={viewer} onLegacy={viewer.staffAccess?()=>go(canManageCanopy(viewer)?'/canopy/manage':'/canopy/operations'):null} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
+ if(viewer.cohortStaff?.some(a=>a.status==='active')&&(path==='/canopy/cohort-staff'||path==='/canopy/operations'||(!viewer.staffAccess&&!canManageCanopy(viewer))))return <CohortStaffWorkspace viewer={viewer} onLegacy={viewer.staffAccess?()=>go(canManageCanopy(viewer)?'/canopy/manage':'/canopy/operations/legacy'):null} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
 
 /* WOMATE_PROGRAMME_MANAGER_LIVE_ROUTER_DEEP_FIX_20260921 */
 const __womatePreviewPath=

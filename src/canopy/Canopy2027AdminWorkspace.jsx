@@ -4,7 +4,7 @@ import AsiaAssignmentReviewQueue from './AsiaAssignmentReviewQueue';
 import CanopyAttendance from './CanopyAttendance';
 import React,{useEffect,useMemo,useState} from 'react';
 import {ArrowRight,ShieldCheck,UsersRound,ClipboardCheck,Radio,GraduationCap,BarChart3,CalendarDays,FileText,Sparkles,MessageSquare,Award} from 'lucide-react';
-import {getCohortAdminWorkspace,reviewCohortAssignment,reviewAsiaAssignment,approveCohortCertificate,issueCohortCertificate,setCohortAttendance,getCohortMissionGroups,getCohortFundingCalls} from './canopyLearningApi';
+import {getCohortStaffWorkflows,getCohortAdminWorkspace,reviewCohortAssignment,reviewAsiaAssignment,approveCohortCertificate,issueCohortCertificate,setCohortAttendance,getCohortMissionGroups,getCohortFundingCalls} from './canopyLearningApi';
 import CanopyAdmissionsDelivery from './CanopyAdmissionsDelivery';
 import {CommunicationTabs,communicationCategory} from './CanopyOperationsUI';
 import {setAdminCohortMembership} from './canopyApi';
@@ -21,10 +21,10 @@ import './canopyGraduationAdmin2027.css';
 const go=path=>{const current=window.location.pathname+window.location.search+window.location.hash;if(current!==path)window.history.pushState({},'',path);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path}}));window.scrollTo({top:0,behavior:'smooth'})};
 const adminTabs=[['overview','Operations'],['schedule','Weekly sessions'],['access','Learner access'],['reviews','Review assignments'],['attendance','Live attendance'],['certificates','Certificates'],['registry','Graduate registry'],['graduation','Graduation'],['reports','Reports'],['communications','Communications'],['inactivity','Inactivity review'],['mission','Mission groups'],['funding','Funding']];
 const validate=x=>String(x||'').trim().length>=12;
-export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',tester=false}){
- const key=cohort?.cohort_key||'';const [commFilter,setCommFilter]=useState(communicationCategory);
- useEffect(()=>{if(view==='communications')setCommFilter(communicationCategory())},[view,key]);const [data,setData]=useState({members:[],submissions:[],progress:[]}),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[notes,setNotes]=useState({}),[scores,setScores]=useState({}),[module,setModule]=useState({}),[urls,setUrls]=useState({}),[loading,setLoading]=useState(true);
- const load=async()=>{if(!key)return;setLoading(true);if(tester){setData({cohortKey:key,open_actions:1,graduation_requirements:{lessons:20,approved_assignments:key==='she-leads-asia-c1-2027'?3:5,attendance:key==='she-leads-asia-c1-2027'?3:5,selection_code:true},members:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',country:'Sample',status:'active'}],submissions:[{id:'sample-submission',user_id:'demo-only',name:'Sample Learner · Tester Preview',module_id:'01',response:'Sample response for read-only administrative layout testing.',evidence_url:null,status:'submitted',attempt:1,score:null}],progress:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',lessons:0,approved_assignments:0,attendance:0,selection_code:false,approved_certificate:false}]});setLoading(false);return;}try{const result=await getCohortAdminWorkspace(key,viewer.session);setData({...result,cohortKey:key});setError('')}catch(e){setError(e.message)}finally{setLoading(false)}};
+export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',tester=false,staffMode=false}){
+ const key=cohort?.cohort_key||'';const [commFilter,setCommFilter]=useState(()=>staffMode?'warnings':communicationCategory());
+ useEffect(()=>{if(view==='communications')setCommFilter(staffMode?'warnings':communicationCategory())},[view,key]);const [data,setData]=useState({members:[],submissions:[],progress:[]}),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[notes,setNotes]=useState({}),[scores,setScores]=useState({}),[module,setModule]=useState({}),[urls,setUrls]=useState({}),[loading,setLoading]=useState(true);
+ const load=async()=>{if(!key)return;setLoading(true);if(tester){setData({cohortKey:key,open_actions:1,graduation_requirements:{lessons:20,approved_assignments:key==='she-leads-asia-c1-2027'?3:5,attendance:key==='she-leads-asia-c1-2027'?3:5,selection_code:true},members:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',country:'Sample',status:'active'}],submissions:[{id:'sample-submission',user_id:'demo-only',name:'Sample Learner · Tester Preview',module_id:'01',response:'Sample response for read-only administrative layout testing.',evidence_url:null,status:'submitted',attempt:1,score:null}],progress:[{user_id:'demo-only',name:'Sample Learner · Tester Preview',lessons:0,approved_assignments:0,attendance:0,selection_code:false,approved_certificate:false}]});setLoading(false);return;}try{const result=await (staffMode?getCohortStaffWorkflows:getCohortAdminWorkspace)(key,viewer.session);setData({...result,cohortKey:key});setError('')}catch(e){setError(e.message)}finally{setLoading(false)}};
  const needsLearners=!['schedule','mission','funding','attendance'].includes(view)&&!(view==='communications'&&commFilter==='admissions');
  useEffect(()=>{if(needsLearners)load();else setLoading(false)},[key,needsLearners,viewer.session?.access_token]);
  const [extra,setExtra]=useState({mail:null,mailStatus:null,missions:[],funding:[]}),[extraLoading,setExtraLoading]=useState(false);
@@ -52,7 +52,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
 
  return <main className="canopyManager canopyOps c27-adminWorkspace co-workspace">
   {tester&&<p className="cgo-test"><ShieldCheck size={16}/> Tester · simulated, read-only administrator experience. No live learner data or records are shown.</p>}
-  <header className="c27-opsHeader"><div><h1>{({overview:'Operations',schedule:'Weekly sessions & speakers',access:'Manage cohort',reviews:'Assess submissions',attendance:'Attendance',certificates:'Certificates',registry:'Graduate registry',graduation:'Graduation',communications:'Communications',reminders:'Reminders',inactivity:'Inactivity',mission:'Mission groups',funding:'Funding opportunities',reports:'Programme reports'})[selected]||'Cohort management'}</h1></div></header>
+  {!staffMode&&<header className="c27-opsHeader"><div><h1>{({overview:'Operations',schedule:'Weekly sessions & speakers',access:'Manage cohort',reviews:'Assess submissions',attendance:'Attendance',certificates:'Certificates',registry:'Graduate registry',graduation:'Graduation',communications:'Communications',reminders:'Reminders',inactivity:'Inactivity',mission:'Mission groups',funding:'Funding opportunities',reports:'Programme reports'})[selected]||'Cohort management'}</h1></div></header>}
 
   {error&&<p className="canopyFormMsg error" role="alert">{error}</p>}{notice&&<p className="canopyFormMsg" role="status">{notice}</p>}
   {loading&&<div className="c27-opsLoading" role="status">Refreshing cohort records…</div>}{error&&!loading&&<button type="button" className="canopySecondary" onClick={load}>Retry loading records</button>}
@@ -116,7 +116,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
   title="Assignment reviews"
   description="Filter submissions by module or status, examine evidence and record constructive decisions."
   kind="reviews"
-  rows={subs}
+  rows={subs.map(r=>({...r,country:members.find(m=>m.user_id===r.user_id)?.country}))}
   cohortKey={key}
   busy={busy||loading}
   scores={scores}
@@ -132,9 +132,9 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
   {selected==='registry'&&<Canopy2027GraduateRegistry loading={loading} onRefresh={load} viewer={viewer} cohort={cohort} members={members} progress={progress} requirements={requirements} tester={tester}/>}
   {selected==='graduation'&&(tester?<section className="c27-gradAdmin"><h2>Graduation & reflection wall</h2><p>Tester preview: milestone criteria, eligibility approval and moderated reflection queue will appear here for the administrator. No real learner records are shown.</p></section>:<Canopy2027GraduationAdmin viewer={viewer} cohort={cohort} progress={progress} members={members} requirements={requirements} onRefresh={load}/>)}
   {selected==='reports'&&<Canopy2027EvidenceReport cohort={cohort} members={members} submissions={subs} progress={progress} requirements={requirements}/>}
-  {selected==='communications'&&<CommunicationTabs value={commFilter} admissions onChange={id=>{setCommFilter(id);window.history.replaceState({},'', '/canopy/manage/communications'+(id==='warnings'?'':'#'+id))}}/>}
+  {selected==='communications'&&<CommunicationTabs value={commFilter} admissions={!staffMode} onChange={id=>{setCommFilter(id);if(!staffMode)window.history.replaceState({},'', '/canopy/manage/communications'+(id==='warnings'?'':'#'+id))}}/>}
   {selected==='communications'&&commFilter==='admissions'&&<CanopyAdmissionsDelivery key={key} cohortKey={key} viewer={viewer} tester={tester}/>}
-  {selected==='communications'&&commFilter!=='admissions'&&<Canopy2027SupportAdmin key={key+'-'+commFilter} viewer={viewer} cohortKey={key} members={members} kind={commFilter} tester={tester}/>}
+  {selected==='communications'&&commFilter!=='admissions'&&<Canopy2027SupportAdmin key={key+'-'+commFilter} viewer={viewer} cohortKey={key} members={members} submissions={subs} kind={commFilter} tester={tester}/>}
   {selected==='inactivity'&&<Canopy2027SupportAdmin key={key+"-inactivity"} viewer={viewer} cohortKey={key} members={members} kind="inactivity" tester={tester}/>}
   {selected==='mission'&&<AdminResourceList key={key+'-missions'} title="Mission groups" description="Cohort-specific mission groups with searchable names and status filters. Historical Cohort 2 groups remain separate." kind="missions" rows={cohortExtra.missions||[]} onRefresh={loadExtra} loading={extraLoading} busy={busy}/>}
 

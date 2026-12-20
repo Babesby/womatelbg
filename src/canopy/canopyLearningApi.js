@@ -110,3 +110,7 @@ export const bulkApproveCohortEligibility=(cohort,users,s)=>rpc('canopy_27_bulk_
 export const getGraduationFeedbackStatus=(cohort,s)=>rpc('canopy_27_feedback_status',{p_cohort:cohort},s);
 export const submitGraduationFeedback=(cohort,form,s)=>rpc('canopy_27_submit_feedback',{p_cohort:cohort,p_satisfaction:Number(form.satisfaction),p_relevance:Number(form.relevance),p_confidence:Number(form.confidence),p_support:Number(form.support),p_most_useful:form.most_useful,p_improvements:form.improvements},s);
 export const getAdminGraduationFeedback=(cohort,s)=>rpc('canopy_27_admin_feedback',{p_cohort:cohort},s);
+
+export const getCohortStaffWorkflows=(cohort,s)=>rpc('canopy_27_staff_workflows',{p_cohort:cohort},s);
+export const bulkStaffMessage=(cohort,users,kind,subject,message,s)=>rpc('canopy_27_bulk_staff_message',{p_cohort:cohort,p_users:users,p_kind:kind,p_subject:subject,p_message:message},s);
+export const bulkStaffAttendance=(cohort,users,module,attended,s)=>rpc('canopy_27_bulk_staff_attendance',{p_cohort:cohort,p_users:users,p_module:module,p_attended:attended},s);
