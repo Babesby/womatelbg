@@ -1,0 +1,34 @@
+/* Shared admin/staff layout safeguards, including narrow tablets and mobile. */
+:is(.canopyOpsShell,.cstaffApp) :is(.canopyMain,.cstaffMain,.cstaffContent,#canopy-workspace-content,.co-workspace,.co-compactWorkspace,.c27-list,.co-surface,.co-support,.co-composeBody,.co-fields,.c27-filterBar,.c27-listHead,.co-sectionHead,.co-groupRecipients,.canopyManager,.co-responsiveRecords,.co-tableWrap,.co-tableViewport){min-width:0;max-width:100%;box-sizing:border-box}
+:is(.canopyOpsShell,.cstaffApp) :is(.co-actions,.co-toolbar,.co-filters,.co-groupFilters,.co-groupSelection,.co-bulkBar,.c27-filterBar,.c27-listHead,.co-sectionHead,.co-recordTools,.co-tabs,.co-recordToolbar,.cstaff27Tools){min-width:0;max-width:100%;flex-wrap:wrap;gap:8px;box-sizing:border-box}
+:is(.canopyOpsShell,.cstaffApp) :is(.co-actions,.co-toolbar,.co-filters,.co-groupFilters,.co-bulkBar,.co-tabs,.c27-filterBar,.c27-listHead,.co-recordToolbar) > * {min-width:0;max-width:100%}
+:is(.canopyOpsShell,.cstaffApp) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+:is(.canopyOpsShell,.cstaffApp) :is(.co-button,.cstaffAction){white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:36px}
+:is(.canopyOpsShell,.cstaffApp) :is(.co-button,.cstaffAction,.co-search,.cstaff27Search) svg{flex-shrink:0}
+:is(.canopyOpsShell,.cstaffApp) :is(.co-tableWrap,.co-tableViewport,.cstaff27TableWrap,.c27-tableWrap,.co-recordTableWrap,.canopyTableWrap){max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+:is(.canopyOpsShell,.cstaffApp) :is(.co-workspace,.co-compactWorkspace,.cstaffPanel) :is(p,td,h1,h2,h3,dd,.co-fieldLabel){overflow-wrap:anywhere}
+.co-moduleScope{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#0d5845;background:#e8f4ec;border:1px solid #d5e7db;border-radius:6px;padding:5px 9px;margin:0 0 12px}
+.co-loadError{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #e8cdbb;background:#fff2e8;color:#823d22;border-radius:7px;padding:10px 12px;margin:10px 0;font-size:14px;overflow-wrap:anywhere}
+.co-loadError span{min-width:0;flex:1 1 180px}
+.co-loadErrorPage{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;max-width:min(100%,36rem);margin:auto;text-align:center;padding:24px;box-sizing:border-box}
+.cstaff2027 .cstaffTop .cstaff27Identity{flex:1;min-width:0;overflow:hidden}
+.cstaff2027 .cstaff27Identity b{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstaff2027 .cstaffTop .cstaff27TopActions{flex:0 1 auto;min-width:0}
+.cstaff2027 .cstaffSidebar nav{overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:900px){
+ :is(.canopyOpsShell,.cstaffApp) :is(.co-compactWorkspace,.co-workspace){width:100%;min-width:0}
+ :is(.canopyOpsShell,.cstaffApp) :is(.co-button,.cstaffAction){min-height:40px}
+}
+@media(max-width:520px){
+ .cstaff2027 .cstaffContent{padding:16px 12px 40px}
+ .cstaff2027 .cstaffTop{gap:6px;padding:0 10px}
+ .cstaff2027 .cstaffTop .cstaff27TopActions{gap:4px}
+ .cstaff2027 .cstaffSignout{width:38px;min-width:38px;height:40px;padding:0;justify-content:center}
+ .cstaff2027 .cstaffSignout span{display:none}
+ .cstaffRoleSwitch{max-width:105px;font-size:11px;padding:7px 4px}
+ .cstaff2027 .cstaff27PageHeading>label{min-width:0;max-width:100%}
+ :is(.canopyOpsShell,.cstaffApp) :is(.co-toolbar,.co-filters,.co-recordToolbar) :is(input,select){max-width:100%}
+ :is(.canopyOpsShell,.cstaffApp) .co-groupRows{grid-template-columns:minmax(0,1fr)}
+ :is(.canopyOpsShell,.cstaffApp) .co-checkFilter>summary{white-space:normal}
+ .co-loadError{align-items:flex-start}
+}

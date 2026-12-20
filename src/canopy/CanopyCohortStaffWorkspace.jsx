@@ -1,11 +1,13 @@
 import Canopy2027AdminWorkspace from './Canopy2027AdminWorkspace';
+import {ModuleCommunications} from './Canopy2027Support';
+import {Spotlight2027Admin} from './Spotlight2027';
 import {CanopyMissionAdmin} from './CanopyMissionHub';
 import {StaffAssessmentChart,StaffModuleChart,StaffLessonChart} from './CanopyStaffCharts';
 import {CountryCheckFilter,countryMatches} from './CanopyStaffFilters';
 import {OperationsPages} from './CanopyOperationsUI';
 import {Flag} from 'lucide-react';
 import React,{useEffect,useState} from 'react';
-import {LayoutDashboard,UsersRound,ClipboardCheck,CalendarDays,MessageSquare,BarChart3,BookOpen,Menu,X,LogOut,RefreshCw,ChevronRight,ShieldAlert,CheckCircle2,Clock,Search} from 'lucide-react';
+import {LayoutDashboard,UsersRound,ClipboardCheck,CalendarDays,MessageSquare,BarChart3,BookOpen,Menu,X,LogOut,RefreshCw,ChevronRight,ShieldAlert,CheckCircle2,Clock,Search,Sparkles} from 'lucide-react';
 import {getCohortStaffDashboard,getCohortStaffRecords} from './canopyTeamAccessApi';
 import {get2027ModuleSchedule,setCohortAttendance,reviewCohortAssignment,reviewAsiaAssignment,send2027SupportAction} from './canopyLearningApi';
 import Canopy2027ScheduleAdmin,{Canopy2027ScheduleLearner} from './Canopy2027Schedule';
@@ -40,49 +42,57 @@ function ModulePicker({modules,value,onChange}){return <div className="cstaffMod
 const demoNames=['Sample learner A','Sample learner B','Sample learner C','Sample learner D','Sample learner E'];
 const demoCountries=['Bangladesh','Philippines','Indonesia','Nepal','India'];
 function sampleRecords(module,role){
- return {module,can_attend:role!=='speaker_manager',can_review:role!=='speaker_manager'&&role!=='mentor_lead',can_message:isWide(role),members:demoNames.map((name,i)=>({user_id:'preview-'+i,name,country:demoCountries[i],attended:i<3?true:i===3?false:null})),submissions:[0,2].map((i,j)=>({id:'preview-'+module+'-'+i,name:demoNames[i],attempt:j+1,response:'Preview example: The learner identifies a local climate challenge, considers the people affected and proposes a practical community response. This is sample content for reviewing the interface.',retained_marks:{}}))};
+ return {module,can_attend:isWide(role)||role==='mentor_lead',can_review:isWide(role),can_message:isWide(role)||role==='programme_coordinator',members:demoNames.map((name,i)=>({user_id:'preview-'+i,name,country:demoCountries[i],attended:i<3?true:i===3?false:null})),submissions:[0,2].map((i,j)=>({id:'preview-'+module+'-'+i,name:demoNames[i],attempt:j+1,response:'Preview example: The learner identifies a local climate challenge, considers the people affected and proposes a practical community response. This is sample content for reviewing the interface.',retained_marks:{}}))};
 }
 function sampleDashboard(cohort,role,module,schedule){
  const modules=isWide(role)?MODULES:role==='speaker_manager'?[]:[module];
  return {cohort_key:cohort,modules,can_publish:isWide(role)||role==='speaker_manager',active_learners:isWide(role)?demoNames.length:null,schedule,submission_counts:modules.flatMap(m=>[{module_id:m,status:'submitted',total:2},{module_id:m,status:'approved',total:2},{module_id:m,status:'needs_revision',total:1}]),learners:modules.flatMap(m=>demoNames.map((name,i)=>({name,country:demoCountries[i],module_id:m,completed_lessons:[4,3,2,4,1][i]})))};
 }
 const navItems=[
- ['overview','Overview',LayoutDashboard],['learners','Learner progress',UsersRound],['reviews','Reviews',ClipboardCheck],['attendance','Attendance',CheckCircle2],['communications','Communications',MessageSquare],['schedule','Schedule',CalendarDays],['missions','Mission operations',Flag],['reports','Delivery reports',BarChart3],['handbooks','Coordinator handbook',BookOpen]
+ ['overview','Overview',LayoutDashboard],['learners','Learner progress',UsersRound],['reviews','Reviews',ClipboardCheck],['attendance','Attendance',CheckCircle2],['communications','Communications',MessageSquare],['spotlight','Canopy Spotlight',Sparkles],['schedule','Schedule',CalendarDays],['missions','Mission operations',Flag],['reports','Delivery reports',BarChart3],['handbooks','Coordinator handbook',BookOpen]
 ];
 
 
-export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,previewRole=null,previewModule='01',onPreviewRoleChange,onPreviewModuleChange}){
+export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,previewRole=null,previewModule='01',onPreviewRoleChange,onPreviewModuleChange,initialPage='overview'}){
  const preview=Boolean(previewRole&&viewer?.profile?.role==='admin');
  const assignments=preview?[{cohort_key:ASIA,staff_role:previewRole,status:'active',module_id:'module-'+previewModule}]:(viewer?.cohortStaff||[]).filter(a=>a.status==='active');
  const selectionKey='canopy:staff-selection:'+(viewer?.user?.id||'');
  const [initialSelection]=useState(()=>{if(preview)return null;try{const selected=JSON.parse(sessionStorage.getItem(selectionKey)||'null');return assignments.find(a=>a.cohort_key===selected?.cohort_key&&a.staff_role===selected?.staff_role&&a.module_id===selected?.module_id)||null}catch{return null}});
- const [selectedRole,setSelectedRole]=useState(initialSelection?.staff_role||''),[cohort,setCohort]=useState(initialSelection?.cohort_key||assignments[0]?.cohort_key||''),[dashboard,setDashboard]=useState(null),[record,setRecord]=useState(null),[error,setError]=useState(''),[recordError,setRecordError]=useState(''),[notice,setNotice]=useState(''),[reload,setReload]=useState(0),[view,setView]=useState('overview'),[module,setModule]=useState(previewModule),[open,setOpen]=useState(false),[busy,setBusy]=useState(false);
+ const [selectedRole,setSelectedRole]=useState(initialSelection?.staff_role||''),[cohort,setCohort]=useState(initialSelection?.cohort_key||assignments[0]?.cohort_key||''),[dashboard,setDashboard]=useState(null),[record,setRecord]=useState(null),[error,setError]=useState(''),[recordError,setRecordError]=useState(''),[notice,setNotice]=useState(''),[reload,setReload]=useState(0),[view,setView]=useState(initialPage),[module,setModule]=useState(previewModule),[open,setOpen]=useState(false),[busy,setBusy]=useState(false);
  const selectedRoles=assignments.filter(a=>a.cohort_key===cohort);
  const role=selectedRoles.find(a=>a.staff_role===selectedRole)?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_lead')?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_operations')?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_coordinator')?.staff_role||selectedRoles[0]?.staff_role;
  const activeAssignment=selectedRoles.find(a=>a.staff_role===role);
  const wide=isWide(role);
- const canReview=wide||role==='programme_coordinator';
- const canAttend=canReview||role==='mentor_lead';
- const canMessage=wide;
+ const coordinator=role==='programme_coordinator';
+ const canReview=wide;
+ const canAttend=wide||role==='mentor_lead';
+ const canMessage=wide||coordinator;
  const canHandbook=cohort===ASIA&&role==='programme_coordinator';
- const pages=navItems.filter(([key])=>key==='overview'||key==='schedule'||key==='missions'&&wide||(key==='learners'||key==='reports')&&canAttend||key==='reviews'&&canReview||key==='attendance'&&canAttend||key==='communications'&&canMessage||key==='handbooks'&&canHandbook);
+ const pages=navItems.filter(([key])=>key==='overview'||key==='schedule'||key==='missions'&&wide||(key==='learners'||key==='reports')&&canAttend||key==='reviews'&&canReview||key==='attendance'&&canAttend||key==='communications'&&canMessage||key==='spotlight'&&coordinator||key==='handbooks'&&canHandbook);
  const page=pages.some(([k])=>k===view)?view:'overview';
- useEffect(()=>{let active=true;setError('');if(!cohort)return;
-  if(preview){
-   get2027ModuleSchedule(cohort,viewer.session).then(schedule=>{if(active)setDashboard(sampleDashboard(cohort,previewRole,previewModule,schedule||{}))}).catch(e=>{if(active){setDashboard(sampleDashboard(cohort,previewRole,previewModule,{}));setError('The preview schedule is unavailable. Sample learner records are still read-only.')}});return()=>{active=false};
-  }
-  Promise.all([getCohortStaffDashboard(viewer.session,cohort),get2027ModuleSchedule(cohort,viewer.session)]).then(([d,schedule])=>{if(active)setDashboard({...d,schedule})}).catch(e=>{if(active)setError(e.message||'Unable to load your authorised workspace.')});return()=>{active=false};
- },[cohort,reload,preview,previewRole,previewModule,viewer?.session?.access_token]);
- const valid=dashboard?.cohort_key===cohort?dashboard:null;
+ const [schedule,setSchedule]=useState(null),[scheduleError,setScheduleError]=useState('');
  const assignedModule=String(activeAssignment?.module_id||'').replace('module-','');
- const modules=(valid?.modules||[]).filter(m=>wide||!assignedModule||m===assignedModule);
+ const modules=wide?MODULES:MODULES.includes(assignedModule)?[assignedModule]:[];
  const activeModule=modules.includes(module)?module:modules[0]||'';
- useEffect(()=>{let active=true;setRecord(null);setRecordError('');if(!activeModule||!canAttend||wide&&!['overview','learners'].includes(page))return;
+ useEffect(()=>{setView(initialPage)},[initialPage]);
+ const needsDashboard=['overview','learners','reports'].includes(page);
+ const needsSchedule=page==='overview'||page==='schedule'&&(!wide||preview);
+
+ useEffect(()=>{let active=true;setError('');if(!cohort||!needsDashboard)return;
+  if(preview){setDashboard(sampleDashboard(cohort,previewRole,previewModule,{}));return()=>{active=false}}
+  getCohortStaffDashboard(viewer.session,cohort).then(d=>{if(active)setDashboard(d)}).catch(e=>{if(active){setDashboard(null);setError(e.message||'Unable to load your authorised workspace.')}});return()=>{active=false};
+ },[cohort,reload,preview,previewRole,previewModule,needsDashboard,viewer?.session?.access_token]);
+ useEffect(()=>{let active=true;setScheduleError('');if(!cohort||!needsSchedule)return;
+  get2027ModuleSchedule(cohort,viewer.session).then(value=>{if(active)setSchedule({cohortKey:cohort,value:value||{}})}).catch(e=>{if(active){setSchedule(null);setScheduleError(e.message||'Schedule unavailable.')}});return()=>{active=false};
+ },[cohort,reload,needsSchedule,viewer?.session?.access_token]);
+ const valid=dashboard?.cohort_key===cohort?dashboard:null;
+ const currentSchedule=schedule?.cohortKey===cohort?schedule.value:null;
+ useEffect(()=>{let active=true;setRecord(null);setRecordError('');if(!activeModule||!canAttend||!['overview','learners','attendance'].includes(page)||wide&&page==='attendance')return;
   if(preview){setRecord({...sampleRecords(activeModule,previewRole),cohort_key:cohort});return()=>{active=false}}
   getCohortStaffRecords(viewer.session,cohort,activeModule).then(d=>{if(active)setRecord({...d,module:activeModule,cohort_key:cohort})}).catch(e=>{if(active)setRecordError(e.message||'Unable to load module records.')});return()=>{active=false};
  },[cohort,activeModule,reload,preview,previewRole,canAttend,wide,page,viewer?.session?.access_token]);
  const current=record?.module===activeModule&&record?.cohort_key===cohort?record:null;
- const changePage=k=>{if(k==='overview'||k==='reports')setReload(n=>n+1);setView(k);setOpen(false);setNotice('');window.scrollTo({top:0,behavior:'auto'})};
+ const changePage=k=>{setView(k);setOpen(false);setNotice('');window.scrollTo({top:0,behavior:'auto'})};
  const changeCohort=k=>{setSelectedRole('');setCohort(k);setView('overview');setModule('01');setNotice('');setOpen(false)};
  const act=async(fn,message)=>{if(preview||busy)return false;setBusy(true);setNotice('');setRecordError('');try{await fn();setNotice(message);setReload(n=>n+1);return true}catch(e){setRecordError(e.message||'Action could not be completed.');return false}finally{setBusy(false)}};
  useEffect(()=>{if(!open)return;const esc=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[open]);
@@ -94,7 +104,7 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
  const revision=sum(counts,r=>r.status==='needs_revision');
  const roster=current?.members||[];
  const recordsReady=Boolean(current);
- const next=Object.entries(valid?.schedule?.live_sessions||{}).filter(([m,s])=>(modules.length?modules.includes(m):true)&&s.starts_at&&Date.parse(s.starts_at)>=Date.now()).sort((a,b)=>Date.parse(a[1].starts_at)-Date.parse(b[1].starts_at))[0];
+ const next=Object.entries(currentSchedule?.live_sessions||{}).filter(([m,s])=>(modules.length?modules.includes(m):true)&&s.starts_at&&Date.parse(s.starts_at)>=Date.now()).sort((a,b)=>Date.parse(a[1].starts_at)-Date.parse(b[1].starts_at))[0];
  const rawName=[viewer?.profile?.full_name,viewer?.user?.user_metadata?.full_name,viewer?.user?.user_metadata?.name].map(v=>String(v||'').trim()).find(v=>v&&!v.includes('@'));const name=preview?'Staff':rawName?rawName.split(/\s+/)[0]:'WOMATE team';
  if(!role||!cohort)return <main className="cstaffError"><ShieldAlert/><h1>Team access unavailable</h1><p>No active cohort staff assignment.</p><button onClick={onSignOut}>Sign out</button></main>;
  return <div className="cstaffApp cstaff2027">
@@ -110,14 +120,14 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
    <main className="cstaffContent">
     {preview&&<div className="cstaff27Preview"><div><strong>Administrator preview</strong><small>Simulated learner records. Same staff interface; actions cannot change live records.</small></div><label>Role<select value={previewRole} onChange={e=>onPreviewRoleChange?.(e.target.value)}>{['programme_coordinator','programme_lead','programme_operations'].map(r=><option key={r} value={r}>{r==='programme_lead'?'Programme Manager':r==='programme_operations'?'Deputy Programme Manager (DPM)':roles[r]}</option>)}</select></label>{previewRole==='programme_coordinator'&&<label>Assigned module<select value={previewModule} onChange={e=>onPreviewModuleChange?.(e.target.value)}>{MODULES.map(m=><option key={m} value={m}>Module {m}</option>)}</select></label>}</div>}
     <div className="cstaff27PageHeading"><div className="cstaffPageHead"><h1>{title}</h1></div>{!preview&&new Set(assignments.map(a=>a.cohort_key)).size>1&&<label className="cstaff27Select"><span>Assigned cohort</span><select value={cohort} onChange={e=>changeCohort(e.target.value)}>{[...new Set(assignments.map(a=>a.cohort_key))].map(k=><option key={k} value={k}>{labels[k]||k}</option>)}</select></label>}</div>
-    {error&&<div className="cstaff27Alert" role="alert">{error} {!valid&&<button className="cstaffAction subtle" onClick={()=>setReload(n=>n+1)}>Retry</button>}</div>}
+    {needsDashboard&&error&&<div className="cstaff27Alert" role="alert">{error} {!valid&&<button className="cstaffAction subtle" onClick={()=>setReload(n=>n+1)}>Retry</button>}</div>}
     {notice&&<p className="cstaffMsg" role="status">{notice}</p>}
     {recordError&&['overview','learners','reviews','attendance'].includes(page)&&<div className="cstaff27Alert" role="alert">{recordError} <button className="cstaffAction subtle" onClick={()=>setReload(n=>n+1)}>Retry</button></div>}
-    {!valid?<div className="cstaffLoading" role="status"><BookOpen/><span>{error?'Workspace not available':'Opening authorised workspace…'}</span></div>:<>
+    {needsDashboard&&!valid?<div className="cstaffLoading" role="status"><BookOpen/><span>{error?'Workspace not available':'Opening authorised workspace…'}</span></div>:<>
     {page==='overview'&&<>
      {canAttend&&<StaffAssessmentChart counts={counts} learners={wide?valid.active_learners:recordsReady?roster.length:null}/>}
-     <div className="cstaff27OverviewGrid"><Panel title="Next live session" compact><div className="cstaff27Next"><CalendarDays/><div>{next?<><span>MODULE {next[0]}</span><h3>{shortTitle(cohort,next[0])}</h3><p>{toDate(next[1].starts_at)}</p><small>{next[1]?.speaker_name||'Speaker to be confirmed'}</small></>:<h3>No upcoming session</h3>}</div></div><button className="cstaffAction subtle" onClick={()=>changePage('schedule')}>Open schedule <ChevronRight size={15}/></button></Panel>
-     {canAttend&&<Panel title="Action queue" compact><div className="cstaff27Queue">{canReview&&<button onClick={()=>changePage('reviews')}><ClipboardCheck/><span>Assignments awaiting review</span><strong>{pending}</strong><ChevronRight/></button>}<button onClick={()=>changePage('attendance')}><CheckCircle2/><span>Attendance unrecorded · Module {activeModule}</span><strong>{recordsReady?roster.filter(r=>r.attended==null).length:'—'}</strong><ChevronRight/></button><button onClick={()=>changePage('learners')}><UsersRound/><span>Learner progress</span><strong>{recordsReady?roster.length:'—'}</strong><ChevronRight/></button></div></Panel>}</div>
+     <div className="cstaff27OverviewGrid"><Panel title="Next live session" compact><div className="cstaff27Next"><CalendarDays/><div>{next?<><span>MODULE {next[0]}</span><h3>{shortTitle(cohort,next[0])}</h3><p>{toDate(next[1].starts_at)}</p><small>{next[1]?.speaker_name||'Speaker to be confirmed'}</small></>:<h3>{scheduleError?'Schedule unavailable':currentSchedule?'No upcoming session':'Loading schedule…'}</h3>}</div></div><button className="cstaffAction subtle" onClick={()=>changePage('schedule')}>Open schedule <ChevronRight size={15}/></button></Panel>
+     {coordinator&&<Panel title="Module operations" compact><div className="cstaff27Queue"><button onClick={()=>changePage('communications')}><MessageSquare/><span>Communications</span><ChevronRight/></button><button onClick={()=>changePage('spotlight')}><Sparkles/><span>Canopy Spotlight</span><ChevronRight/></button></div></Panel>}{canAttend&&<Panel title="Action queue" compact><div className="cstaff27Queue">{canReview&&<button onClick={()=>changePage('reviews')}><ClipboardCheck/><span>Assignments awaiting review</span><strong>{pending}</strong><ChevronRight/></button>}<button onClick={()=>changePage('attendance')}><CheckCircle2/><span>Attendance unrecorded · Module {activeModule}</span><strong>{recordsReady?roster.filter(r=>r.attended==null).length:'—'}</strong><ChevronRight/></button><button onClick={()=>changePage('learners')}><UsersRound/><span>Learner progress</span><strong>{recordsReady?roster.length:'—'}</strong><ChevronRight/></button></div></Panel>}</div>
      {canAttend&&<Panel title="Module delivery overview"><StaffModuleChart counts={counts} modules={modules}/></Panel>}
     </>}
     {page==='learners'&&<LearnersPage key={cohort+activeModule} cohort={cohort} dashboard={valid} current={current} modules={modules} module={activeModule} onModule={setModule}/>}
@@ -125,11 +135,13 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
     {page==='reviews'&&!wide&&<ReviewsPage key={cohort+activeModule} viewer={viewer} cohort={cohort} current={current} counts={counts} modules={modules} module={activeModule} onModule={setModule} preview={preview} busy={busy} act={act}/>}
     {page==='attendance'&&wide&&<Canopy2027AdminWorkspace key={cohort+'-attendance'} viewer={viewer} cohort={{cohort_key:cohort}} view="attendance" staffMode tester={preview}/>}
     {page==='attendance'&&!wide&&<AttendancePage key={cohort+activeModule} current={current} modules={modules} module={activeModule} onModule={setModule} preview={preview} busy={busy} onMark={(id,present)=>act(()=>setCohortAttendance(cohort,id,activeModule,present,viewer.session),'Attendance recorded.')}/>}
+    {page==='communications'&&coordinator&&activeModule&&<ModuleCommunications key={cohort+activeModule} viewer={viewer} cohortKey={cohort} moduleId={activeModule} tester={preview}/>}
+    {page==='spotlight'&&coordinator&&activeModule&&<Spotlight2027Admin key={cohort+activeModule} viewer={viewer} cohortKey={cohort} moduleId={activeModule} staffMode preview={preview} embedded/>}
     {page==='communications'&&wide&&<Canopy2027AdminWorkspace key={cohort+'-communications'} viewer={viewer} cohort={{cohort_key:cohort}} view="communications" staffMode tester={preview}/>}
     {page==='missions'&&wide&&<CanopyMissionAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} embedded/>}
-    {page==='schedule'&&(wide&&valid.can_publish?<Canopy2027ScheduleAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} previewSchedule={valid.schedule}/>:<Canopy2027ScheduleLearner cohortKey={cohort} schedule={valid.schedule} moduleIds={modules} tester={preview}/>)}
+    {page==='schedule'&&(wide?<Canopy2027ScheduleAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} previewSchedule={currentSchedule}/>:currentSchedule?<Canopy2027ScheduleLearner cohortKey={cohort} schedule={currentSchedule} moduleIds={modules} tester={preview} embedded/>:<div role={scheduleError?'alert':'status'} className="cstaff27Alert">{scheduleError||'Loading schedule…'}{scheduleError&&<button className="cstaffAction" onClick={()=>setReload(n=>n+1)}>Retry</button>}</div>)}
     {page==='reports'&&<><StaffAssessmentChart counts={counts}/><Panel title="Module delivery report"><StaffModuleChart counts={counts} modules={modules}/></Panel><Panel title="Lesson progress"><StaffLessonChart learners={(valid.learners||[]).filter(r=>modules.includes(r.module_id))} modules={modules}/></Panel></>}
-    {page==='handbooks'&&<CanopyStaffHandbooks key={cohort} viewer={viewer} embedded previewRole={preview?previewRole:null} previewModule={preview?previewModule:null}/>}
+    {page==='handbooks'&&<CanopyStaffHandbooks key={cohort+activeModule} viewer={viewer} embedded previewRole={preview?previewRole:null} previewModule={preview?previewModule:null}/>}
     </>}
    </main>
   </div>

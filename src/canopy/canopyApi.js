@@ -87,6 +87,7 @@ export async function refreshSession(session){
   const promise=(async()=>{
     try{
       const r=await fetch(`${URL}/auth/v1/token?grant_type=refresh_token`,{
+        signal:AbortSignal.timeout(15000),
         method:'POST',
         headers:headers(),
         body:JSON.stringify({refresh_token:refreshToken})
@@ -114,7 +115,7 @@ export async function signOut(){
   try{if(session?.access_token&&canopyConfigured)await fetch(`${URL}/auth/v1/logout`,{method:'POST',headers:headers(session.access_token)})}catch{}
   storeSession(null);
 }
-async function rest(path,{token,method='GET',body,prefer,timeoutMs}={}){
+async function rest(path,{token,method='GET',body,prefer,timeoutMs=20000}={}){
   if(!canopyConfigured)throw new Error('Canopy database is not configured yet.');
   const controller=timeoutMs?new AbortController():null;
   const timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
@@ -193,24 +194,18 @@ function dedupeRows(rows=[]){
   }
   return out;
 }
-export async function getViewer(session){
+export async function getViewer(session,{profileOnly=false,base=null}={}){
   const fresh=await refreshSession(session||getStoredSession());
   if(!fresh?.access_token)return null;
   const userId=fresh.user?.id;
-  // Profile and role remain required for authentication; secondary records
-  // must not prevent administrators from opening Canopy.
-  const [profileResult,enrollmentResult,announcementResult]=await Promise.allSettled([
-    rest(`canopy_profiles?select=*&user_id=eq.${userId}&limit=1`,{token:fresh.access_token}),
+  // The profile is authoritative; operational accounts do not need learner history
+  // on every sign-in. Fetch the remaining learner records in parallel.
+  if(!userId)throw new Error('Canopy session is missing its account identity.');
+  const profile=base&&base.user?.id===userId?base.profile:(await rest(`canopy_profiles?select=*&user_id=eq.${userId}&limit=1`,{token:fresh.access_token,timeoutMs:15000}))?.[0]||null;
+  if(profileOnly||['admin','manager'].includes(profile?.role))return {session:fresh,user:fresh.user,profile,enrollments:[],announcements:[],withdrawal:null,alumni:{eligible:false},teaching:{allowed:false},cohorts:[],activeCohort:null,runtimeCohort:null};
+  const [enrollmentResult,announcementResult,withdrawalResult,alumniResult,teachingResult,cohortsResult,activeResult,runtimeResult]=await Promise.allSettled([
     rest(`canopy_enrollments?select=*&user_id=eq.${userId}&order=created_at.desc`,{token:fresh.access_token}),
-    rest(`canopy_announcements?select=*&published=eq.true&order=published_at.desc&limit=8`,{token:fresh.access_token})
-  ]);
-  if(profileResult.status==='rejected')throw profileResult.reason;
-  const profiles=profileResult.value;
-  const enrollments=enrollmentResult.status==='fulfilled'?enrollmentResult.value:[];
-  const announcements=announcementResult.status==='fulfilled'?announcementResult.value:[];
-  if(enrollmentResult.status==='rejected')console.warn('Canopy enrolments unavailable:',enrollmentResult.reason);
-  if(announcementResult.status==='rejected')console.warn('Canopy announcements unavailable:',announcementResult.reason);
-  const [withdrawalResult,alumniResult,teachingResult,cohortsResult,activeResult,runtimeResult]=await Promise.allSettled([
+    rest(`canopy_announcements?select=*&published=eq.true&order=published_at.desc&limit=8`,{token:fresh.access_token}),
     rest('rpc/canopy_get_own_withdrawal_status',{token:fresh.access_token,method:'POST',body:{}}),
     rest('rpc/womate_my_alumni_status',{token:fresh.access_token,method:'POST',body:{}}),
     rest('rpc/womate_my_teaching_status',{token:fresh.access_token,method:'POST',body:{}}),
@@ -218,6 +213,8 @@ export async function getViewer(session){
     rest('rpc/canopy_my_active_cohort',{token:fresh.access_token,method:'POST',body:{}}),
     rest('rpc/canopy_my_runtime_cohort',{token:fresh.access_token,method:'POST',body:{}})
   ]);
+  const enrollments=enrollmentResult.status==='fulfilled'?enrollmentResult.value:[];
+  const announcements=announcementResult.status==='fulfilled'?announcementResult.value:[];
   const value=(result,fallback)=>result.status==='fulfilled'?(result.value??fallback):fallback;
   const withdrawal=value(withdrawalResult,null),alumni=value(alumniResult,{eligible:false}),teaching=value(teachingResult,{allowed:false,graduate:false,existing:false,status:null});
   const rows=value(cohortsResult,[]),cohorts=Array.isArray(rows)?rows:[];
@@ -233,7 +230,7 @@ export async function getViewer(session){
       status:match.cohort_status,membership_status:match.membership_status
     };
   }catch{}
-  return {session:fresh,user:fresh.user,profile:profiles?.[0]||null,enrollments:enrollments||[],announcements:announcements||[],withdrawal,alumni,teaching,cohorts,activeCohort,runtimeCohort};
+  return {session:fresh,user:fresh.user,profile,enrollments:enrollments||[],announcements:announcements||[],withdrawal,alumni,teaching,cohorts,activeCohort,runtimeCohort};
 }
 export async function getMyRuntimeCohort(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return null;

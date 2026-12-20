@@ -10,7 +10,7 @@ function headers(session){
 }
 async function rpc(session,name,payload={}){
  session=await refreshSession(session);
- const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`,{method:'POST',headers:headers(session),body:JSON.stringify(payload)});
+ const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`,{method:'POST',headers:headers(session),body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
  const text=await res.text();
  let data=null;try{data=text?JSON.parse(text):null}catch{data=text}
  if(!res.ok){const message=data?.message||data?.hint||data?.details||String(data||`Request failed (${res.status})`);throw new Error(message)}
@@ -54,7 +54,7 @@ export const getCohortStaffDashboard=(session,cohort)=>rpc(session,'womate_2027_
 export const deactivateCohortStaff=(session,id)=>rpc(session,'womate_2027_deactivate_staff',{p_assignment:id});
 export async function getCohortStaffAssignments(session){
  session=await refreshSession(session);
- const res=await fetch(SUPABASE_URL+'/rest/v1/canopy_cohort_staff_assignments?select=id,cohort_key,staff_role,module_id,status&user_id=eq.'+encodeURIComponent(session.user.id)+'&status=eq.active',{headers:headers(session)});
+ const res=await fetch(SUPABASE_URL+'/rest/v1/canopy_cohort_staff_assignments?select=id,cohort_key,staff_role,module_id,status&user_id=eq.'+encodeURIComponent(session.user.id)+'&status=eq.active',{headers:headers(session),signal:AbortSignal.timeout(15000)});
  if(!res.ok)throw new Error('Unable to load cohort staff access.');
  return res.json();
 }

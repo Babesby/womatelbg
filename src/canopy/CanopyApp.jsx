@@ -1,5 +1,6 @@
 const CanopyStaffHandbooks=canopyDeferred(()=>import('./CanopyStaffHandbooks'));
 import './canopyWorkspaceAccessibility.css';
+import './canopyOperationsResponsive.css';
 import useCanopyNavigationAccessibility from './useCanopyNavigationAccessibility';
 import './canopyDeferredRoutes.css';
 import './canopyCommunications.css';
@@ -606,7 +607,7 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
    focusLesson
   });
 
- return <div className={"canopyApp"+(focusLesson?" clf-focus-shell":"")}><CourseNav
+ return <div className={"canopyApp"+(staff?" canopyOpsShell":"")+(focusLesson?" clf-focus-shell":"")}><CourseNav
  open={open}
  setOpen={setOpen}
  viewer={viewer}
@@ -1432,21 +1433,25 @@ function CanopyLearningGuide({path,viewer}){
 }
 
 export default function CanopyApp({path:appPath}){
- const hasBooted=useRef(false);const snapshotRequest=useRef(new Map());const snapshotRevision=useRef(0);const loadSeq=useRef(0);const lastHiddenAt=useRef(0);const path=appPath||route();const[loading,setLoading]=useState(true);const[viewer,setViewer]=useState(null);const[progress,setProgress]=useState([]);const[submissions,setSubmissions]=useState([]);const[snapshot,setSnapshot]=useState(null);const[staffDashboard,setStaffDashboard]=useState(null);const[adminCohorts,setAdminCohorts]=useState([]);const[testerSelection,setTesterSelection]=useState(getCanopyTesterCohort);const[adminCohortKey,setAdminCohortKey]=useState(()=>{try{return localStorage.getItem('canopy_admin_cohort_key')||LEGACY_CANOPY_COHORT}catch{return LEGACY_CANOPY_COHORT}});
+ const hasBooted=useRef(false);const snapshotRequest=useRef(new Map());const snapshotRevision=useRef(0);const loadSeq=useRef(0);const lastHiddenAt=useRef(0);const path=appPath||route();const[loading,setLoading]=useState(true);const[bootstrapError,setBootstrapError]=useState('');const[viewer,setViewer]=useState(null);const[progress,setProgress]=useState([]);const[submissions,setSubmissions]=useState([]);const[snapshot,setSnapshot]=useState(null);const[staffDashboard,setStaffDashboard]=useState(null);const[adminCohorts,setAdminCohorts]=useState([]);const[cohortCatalogStatus,setCohortCatalogStatus]=useState('loading');const[testerSelection,setTesterSelection]=useState(getCanopyTesterCohort);const[adminCohortKey,setAdminCohortKey]=useState(()=>{try{return localStorage.getItem('canopy_admin_cohort_key')||LEGACY_CANOPY_COHORT}catch{return LEGACY_CANOPY_COHORT}});
  useEffect(()=>{applyCanopyTheme(getCanopyTheme(),{persist:false});try{sessionStorage.removeItem('womate_canopy_tester_cohort')}catch{}},[]);
- const load=async()=>{const seq=++loadSeq.current;const isCurrent=()=>seq===loadSeq.current;const session=getStoredSession();if(!session){if(!isCurrent())return;setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);setLoading(false);return}try{
+ const load=async()=>{setBootstrapError('');const seq=++loadSeq.current;const isCurrent=()=>seq===loadSeq.current;const session=getStoredSession();if(!session){if(!isCurrent())return;setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);setLoading(false);return}try{
    const pending=sessionStorage.getItem('canopy_team_access_code_pending');
    if(pending){try{await activateTeamAccess(session,pending);sessionStorage.removeItem('canopy_team_access_code_pending')}catch(err){console.warn('Pending Canopy team access activation failed:',err)}}
-   const v=await getViewer(session);if(!isCurrent())return;if(!v){setViewer(null);return}
-   if(v?.profile?.role==='learner'&&v?.withdrawal?.active){sessionStorage.setItem('canopy_withdrawn_notice','Your access to this Canopy cohort has been withdrawn by WOMATE. Your learning record is retained, but you cannot enter the participant workspace. Contact WOMATE Admin if you believe this is an error.');await signOut();window.location.replace('/canopy/login');return}
+   const staffRoute=/^\/canopy\/(manage|operations|cohort-staff|coordinator|fellow|team-access)(?:\/|$)/.test(path);
+   let v=await getViewer(session,{profileOnly:staffRoute});if(!isCurrent())return;if(!v){setViewer(null);return}
    const [staffResult,cohortResult]=await Promise.allSettled([getStaffAccess(v.session),getCohortStaffAssignments(v.session)]);
    if(!isCurrent())return;
+   if(v.profile?.role!=='admin'&&cohortResult.status==='rejected'&&!(staffResult.status==='fulfilled'&&staffResult.value))throw new Error('Could not verify workspace access. Please retry.');
    const staffAccess=staffResult.status==='fulfilled'?staffResult.value:null;
    const cohortStaff=cohortResult.status==='fulfilled'?(cohortResult.value||[]):[];
    if(staffResult.status==='rejected')console.warn('Canopy staff access lookup failed:',staffResult.reason);
    if(cohortResult.status==='rejected')console.warn('Cohort staff access lookup failed:',cohortResult.reason);
+   const assignedStaff=cohortStaff.some(a=>a.status==='active')||Boolean(staffAccess)||['admin','manager'].includes(v.profile?.role);
+   if(staffRoute&&!assignedStaff){v=await getViewer(v.session,{base:v});if(!isCurrent())return;if(!v){setViewer(null);return}}
+   if(!assignedStaff&&v?.profile?.role==='learner'&&v?.withdrawal?.active){sessionStorage.setItem('canopy_withdrawn_notice','Your access to this Canopy cohort has been withdrawn by WOMATE. Your learning record is retained, but you cannot enter the participant workspace. Contact WOMATE Admin if you believe this is an error.');await signOut();window.location.replace('/canopy/login');return}
    const withAccess={...v,staffAccess,cohortStaff};setSnapshot(null);setViewer(withAccess);
-   if(cohortStaff.length&&!staffAccess&&!canManageCanopy(withAccess)){setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);return;}
+   if(cohortStaff.length&&!canManageCanopy(withAccess)&&!(path==='/canopy/operations/legacy'&&staffAccess)&&(!staffAccess||path.startsWith('/canopy/operations')||path.startsWith('/canopy/cohort-staff')||path.startsWith('/canopy/manage/'))){setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);return;}
    const manager=canManageCanopy(withAccess);const operational=isCanopyOperationsStaff(withAccess);
    if(operational){setProgress([]);setSubmissions([]);setSnapshot(null);try{setStaffDashboard(await getStaffDashboard(v.session))}catch(err){console.error('Canopy staff dashboard failed:',err);setStaffDashboard({role:staffAccess?.role,module_id:staffAccess?.module_id,counts:{},recent_submissions:[],spotlights:[],dataError:String(err?.message||err)})}}
    else{
@@ -1454,7 +1459,7 @@ export default function CanopyApp({path:appPath}){
     const scopedLearner=!manager&&isPost2026RuntimeCohort(v.runtimeCohort?.cohort_key);const results=await Promise.allSettled([manager||scopedLearner?Promise.resolve([]):getProgress(v.session),manager||scopedLearner?Promise.resolve([]):getWeeklyAssignmentSubmissions(v.session)]);if(!isCurrent())return;setProgress(results[0].status==='fulfilled'?(results[0].value||[]):[]);setSubmissions(results[1].status==='fulfilled'?(results[1].value||[]):[]);if(results[0].status==='rejected')console.error('Canopy progress load failed:',results[0].reason);if(results[1].status==='rejected')console.error('Canopy weekly submissions load failed:',results[1].reason);
     if(manager){if(staffAccess?.role==='programme_manager'){try{setStaffDashboard(await getStaffDashboard(v.session))}catch(err){console.error('Canopy programme dashboard failed:',err);setStaffDashboard({role:'programme_manager',module_id:null,counts:{},recent_submissions:[],spotlights:[]})}}}else setSnapshot(null)
    }
- }catch(err){if(isCurrent()){console.error('Canopy viewer load failed:',err);setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null)}}finally{if(isCurrent())setLoading(false)}};
+ }catch(err){if(isCurrent()){console.error('Canopy viewer load failed:',err);if(getStoredSession())setBootstrapError(err.message||'Unable to open Canopy.');setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null)}}finally{if(isCurrent())setLoading(false)}};
  // Historical operations are loaded only by the route that needs them.
  const operationsView=view=>['overview','access','reviews','spotlight','communications','reminders','attendance','certificates','reports'].includes(view)?view:'overview';
  const snapshotKey=(view,cohort)=>String(cohort?.cohort_key||LEGACY_CANOPY_COHORT)+':'+operationsView(view);
@@ -1480,8 +1485,9 @@ export default function CanopyApp({path:appPath}){
   snapshotRequest.current.set(key,{userId,seq,revision,promise});
   try{return await promise}finally{if(snapshotRequest.current.get(key)?.promise===promise)snapshotRequest.current.delete(key)}
  };
- const loadAdminCohorts=async()=>{if(viewer?.profile?.role!=='admin')return[];try{const rows=await getAdminCohortCatalog(viewer.session);const list=Array.isArray(rows)?rows:[];setAdminCohorts(list);const current=list.find(x=>x.cohort_key===adminCohortKey);return list}catch(err){console.error('Canopy admin cohort catalog failed:',err);return[]}};
- useEffect(()=>{let live=true;if(viewer?.profile?.role!=='admin'){setAdminCohorts([]);return()=>{live=false}};(async()=>{if(live)await loadAdminCohorts()})();return()=>{live=false}},[viewer?.session?.access_token,viewer?.profile?.role]);
+ const catalogSequence=useRef(0);
+ const loadAdminCohorts=async()=>{if(viewer?.profile?.role!=='admin')return[];const seq=++catalogSequence.current;setCohortCatalogStatus('loading');try{const rows=await getAdminCohortCatalog(viewer.session);const list=Array.isArray(rows)?rows:[];if(seq!==catalogSequence.current)return list;setAdminCohorts(list);setCohortCatalogStatus(list.length?'ready':'error');if(list.length&&!list.some(x=>x.cohort_key===adminCohortKey)){const next=list.find(x=>x.cohort_key===LEGACY_CANOPY_COHORT)||list[0];setAdminCohortKey(next.cohort_key);try{localStorage.setItem('canopy_admin_cohort_key',next.cohort_key)}catch{}}return list}catch(err){if(seq===catalogSequence.current){console.error('Canopy admin cohort catalog failed:',err);setCohortCatalogStatus('error')}return[]}};
+ useEffect(()=>{if(viewer?.profile?.role!=='admin'){setAdminCohorts([]);setCohortCatalogStatus('loading');return}loadAdminCohorts();return()=>{catalogSequence.current++}},[viewer?.session?.access_token,viewer?.profile?.role]);
  const selectAdminCohort=key=>{setAdminCohortKey(key);localStorage.setItem('canopy_admin_cohort_key',key)};
  // Revalidate the session without loading unrelated operations records.
  useEffect(()=>{const stored=getStoredSession();if(!hasBooted.current||(stored?.user?.id||null)!==(viewer?.user?.id||null)){hasBooted.current=true;setLoading(true);load()}},[path,viewer?.user?.id]);
@@ -1489,10 +1495,10 @@ export default function CanopyApp({path:appPath}){
   const revalidate=()=>{
    const hiddenFor=lastHiddenAt.current?Date.now()-lastHiddenAt.current:0;
    lastHiddenAt.current=0;
-   if(hiddenFor>=60000&&getStoredSession()){setLoading(true);load()}
+   if(hiddenFor>=60000&&getStoredSession()){load()}
   };
   const onVisibility=()=>{if(document.visibilityState==='hidden')lastHiddenAt.current=Date.now();else revalidate()};
-  const onPageShow=e=>{if(e.persisted&&getStoredSession()){setLoading(true);load()}};
+  const onPageShow=e=>{if(e.persisted&&getStoredSession()){load()}};
   document.addEventListener('visibilitychange',onVisibility);
   window.addEventListener('pageshow',onPageShow);
   return()=>{document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pageshow',onPageShow)};
@@ -1510,9 +1516,10 @@ export default function CanopyApp({path:appPath}){
  if(publicRoute)return <><Helmet><title>WOMATE Canopy | Climate Learning</title><meta name="description" content="WOMATE Canopy is the learning environment for structured climate education and She Leads Climate Mentorship."/></Helmet><Landing/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(authRoute)return <><Auth mode={path.endsWith('signup')?'signup':'login'}/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(loading)return <div className="canopyLoading"><Leaf/><span>Opening Canopy…</span></div>;
+ if(!viewer&&bootstrapError&&getStoredSession())return <div className="canopyLoading co-loadErrorPage" role="alert"><ShieldAlert/><span>{bootstrapError}</span><button type="button" className="canopySecondary" onClick={()=>{setLoading(true);load()}}>Retry</button><button type="button" className="canopySecondary" onClick={async()=>{await signOut();go('/canopy/login')}}>Sign out</button></div>;
  if(!viewer)return <CanopyRedirect to="/canopy/login"/>
  if(path==='/canopy/team-access'&&viewer.cohortStaff?.some(a=>a.status==='active'))return <><div style={{padding:'16px 24px'}}><a href="/canopy/operations">Back to workspace</a></div><CanopyTeamActivation viewer={viewer} initialMode="code" onActivated={()=>window.location.assign('/canopy/operations')}/></>;
- if(viewer.cohortStaff?.some(a=>a.status==='active')&&(path==='/canopy/cohort-staff'||path==='/canopy/operations'||(!viewer.staffAccess&&!canManageCanopy(viewer))))return <CohortStaffWorkspace viewer={viewer} onLegacy={viewer.staffAccess?()=>go(canManageCanopy(viewer)?'/canopy/manage':'/canopy/operations/legacy'):null} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
+ if(viewer.cohortStaff?.some(a=>a.status==='active')&&!(path==='/canopy/operations/legacy'&&viewer.staffAccess)&&(path==='/canopy/cohort-staff'||path==='/canopy/operations'||path.startsWith('/canopy/operations/')||(!canManageCanopy(viewer)&&(path.startsWith('/canopy/manage/')||!viewer.staffAccess))))return <CohortStaffWorkspace viewer={viewer} initialPage={path==='/canopy/manage/schedule-2027'?'schedule':path.split('/').pop()||'overview'} onLegacy={viewer.staffAccess?()=>go(canManageCanopy(viewer)?'/canopy/manage':'/canopy/operations/legacy'):null} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
 
 /* WOMATE_PROGRAMME_MANAGER_LIVE_ROUTER_DEEP_FIX_20260921 */
 const __womatePreviewPath=
@@ -1547,7 +1554,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  const runtimeCohort=testerRuntimeCohort||learnerRuntimeCohort;
  const active=tester||viewer.enrollments?.some(e=>e.status==='active')||Boolean(learnerRuntimeCohort?.membership_status==='active');let content;
  if(manager&&viewer?.profile?.role==='admin'&&path.startsWith('/canopy/manage')&&!(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))&&!selectedAdminCohort){
-    content=<main className="canopyManager canopyCohortEmpty"><h1>Select a programme cohort.</h1><p>Canopy will not display historical records while the selected cohort is unresolved.</p><button type="button" className="canopyPrimary" onClick={()=>loadAdminCohorts()}>Reload available cohorts</button></main>;
+    content=<main className="canopyManager canopyCohortEmpty">{cohortCatalogStatus==='loading'?<p role="status">Loading cohorts…</p>:<><h1>Cohort unavailable</h1><button type="button" className="canopyPrimary" onClick={()=>loadAdminCohorts()}>Retry</button></>}</main>;
   } else if(!manager&&!operational&&path==='/canopy/mission-mentorship'){
  content=<main className="canopyPageHead"><h1>Mission mentorship</h1><p>Mentor requests and conversations are now in your Mission workspace.</p><button className="canopyPrimary" onClick={()=>go('/canopy/opportunities')}>Open Missions</button></main>;
  } else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/mission-mentorship'){
@@ -1573,7 +1580,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&path==='/canopy/manage/role-preview')content=legacyAdmin?<CanopyAdminRolePreview viewer={viewer}/>:<ManagerOperations {...managerSnapshotProps("overview")}/>;
 
  else if(tester&&path==='/canopy/test/cohort-workspace')content=<CanopyTesterRuntimeRouter viewer={viewer}/>;
- else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort} view="graduation"/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key+':'+path} viewer={viewer} cohort={selectedAdminCohort} view="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation'&&selectedAdminCohort?.cohort_key===LEGACY_CANOPY_COHORT)content=<CanopyAdminClosing viewer={viewer} area="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/inactivity'&&selectedAdminCohort?.cohort_key===LEGACY_CANOPY_COHORT)content=<CanopySimpleInactivity viewer={viewer}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/credentials'){
@@ -1599,7 +1606,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/rollover-2027')content=<CanopyRolloverAdmin viewer={viewer}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&(path==='/canopy/courses'||path.startsWith('/canopy/courses/')))content=<CanopyCourses viewer={viewer} path={path}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/')))content=<CanopyCourses viewer={viewer} path={path}/>;
- else if(manager&&viewer?.profile?.role==='admin'&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(selectedAdminCohort?.cohort_key)&&['/canopy/manage','/canopy/manage/schedule-2027','/canopy/manage/credentials','/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates','/canopy/manage/reports','/canopy/manage/communications','/canopy/manage/reminders','/canopy/manage/inactivity'].includes(path))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort} view={path==='/canopy/manage'?'overview':path==='/canopy/manage/inactivity'?'inactivity':path==='/canopy/manage/schedule-2027'?'schedule':path==='/canopy/manage/credentials'?'registry':path.split('/').pop()}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(selectedAdminCohort?.cohort_key)&&['/canopy/manage','/canopy/manage/schedule-2027','/canopy/manage/credentials','/canopy/manage/access','/canopy/manage/reviews','/canopy/manage/attendance','/canopy/manage/certificates','/canopy/manage/reports','/canopy/manage/communications','/canopy/manage/reminders','/canopy/manage/inactivity'].includes(path))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key+':'+path} viewer={viewer} cohort={selectedAdminCohort} view={path==='/canopy/manage'?'overview':path==='/canopy/manage/inactivity'?'inactivity':path==='/canopy/manage/schedule-2027'?'schedule':path==='/canopy/manage/credentials'?'registry':path.split('/').pop()}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/spotlight'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Spotlight2027Admin key={selectedAdminCohort.cohort_key} viewer={viewer} cohortKey={selectedAdminCohort.cohort_key}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/asia-staff-preview')content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<AsiaStaffRolePreview viewer={viewer}/>:<main className="canopyManager"><h1>Select Asia 2027 to preview staff dashboards.</h1></main>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/staff-handbooks')content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyStaffHandbooks key={selectedAdminCohort.cohort_key} viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to view staff handbooks.</h1></main>;

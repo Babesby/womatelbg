@@ -6,10 +6,14 @@ async function rpc(method,body={},session=null){
   if(!URL||!KEY)throw new Error('Canopy is not configured');
   const s=await refreshSession(session||getStoredSession());
   if(!s?.access_token)throw new Error('Sign in to Canopy to continue');
-  const response=await fetch(`${URL}/rest/v1/rpc/${method}`,{method:'POST',headers:{apikey:KEY,Authorization:`Bearer ${s.access_token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  let data;try{data=await response.json()}catch{data=null}
-  if(!response.ok)throw new Error(data?.message||data?.error||'Unable to complete your request');
-  return data;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
+  try{
+    const response=await fetch(`${URL}/rest/v1/rpc/${method}`,{method:'POST',signal:controller.signal,headers:{apikey:KEY,Authorization:`Bearer ${s.access_token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    let data;try{data=await response.json()}catch{if(controller.signal.aborted)throw new Error('Canopy request timed out. Refresh before retrying an action.');throw new Error('Canopy returned an invalid response. Please refresh.')}
+    if(!response.ok)throw new Error(data?.message||data?.error||'Unable to complete your request');
+    return data;
+  }catch(e){if(controller.signal.aborted)throw new Error('Canopy request timed out. Refresh before retrying an action.');throw e}
+  finally{clearTimeout(timeout)}
 }
 export const getCourseWorkspace=(s)=>rpc('womate_course_catalog_workspace',{},s);
 export const readCourse=(slug,s)=>rpc('womate_course_read',{p_slug:slug},s);
@@ -114,3 +118,8 @@ export const getAdminGraduationFeedback=(cohort,s)=>rpc('canopy_27_admin_feedbac
 export const getCohortStaffWorkflows=(cohort,s)=>rpc('canopy_27_staff_workflows',{p_cohort:cohort},s);
 export const bulkStaffMessage=(cohort,users,kind,subject,message,s)=>rpc('canopy_27_bulk_staff_message',{p_cohort:cohort,p_users:users,p_kind:kind,p_subject:subject,p_message:message},s);
 export const bulkStaffAttendance=(cohort,users,module,attended,s)=>rpc('canopy_27_bulk_staff_attendance',{p_cohort:cohort,p_users:users,p_module:module,p_attended:attended},s);
+
+export const getScopedOperations=(cohort,view,s)=>rpc('canopy_27_admin_workspace_scope',{p_cohort:cohort,p_view:view},s);
+export const getModuleCommunications=(cohort,module,s)=>rpc('canopy_27_module_communications',{p_cohort:cohort,p_module:module},s);
+export const sendModuleCommunication=(cohort,module,users,kind,subject,message,s)=>rpc('canopy_27_send_module_communication',{p_cohort:cohort,p_module:module,p_users:users,p_kind:kind,p_subject:subject,p_message:message},s);
+export const spotlightRequest=(method,body,s)=>rpc(method,body,s);
