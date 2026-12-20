@@ -525,3 +525,96 @@ html[data-canopy-theme="dark"] .agr27-progress>span{
 .cgrad-locked .cgrad-countdown strong{color:var(--canopy-ink,#073b39);font-size:24px}
 .cgrad-locked .agr27-readiness{gap:12px;padding:10px 0}
 .cgrad-locked .agr27-requirements{gap:12px}
+
+/* 2027 celebration: confine the festive artwork to a single calm hero.
+   The rest of the graduation workspace is an uncluttered reading surface. */
+.cgrad-page.cgrad-2027.cgrad-open{
+ --grad-bg:#f5f8f5;--grad-surface:#fff;--grad-ink:#123b33;--grad-muted:#547067;--grad-line:#d8e5dc;--grad-accent:#14634d;
+ min-height:100vh;min-width:0;padding:clamp(12px,2.7vw,34px) clamp(12px,3vw,40px) 72px;
+ background:var(--grad-bg);color:var(--grad-ink);font-family:Manrope,system-ui,sans-serif;
+}
+.cgrad-open::before,.cgrad-open::after{display:none!important}
+.cgrad-open .cgrad-content{width:100%;max-width:1220px;margin:0 auto}
+.cgrad-page.cgrad-open .cgrad-celebrate{
+ position:relative;display:grid;place-items:center;min-height:clamp(235px,27vw,350px);
+ padding:36px 22px;margin:0 0 14px;overflow:hidden;border-radius:14px;
+ background:#073b39;color:#fff;text-align:center;isolation:isolate;
+}
+.cgrad-open .cgrad-celebrate::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,rgba(3,37,35,.30),rgba(3,37,35,.20) 32%,rgba(3,37,35,.20) 68%,rgba(3,37,35,.30)),url('/assets/canopy/graduation/page-celebration-v6.webp') center/cover no-repeat;
+}
+.cgrad-open .cgrad-heroCopy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:100%;min-width:0}
+.cgrad-open .cgrad-cohortLabel{font-size:clamp(10px,1.3vw,12px);font-weight:750;line-height:1.5;letter-spacing:.11em;color:#edc975;overflow-wrap:anywhere}
+.cgrad-page.cgrad-open .cgrad-celebrate h1{
+ margin:0;max-width:100%;width:auto;font-family:Manrope,system-ui,sans-serif;font-size:clamp(30px,5vw,62px);
+ font-weight:800;line-height:1.13;letter-spacing:-.04em;color:#fff;background:none;
+ -webkit-text-fill-color:#fff;-webkit-text-stroke:0;filter:none;transform:none;text-shadow:none;text-align:center;overflow-wrap:anywhere
+}
+.cgrad-page.cgrad-open .cgrad-celebrate p{font-size:14px;font-weight:650;letter-spacing:0;line-height:1.4;color:#f4db9b;margin:0}
+.cgrad-open .cgrad-replay{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;margin:7px 0 0;border:1px solid #d5efad;background:#c6ff52;color:#103930;font:700 13px Manrope,system-ui,sans-serif;border-radius:7px;cursor:pointer}
+.cgrad-open .cgrad-replay:hover{background:#e2ff9e}
+.cgrad-open .cgrad-test{display:flex;align-items:center;gap:7px;padding:7px 0 12px;margin:0;background:transparent;border:0;border-bottom:1px solid var(--grad-line);border-radius:0;color:var(--grad-muted);font-size:12px;font-weight:650;line-height:1.5}
+.cgrad-open .cgrad-test svg{flex:none;color:var(--grad-accent)}
+.cgrad-open .cgrad-graduate-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:6px 0 25px;border-bottom:1px solid var(--grad-line);min-width:0}
+.cgrad-open .cgrad-detail{display:flex;align-items:flex-start;gap:13px;padding:22px 18px 22px 0;color:var(--grad-ink);background:transparent;min-width:0;margin:0;border:0;border-radius:0;box-shadow:none}
+.cgrad-open .cgrad-detail+.cgrad-detail{border-left:1px solid var(--grad-line);padding-left:22px}
+.cgrad-open .cgrad-detail>svg{color:var(--grad-accent);flex:0 0 24px;margin-top:3px}
+.cgrad-open .cgrad-detail h2{color:var(--grad-ink);font-size:17px;font-weight:750;line-height:1.3;letter-spacing:-.015em;margin:0}
+.cgrad-open .cgrad-detail :is(p,span){color:var(--grad-muted);font-size:13px;margin:0;line-height:1.55}
+.cgrad-open .cgrad-film-content,.cgrad-open .cgrad-certificate-content{flex:1;min-width:0;display:grid;gap:8px;align-content:start}
+.cgrad-open .cgrad-certificate-content a{color:var(--grad-accent);font-size:13px;font-weight:750;display:inline-flex;gap:5px;align-items:center;width:fit-content;max-width:100%;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.cgrad-open .cgrad-credential{overflow-wrap:anywhere}
+.cgrad-open .cgrad-video-frame{aspect-ratio:16/9;width:100%;min-width:0;overflow:hidden;border-radius:8px;background:#073b39}
+.cgrad-open .cgrad-video-frame iframe{display:block;width:100%;height:100%;border:0}
+.cgrad-open .cgrad-studio{background:#073b39;color:#f7fbf5;border:1px solid #164f47;border-radius:12px;box-shadow:none;padding:clamp(14px,2.2vw,24px)}
+.cgrad-open .cgrad-studio-head{flex-wrap:wrap;gap:10px}
+.cgrad-open .cgrad-studio-head h2{color:#fff;font-size:clamp(19px,2.6vw,25px)}
+.cgrad-open .cgrad-studio-head .cgrad-kicker{color:#c6ff52;font-size:10px;letter-spacing:.08em}
+.cgrad-open .cgrad-studio .cgrad-photo-actions{max-width:100%;justify-content:flex-start}
+.cgrad-open .cgrad-studio .cgrad-upload,.cgrad-open .cgrad-studio .cgrad-clear-photo{border-radius:7px;min-height:40px;white-space:normal;max-width:100%}
+.cgrad-open .cgrad-stage{border-radius:9px;box-shadow:none;max-width:100%}
+.cgrad-open .cgrad-stage-placeholder strong{font-family:Manrope,system-ui,sans-serif;font-size:clamp(22px,3vw,34px);line-height:1.2}
+.cgrad-open .cgrad-stage-placeholder{gap:12px}
+.cgrad-open .cgrad-stage-cta{font-size:13px;padding:9px 13px;border-radius:7px}
+.cgrad-open .cgrad-background-selector,.cgrad-open .cgrad-control-card{border:1px solid #ffffff27;background:#052f2d;border-radius:8px;box-shadow:none}
+.cgrad-open .cgrad-background-choice,.cgrad-open .cgrad-photo-grid button,.cgrad-open .cgrad-cap-grid button,.cgrad-open .cgrad-download{border-radius:7px;box-shadow:none}
+.cgrad-open .cgrad-download{background:#c6ff52;font-size:13px;min-height:44px}
+.cgrad-open .cgrad-voices{margin-top:30px;padding:23px 0 0;border-top:1px solid var(--grad-line)}
+.cgrad-open .cgrad-voices h2{color:var(--grad-ink);font-size:clamp(19px,2.5vw,25px);margin:0;letter-spacing:-.025em}
+.cgrad-open .cgrad-voices-head{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.cgrad-open .cgrad-voices-head button{color:var(--grad-accent);background:var(--grad-surface);border:1px solid var(--grad-line);font:700 13px Manrope,system-ui,sans-serif;min-height:40px;padding:8px 12px;border-radius:7px;white-space:normal}
+.cgrad-open .cgrad-reflection-form{background:var(--grad-surface);color:var(--grad-ink);border:1px solid var(--grad-line);border-radius:9px;max-width:740px}
+.cgrad-open .cgrad-reflection-form :is(input:not([type=checkbox]),textarea){background:var(--grad-bg);color:var(--grad-ink);border:1px solid var(--grad-line);border-radius:7px;width:100%}
+.cgrad-open .cgrad-reflection-form .cgrad-reflection-consent{display:flex;align-items:flex-start;gap:9px;line-height:1.5;font-size:13px}
+.cgrad-open .cgrad-reflection-consent input{appearance:auto;width:17px;height:17px;flex:0 0 17px;padding:0;margin:2px 0 0;accent-color:#14634d}
+.cgrad-open .cgrad-reflection-form button{background:#14634d;color:white;border-radius:7px}
+.cgrad-open .cgrad-reflection-list{gap:10px;margin-top:14px}
+.cgrad-open .cgrad-reflection-list blockquote{background:var(--grad-surface);border:1px solid var(--grad-line);border-radius:8px;padding:16px;box-shadow:none}
+.cgrad-open .cgrad-reflection-list blockquote p{color:var(--grad-ink);font-size:14px;line-height:1.65}
+.cgrad-open .cgrad-reflection-list footer{color:var(--grad-accent);font-size:12px}
+.cgrad-open .cgrad-no-reflections{color:var(--grad-muted);font-size:13px;margin:0}
+.cgrad-open :is(button,a):focus-visible{outline:2px solid #5ec87b;outline-offset:3px}
+html[data-canopy-theme="dark"] .cgrad-page.cgrad-open{--grad-bg:#102923;--grad-surface:#18362e;--grad-ink:#eef6ee;--grad-muted:#adc6ba;--grad-line:#36584b;--grad-accent:#a8e3b4}
+@media(max-width:640px){
+ .cgrad-page.cgrad-open .cgrad-celebrate{min-height:230px;padding:28px 16px;border-radius:10px}
+ .cgrad-open .cgrad-celebrate::before{background-image:linear-gradient(90deg,rgba(3,37,35,.55),rgba(3,37,35,.38),rgba(3,37,35,.55)),url('/assets/canopy/graduation/page-celebration-v6.webp')}
+ .cgrad-open .cgrad-heroCopy{gap:10px}
+ .cgrad-page.cgrad-open .cgrad-celebrate h1{font-size:clamp(27px,8.2vw,42px)}
+ .cgrad-open .cgrad-graduate-details{grid-template-columns:minmax(0,1fr);margin:0 0 20px}
+ .cgrad-open .cgrad-detail{padding:16px 0}
+ .cgrad-open .cgrad-detail+.cgrad-detail{border-left:0;border-top:1px solid var(--grad-line);padding-left:0}
+ .cgrad-open .cgrad-detail>svg{width:21px;height:21px;flex-basis:21px}
+ .cgrad-open .cgrad-studio{padding:12px}
+ .cgrad-open .cgrad-voices{margin-top:24px;padding-top:20px}
+ .cgrad-open .cgrad-reflection-form{padding:12px}
+}
+/* Keep portrait controls legible even in narrow mobile viewports. */
+@media(max-width:440px){
+ .cgrad-open .cgrad-background-selector[aria-label="Choose your graduation portrait background"] .cgrad-background-choice{position:relative;flex-direction:column;justify-content:center;gap:6px;min-height:62px;padding:8px 3px}
+ .cgrad-open .cgrad-background-selector[aria-label="Choose your graduation portrait background"] .cgrad-background-choice svg{position:absolute;top:5px;right:5px}
+ .cgrad-open .cgrad-background-selector .cgrad-background-name{white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:center}
+ .cgrad-open .cgrad-stage-icon{flex:0 0 52px;width:52px;height:52px}
+ .cgrad-open .cgrad-stage-placeholder{padding:14px;gap:9px}
+ .cgrad-open .cgrad-stage-placeholder>span:nth-child(3){font-size:13px;line-height:1.45}
+}
