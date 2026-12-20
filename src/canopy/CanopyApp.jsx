@@ -207,8 +207,8 @@ const CANOPY_TESTER_WORKSPACES=[
  {cohort_key:'she-leads-climate-c3-2027',region:'Africa',cohort_number:3,cohort_year:2027},
 ];
 const CANOPY_TESTER_COHORTS=new Set(CANOPY_TESTER_WORKSPACES.map(c=>c.cohort_key));
-function isCanopyTester(viewer){return String(viewer?.user?.email||'').trim().toLowerCase()===CANOPY_TESTER_EMAIL}
-function getCanopyTesterCohort(){try{const value=sessionStorage.getItem(CANOPY_TESTER_COHORT_KEY)||'2026';return CANOPY_TESTER_COHORTS.has(value)?value:'2026'}catch{return'2026'}}
+function isCanopyTester(viewer){return String(viewer?.user?.email||'').trim().toLowerCase()===CANOPY_TESTER_EMAIL||viewer?.selectionPreviewCohort==='she-leads-asia-c1-2027'}
+function getCanopyTesterCohort(viewer){if(viewer?.selectionPreviewCohort==='she-leads-asia-c1-2027')return viewer.selectionPreviewCohort;try{const value=sessionStorage.getItem(CANOPY_TESTER_COHORT_KEY)||'2026';return CANOPY_TESTER_COHORTS.has(value)?value:'2026'}catch{return'2026'}}
 function setCanopyTesterCohort(value){const next=CANOPY_TESTER_COHORTS.has(value)?value:'2026';try{sessionStorage.setItem(CANOPY_TESTER_COHORT_KEY,next)}catch{}return next}
 function canopyTesterCohortLabel(value){return value==='she-leads-climate-c3-2027'?'Cohort 3 · 2027 · Africa':value==='she-leads-asia-c1-2027'?'Cohort 1 · 2027 · Asia':'Cohort 2 · 2026'}
 function pendingAdmissionPath(){try{const courseReturn=sessionStorage.getItem('womate_courses_signin_return')==='1';sessionStorage.removeItem('womate_courses_signin_return');if(localStorage.getItem('womate_admission_reference'))return '/canopy/onboarding';return courseReturn?'/courses#teach':'/canopy/classroom'}catch{return'/canopy/classroom'}}
@@ -435,14 +435,14 @@ function Auth({mode='login'}){
      }else if(data?.possible_existing_account){
        feedback('An account may already exist for this email. Try signing in, or use “Resend confirmation” if the account is still unconfirmed.','warning')
      }else{
-       feedback(form.team_code.trim()?'Account created. Confirm your email, then sign in once; your pending Team Access Code will activate automatically.':'Account created. We sent a confirmation email. Open your newest email from WOMATE and confirm your address, then return here to sign in.','success')
+       feedback(form.team_code.trim()?'Account created. Confirm your email, then sign in once; your pending Team Access Code will activate automatically.':'If this is a new account, check your inbox and spam for a confirmation email. If you already have a Canopy account, sign in instead.','success')
      }
    }
  }catch(err){
    const text=String(err?.message||'Unable to continue.');
    feedback(text,/confirm|verify/i.test(text)?'warning':'error')
  }finally{setBusy(false)}};
- const resend=async()=>{if(busy)return;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())){feedback('Enter your email address first.','warning');return}setBusy(true);feedback('');try{await resendConfirmation(form.email.trim());feedback('A fresh confirmation email has been sent. Use the newest link only; older confirmation links may no longer work.','success')}catch(err){feedback(err.message,'error')}finally{setBusy(false)}};
+ const resend=async()=>{if(busy)return;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())){feedback('Enter your email address first.','warning');return}setBusy(true);feedback('');try{await resendConfirmation(form.email.trim());feedback('If your account still needs confirmation, check your inbox and spam for the latest link. Already confirmed? Sign in.','success')}catch(err){feedback(err.message,'error')}finally{setBusy(false)}};
  const forgot=async()=>{if(busy)return;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())){feedback('Enter your email address first.','warning');return}setBusy(true);feedback('');try{await requestPasswordReset(form.email.trim());feedback('If an account exists for this email, a password-reset link has been sent. Check your inbox and spam folder.','success')}catch(err){feedback(err.message,'error')}finally{setBusy(false)}};
  return <div className={"canopyAuth canopyAuthLuxe "+(mode==='login'?'canopyAuthLogin':'canopyAuthSignup')}>
   <Helmet><title>{mode==='login'?'Sign in':'Create account'} | WOMATE Canopy</title></Helmet>
@@ -481,7 +481,7 @@ const manager=canManageCanopy(viewer);
  const runtimeCohort=!tester&&isPost2026RuntimeCohort(viewer?.runtimeCohort?.cohort_key)?viewer.runtimeCohort:null;
  const standardLearnerItems=[['/canopy/classroom','Home',BookOpen],['/canopy/course/she-leads','Course',GraduationCap],['/canopy/assignments','Assignments',FileText],['/canopy/progress','Progress',ClipboardCheck],['/canopy/portfolio','Impact profile',BriefcaseBusiness],['/canopy/opportunities','Missions',Globe2],['/canopy/opportunity-board','Opportunities',TrendingUp],['/canopy/funding','Funding & paid work',Award],['/canopy/talent','Talent network',UsersRound],['/canopy/talent/collaborations','Collaboration inbox',MessageSquare],['/canopy/resources','Resources',Sparkles],['/canopy/canvas','CanopyCanvas',PenLine],['/canopy/notifications','Notifications',MessageSquare],['/canopy/help','Help',ShieldAlert],['/canopy/graduation','Graduation',GraduationCap],['/canopy/certificate','Certificates',Award],['/canopy/graduate-opportunities','Graduate opportunities',BriefcaseBusiness],['/canopy/alumni-checkin','Alumni check-in',Heart]];
  const runtimeLearnerItems=[['/canopy/classroom','Home',BookOpen],['/canopy/course/she-leads','Course',GraduationCap],['/canopy/assignments','Assignments',FileText],['/canopy/progress','Progress',ClipboardCheck],['/canopy/schedule','Schedule & attendance',CalendarDays],['/canopy/portfolio','Impact profile',BriefcaseBusiness],['/canopy/opportunities','Missions',Globe2],['/canopy/opportunity-board','Opportunities',TrendingUp],['/canopy/funding','Funding & paid work',Award],['/canopy/talent','Talent network',UsersRound],['/canopy/talent/collaborations','Collaboration inbox',MessageSquare],['/canopy/resources','Resources',Sparkles],['/canopy/canvas','CanopyCanvas',PenLine],['/canopy/notifications','Notifications',MessageSquare],['/canopy/help','Help',ShieldAlert],['/canopy/graduation','Graduation',GraduationCap],['/canopy/certificate','Certificates',Award],['/canopy/graduate-opportunities','Graduate opportunities',BriefcaseBusiness],['/canopy/alumni-checkin','Alumni check-in',Heart]];
- const testerCohort=tester?getCanopyTesterCohort():'2026';
+ const testerCohort=tester?getCanopyTesterCohort(viewer):'2026';
  const testerRuntime=isPost2026RuntimeCohort(testerCohort);
  const learnerItems=((runtimeCohort||testerRuntime)?runtimeLearnerItems:standardLearnerItems).filter(([p])=>p!=='/canopy/talent/collaborations'||collabAccess);
 
@@ -668,7 +668,7 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
  {children}
 </div>
 
-{!manager&&!staff&&!tester&&<GraduateOpportunitiesNotice viewer={viewer}/>}{!manager&&!staff&&!isPost2026RuntimeCohort(tester?getCanopyTesterCohort():viewer?.runtimeCohort?.cohort_key)&&route()==='/canopy/assignments'&&<section className="canopyC2Policy" aria-label="WOMATE Participation and Assessment Policy"><h2>WOMATE Participation &amp; Assessment Policy</h2><p><strong>Assignment deadlines:</strong> Once the applicable 24-hour or 48-hour grace period has expired, individual extensions are not available. Any platform-wide correction must be approved and applied fairly to all affected learners.</p><p><strong>Mission participation:</strong> Learners must not delay their contributions because of inactive teammates. Each participant should submit an individual report explaining their work.</p><p><strong>Evidence:</strong> Every individual mission contribution must include appropriate supporting evidence. Submission alone does not guarantee approval.</p><p><strong>Assessment:</strong> WOMATE reserves the right to request revisions or reject contributions that do not meet the published requirements.</p><p><strong>Accountability:</strong> Every participant is responsible for their learning, attendance, assignments and mission activities.</p></section>}</div></div>
+{!manager&&!staff&&!tester&&<GraduateOpportunitiesNotice viewer={viewer}/>}{!manager&&!staff&&!isPost2026RuntimeCohort(tester?getCanopyTesterCohort(viewer):viewer?.runtimeCohort?.cohort_key)&&route()==='/canopy/assignments'&&<section className="canopyC2Policy" aria-label="WOMATE Participation and Assessment Policy"><h2>WOMATE Participation &amp; Assessment Policy</h2><p><strong>Assignment deadlines:</strong> Once the applicable 24-hour or 48-hour grace period has expired, individual extensions are not available. Any platform-wide correction must be approved and applied fairly to all affected learners.</p><p><strong>Mission participation:</strong> Learners must not delay their contributions because of inactive teammates. Each participant should submit an individual report explaining their work.</p><p><strong>Evidence:</strong> Every individual mission contribution must include appropriate supporting evidence. Submission alone does not guarantee approval.</p><p><strong>Assessment:</strong> WOMATE reserves the right to request revisions or reject contributions that do not meet the published requirements.</p><p><strong>Accountability:</strong> Every participant is responsible for their learning, attendance, assignments and mission activities.</p></section>}</div></div>
 }
 
 
@@ -1428,7 +1428,7 @@ function CanopyLearningGuide({path,viewer}){
  const publicHelpRoute=['/canopy','/canopy/','/canopy/login','/canopy/signup'].includes(path);
  const learnerArea=Boolean(viewer)&&!manager&&path.startsWith('/canopy/');
  if((!publicHelpRoute&&!learnerArea)||knowledgeCheck)return null;
- const cohortKey=viewer?(isCanopyTester(viewer)?getCanopyTesterCohort():viewer?.runtimeCohort?.cohort_key):null;
+ const cohortKey=viewer?(isCanopyTester(viewer)?getCanopyTesterCohort(viewer):viewer?.runtimeCohort?.cohort_key):null;
  return <Suspense fallback={null}><AskCanopyWidget path={path} cohortKey={cohortKey}/></Suspense>;
 }
 
@@ -1548,7 +1548,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  if((path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))&&viewer?.profile?.role!=='admin')return <main className="canopyManager"><h1>Administrator access required.</h1><button type="button" className="canopyPrimary" onClick={()=>go(manager?'/canopy/manage':'/canopy/classroom')}>Return to workspace</button></main>;
  const selectedAdminCohort=viewer?.profile?.role==='admin'?(adminCohorts.find(x=>x.cohort_key===adminCohortKey)||null):null;
  const managerSnapshotProps=view=>({snapshot:snapshotFor(view,selectedAdminCohort),session:viewer.session,onLoad:()=>refreshSnapshot(view,selectedAdminCohort),onReload:async()=>{await refreshSnapshot(view,selectedAdminCohort,true);if(view==='access'&&selectedAdminCohort?.cohort_key!==LEGACY_CANOPY_COHORT)await loadAdminCohorts()},viewer,cohort:selectedAdminCohort,view:operationsView(view)});
- const testerCohortKey=tester?testerSelection:'2026';
+ const testerCohortKey=tester?(viewer.selectionPreviewCohort||testerSelection):'2026';
  const testerRuntimeCohort=tester&&isPost2026RuntimeCohort(testerCohortKey)?{cohort_key:testerCohortKey,membership_status:'active'}:null;
  const learnerRuntimeCohort=!tester&&!manager&&!operational&&isPost2026RuntimeCohort(viewer?.runtimeCohort?.cohort_key)?viewer.runtimeCohort:null;
  const runtimeCohort=testerRuntimeCohort||learnerRuntimeCohort;
@@ -1560,7 +1560,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  } else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/mission-mentorship'){
  content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyMissionMentorship viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to manage Mission mentorship.</h1></main>;
  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
-    content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
+    content=viewer.selectionPreviewCohort?<CanopyRedirect to="/canopy/classroom" replace/>:<CanopyAdmissionsOnboarding viewer={viewer}/>;
   } else if(tester&&path==='/canopy/test/mission-closed'){
     content=<CanopyMissionClosedPreview/>;
   } else if(tester&&path==='/canopy/test/celebration-asia'){
@@ -1579,7 +1579,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&path==='/canopy/manage/team-access')content=selectedAdminCohort?.cohort_key&&isPost2026RuntimeCohort(selectedAdminCohort.cohort_key)?<CohortStaffAdmin key={selectedAdminCohort.cohort_key} viewer={viewer} cohort={selectedAdminCohort}/>:legacyAdmin?<CanopyTeamAccessAdmin viewer={viewer}/>:<ManagerOperations {...managerSnapshotProps("overview")}/>;
  else if(manager&&path==='/canopy/manage/role-preview')content=legacyAdmin?<CanopyAdminRolePreview viewer={viewer}/>:<ManagerOperations {...managerSnapshotProps("overview")}/>;
 
- else if(tester&&path==='/canopy/test/cohort-workspace')content=<CanopyTesterRuntimeRouter viewer={viewer}/>;
+ else if(tester&&path==='/canopy/test/cohort-workspace')content=viewer.selectionPreviewCohort?<CanopyRedirect to="/canopy/classroom" replace/>:<CanopyTesterRuntimeRouter viewer={viewer}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key+':'+path} viewer={viewer} cohort={selectedAdminCohort} view="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation'&&selectedAdminCohort?.cohort_key===LEGACY_CANOPY_COHORT)content=<CanopyAdminClosing viewer={viewer} area="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/inactivity'&&selectedAdminCohort?.cohort_key===LEGACY_CANOPY_COHORT)content=<CanopySimpleInactivity viewer={viewer}/>;
@@ -1639,7 +1639,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     coursesActive={(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))||path==='/canopy/courses'||path.startsWith('/canopy/courses/')}
     onCourses={go}
     onChange={key=>{selectAdminCohort(key);if(!path.startsWith('/canopy/manage')||(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/')))go('/canopy/manage')}}/>
-  :tester?<CanopyAdminCohortBar header tester session={viewer.session} coursePath={path} cohorts={CANOPY_TESTER_WORKSPACES} value={testerCohortKey}
+  :tester&&!viewer.selectionPreviewCohort?<CanopyAdminCohortBar header tester session={viewer.session} coursePath={path} cohorts={CANOPY_TESTER_WORKSPACES} value={testerCohortKey}
     coursesActive={path==='/canopy/courses'||path.startsWith('/canopy/courses/')||path==='/canopy/expert-studio'}
     onCourses={go}
     onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key)||key===testerCohortKey)return;setCanopyTesterCohort(key);setTesterSelection(key);const shared=['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/alumni-checkin','/canopy/canvas','/canopy/opportunity-board','/canopy/funding','/canopy/profile','/canopy/notifications'];if(!shared.includes(path))go(path.startsWith('/canopy/course/she-leads/')?'/canopy/course/she-leads':'/canopy/classroom')}}/>

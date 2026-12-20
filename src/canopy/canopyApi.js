@@ -36,7 +36,7 @@ export async function signUp({email,password,full_name,country}){
   const r=await fetch(`${URL}/auth/v1/signup?redirect_to=${redirect}`,{method:'POST',headers:headers(),body:JSON.stringify({email:email.trim(),password,data:{full_name:full_name.trim(),country:country.trim()}})});
   const data=await parse(r);
   if(data?.access_token)storeSession(data);
-  const identities=data?.user?.identities;
+  const identities=data?.user?.identities??data?.identities;
   return {...data,possible_existing_account:Array.isArray(identities)&&identities.length===0};
 }
 export async function resendConfirmation(email){
@@ -203,7 +203,7 @@ export async function getViewer(session,{profileOnly=false,base=null}={}){
   if(!userId)throw new Error('Canopy session is missing its account identity.');
   const profile=base&&base.user?.id===userId?base.profile:(await rest(`canopy_profiles?select=*&user_id=eq.${userId}&limit=1`,{token:fresh.access_token,timeoutMs:15000}))?.[0]||null;
   if(profileOnly||['admin','manager'].includes(profile?.role))return {session:fresh,user:fresh.user,profile,enrollments:[],announcements:[],withdrawal:null,alumni:{eligible:false},teaching:{allowed:false},cohorts:[],activeCohort:null,runtimeCohort:null};
-  const [enrollmentResult,announcementResult,withdrawalResult,alumniResult,teachingResult,cohortsResult,activeResult,runtimeResult]=await Promise.allSettled([
+  const [enrollmentResult,announcementResult,withdrawalResult,alumniResult,teachingResult,cohortsResult,activeResult,runtimeResult,selectionPreviewResult]=await Promise.allSettled([
     rest(`canopy_enrollments?select=*&user_id=eq.${userId}&order=created_at.desc`,{token:fresh.access_token}),
     rest(`canopy_announcements?select=*&published=eq.true&order=published_at.desc&limit=8`,{token:fresh.access_token}),
     rest('rpc/canopy_get_own_withdrawal_status',{token:fresh.access_token,method:'POST',body:{}}),
@@ -211,7 +211,8 @@ export async function getViewer(session,{profileOnly=false,base=null}={}){
     rest('rpc/womate_my_teaching_status',{token:fresh.access_token,method:'POST',body:{}}),
     rest('rpc/canopy_my_cohorts',{token:fresh.access_token,method:'POST',body:{}}),
     rest('rpc/canopy_my_active_cohort',{token:fresh.access_token,method:'POST',body:{}}),
-    rest('rpc/canopy_my_runtime_cohort',{token:fresh.access_token,method:'POST',body:{}})
+    rest('rpc/canopy_my_runtime_cohort',{token:fresh.access_token,method:'POST',body:{}}),
+    rest('rpc/womate_my_selection_preview_cohort',{token:fresh.access_token,method:'POST',body:{}})
   ]);
   const enrollments=enrollmentResult.status==='fulfilled'?enrollmentResult.value:[];
   const announcements=announcementResult.status==='fulfilled'?announcementResult.value:[];
@@ -230,7 +231,7 @@ export async function getViewer(session,{profileOnly=false,base=null}={}){
       status:match.cohort_status,membership_status:match.membership_status
     };
   }catch{}
-  return {session:fresh,user:fresh.user,profile,enrollments:enrollments||[],announcements:announcements||[],withdrawal,alumni,teaching,cohorts,activeCohort,runtimeCohort};
+  return {session:fresh,user:fresh.user,profile,enrollments:enrollments||[],announcements:announcements||[],withdrawal,alumni,teaching,cohorts,activeCohort,runtimeCohort,selectionPreviewCohort:value(selectionPreviewResult,null)==='she-leads-asia-c1-2027'?'she-leads-asia-c1-2027':null};
 }
 export async function getMyRuntimeCohort(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return null;
