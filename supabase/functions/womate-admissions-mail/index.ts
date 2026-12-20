@@ -337,19 +337,80 @@ function brandEmailHtml(html,selected=false){
   return html.replace(header,standardHeaderRow()).replace(footer,standardFooterRow());
 }
 
-async function sendGmail(accessToken,to,subject,html,bcc="",selected=false){ 
+
+// Final staff selection letters: no response/acceptance or separate appointment confirmation.
+function staffSelectionEmail(p,preview=false){
+ const role=String(p.role_label||"Programme team member");
+ const name=String(p.name||"").trim();
+ const isCoordinator=p.role_key==="coordinators",isSpeaker=p.role_key==="speakers";
+ const para=t=>'<p style="font-size:15px;line-height:1.72;color:#fff;margin:0 0 16px">'+esc(t)+'</p>';
+ const info=[["Role",role],["Programme","She Leads Climate Mentorship Programme · Asia Cohort 1, 2027"],["Module",p.module_label+" · "+p.module_topic],["Live session",p.session_schedule]].map(([k,v])=>'<tr><td style="padding:11px 8px;color:#c6e1d5;font-size:12px;font-weight:bold;border-bottom:1px solid #42716a;width:30%;vertical-align:top">'+esc(k)+'</td><td style="padding:11px 8px;color:#fff;font-size:14px;font-weight:bold;border-bottom:1px solid #42716a;line-height:1.5">'+esc(v)+'</td></tr>').join("");
+ const details=isCoordinator?[
+ "You will support the learning experience across your assigned module, coordinating with participants and the programme delivery team.",
+ "Your approved module-specific Coordinator Handbook is attached. Please review it before the module begins.",
+ "To access your assigned Canopy staff workspace, sign in using the email address provided in your application and activate your appointment. No further confirmation of interest is required."
+ ]:isSpeaker?[
+ "We appreciate your willingness to contribute your expertise to this programme. The session will be delivered in an interview-style format, with practical insights and discussion aligned with your assigned module.",
+ "Your approved Speaker Guide is attached, including session details and preparation instructions.",
+ "To prepare your official session artwork, kindly reply with a high-resolution portrait photograph, your preferred name and professional title, institutional affiliation (if applicable), a brief professional biography, and your proposed presentation or discussion title."
+ ]:[
+ "Thank you for agreeing to contribute your time and experience as the session host. Your role is to guide the discussion, introduce the speaker and facilitate an engaging learning experience for participants.",
+ "Your approved Host Session Instruction Sheet is attached, including the session structure and moderation guide.",
+ "To prepare your official session artwork, kindly reply with a high-resolution portrait photograph, your preferred name and professional title, institutional affiliation (if applicable), and a brief professional biography."
+ ];
+ const cta=isCoordinator&&!preview?'<p style="margin:22px 0"><a href="https://www.womate.org/canopy/team-access" style="background:#fff;color:#073b39;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;border-radius:6px">Open Canopy</a></p>':"";
+ const flag=preview?'<p style="font-size:13px;line-height:1.5;padding:12px;background:#164e48;color:#fff;border-left:3px solid #C6FF52">TEST PREVIEW ONLY — no actual selection, appointment or access granted. The attached guide is a sample approved module guide.</p>':"";
+ return '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;background:#f2f6f3;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2f6f3"><tr><td align="center" style="padding:24px 10px"><table role="presentation" data-womate-standard="true" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;border-collapse:collapse;background:#073B39">'+standardHeaderRow()+'<tr><td bgcolor="#073B39" style="background:#073B39;padding:32px 26px;color:#fff">'+flag+'<div style="font-size:11px;letter-spacing:1.6px;color:#C6FF52;font-weight:700;margin-bottom:12px">SHE LEADS CLIMATE MENTORSHIP · ASIA 2027</div><h1 style="font:700 31px/1.17 Georgia,serif;color:#fff;margin:0 0 24px">Congratulations on your selection.</h1>'+para("Dear "+name+",")+para("On behalf of WOMATE, we are delighted to confirm your selection as "+role+" for the She Leads Climate Mentorship Programme, Asia Cohort 1, 2027. Thank you for confirming your availability and interest during the application process.")+'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#164e48;margin:20px 0 24px;border-left:3px solid #C6FF52">'+info+'</table>'+details.map(para).join("")+cta+para("We look forward to working with you to create a meaningful and inspiring learning experience for our participants.")+'<p style="font-size:15px;line-height:1.6;color:#fff;margin:24px 0 0">Warm regards,<br><strong>WOMATE Programme Team</strong><br>Women in Climate</p></td></tr>'+standardFooterRow()+'</table></td></tr></table></body></html>';
+}
+// The approved guide is attached as a readable, printable, script-free HTML document.
+function staffGuideAttachment(p){
+ const inline=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+ const lines=String(p.guide_body||"").split(/\r?\n/);
+ if(!lines.some(x=>x.trim()))throw Error("Approved assigned guide required");
+ let out="",table=false,list=false;
+ const closeTable=()=>{if(table){out+="</tbody></table>";table=false}};
+ const closeList=()=>{if(list){out+="</ul>";list=false}};
+ for(const raw of lines){
+  const l=raw.trim();
+  if(/^\s*\|/.test(l)){
+   closeList();
+   if(/^\|[\s:|-]+\|?$/.test(l))continue;
+   const cells=l.replace(/^\||\|$/g,"").split("|").map(x=>inline(x.trim()));
+   const tag=table?"td":"th";
+   if(!table){out+='<table><tbody>';table=true}
+   out+="<tr>"+cells.map(x=>"<"+tag+">"+x+"</"+tag+">").join("")+"</tr>";continue;
+  }
+  closeTable();
+  if(/^[-*]\s+/.test(l)){if(!list){out+="<ul>";list=true}out+="<li>"+inline(l.replace(/^[-*]\s+/,""))+"</li>";continue}
+  closeList();
+  if(!l)continue;
+  const head=/^(#{1,4})\s+(.+)$/.exec(l);
+  if(head){const tag=head[1].length===1?"h1":"h2";out+="<"+tag+">"+inline(head[2])+"</"+tag+">"}
+  else if(/^[-*_]{3,}$/.test(l)){out+="<hr>"}
+  else{out+="<p>"+inline(l)+"</p>"}
+ }
+ closeTable();closeList();
+ const role=p.role_key==="speakers"?"speaker-guide":p.role_key==="hosts"?"host-session-sheet":"coordinator-handbook";
+ const module=/^0[1-5]$/.test(p.module_id)?p.module_id:"01";
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(p.guide_title)+'</title><style>body{font:15px/1.65 Arial,sans-serif;max-width:820px;margin:32px auto;padding:0 22px;color:#173c33;background:#fff}header{border-bottom:4px solid #0e4d4a;padding-bottom:14px;margin-bottom:24px;font-weight:bold;color:#073b39}h1{font:700 29px/1.2 Georgia,serif;color:#073b39}h2{font:700 20px/1.25 Arial,sans-serif;color:#073b39;margin-top:25px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:14px 0;overflow-wrap:anywhere}th,td{border:1px solid #d4e2de;padding:9px;text-align:left;vertical-align:top}th{background:#eaf2eb}hr{border:0;border-top:1px solid #d4e2de}footer{margin-top:32px;padding-top:16px;border-top:1px solid #d4e2de;font-size:12px}@media print{body{margin:0;padding:0}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><header>WOMATE · She Leads Asia 2027</header>'+out+'<footer>'+esc(p.guide_title)+' · Approved version '+esc(p.guide_version)+' · WOMATE</footer></body></html>';
+ return {filename:"WOMATE-"+role+"-module-"+module+".html",html};
+}
+
+async function sendGmail(accessToken,to,subject,html,bcc="",selected=false,attachment=null){
  html=brandEmailHtml(html,selected);
  const text=html.replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n\n")
    .replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<")
    .replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim();
  const boundary="womate_"+crypto.randomUUID().replaceAll("-","");
  const related=boundary+"_related";
+ const mixed=boundary+"_mixed";
  const raw=[
   "From: "+mimeSubject(WOMATE_GMAIL_NAME)+" <"+WOMATE_GMAIL_FROM+">",
   "To: "+String(to).replace(/[\r\n]/g,""),
   ...(bcc ? ["Bcc: "+String(bcc).replace(/[\r\n]/g,"")] : []),
   "Subject: "+mimeSubject(subject),
   "MIME-Version: 1.0",
+  ...(attachment?['Content-Type: multipart/mixed; boundary="'+mixed+'"',"","--"+mixed]:[]),
   'Content-Type: multipart/related; boundary="'+related+'"',
   "",
   "--"+related,
@@ -379,7 +440,8 @@ async function sendGmail(accessToken,to,subject,html,bcc="",selected=false){
   WOMATE_LOGO_PNG.match(/.{1,76}/g).join("\r\n"),
   "",
   ]:[]),
-  "--"+related+"--"
+  "--"+related+"--",
+  ...(attachment?["","--"+mixed,'Content-Type: text/html; charset="UTF-8"; name="'+attachment.filename+'"','Content-Disposition: attachment; filename="'+attachment.filename+'"',"Content-Transfer-Encoding: base64","",mimeLines(attachment.html),"","--"+mixed+"--"]:[])
  ].join("\r\n");
  const r=await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send",{method:"POST",headers:{Authorization:"Bearer "+accessToken,"Content-Type":"application/json"},body:JSON.stringify({raw:b64url(raw)})});
  const data=await r.json();
@@ -476,6 +538,10 @@ Deno.serve(async function(req){
       if(!tpl)throw new Error("Email template not found");
       const p={...(row.payload||{})};
 
+      if(row.template_key==="asia_team_final_selection"){
+        const allowed=await rest("rpc/womate_asia_validate_final_selection_mail",{method:"POST",body:JSON.stringify({p_queue:row.id})});
+        if(allowed!==true)throw Error("Final selection mail held: appointment, module, guide or delivery configuration no longer matches");
+      }
       if(row.template_key==="asia_team_staff_onboarding"){
 
         const guard=await rest(
@@ -558,7 +624,8 @@ Deno.serve(async function(req){
       ].join("\n"):apply(tpl.body_template,p);
       const ctaLabel=testPreview?"Open test scratch card":selected2027?"Open my secure selection card":apply(tpl.cta_label||"",p);
       const ctaUrl=selected2027?p.scratch_path:apply(tpl.cta_path||"",p);
-      const html=hostSnapshot?hostSnapshot.html:row.template_key==="asia_team_staff_onboarding"
+      const finalStaffSelection=row.template_key==='asia_team_final_selection';
+      const html=finalStaffSelection?staffSelectionEmail(p):hostSnapshot?hostSnapshot.html:row.template_key==="asia_team_staff_onboarding"
         &&row.cohort_key==="she-leads-asia-c1-2027"
         &&recruitment
         ?staffAppointmentEmail(row,p)
@@ -566,12 +633,12 @@ Deno.serve(async function(req){
           ?selection2027Email(row,p,expiryTime,testPreview)
           :(row.template_key==="selected"?legacyEmailHtml:emailHtml)(heading,bodyText,ctaLabel,ctaUrl,String(p.decision_note||""),false,row.recipient_name);
       dispatchStarted=true;
-      const msg=await sendGmail(accessToken,row.recipient_email,subject,html,selectedAsia&&p.test_preview!==true&&p.participant_view!==true&&String(row.recipient_email).trim().toLowerCase()!=="phillipaaidoo12345@gmail.com"?"phillipaaidoo12345@gmail.com":"",row.template_key==="selected");
+      const msg=await sendGmail(accessToken,row.recipient_email,subject,html,selectedAsia&&p.test_preview!==true&&p.participant_view!==true&&String(row.recipient_email).trim().toLowerCase()!=="phillipaaidoo12345@gmail.com"?"phillipaaidoo12345@gmail.com":"",row.template_key==="selected",finalStaffSelection?staffGuideAttachment(p):null);
       gmailAccepted=true;
       // Atomic DB finalization updates the real deadline, selection-card
       // expiry and mail ledger together. Never retry an accepted message.
       if(recruitment){
-        const saved=await rest("womate_admissions_email_queue?id=eq."+row.id+"&status=eq.sending",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:"sent",sent_at:offerTime.toISOString(),gmail_message_id:msg.id,last_error:null,updated_at:new Date().toISOString(),payload:hostSnapshot?{role_label:p.role_label,host_appointment:hostSnapshot}:{role_label:p.role_label}})});
+        const saved=await rest("womate_admissions_email_queue?id=eq."+row.id+"&status=eq.sending",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:"sent",sent_at:offerTime.toISOString(),gmail_message_id:msg.id,last_error:null,updated_at:new Date().toISOString(),payload:finalStaffSelection?{role_label:p.role_label,module_id:p.module_id,guide_title:p.guide_title,guide_version:p.guide_version}:hostSnapshot?{role_label:p.role_label,host_appointment:hostSnapshot}:{role_label:p.role_label}})});
         if(!Array.isArray(saved)||saved.length!==1)throw new Error("Recruitment mail finalization failed");
       }else await rest("rpc/womate_mail_confirm_offer_delivery",{method:"POST",body:JSON.stringify({
         p_queue:row.id,p_gmail_message_id:msg.id,p_sent_at:offerTime.toISOString(),p_acceptance_days:7
