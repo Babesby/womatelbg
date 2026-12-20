@@ -22,7 +22,12 @@ export async function getStaffAccess(session){return first(await rpc(session,'ca
 export async function activateTeamAccess(session,code){
  const value=String(code||'').trim();
  if(!value)throw new Error('Enter your WOMATE Team Access Code.');
- if(value.toUpperCase().startsWith('W27-'))return first(await rpc(session,'womate_2027_activate_staff_code',{p_code:value}));
+ if(value.toUpperCase().startsWith('W27-')){
+  session=await refreshSession(session);
+  const access=first(await rpc(session,'womate_2027_activate_staff_code',{p_code:value}));
+  if(access?.cohort_key&&access?.staff_role&&session?.user?.id)try{sessionStorage.setItem('canopy:staff-selection:'+session.user.id,JSON.stringify({cohort_key:access.cohort_key,staff_role:access.staff_role,module_id:access.module_id}))}catch{}
+  return access;
+ }
  return first(await rpc(session,'canopy_activate_team_access',{p_code:value}));
 }
 export async function createTeamAccessCode(session,{role,moduleId=null,expiresAt=null}){

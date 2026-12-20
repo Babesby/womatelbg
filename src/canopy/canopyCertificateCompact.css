@@ -1,0 +1,15 @@
+.ccert-page{width:100%;min-width:0}
+.ccert-page>h1{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.03em;margin:0 0 16px}
+.ccert-page .ccert-journey{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 18px;border-top:1px solid var(--canopy-line,#dfe8e3)}
+.ccert-page .ccert-journey article{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:0;padding:12px 0;background:transparent;border:0;border-bottom:1px solid var(--canopy-line,#dfe8e3);border-radius:0}
+.ccert-page .ccert-journey article>div{width:32px;height:32px;margin:0;border-radius:7px}
+.ccert-page .ccert-journey article svg{width:17px;height:17px}
+.ccert-page .ccert-journey h2,.ccert-page .ccert-journey strong{font-size:14px;font-weight:650;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.ccert-page .ccert-journey strong{text-align:right}
+.ccert-page .ccert-empty,.ccert-page .ccert-ready{padding:16px 0;margin:0 0 12px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.ccert-page .ccert-empty h2,.ccert-page .ccert-ready h2{font-size:18px;margin:0 0 5px}
+.ccert-page .ccert-empty p,.ccert-page .ccert-ready p{font-size:13px;margin:0}
+.ccert-page .ccert-grid{gap:8px}
+.ccert-page .ccert-grid article{padding:16px;border-radius:8px}
+@media(max-width:400px){.ccert-page .ccert-journey article{grid-template-columns:30px minmax(0,1fr);gap:6px 10px}.ccert-page .ccert-journey article>div{grid-row:span 2}.ccert-page .ccert-journey strong{text-align:left;grid-column:2}}
+html[data-canopy-theme="dark"] .ccert-page .ccert-journey article{background:transparent}

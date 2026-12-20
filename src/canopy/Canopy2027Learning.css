@@ -1300,3 +1300,9 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .c27-cert-check-name svg,.c27-cert-status svg,.c27-cert-metric-label svg{flex:none}
 
 .c27-graceWindows{display:grid;gap:8px;margin:14px 0 22px;padding:14px 18px;border:1px solid #d5e4d8;border-radius:12px;background:#f4f8f3;color:#143e33;font-size:13px}.c27-graceWindows>div{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}.c27-graceWindows>div>span:first-child{font-weight:650}.sc27-gracePolicy{margin:12px 0;padding:12px 16px;background:#f4f8f3;border:1px solid #d5e4d8;border-radius:10px;color:#143e33}.sc27-gracePolicy p{margin:6px 0;line-height:1.55}.c27-opsOverview>.canopyOpsGrid>button{min-width:0}.c27-opsOverview>.canopyOpsGrid>button>span{min-width:0;overflow-wrap:anywhere}
+.c27-cert .c27-cert-header h1{font-size:clamp(25px,3vw,34px);margin:0}
+.c27-cert .c27-cert-progress,.c27-cert .c27-cert-checks{padding-block:12px}
+.c27-cert .c27-cert-metric{padding-block:10px}
+.c27-cert .c27-cert-graduation{padding:14px 16px}
+.c27-cert .c27-cert-graduation h2{font-size:19px}
+.c27-cert .c27-cert-issued{padding:14px 0}

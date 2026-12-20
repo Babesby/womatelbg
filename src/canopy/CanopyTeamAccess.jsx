@@ -22,9 +22,9 @@ const moduleLabel=id=>MODULES.find(([value])=>value===id)?.[1]||'All modules';
 const expiryDefault=()=>{const d=new Date(Date.now()+14*86400000);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
 const copyText=async text=>{try{await navigator.clipboard.writeText(text)}catch{const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove()}};
 
-export function CanopyTeamActivation({viewer,onActivated}){
+export function CanopyTeamActivation({viewer,onActivated,initialMode='appointment'}){
 
- const [mode,setMode]=useState('appointment');
+ const [mode,setMode]=useState(initialMode);
  const [code,setCode]=useState('');
  const [busy,setBusy]=useState(false);
  const [msg,setMsg]=useState('');
@@ -50,7 +50,7 @@ export function CanopyTeamActivation({viewer,onActivated}){
 
    const role=access?.staff_role||access?.role;
 
-   const label=role==='programme_coordinator'
+   const label=role==='programme_lead'?'PM':role==='programme_operations'?'DPM':role==='programme_coordinator'
     ?'Learning Experience Coordinator'
     :teamRoleLabel(role);
 
@@ -64,7 +64,7 @@ export function CanopyTeamActivation({viewer,onActivated}){
 
    setCode('');
 
-   window.setTimeout(()=>onActivated?.(),600);
+   window.setTimeout(()=>onActivated?.(access),600);
 
   }catch(err){
 
@@ -99,7 +99,7 @@ export function CanopyTeamActivation({viewer,onActivated}){
  .wa27 form{display:grid;gap:16px}
  .wa27 form label{min-width:0}
  .wa27 input{width:100%;min-width:0;box-sizing:border-box}
- .wa27 .canopyPrimary{width:100%;justify-content:center;min-height:44px}
+ .wa27 .canopyPrimary{width:fit-content;max-width:100%;justify-content:center;min-height:40px;padding:8px 14px;border-radius:7px}
  .wa27 .wa-support{font-size:12px;line-height:1.6;margin-top:20px}
  .wa27 .wa-note{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:12px;line-height:1.6}
  .wa27 .wa-note svg{flex-shrink:0;width:18px;height:18px}
@@ -111,7 +111,7 @@ export function CanopyTeamActivation({viewer,onActivated}){
    <ShieldCheck/>
   </div>
 
-  <h1>Activate your staff access</h1>
+  <h1>Staff access</h1>
 
   <nav className="wa-tabs" aria-label="Staff activation method">
 
@@ -136,8 +136,7 @@ export function CanopyTeamActivation({viewer,onActivated}){
    {mode==='appointment'?<>
 
     <p className="wa-copy">
-     Confirm your Learning Experience Coordinator appointment
-     using your verified Canopy account.
+     Confirm your coordinator appointment.
     </p>
 
     {email&&<div className="wa-email">
@@ -145,16 +144,11 @@ export function CanopyTeamActivation({viewer,onActivated}){
      <strong>{email}</strong>
     </div>}
 
-    <p className="wa-copy">
-     Your programme role and assigned module will be retrieved
-     from your confirmed appointment.
-    </p>
+    
 
    </>:<>
 
-    <p className="wa-copy">
-     Enter the private access code issued by your programme administrator.
-    </p>
+    
 
     <label>Staff access code
      <input required
@@ -186,15 +180,12 @@ export function CanopyTeamActivation({viewer,onActivated}){
   <div className="wa-note">
    <ShieldCheck/>
    <span>
-    Staff access is restricted to your approved programme role.
-    An appointment does not grant general administrator access.
+    Access is limited to your assigned role.
    </span>
   </div>
 
   <p className="wa-support">
-   Use the same verified email address associated with your
-   appointment. If your appointment has not yet been confirmed,
-   contact the WOMATE programme team.
+   Use your appointed email. <a href="mailto:womatead@gmail.com">Contact support</a>
   </p>
 
  </section>

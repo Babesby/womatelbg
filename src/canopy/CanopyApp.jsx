@@ -458,7 +458,7 @@ function Auth({mode='login'}){
      <label>Email address<input required type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label>
      <label>Password<div className="canopyPasswordField"><input required type={showPassword?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'} minLength="8" placeholder="Minimum 8 characters" value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'}>{showPassword?<EyeOff/>:<Eye/>}</button></div></label>
      <div className="canopyTeamAccessToggle"><button type="button" aria-expanded={showTeamAccess} aria-controls="canopy-team-access-fields" onClick={()=>setShowTeamAccess(v=>!v)}><span>Staff access</span><span className="canopyStaffChevron" aria-hidden="true">{showTeamAccess?'−':'+'}</span></button></div>
-     <div id="canopy-team-access-fields" hidden={!showTeamAccess}>{showTeamAccess&&<label>Team Access Code<input autoCapitalize="characters" autoComplete="one-time-code" placeholder="Enter your access code" value={form.team_code} onChange={e=>setForm({...form,team_code:e.target.value.toUpperCase()})}/><small className="canopyFieldHint">For appointed WOMATE team members. Single-use code.</small></label>}</div>
+     <div id="canopy-team-access-fields" hidden={!showTeamAccess}>{showTeamAccess&&<label>Team Access Code<input autoCapitalize="characters" autoComplete="one-time-code" placeholder="Enter your access code" value={form.team_code} onChange={e=>setForm({...form,team_code:e.target.value.toUpperCase()})}/><small className="canopyFieldHint">For your assigned staff role.</small></label>}</div>
      <button className="canopyPrimary full canopyAuthSubmit" disabled={busy||!canopyConfigured}>{busy?'Please wait…':mode==='login'?'Sign in':'Create account'}</button>
      {msg&&<p className={`canopyFormMsg ${msgType}`} role="status" aria-live="polite">{msg}</p>}
      {mode==='login'&&<div className="canopyAuthHelp" aria-label="Account recovery"><button type="button" disabled={busy} onClick={resend}>Resend confirmation</button><span aria-hidden="true" className="canopyAuthHelpSeparator"/><button type="button" disabled={busy} onClick={forgot}>Forgot password?</button></div>}
@@ -1511,6 +1511,7 @@ export default function CanopyApp({path:appPath}){
  if(authRoute)return <><Auth mode={path.endsWith('signup')?'signup':'login'}/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(loading)return <div className="canopyLoading"><Leaf/><span>Opening Canopy…</span></div>;
  if(!viewer)return <CanopyRedirect to="/canopy/login"/>
+ if(path==='/canopy/team-access'&&viewer.cohortStaff?.some(a=>a.status==='active'))return <><div style={{padding:'16px 24px'}}><a href="/canopy/operations">Back to workspace</a></div><CanopyTeamActivation viewer={viewer} initialMode="code" onActivated={()=>window.location.assign('/canopy/operations')}/></>;
  if(viewer.cohortStaff?.some(a=>a.status==='active')&&(path==='/canopy/cohort-staff'||path==='/canopy/operations'||(!viewer.staffAccess&&!canManageCanopy(viewer))))return <CohortStaffWorkspace viewer={viewer} onLegacy={viewer.staffAccess?()=>go(canManageCanopy(viewer)?'/canopy/manage':'/canopy/operations/legacy'):null} onSignOut={async()=>{await signOut();go('/canopy/login')}}/>;
 
 /* WOMATE_PROGRAMME_MANAGER_LIVE_ROUTER_DEEP_FIX_20260921 */
@@ -1567,7 +1568,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  } else if(runtimeCohort&&(['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/schedule','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/canvas','/canopy/opportunity-board','/canopy/funding'].includes(path)||path.startsWith('/canopy/course/she-leads/'))){
   content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={runtimeCohort.cohort_key} membershipStatus={runtimeCohort.membership_status||'active'} path={path} tester={Boolean(testerRuntimeCohort)}/>;
  } else
- if(path==='/canopy/team-access')content=<CanopyTeamActivation viewer={viewer} onActivated={()=>{setLoading(true);load().then(()=>window.location.assign('/canopy/classroom'))}}/>;
+ if(path==='/canopy/team-access')content=<CanopyTeamActivation viewer={viewer} onActivated={access=>window.location.assign(access?.cohort_key?'/canopy/operations':'/canopy/classroom')}/>;
  else if(manager&&path==='/canopy/manage/team-access')content=selectedAdminCohort?.cohort_key&&isPost2026RuntimeCohort(selectedAdminCohort.cohort_key)?<CohortStaffAdmin key={selectedAdminCohort.cohort_key} viewer={viewer} cohort={selectedAdminCohort}/>:legacyAdmin?<CanopyTeamAccessAdmin viewer={viewer}/>:<ManagerOperations {...managerSnapshotProps("overview")}/>;
  else if(manager&&path==='/canopy/manage/role-preview')content=legacyAdmin?<CanopyAdminRolePreview viewer={viewer}/>:<ManagerOperations {...managerSnapshotProps("overview")}/>;
 

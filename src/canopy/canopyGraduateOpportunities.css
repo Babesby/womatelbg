@@ -64,3 +64,20 @@
  .cgo-page .cgo-primary{width:100%;justify-self:stretch}
  .cgo-page .cgo-hero h1{font-size:clamp(26px,7.5vw,34px)}
 }
+
+/* Quiet, functional graduate page. */
+.cgo-page .cgo-hero{display:block;background:transparent;border-radius:0;padding:0 0 14px;border-bottom:1px solid var(--canopy-line,#d5e5db)}
+.cgo-page .cgo-hero h1{color:var(--canopy-ink,#073b39);font-size:clamp(25px,3vw,34px);margin:0;line-height:1.18}
+.cgo-page .cgo-state{padding:16px 0}
+.cgo-page .cgo-state h2{font-size:17px;margin:0 0 5px}
+.cgo-page .cgo-state p{margin:0;font-size:13px}
+.cgo-page .cgo-status-line{gap:10px}
+.cgo-page .cgo-form{box-shadow:none;max-width:none;padding:0;border:0;background:transparent;border-radius:0;gap:14px}
+.cgo-page .cgo-form-head h2{font-size:20px;margin:0}
+.cgo-page .cgo-form-section{padding:14px 0;gap:12px}
+.cgo-page .cgo-primary,.cgo-modal .cgo-primary,.cgo-modal .cgo-actions>button{padding:9px 13px;min-height:40px;border-radius:7px;font-size:13px}
+.cgo-page .cgo-chips label{padding:6px 8px;min-height:32px}
+.cgo-page input[type=checkbox]{width:17px;height:17px;min-width:17px;margin:3px 0 0;padding:0;flex:none}
+.cgo-modal{padding:25px;border-radius:12px}
+.cgo-modal h2{font-family:inherit;font-size:25px;line-height:1.2;margin:6px 26px 10px 0}
+.cgo-modal .cgo-actions{margin-top:14px;gap:8px}

@@ -54,14 +54,17 @@ const navItems=[
 export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,previewRole=null,previewModule='01',onPreviewRoleChange,onPreviewModuleChange}){
  const preview=Boolean(previewRole&&viewer?.profile?.role==='admin');
  const assignments=preview?[{cohort_key:ASIA,staff_role:previewRole,status:'active',module_id:'module-'+previewModule}]:(viewer?.cohortStaff||[]).filter(a=>a.status==='active');
- const [cohort,setCohort]=useState(assignments[0]?.cohort_key||''),[dashboard,setDashboard]=useState(null),[record,setRecord]=useState(null),[error,setError]=useState(''),[recordError,setRecordError]=useState(''),[notice,setNotice]=useState(''),[reload,setReload]=useState(0),[view,setView]=useState('overview'),[module,setModule]=useState(previewModule),[open,setOpen]=useState(false),[busy,setBusy]=useState(false);
+ const selectionKey='canopy:staff-selection:'+(viewer?.user?.id||'');
+ const [initialSelection]=useState(()=>{if(preview)return null;try{const selected=JSON.parse(sessionStorage.getItem(selectionKey)||'null');return assignments.find(a=>a.cohort_key===selected?.cohort_key&&a.staff_role===selected?.staff_role&&a.module_id===selected?.module_id)||null}catch{return null}});
+ const [selectedRole,setSelectedRole]=useState(initialSelection?.staff_role||''),[cohort,setCohort]=useState(initialSelection?.cohort_key||assignments[0]?.cohort_key||''),[dashboard,setDashboard]=useState(null),[record,setRecord]=useState(null),[error,setError]=useState(''),[recordError,setRecordError]=useState(''),[notice,setNotice]=useState(''),[reload,setReload]=useState(0),[view,setView]=useState('overview'),[module,setModule]=useState(previewModule),[open,setOpen]=useState(false),[busy,setBusy]=useState(false);
  const selectedRoles=assignments.filter(a=>a.cohort_key===cohort);
- const role=selectedRoles.find(a=>a.staff_role==='programme_lead')?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_operations')?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_coordinator')?.staff_role||selectedRoles[0]?.staff_role;
- const wide=selectedRoles.some(a=>isWide(a.staff_role));
- const canReview=wide||selectedRoles.some(a=>a.staff_role==='programme_coordinator');
- const canAttend=canReview||selectedRoles.some(a=>a.staff_role==='mentor_lead');
+ const role=selectedRoles.find(a=>a.staff_role===selectedRole)?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_lead')?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_operations')?.staff_role||selectedRoles.find(a=>a.staff_role==='programme_coordinator')?.staff_role||selectedRoles[0]?.staff_role;
+ const activeAssignment=selectedRoles.find(a=>a.staff_role===role);
+ const wide=isWide(role);
+ const canReview=wide||role==='programme_coordinator';
+ const canAttend=canReview||role==='mentor_lead';
  const canMessage=wide;
- const canHandbook=cohort===ASIA&&selectedRoles.some(a=>a.staff_role==='programme_coordinator');
+ const canHandbook=cohort===ASIA&&role==='programme_coordinator';
  const pages=navItems.filter(([key])=>key==='overview'||key==='schedule'||key==='missions'&&wide||(key==='learners'||key==='reports')&&canAttend||key==='reviews'&&canReview||key==='attendance'&&canAttend||key==='communications'&&canMessage||key==='handbooks'&&canHandbook);
  const page=pages.some(([k])=>k===view)?view:'overview';
  useEffect(()=>{let active=true;setError('');if(!cohort)return;
@@ -71,7 +74,8 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
   Promise.all([getCohortStaffDashboard(viewer.session,cohort),get2027ModuleSchedule(cohort,viewer.session)]).then(([d,schedule])=>{if(active)setDashboard({...d,schedule})}).catch(e=>{if(active)setError(e.message||'Unable to load your authorised workspace.')});return()=>{active=false};
  },[cohort,reload,preview,previewRole,previewModule,viewer?.session?.access_token]);
  const valid=dashboard?.cohort_key===cohort?dashboard:null;
- const modules=valid?.modules||[];
+ const assignedModule=String(activeAssignment?.module_id||'').replace('module-','');
+ const modules=(valid?.modules||[]).filter(m=>wide||!assignedModule||m===assignedModule);
  const activeModule=modules.includes(module)?module:modules[0]||'';
  useEffect(()=>{let active=true;setRecord(null);setRecordError('');if(!activeModule||!canAttend||wide&&!['overview','learners'].includes(page))return;
   if(preview){setRecord({...sampleRecords(activeModule,previewRole),cohort_key:cohort});return()=>{active=false}}
@@ -79,12 +83,12 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
  },[cohort,activeModule,reload,preview,previewRole,canAttend,wide,page,viewer?.session?.access_token]);
  const current=record?.module===activeModule&&record?.cohort_key===cohort?record:null;
  const changePage=k=>{if(k==='overview'||k==='reports')setReload(n=>n+1);setView(k);setOpen(false);setNotice('');window.scrollTo({top:0,behavior:'auto'})};
- const changeCohort=k=>{setCohort(k);setView('overview');setModule('01');setNotice('');setOpen(false)};
+ const changeCohort=k=>{setSelectedRole('');setCohort(k);setView('overview');setModule('01');setNotice('');setOpen(false)};
  const act=async(fn,message)=>{if(preview||busy)return false;setBusy(true);setNotice('');setRecordError('');try{await fn();setNotice(message);setReload(n=>n+1);return true}catch(e){setRecordError(e.message||'Action could not be completed.');return false}finally{setBusy(false)}};
  useEffect(()=>{if(!open)return;const esc=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[open]);
- const roleLabel=selectedRoles.some(a=>a.staff_role==='programme_operations')?'DPM':roles[role]||role;
+ const roleLabel=roles[role]||role;
  const title=pages.find(([k])=>k===page)?.[1]||'Workspace';
- const counts=valid?.submission_counts||[];
+ const counts=(valid?.submission_counts||[]).filter(r=>modules.includes(r.module_id));
  const pending=sum(counts,r=>r.status==='submitted');
  const approved=sum(counts,r=>r.status==='approved');
  const revision=sum(counts,r=>r.status==='needs_revision');
@@ -99,10 +103,10 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
    <div className="cstaffBrand"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy"/><button aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></button></div>
    <div className="cstaffRole"><b>{roleLabel}</b>{!wide&&modules.length>0&&<span>{modules.map(m=>'Module '+m).join(' · ')}</span>}</div>
    <nav>{pages.map(([key,label,Icon])=><button key={key} className={page===key?'active':''} aria-current={page===key?'page':undefined} onClick={()=>changePage(key)}><Icon/><span>{label}</span>{key==='reviews'&&pending>0&&<b className="cstaff27NavCount">{pending}</b>}</button>)}</nav>
-   <div className="cstaffSideFoot">{!preview&&onLegacy&&<button className="cstaff27Legacy" onClick={onLegacy}>2026 staff workspace <ChevronRight size={14}/></button>}</div>
+   <div className="cstaffSideFoot">{!preview&&<a className="cstaff27Legacy cstaffCodeLink" href="/canopy/team-access">Use staff code <ChevronRight size={14}/></a>}{!preview&&onLegacy&&<button className="cstaff27Legacy" onClick={onLegacy}>2026 staff workspace <ChevronRight size={14}/></button>}</div>
   </aside>
   <div className="cstaffMain">
-   <header className="cstaffTop"><button className="cstaffMenu" aria-label="Open staff navigation" aria-expanded={open} onClick={()=>setOpen(true)}><Menu/></button><div className="cstaff27Identity"><b>Welcome {name}</b></div><div className="cstaff27TopActions"><button className="cstaffSignout" aria-label="Refresh workspace" onClick={()=>setReload(n=>n+1)} disabled={busy}><RefreshCw size={16}/><span>Refresh</span></button><button className="cstaffSignout" aria-label={preview?'Exit preview':'Sign out'} onClick={onSignOut}><LogOut size={16}/><span>{preview?'Exit preview':'Sign out'}</span></button></div></header>
+   <header className="cstaffTop"><button className="cstaffMenu" aria-label="Open staff navigation" aria-expanded={open} onClick={()=>setOpen(true)}><Menu/></button><div className="cstaff27Identity"><b>Welcome {name}</b></div><div className="cstaff27TopActions">{!preview&&selectedRoles.length>1&&<select aria-label="Staff role" className="cstaffRoleSwitch" value={role} onChange={e=>{const r=e.target.value;const a=selectedRoles.find(a=>a.staff_role===r);if(!a)return;setSelectedRole(r);setView('overview');setNotice('');try{sessionStorage.setItem(selectionKey,JSON.stringify({cohort_key:a.cohort_key,staff_role:a.staff_role,module_id:a.module_id}))}catch{}}}>{selectedRoles.map(a=><option key={a.staff_role} value={a.staff_role}>{roles[a.staff_role]||a.staff_role}</option>)}</select>}<button className="cstaffSignout" aria-label="Refresh workspace" onClick={()=>setReload(n=>n+1)} disabled={busy}><RefreshCw size={16}/><span>Refresh</span></button><button className="cstaffSignout" aria-label={preview?'Exit preview':'Sign out'} onClick={onSignOut}><LogOut size={16}/><span>{preview?'Exit preview':'Sign out'}</span></button></div></header>
    <main className="cstaffContent">
     {preview&&<div className="cstaff27Preview"><div><strong>Administrator preview</strong><small>Simulated learner records. Same staff interface; actions cannot change live records.</small></div><label>Role<select value={previewRole} onChange={e=>onPreviewRoleChange?.(e.target.value)}>{['programme_coordinator','programme_lead','programme_operations'].map(r=><option key={r} value={r}>{r==='programme_lead'?'Programme Manager':r==='programme_operations'?'Deputy Programme Manager (DPM)':roles[r]}</option>)}</select></label>{previewRole==='programme_coordinator'&&<label>Assigned module<select value={previewModule} onChange={e=>onPreviewModuleChange?.(e.target.value)}>{MODULES.map(m=><option key={m} value={m}>Module {m}</option>)}</select></label>}</div>}
     <div className="cstaff27PageHeading"><div className="cstaffPageHead"><h1>{title}</h1></div>{!preview&&new Set(assignments.map(a=>a.cohort_key)).size>1&&<label className="cstaff27Select"><span>Assigned cohort</span><select value={cohort} onChange={e=>changeCohort(e.target.value)}>{[...new Set(assignments.map(a=>a.cohort_key))].map(k=><option key={k} value={k}>{labels[k]||k}</option>)}</select></label>}</div>
@@ -123,8 +127,8 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
     {page==='attendance'&&!wide&&<AttendancePage key={cohort+activeModule} current={current} modules={modules} module={activeModule} onModule={setModule} preview={preview} busy={busy} onMark={(id,present)=>act(()=>setCohortAttendance(cohort,id,activeModule,present,viewer.session),'Attendance recorded.')}/>}
     {page==='communications'&&wide&&<Canopy2027AdminWorkspace key={cohort+'-communications'} viewer={viewer} cohort={{cohort_key:cohort}} view="communications" staffMode tester={preview}/>}
     {page==='missions'&&wide&&<CanopyMissionAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} embedded/>}
-    {page==='schedule'&&(valid.can_publish?<Canopy2027ScheduleAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} previewSchedule={valid.schedule}/>:<Canopy2027ScheduleLearner cohortKey={cohort} schedule={valid.schedule} moduleIds={modules} tester={preview}/>)}
-    {page==='reports'&&<><StaffAssessmentChart counts={counts}/><Panel title="Module delivery report"><StaffModuleChart counts={counts} modules={modules}/></Panel><Panel title="Lesson progress"><StaffLessonChart learners={valid.learners||[]} modules={modules}/></Panel></>}
+    {page==='schedule'&&(wide&&valid.can_publish?<Canopy2027ScheduleAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} previewSchedule={valid.schedule}/>:<Canopy2027ScheduleLearner cohortKey={cohort} schedule={valid.schedule} moduleIds={modules} tester={preview}/>)}
+    {page==='reports'&&<><StaffAssessmentChart counts={counts}/><Panel title="Module delivery report"><StaffModuleChart counts={counts} modules={modules}/></Panel><Panel title="Lesson progress"><StaffLessonChart learners={(valid.learners||[]).filter(r=>modules.includes(r.module_id))} modules={modules}/></Panel></>}
     {page==='handbooks'&&<CanopyStaffHandbooks key={cohort} viewer={viewer} embedded previewRole={preview?previewRole:null} previewModule={preview?previewModule:null}/>}
     </>}
    </main>

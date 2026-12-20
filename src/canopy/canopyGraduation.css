@@ -109,3 +109,18 @@
 .cgrad-main-layout-certificate .cgrad-certificate-content{width:100%}
 .cgrad-main-layout-certificate .cgrad-certificate-preview{height:min(76vw,680px);min-height:360px}
 @media(max-width:640px){.cgrad-main-layout-certificate .cgrad-certificate-preview{height:60vw;min-height:240px}.cgrad-main-layout-certificate .cgrad-certificate{padding:15px}}
+
+/* Keep celebration artwork for admitted graduates, not routine status screens. */
+.cgrad-locked-page{width:100%;max-width:1000px;margin:0 auto;padding:24px clamp(14px,3vw,32px);color:var(--canopy-ink,#073b39);min-width:0}
+.cgrad-locked-page header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 0 14px;border-bottom:1px solid var(--canopy-line,#d5e5db)}
+.cgrad-locked-page h1{font-size:clamp(25px,3vw,34px);line-height:1.2;margin:0}
+.cgrad-locked-page time{font-size:13px;color:var(--canopy-muted,#526b60)}
+.cgrad-locked-page section{display:flex;align-items:flex-start;gap:12px;padding:18px 0}
+.cgrad-locked-page section>svg{flex:none;margin-top:3px}
+.cgrad-locked-page h2{font-size:18px;margin:0 0 6px}
+.cgrad-locked-page p{font-size:13px;margin:0;line-height:1.55}
+.cgrad-locked-page a{color:inherit;text-decoration:underline}
+.cgrad-page .cgrad-celebrate{padding:clamp(16px,3vw,32px) 0}
+.cgrad-page .cgrad-celebrate h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:0 0 6px;text-shadow:none}
+.cgrad-page .cgrad-celebrate p{font-size:13px;letter-spacing:.04em;margin:0}
+.cgrad-page .cgrad-celebrate h1{font-family:Manrope,system-ui,sans-serif;transform:none;filter:none;-webkit-text-stroke:0}

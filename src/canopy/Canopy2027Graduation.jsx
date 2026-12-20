@@ -292,7 +292,7 @@ function Canopy2027GraduationInner({viewer,cohortKey,tester=false,data:workspace
  const progress=[['LEARNING',lessons,info?.requirements?.lessons??20],['APPROVED ASSIGNMENTS',reviewed,info?.requirements?.assignments??5],['LIVE SESSIONS',attendance,info?.requirements?.attendance??5]];
  const send=async e=>{e.preventDefault();if(tester||!eligible||!consent)return;setBusy(true);setSuccess('');setError('');try{await save2027GraduationReflection(cohortKey,displayName,reflection,viewer.session);setSuccess('Your reflection was saved and is awaiting WOMATE review before appearing on the graduation wall.');setMine(await getMyGraduationReflection(cohortKey,viewer.session));await loadVerifiedGraduation();setShowNote(false)}catch(e){setError(e.message)}finally{setBusy(false)}};
  if(!runtime||!curriculum)return <main className="cgrad-page"><p>Programme unavailable.</p></main>;
- return <main className="cgrad-page cgrad-2027">
+ return <main className={eligible?"cgrad-page cgrad-2027":"cgrad-page cgrad-2027 cgrad-locked"}>
   {danceOpen&&eligible&&createPortal(
 
  <GraduationMediaBoundary
@@ -332,11 +332,11 @@ function Canopy2027GraduationInner({viewer,cohortKey,tester=false,data:workspace
  document.body
 
 )}
-  <div className="cgrad-decor cgrad-decor-ribbon" aria-hidden="true"/><div className="cgrad-decor cgrad-decor-confetti" aria-hidden="true"/><div className="cgrad-decor cgrad-decor-balloons" aria-hidden="true"/><div className="cgrad-decor cgrad-decor-stars" aria-hidden="true"/>
-  <div className="cgrad-content"><header className="cgrad-celebrate"><span className="cgrad-kicker">WOMATE · SHE LEADS · {cohortLabel}</span>{eligible?<><span className="cgrad-crown" aria-hidden="true">✦ ♡ ✦</span><h1>CONGRATULATIONS!</h1><p>YOU DID IT! <Heart size={16}/></p></>:<><h1 className="cgrad-wait-title">Your moment is almost here.</h1><p>{pretty(date).toUpperCase()} · GRADUATION DAY</p></>}</header>
+  {eligible&&<><div className="cgrad-decor cgrad-decor-ribbon" aria-hidden="true"/><div className="cgrad-decor cgrad-decor-confetti" aria-hidden="true"/><div className="cgrad-decor cgrad-decor-balloons" aria-hidden="true"/><div className="cgrad-decor cgrad-decor-stars" aria-hidden="true"/></>}
+  <div className="cgrad-content"><header className="cgrad-celebrate">{eligible?<><h1>Congratulations!</h1><p>{pretty(date)}</p></>:<><h1>Graduation</h1><p>{pretty(date)}</p></>}</header>
    {tester&&<div className="cgrad-test"><ShieldCheck size={17}/> TESTER PREVIEW · Full graduation experience, no learner records changed. <button type="button" onClick={()=>setDanceOpen(true)}><RefreshCw size={15}/> Replay celebration</button></div>}
    {loading&&<p>Verifying graduation eligibility…</p>}{error&&<p className="cgrad-error" role="alert">{error}</p>}
-   {!eligible?<section className="cgrad-gated"><LockKeyhole size={29}/><h2>{!opened?'The graduation celebration has not opened yet.':'Your graduation eligibility is being verified.'}</h2><p>Your completed lessons, approved assignments, verified attendance, selection code and WOMATE's approval determine graduation access. The target date is {pretty(date)}.</p>{!opened&&<div className="cgrad-countdown" role="timer"><strong>{days}</strong> days until graduation</div>}{cohortKey==='she-leads-asia-c1-2027'?
+   {!eligible?<section className="cgrad-gated"><LockKeyhole size={29}/><h2>{!opened?'Graduation not yet open':'Graduation approval pending'}</h2>{!opened&&<div className="cgrad-countdown" role="timer"><strong>{days}</strong> days until graduation</div>}{cohortKey==='she-leads-asia-c1-2027'?
 
  <AsiaGraduationReadiness
 
@@ -378,7 +378,7 @@ function Canopy2027GraduationInner({viewer,cohortKey,tester=false,data:workspace
 
  </section>
 
-}<p>When WOMATE issues the official certificate and approves your graduation, the ceremony and portrait studio open here.</p>
+}
 
 {cohortKey==='she-leads-asia-c1-2027'&&!tester&&
 
@@ -409,7 +409,7 @@ function Canopy2027GraduationInner({viewer,cohortKey,tester=false,data:workspace
  </Suspense>
 
 </GraduationMediaBoundary>
-    <section className="cgrad-voices"><div className="cgrad-voices-head"><div><span className="cgrad-kicker">THE WOMEN BEHIND THE JOURNEY</span><h2>Our voices. Our next chapter.</h2></div><button type="button" onClick={()=>setShowNote(s=>!s)} aria-expanded={showNote}><Heart size={16}/> {showNote?'Close':'Leave your note'}</button></div>
+    <section className="cgrad-voices"><div className="cgrad-voices-head"><div><h2>Reflection wall</h2></div><button type="button" onClick={()=>setShowNote(s=>!s)} aria-expanded={showNote}><Heart size={16}/> {showNote?'Close':'Leave your note'}</button></div>
     {mine.state&&<p role="status">Your reflection: {mine.consent?mine.state:'withdrawn'}. {mine.consent&&<button type="button" disabled={busy||tester} onClick={async()=>{setBusy(true);try{await withdrawGraduationReflection(cohortKey,viewer.session);setMine(await getMyGraduationReflection(cohortKey,viewer.session));await loadVerifiedGraduation();setConsent(false)}catch(e){setError(e.message)}finally{setBusy(false)}}}>Withdraw publication consent</button>}</p>}{success&&<p role="status">{success}</p>}{showNote&&<form className="cgrad-reflection-form" onSubmit={send}><label>Display name<input required minLength={2} maxLength={100} value={displayName} onChange={e=>setDisplayName(e.target.value)}/></label><label>Your reflection<textarea required minLength={30} maxLength={1200} value={reflection} onChange={e=>setReflection(e.target.value)}/></label><label><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/> I consent to my display name and reflection appearing on my cohort’s graduation wall after moderation.</label><button type="submit" disabled={tester||busy||!consent||reflection.length<30}><Send size={16}/>{tester?'Tester · no submissions':busy?'Saving…':'Share my reflection'}</button></form>}
     <div className="cgrad-reflection-list">{(info?.reflections||[]).length?(info.reflections||[]).slice(0,100).map((r,i)=><blockquote key={i}><p>“{r.reflection}”</p><footer>{r.display_name}</footer></blockquote>):<p className="cgrad-no-reflections">Graduation reflections will appear here after WOMATE review.</p>}</div></section>
    </>}

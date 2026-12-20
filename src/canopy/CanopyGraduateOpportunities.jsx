@@ -28,11 +28,10 @@ export function GraduateOpportunitiesNotice({viewer,onOpen=()=>go('/canopy/gradu
  return <div className="cgo-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}>
   <section className="cgo-modal" role="dialog" aria-modal="true" aria-labelledby="cgo-modal-title">
    <button className="cgo-close" type="button" aria-label="Close graduate opportunities notice" onClick={close}><X size={18}/></button>
-   <span className="cgo-kicker">WOMATE · AFTER GRADUATION</span><h2 id="cgo-modal-title">Your climate journey continues.</h2>
-   <p>We are connecting verified WOMATE graduates with organisations seeking remote interns, volunteers and project support. Partner availability depends on region and confirmed host needs.</p>
-   <p>Tell us your interests and skills. WOMATE will review every profile before sharing any suitable, consented details with an organisation.</p>
+   <h2 id="cgo-modal-title">Graduate opportunities</h2>
+   <p>Remote internships, volunteering and project work, subject to host availability.</p>
    <div className="cgo-actions"><button type="button" className="cgo-primary" onClick={()=>{close();onOpen()}}>Explore graduate opportunities <ArrowRight size={17}/></button><button type="button" onClick={close}>Maybe later</button></div>
-   <small>Applications express interest; they do not guarantee an offer. There is no application fee.</small>
+   <small>No application fee. Offers are not guaranteed.</small>
   </section>
  </div>;
 }
@@ -44,28 +43,25 @@ export default function CanopyGraduateOpportunities({viewer,tester=false}){
  useEffect(()=>{if(tester)return;let mounted=true;getGraduatePlacementOpportunity(viewer.session).then(x=>{if(mounted)setEligibility(x)}).catch(e=>{if(mounted)setError(e?.message||'Could not verify graduate status')});return()=>{mounted=false}},[tester,viewer?.session?.access_token]);
  const update=(key,value)=>setForm(f=>({...f,[key]:value}));
  const submit=async e=>{e.preventDefault();if(tester)return;setBusy(true);setError('');setSuccess('');
-  try{const x=await applyGraduatePlacement(viewer.session,form);if(!x?.ok)throw new Error('Application not confirmed');setSuccess('Your interest has been submitted. WOMATE will review your details and contact you when a suitable host has a defined opportunity.');setEligibility({eligible:true,applied:true,state:'submitted'})}
+  try{const x=await applyGraduatePlacement(viewer.session,form);if(!x?.ok)throw new Error('Application not confirmed');setSuccess('Interest recorded.');setEligibility({eligible:true,applied:true,state:'submitted'})}
   catch(e){setError(e?.message||'Could not submit interest')}finally{setBusy(false)}
  };
  const showForm=(eligibility?.eligible||tester)&&(!eligibility?.applied||tester);
  return <main className="cgo-page">
-  <header className="cgo-hero">
-   <div className="cgo-hero-copy"><span>WOMATE · GRADUATE NETWORK</span><h1>Graduate opportunities</h1><p>Put your climate leadership into practice through remote internships, volunteering and project-based work.</p></div>
-   <div className="cgo-heroTag"><HeartHandshake size={24}/><div><strong>Regional and international placements</strong><span>Subject to confirmed host availability</span></div></div>
-  </header>
+  <header className="cgo-hero"><h1>Graduate opportunities</h1></header>
   {tester&&<p className="cgo-test" role="status"><ShieldCheck size={18}/> <span>Tester preview · You can explore the form, but submissions and referrals are disabled.</span></p>}
   {!eligibility&&!error&&<div className="cgo-state" role="status">Confirming your graduate eligibility…</div>}
   {error&&!showForm&&<p className="cgo-error" role="alert">{error}</p>}
-  {eligibility&&!eligibility.eligible&&!tester&&<section className="cgo-state cgo-status-line"><ShieldCheck size={25}/><div><h2>For verified WOMATE graduates</h2><p>This opportunity is only for participants who have graduated. If your graduate record is missing, contact WOMATE support.</p></div></section>}
-  {eligibility?.applied&&!tester&&<section className="cgo-state cgo-status-line" role="status"><CheckCircle2 size={25}/><div><h2>Interest recorded</h2><p>{success||'Your application is on file. WOMATE will review it and contact you when a relevant opportunity is available.'}</p><p className="cgo-application-status">Status: <strong>{eligibility.state||'submitted'}</strong></p></div></section>}
+  {eligibility&&!eligibility.eligible&&!tester&&<section className="cgo-state cgo-status-line"><ShieldCheck size={25}/><div><h2>Graduates only</h2><p>Graduation approval required. <a href="mailto:womatead@gmail.com">Contact support</a></p></div></section>}
+  {eligibility?.applied&&!tester&&<section className="cgo-state cgo-status-line" role="status"><CheckCircle2 size={25}/><div><h2>Interest recorded</h2><p>{success||'WOMATE will contact you if a suitable placement is available.'}</p><p className="cgo-application-status">Status: <strong>{eligibility.state||'submitted'}</strong></p></div></section>}
   {eligibility?.eligible&&!tester&&<RegionalAlumniOpportunities viewer={viewer}/>}
   {showForm&&<form className="cgo-form" onSubmit={submit}>
-   <header className="cgo-form-head"><h2>Register your interest</h2><p>Tell us what you can contribute. WOMATE will shortlist based on host needs, availability and your consent before making introductions.</p></header>
+   <header className="cgo-form-head"><h2>Register your interest</h2></header>
    <section className="cgo-form-section" aria-labelledby="cgo-about"><div className="cgo-section-heading"><h3 id="cgo-about">About you</h3></div><div className="cgo-section-body">
     <div className="cgo-fields"><label>Full name<input autoComplete="name" required minLength={2} maxLength={160} value={form.full_name} onChange={e=>update('full_name',e.target.value)}/></label>
     <label>Country of residence<input autoComplete="country-name" required minLength={2} maxLength={100} value={form.country} onChange={e=>update('country',e.target.value)}/></label></div>
    </div></section>
-   <section className="cgo-form-section" aria-labelledby="cgo-interests"><div className="cgo-section-heading"><h3 id="cgo-interests">Your interests</h3><p>Choose what suits you.</p></div><div className="cgo-section-body">
+   <section className="cgo-form-section" aria-labelledby="cgo-interests"><div className="cgo-section-heading"><h3 id="cgo-interests">Your interests</h3></div><div className="cgo-section-body">
     <Multi label="Opportunity type (choose at least one)" items={GRADUATE_TYPES} selected={form.placement_types} onChange={value=>update('placement_types',value)}/>
     <Multi label="Areas of interest (choose at least one)" items={GRADUATE_TRACKS} selected={form.work_areas} onChange={value=>update('work_areas',value)}/>
    </div></section>
