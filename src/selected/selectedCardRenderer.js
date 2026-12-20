@@ -105,27 +105,45 @@ async function renderAsiaSelection(canvas,props){
   loadImage('/assets/asia/selection-graphic-header.webp'),
   loadImage('/assets/asia/selection-graphic-footer.webp')
  ]);
- // A 4:5 image keeps both supplied 3:1 banners intact while giving the portrait
- // and personalised name sufficient space. No other overlays touch the banners.
+ // The supplied banners retain their original proportions. The portrait is
+ // full bleed between them, and the central field continues the footer colour.
  canvas.width=1080;canvas.height=1350;
  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
  const hh=Math.round(W*header.height/header.width),fh=Math.round(W*footer.height/footer.width);
- ctx.fillStyle='#F4F9F4';ctx.fillRect(0,0,W,H);
- ctx.drawImage(header,0,0,W,hh);
- ctx.drawImage(footer,0,H-fh,W,fh);
- const px=62,py=hh+57,pw=422,ph=H-fh-py-57;
- ctx.save();roundedRect(ctx,px,py,pw,ph,18);ctx.clip();
+ const bottom=H-fh,bodyHeight=bottom-hh;
+ const teal=ctx.createLinearGradient(0,hh,0,bottom);
+ teal.addColorStop(0,'#004f53');teal.addColorStop(1,'#004e4d');
+ ctx.fillStyle=teal;ctx.fillRect(0,0,W,H);
+ const px=0,py=hh,pw=474,ph=bodyHeight;
+ ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();
  if(props.photo)drawCover(ctx,props.photo,px,py,pw,ph,props.zoom,props.offsetX,props.offsetY);
- else{ctx.fillStyle='#dbe8de';ctx.fillRect(px,py,pw,ph);ctx.fillStyle='#aec9bc';ctx.beginPath();ctx.arc(px+pw/2,py+ph*.34,76,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(px+pw/2,py+ph*.97,174,145,0,0,Math.PI*2);ctx.fill()}
- ctx.restore();
- const tx=538,tw=W-tx-62,center=hh+(H-hh-fh)/2;
+ else{ctx.fillStyle='#D6E8DF';ctx.fillRect(px,py,pw,ph);ctx.fillStyle='#AAC9BA';ctx.beginPath();ctx.arc(pw/2,py+ph*.33,76,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(pw/2,py+ph*.96,177,150,0,0,Math.PI*2);ctx.fill()}
+ // A narrow colour fade integrates the photograph with the editorial panel.
+ const fade=ctx.createLinearGradient(pw-24,0,pw,0);
+ fade.addColorStop(0,'rgba(0,78,77,0)');fade.addColorStop(1,'#004e4d');
+ ctx.fillStyle=fade;ctx.fillRect(pw-24,py,24,ph);ctx.restore();
+ ctx.drawImage(header,0,0,W,hh);
+ ctx.drawImage(footer,0,bottom,W,fh);
+ const tx=526,tw=W-tx-46;
  const name=String(props.fullName||'Participant').trim();
+ const statement='In the coming weeks, I will strengthen my climate leadership, turn knowledge into action and help shape a more resilient future.';
  let size=55,lines=[];
- for(;size>=20;size-=1){ctx.font='750 '+size+'px Arial, sans-serif';lines=wrapText(ctx,name,tw);if(lines.length<=4&&lines.every(line=>ctx.measureText(line).width<=tw))break}
- const lineHeight=size*1.17,top=center-(lines.length*lineHeight)/2;
- ctx.fillStyle='#0E4D4A';ctx.fillRect(tx,top-34,64,5);
- ctx.fillStyle='#0E4D4A';ctx.font='750 '+size+'px Arial, sans-serif';ctx.textBaseline='top';
- lines.forEach((line,i)=>ctx.fillText(line,tx,top+i*lineHeight,tw));
+ for(;size>=25;size-=1){
+   ctx.font='700 '+size+'px Arial, sans-serif';lines=wrapText(ctx,name,tw);
+   if(lines.length<=4&&lines.every(line=>ctx.measureText(line).width<=tw))break;
+ }
+ size=Math.max(25,size);
+ const lineHeight=size*1.14;
+ ctx.font='400 31px Arial, sans-serif';
+ const quoteLines=wrapText(ctx,statement,tw),quoteHeight=41;
+ const nameHeight=lines.length*lineHeight;
+ const totalHeight=8+25+nameHeight+22+quoteLines.length*quoteHeight;
+ const top=hh+(bodyHeight-totalHeight)/2;
+ ctx.fillStyle='#a5d841';ctx.fillRect(tx,top,70,6);
+ ctx.textBaseline='top';ctx.font='700 '+size+'px Arial, sans-serif';ctx.fillStyle='#fff';
+ lines.forEach((line,i)=>ctx.fillText(line,tx,top+31+i*lineHeight,tw));
+ ctx.font='400 31px Arial, sans-serif';ctx.fillStyle='#E7F5E9';
+ quoteLines.forEach((line,i)=>ctx.fillText(line,tx,top+31+nameHeight+22+i*quoteHeight,tw));
  ctx.textBaseline='alphabetic';
 }
 
