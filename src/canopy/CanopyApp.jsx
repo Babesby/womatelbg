@@ -207,7 +207,7 @@ const CANOPY_TESTER_WORKSPACES=[
  {cohort_key:'she-leads-climate-c3-2027',region:'Africa',cohort_number:3,cohort_year:2027},
 ];
 const CANOPY_TESTER_COHORTS=new Set(CANOPY_TESTER_WORKSPACES.map(c=>c.cohort_key));
-function isCanopyTester(viewer){return String(viewer?.user?.email||'').trim().toLowerCase()===CANOPY_TESTER_EMAIL||viewer?.selectionPreviewCohort==='she-leads-asia-c1-2027'}
+function isCanopyTester(viewer){return String(viewer?.user?.email||'').trim().toLowerCase()===CANOPY_TESTER_EMAIL}
 function getCanopyTesterCohort(viewer){if(viewer?.selectionPreviewCohort==='she-leads-asia-c1-2027')return viewer.selectionPreviewCohort;try{const value=sessionStorage.getItem(CANOPY_TESTER_COHORT_KEY)||'2026';return CANOPY_TESTER_COHORTS.has(value)?value:'2026'}catch{return'2026'}}
 function setCanopyTesterCohort(value){const next=CANOPY_TESTER_COHORTS.has(value)?value:'2026';try{sessionStorage.setItem(CANOPY_TESTER_COHORT_KEY,next)}catch{}return next}
 function canopyTesterCohortLabel(value){return value==='she-leads-climate-c3-2027'?'Cohort 3 · 2027 · Africa':value==='she-leads-asia-c1-2027'?'Cohort 1 · 2027 · Asia':'Cohort 2 · 2026'}
