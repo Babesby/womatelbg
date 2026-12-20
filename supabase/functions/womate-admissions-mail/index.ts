@@ -350,11 +350,11 @@ function staffSelectionEmail(p,preview=false){
  "Your approved module-specific Coordinator Handbook is attached. Please review it before the module begins.",
  "To access your assigned Canopy staff workspace, sign in using the email address provided in your application and activate your appointment. No further confirmation of interest is required."
  ]:isSpeaker?[
- "We are honoured to welcome your expertise and professional voice to our inaugural Asian cohort. Your interview-style session will be hosted on YouTube, with an anticipated audience of over 1,000 learners across Asia. Your insights will help inspire emerging women climate leaders and shape meaningful conversations aligned with your assigned module.",
+ "We are honoured to welcome your expertise and distinguished professional voice to our inaugural Asian cohort. Your interview-style session will take place live on YouTube, with an anticipated audience of over 1,000 learners across Asia. This presents a prestigious international platform to share your expertise, inspire emerging women climate leaders and contribute to meaningful regional climate dialogue.",
  "Your approved Speaker Guide is attached, including session details and preparation instructions.",
  "To prepare your official session artwork, kindly reply with a high-resolution portrait photograph, your preferred name and professional title, institutional affiliation (if applicable), a brief professional biography, and your proposed presentation or discussion title."
  ]:[
- "We are honoured to welcome you as a host for our inaugural Asian cohort. With over 1,000 learners across Asia expected to tune in on YouTube, your professional presence will help shape the learning experience, introduce the speaker and facilitate an engaging, inclusive discussion.",
+ "We are delighted to welcome you as a Programme Host for our inaugural Asian cohort. You will host a live session on YouTube, engaging an anticipated audience of over 1,000 learners across Asia. Your professional presence will be instrumental in shaping this international learning experience, facilitating insightful conversations and inspiring the next generation of women climate leaders.",
  "Your approved Host Session Instruction Sheet is attached, including the session structure and moderation guide.",
  "To prepare your official session artwork, kindly reply with a high-resolution portrait photograph, your preferred name and professional title, institutional affiliation (if applicable), and a brief professional biography."
  ];
