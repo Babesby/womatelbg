@@ -62,14 +62,14 @@ export function mountSelectedDirectory(){
       <summary class="selected-directory-summary">
         <span class="selected-directory-summary-icon" aria-hidden="true">⌄</span>
         <span class="selected-directory-summary-content">
-          <span class="selected-directory-kicker">SHE LEADS · SELECTED PARTICIPANTS</span>
-          <strong>Meet the selected participants.</strong>
-          <span>2026 Cohort 2 · 993 selected participants</span>
+          
+          <strong>Selected participants</strong>
+          
         </span>
       </summary>
       <div class="selected-directory-expanded">
       <div class="selected-directory-cohort-picker">
-        <label for="womate-selected-cohort">Choose a cohort</label>
+        <label for="womate-selected-cohort">Cohort</label>
         <select id="womate-selected-cohort">
           <option value="2026">Africa · Cohort 2 · 2026 (993 selected)</option>
           <option value="africa2027">Africa · Cohort 3 · 2027</option>
@@ -79,8 +79,8 @@ export function mountSelectedDirectory(){
     <div class="selected-directory-head">
       <div>
         <div class="selected-directory-kicker" data-directory-kicker>SHE LEADS · COHORT 2 · 2026</div>
-        <h2 data-directory-heading>Find your name and selection code.</h2>
-        <p data-directory-description>Search the 2026 archive by country, name or historical code. Newer cohorts feature only participants who choose to be publicly recognised.</p>
+        <h2 data-directory-heading>2026 selection archive</h2>
+        <p data-directory-description>Search by name, country or historical code.</p>
       </div>
       <div class="selected-directory-stat"><strong data-directory-count>993</strong><span data-directory-stat-label>selected participants · 2026</span></div>
     </div>
@@ -92,7 +92,7 @@ export function mountSelectedDirectory(){
       <div class="selected-directory-country-label">Filter by country</div>
       <div class="selected-directory-countries" role="list" aria-label="Filter selected participants by country"></div>
     </div>
-    <div class="selected-directory-status" aria-live="polite">Expand the archive to browse Cohort 2 selections.</div>
+    <div class="selected-directory-status" aria-live="polite"></div>
     <div class="selected-directory-grid"></div>
     <button type="button" class="selected-directory-more" hidden>Show more</button>
     </div>
@@ -101,7 +101,7 @@ export function mountSelectedDirectory(){
 
   const form=host.querySelector('form');
   const anchor=form?.closest('section')||form?.parentElement;
-  if(anchor&&anchor.parentElement===host)host.insertBefore(section,anchor);else host.prepend(section);
+  host.appendChild(section);
 
   const disclosure=section.querySelector('.selected-directory-disclosure');
   const selector=section.querySelector('#womate-selected-cohort');
@@ -195,7 +195,7 @@ export function mountSelectedDirectory(){
         card.append(top,name,codeWrap,actions);
       }else{
         const note=document.createElement('p');note.className='selected-directory-private-note';
-        note.textContent='Selected participant · Private verification code not displayed';
+        note.textContent='Selected participant';
         card.append(top,name,note);
       }
       grid.appendChild(card);
@@ -237,8 +237,8 @@ export function mountSelectedDirectory(){
     status.classList.remove('is-error');
     if(isArchive){
       kicker.textContent='SHE LEADS · COHORT 2 · 2026';
-      heading.textContent='Find your name and selection code.';
-      description.textContent='Search the historical 2026 selected-participant archive by country, name or code.';
+      heading.textContent='2026 selection archive';
+      description.textContent='Search by name, country or historical code.';
       statLabel.textContent='selected participants · 2026';
       search.placeholder='Type your name or selection code';
       rows=legacyRows;
@@ -246,8 +246,8 @@ export function mountSelectedDirectory(){
       return;
     }
     kicker.textContent=choice==='asia2027'?'SHE LEADS · ASIA · COHORT 1 · 2027':'SHE LEADS · AFRICA · COHORT 3 · 2027';
-    heading.textContent='Meet the selected participants.';
-    description.textContent='Names and countries are drawn from official WOMATE admissions records, displayed only after the participant opts in and WOMATE publishes the cohort. Selection codes stay private.';
+    heading.textContent='Selected participants';
+    description.textContent='2027 names are opt-in. Selection codes stay private.';
     statLabel.textContent='participants choosing to be featured';
     search.placeholder='Search a participant’s name';
     rows=[];grid.replaceChildren();countries.replaceChildren();
@@ -257,7 +257,7 @@ export function mountSelectedDirectory(){
       if(pendingRequest!==thisRequest||selector.value!==choice)return;
       if(!data?.published){
         stat.hidden=true;tools.hidden=true;grid.hidden=true;
-        status.textContent='This cohort’s selected-participant showcase has not been published by WOMATE yet. Selected participants can still verify their private code and create their official image above.';
+        status.textContent='Not published yet.';
         return;
       }
       rows=Array.isArray(data.rows)?data.rows.filter(x=>x.fullName&&x.countryName):[];

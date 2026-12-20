@@ -618,3 +618,8 @@ html[data-canopy-theme="dark"] .cgrad-page.cgrad-open{--grad-bg:#102923;--grad-s
  .cgrad-open .cgrad-stage-placeholder{padding:14px;gap:9px}
  .cgrad-open .cgrad-stage-placeholder>span:nth-child(3){font-size:13px;line-height:1.45}
 }
+
+/* Restore the actual balloon artwork at the edges without obscuring the message. */
+.cgrad-open .cgrad-celebrate::after{content:"";position:absolute;inset:auto 0 0 auto;width:clamp(105px,22%,260px);height:100%;background:url('/assets/canopy/graduation/balloons.webp') right bottom/contain no-repeat;z-index:-1;pointer-events:none;opacity:.95}
+.cgrad-open .cgrad-heroCopy{position:relative;z-index:1;max-width:76%}
+@media(max-width:640px){.cgrad-open .cgrad-celebrate::after{width:30%;height:65%;opacity:.65}.cgrad-open .cgrad-heroCopy{max-width:100%;z-index:1}.cgrad-page.cgrad-open .cgrad-celebrate h1{text-shadow:0 2px 8px #073b39}}

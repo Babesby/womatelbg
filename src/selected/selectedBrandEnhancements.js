@@ -19,17 +19,12 @@ const SHARE={
  }
 };
 let currentSelection=null;
+window.addEventListener('womate:selected-verified',event=>{currentSelection=event.detail?.verified?event.detail:null});
 function selectedShare(){return SHARE[currentSelection?.programmeSlug]||null}
 function caption(){
  const cohort=selectedShare();
  if(!cohort)return "Your WOMATE selection is worth celebrating. Verify your personal selection code above to see a suggested caption tailored to your cohort.";
- return `I’m excited to share that I have been selected for the ${cohort.programme} by WOMATE.
-
-Over the coming weeks, I’ll be strengthening my understanding of climate issues, leadership skills and ability to turn learning into practical action.
-
-I’m looking forward to learning, connecting and contributing alongside ${cohort.community}.
-
-This is the beginning of a journey, and I intend to make the opportunity count.`;
+ return `I’m excited to have been selected for the ${cohort.programme} by WOMATE. I look forward to learning, connecting and taking climate action alongside ${cohort.community}.`;
 }
 function hashtags(){
  return selectedShare()?.hashtags||'#WOMATE #SheLeads #SheLeads2027 #WomenInClimate #ClimateLeadership #ClimateAction';
@@ -41,11 +36,11 @@ function copy(value,button){
 function mount(){
  if(document.querySelector('.selected-share-kit'))return;
  const host=document.querySelector('main')||document.body;
- const box=document.createElement('section');box.className='selected-share-kit';
- box.innerHTML=`<div class="selected-share-eyebrow">READY TO SHARE</div><h2>Suggested caption</h2><p class="selected-share-note">Make it yours before you post.</p><div class="selected-caption-text"></div><div class="selected-share-actions"><button type="button" class="selected-copy-caption">Copy caption</button></div><h3>Suggested hashtags</h3><div class="selected-hashtags"></div><div class="selected-share-actions"><button type="button" class="selected-copy-tags">Copy hashtags</button></div></section>`;
+ const box=document.createElement('details');box.className='selected-share-kit';box.hidden=true;
+ box.innerHTML=`<summary>Share caption &amp; hashtags</summary><div class="selected-caption-text"></div><div class="selected-share-actions"><button type="button" class="selected-copy-caption">Copy caption</button></div><div class="selected-hashtags"></div><div class="selected-share-actions"><button type="button" class="selected-copy-tags">Copy hashtags</button></div>`;
  host.appendChild(box);
  const ct=box.querySelector('.selected-caption-text'),ht=box.querySelector('.selected-hashtags');
- const update=()=>{ct.textContent=caption();ht.textContent=hashtags()};
+ const update=()=>{box.hidden=!selectedShare();if(box.hidden)box.open=false;ct.textContent=caption();ht.textContent=hashtags()};
  update();
  box.querySelector('.selected-copy-caption').onclick=e=>copy(caption(),e.currentTarget);
  box.querySelector('.selected-copy-tags').onclick=e=>copy(hashtags(),e.currentTarget);
