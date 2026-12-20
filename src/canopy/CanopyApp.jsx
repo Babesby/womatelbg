@@ -137,8 +137,7 @@ const Canopy2027AdminWorkspace = canopyDeferred(() => import('./Canopy2027AdminW
 const CanopyGraduatePlacementAdmin = canopyDeferred(() => import('./CanopyGraduatePlacementAdmin'));
 
 import React,{lazy,Suspense,useEffect,useMemo,useRef,useState}from'react';
-import {getMyGraduationFeedback2026,getCanopyTesterFeedback2026Status} from './canopyApi';
-import './canopyGraduationFeedback.css';
+import {FeedbackPreview,GraduationFeedbackGate} from './CanopyGraduationFeedback';
 import {Helmet}from'react-helmet-async';
 const CanopyAssignmentsV2=canopyDeferred(()=>import('./CanopyAssignmentsV2'));
 const Spotlight2027Admin=canopyDeferred(()=>import('./Spotlight2027').then(m=>({default:m.Spotlight2027Admin})));
@@ -505,7 +504,7 @@ const manager=canManageCanopy(viewer);
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
  const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/')); 
  const courseItems=[['/canopy/manage/courses','Overview',BarChart3],['/canopy/manage/courses/applications','Instructor applications',UsersRound],['/canopy/manage/courses/proposals','Course proposals',FileText],['/canopy/manage/courses/catalog','Course management',BookOpen],['/canopy/manage/courses/masterclasses','Masterclass review',BookMarked],['/canopy/manage/courses/assessments','Assessment review',ClipboardCheck],['/canopy/manage/courses/learners','Learners & enrolments',UsersRound],['/canopy/manage/courses/certificates','Certificates',Award],['/canopy/manage/courses/reports','Reports & analytics',BarChart3],['/canopy/manage/courses/settings','Course settings',ShieldCheck],['/canopy/courses','Course library',GraduationCap]];
- const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/feedback-2026','Preview 2026 feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
+ const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/feedback','Feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
  const items=!courseAdmin&&viewer?.staffAccess&&viewer?.cohortStaff?.some(a=>a.status==='active')?[['/canopy/cohort-staff','Asia 2027 staff workspace',Globe2],...baseItems]:baseItems;
  return <><aside
  id="canopy-navigation-drawer"
@@ -541,7 +540,7 @@ const manager=canManageCanopy(viewer);
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],
        ['Community & opportunities',UsersRound,['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations']],
        ['Graduation & alumni',GraduationCap,['/canopy/graduation','/canopy/certificate','/canopy/graduate-opportunities','/canopy/alumni-checkin']],
-       ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/feedback-2026','/canopy/test/mission-closed']]
+       ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/feedback','/canopy/test/mission-closed']]
      ].map(([label,Icon,paths])=>{
        const children=items.filter(([p])=>paths.includes(p));
        return children.length?<details className="canopyNavGroup" key={label} defaultOpen={children.some(([p])=>route()===p)}>
@@ -671,14 +670,7 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
 {!manager&&!staff&&!tester&&<GraduateOpportunitiesNotice viewer={viewer}/>}{!manager&&!staff&&!isPost2026RuntimeCohort(tester?getCanopyTesterCohort():viewer?.runtimeCohort?.cohort_key)&&route()==='/canopy/assignments'&&<section className="canopyC2Policy" aria-label="WOMATE Participation and Assessment Policy"><h2>WOMATE Participation &amp; Assessment Policy</h2><p><strong>Assignment deadlines:</strong> Once the applicable 24-hour or 48-hour grace period has expired, individual extensions are not available. Any platform-wide correction must be approved and applied fairly to all affected learners.</p><p><strong>Mission participation:</strong> Learners must not delay their contributions because of inactive teammates. Each participant should submit an individual report explaining their work.</p><p><strong>Evidence:</strong> Every individual mission contribution must include appropriate supporting evidence. Submission alone does not guarantee approval.</p><p><strong>Assessment:</strong> WOMATE reserves the right to request revisions or reject contributions that do not meet the published requirements.</p><p><strong>Accountability:</strong> Every participant is responsible for their learning, attendance, assignments and mission activities.</p></section>}</div></div>
 }
 
-function GraduationFeedback2026({session,tester=false}){
- const[state,setState]=useState(null),[testReceipt,setTestReceipt]=useState(null),[error,setError]=useState(''),[checking,setChecking]=useState(false);
- useEffect(()=>{let live=true;const fn=tester?getCanopyTesterFeedback2026Status:getMyGraduationFeedback2026;fn(session).then(d=>{if(!live)return;if(tester)setTestReceipt(d);else setState(d)}).catch(e=>{if(live)setError(e.message)});return()=>{live=false}},[session?.access_token,tester]);
- async function check(){setChecking(true);setError('');try{if(tester)setTestReceipt(await getCanopyTesterFeedback2026Status(session));else setState(await getMyGraduationFeedback2026(session))}catch(e){setError(e.message)}finally{setChecking(false)}}
- if(tester&&testReceipt?.email_matched)return null;
- if(!tester&&(!state?.applies||!state?.open||state?.verified))return null;
- return <div className="cfeed-backdrop"><section className="cfeed-modal" role="dialog" aria-modal="true" aria-labelledby="cfeed-heading"><div className="cfeed-head"><small>WOMATE · SHE LEADS CLIMATE 2026</small><span>{tester?'PROGRAMME OVERVIEW':'28 OCTOBER · PRE-GRADUATION'}</span></div><div className="cfeed-body"><div className="cfeed-count">01 / 01 · REQUIRED FEEDBACK</div><h2 id="cfeed-heading">Before we celebrate, we want to hear from you.</h2><p>Please share your experience and help shape future WOMATE programmes. Complete the programme evaluation form before graduation on 29 October.</p><div className="cfeed-actions"><a className="cfeed-primary" href="https://forms.gle/7pj68kYGBHPnm5mY8" target="_blank" rel="noopener noreferrer">Fill the feedback form <ArrowRight size={16}/></a></div>{tester&&<div className="cfeed-check" role="status"><strong>{testReceipt?.email_matched?'TEST PASSED — REAL GOOGLE FORM RESPONSE MATCHED':'TEST PENDING — NO MATCH YET'}</strong><span>{testReceipt?.email_matched?'Google Forms response found in the connected sheet (row '+testReceipt.sheet_row+'). Registered tester email and name matched. No learner completion records were changed.':'Checking the response sheet result for this tester. No learner completion records were changed.'}</span></div>}<button type="button" className="cfeed-confirm" disabled={checking} onClick={check}>{checking?'Checking…':'Check my feedback status'}</button>{state?.verified&&<p className="cfeed-note">Thank you for your feedback! Your programme evaluation is complete.</p>}{error&&<p className="cfeed-error" role="alert">{error}</p>}<p className="cfeed-note">Use the same full name as your Canopy profile when filling out the form. If you've already submitted it, please allow time for your completion status to update. You do not need to submit another response.</p></div></section></div>
-}
+
 function Dashboard({viewer,progress,submissions=[]}){
  const done=new Set(progress.filter(x=>x.completed).map(x=>x.lesson_id));
  const completed=done.size,pct=Math.round(completed/totalLessons*100);
@@ -1567,7 +1559,9 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     if(testerCohortKey!=='she-leads-asia-c1-2027')return <CanopyRedirect to="/canopy/classroom" replace/>;
     content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={testerCohortKey} membershipStatus="active" path={path} tester/>;
  } else if(tester&&path==='/canopy/test/feedback-2026'){
-   content=<main className="canopyDashboard"><h1>2026 Feedback · Tester verification</h1><p>Test-only feedback verification. Learner dashboards no longer display a mandatory feedback popup.</p><p>This is tester-only verification; no learner completion or certificate record was changed.</p><a href="/canopy/classroom">Return to Canopy classroom</a><GraduationFeedback2026 session={viewer.session} tester/></main>;
+   return <CanopyRedirect to="/canopy/test/feedback" replace/>;
+ } else if(tester&&path==='/canopy/test/feedback'){
+   content=<FeedbackPreview viewer={viewer} cohortKey={testerCohortKey}/>;
   } else if(!manager&&(path==='/canopy/courses'||path.startsWith('/canopy/courses/'))){
   content=<CanopyCourses viewer={viewer} path={path} tester={tester&&testerRuntimeCohort?.cohort_key==='she-leads-asia-c1-2027'}/>;
  } else if(runtimeCohort&&(['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/schedule','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/canvas','/canopy/opportunity-board','/canopy/funding'].includes(path)||path.startsWith('/canopy/course/she-leads/'))){
@@ -1642,5 +1636,5 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     onCourses={go}
     onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key)||key===testerCohortKey)return;setCanopyTesterCohort(key);setTesterSelection(key);const shared=['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/alumni-checkin','/canopy/canvas','/canopy/opportunity-board','/canopy/funding','/canopy/profile','/canopy/notifications'];if(!shared.includes(path))go(path.startsWith('/canopy/course/she-leads/')?'/canopy/course/she-leads':'/canopy/classroom')}}/>
   :null;
- return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} adminCohort={selectedAdminCohort} workspaceSwitcher={workspaceSwitcher}><React.Fragment key={tester?testerCohortKey:undefined}>{content}</React.Fragment></LearnerShell></>
+ return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} adminCohort={selectedAdminCohort} workspaceSwitcher={workspaceSwitcher}><React.Fragment key={tester?testerCohortKey:undefined}>{content}</React.Fragment></LearnerShell>{learnerRuntimeCohort&&['active','completed'].includes(learnerRuntimeCohort.membership_status)&&['she-leads-asia-c1-2027','she-leads-climate-c3-2027'].includes(learnerRuntimeCohort.cohort_key)&&<GraduationFeedbackGate key={learnerRuntimeCohort.cohort_key+':'+viewer.user.id} viewer={viewer} cohortKey={learnerRuntimeCohort.cohort_key}/>}</>
 }

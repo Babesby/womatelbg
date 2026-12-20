@@ -68,3 +68,18 @@ html[data-canopy-theme="dark"] .canopyInboxCard:not(.is-unread){--card-bg:#18352
  .canopyInbox .canopyInboxCardFoot>.canopyInboxMark{margin-left:0}
  .canopyInbox .canopyInboxCardFoot>button{min-height:44px}
 }
+/* Lightweight inbox rows: shorter previews, slimmer spacing and neutral read surfaces. */
+.canopyInbox{max-width:1040px;padding:clamp(14px,2vw,24px) clamp(12px,2vw,24px) 40px}
+.canopyInboxGrid{gap:9px}
+.canopyInboxCard{padding:12px 14px;gap:4px;border-radius:9px;min-height:0;box-shadow:none}
+.canopyInboxCardHead{margin-bottom:0;gap:5px}
+.canopyInboxTypeIcon{width:25px;height:25px;border-radius:6px}
+.canopyInboxTypeIcon svg{width:14px;height:14px}
+.canopyInboxClear{width:30px;height:30px;min-width:30px}
+.canopyInboxCard h3{font-size:14px;line-height:1.35}
+.canopyInboxBody{font-size:12px;line-height:1.55;margin:0}
+.canopyInboxCardFoot{margin:0;gap:4px 12px}
+.canopyInbox .canopyInboxCardFoot>button{min-height:28px;padding:3px 0;font-size:11px}
+.canopyInboxGroup>h2{padding:15px 0 8px}
+@container canopy-inbox (min-width:790px){.canopyInboxGrid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container canopy-inbox (max-width:540px){.canopyInboxCard{padding:11px 12px}.canopyInbox .canopyInboxCardFoot>button{min-height:38px;font-size:12px}.canopyInboxClear{min-width:36px;width:36px;height:36px}}

@@ -14,7 +14,7 @@ function notificationTone(n){
  if(/reminder|checkin|grace|invite|request/.test(type)||/\b(reminder|deadline|check-in|invitation)\b/.test(title))return {tone:'yellow',label:'Reminder',important:importantTypes.has(type)||/\b(final|deadline|important)\b/.test(title)};
  return {tone:'yellow',label:'Update',important:importantTypes.has(type)||/\b(important|deadline)\b/.test(title)};
 }
-function shortMessage(body){const full=String(body||'').trim();const compact=full.replace(/\s+/g,' ');if(compact.length<=190)return {full,preview:compact,long:/[\r\n]/.test(full)};const slice=compact.slice(0,190);const boundary=slice.lastIndexOf(' ');return {full,preview:(boundary>130?slice.slice(0,boundary):slice)+'…',long:true};}
+function shortMessage(body){const full=String(body||'').trim();const compact=full.replace(/\s+/g,' ');if(compact.length<=135)return {full,preview:compact,long:/[\r\n]/.test(full)};const slice=compact.slice(0,135);const boundary=slice.lastIndexOf(' ');return {full,preview:(boundary>85?slice.slice(0,boundary):slice)+'…',long:true};}
 
 export default function CanopyNotifications({viewer}){
   const[items,setItems]=useState([]);const [loading,setLoading]=useState(true);const seq=useRef(0);
