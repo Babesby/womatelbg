@@ -35,6 +35,8 @@
 .canopyInboxClear:hover,.canopyInboxCard button:hover{background:color-mix(in srgb,var(--card-accent) 9%,transparent)}
 .canopyInboxCard h3{font-weight:700;font-size:16px;line-height:1.35;letter-spacing:-.01em;margin:0;color:var(--card-ink)}
 .canopyInboxCard.is-unread{border-color:var(--card-accent)}
+/* Message category remains visible in the icon, but only unread cards use coloured surfaces. */
+.canopyInboxCard:not(.is-unread){--card-bg:#fff;--card-border:#dce5df;--card-ink:var(--inbox-ink);--card-muted:var(--inbox-muted)}
 .canopyInboxCard time{font-size:11px;color:var(--card-muted);line-height:1.4}
 .canopyInboxBody{margin:2px 0 0;color:var(--card-muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .canopyInboxBody.is-full{white-space:pre-line}
@@ -54,6 +56,7 @@ html[data-canopy-theme="dark"] .canopyInboxFilters button[aria-pressed=true]{col
 html[data-canopy-theme="dark"] .canopyInboxCard{--card-bg:#39331d;--card-border:#78622b;--card-accent:#f4d778;--card-ink:#fff3d2;--card-muted:#ddcba1}
 html[data-canopy-theme="dark"] .canopyInboxCard.tone-green{--card-bg:#203e2d;--card-border:#466744;--card-accent:#c0ec8b;--card-ink:#e4f4e1;--card-muted:#c0d9bd}
 html[data-canopy-theme="dark"] .canopyInboxCard.tone-red{--card-bg:#452d29;--card-border:#82534b;--card-accent:#ffb6a8;--card-ink:#ffe8e4;--card-muted:#e4c0b8}
+html[data-canopy-theme="dark"] .canopyInboxCard:not(.is-unread){--card-bg:#18352b;--card-border:var(--inbox-line);--card-ink:var(--inbox-ink);--card-muted:var(--inbox-muted)}
 @container canopy-inbox (min-width: 790px){.canopyInboxGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}
 @container canopy-inbox (max-width: 540px){
  .canopyInboxToolbar{gap:9px}

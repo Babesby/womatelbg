@@ -385,7 +385,7 @@ export default function AsiaGraduationReadiness({
 
     icon={ClipboardCheck}
 
-    title="WOMATE approval"
+    title="Final eligibility verification"
 
     complete={approved}
 
@@ -398,7 +398,7 @@ export default function AsiaGraduationReadiness({
        ?'Administrative approval recorded.'
        :loading||error
         ?'Approval status is being verified.'
-        :'Official administrative approval is pending.'
+        :'WOMATE will confirm your eligibility before issuing your certificate.'
     }
 
    />
