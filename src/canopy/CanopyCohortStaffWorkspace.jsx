@@ -75,7 +75,7 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
  const modules=wide?MODULES:MODULES.includes(assignedModule)?[assignedModule]:[];
  const activeModule=modules.includes(module)?module:modules[0]||'';
  useEffect(()=>{setView(initialPage)},[initialPage]);
- const needsDashboard=['overview','learners','reports'].includes(page);
+ const needsDashboard=!coordinator&&['overview','learners','reports'].includes(page);
  const needsSchedule=page==='overview'||page==='schedule'&&(!wide||preview);
 
  useEffect(()=>{let active=true;setError('');if(!cohort||!needsDashboard)return;
@@ -98,6 +98,7 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
  useEffect(()=>{if(!open)return;const esc=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[open]);
  const roleLabel=roles[role]||role;
  const title=pages.find(([k])=>k===page)?.[1]||'Workspace';
+ const directHandbook=coordinator&&page==='handbooks';
  const counts=(valid?.submission_counts||[]).filter(r=>modules.includes(r.module_id));
  const pending=sum(counts,r=>r.status==='submitted');
  const approved=sum(counts,r=>r.status==='approved');
@@ -119,15 +120,16 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
    <header className="cstaffTop"><button className="cstaffMenu" aria-label="Open staff navigation" aria-expanded={open} onClick={()=>setOpen(true)}><Menu/></button><div className="cstaff27Identity"><b>Welcome {name}</b></div><div className="cstaff27TopActions">{!preview&&selectedRoles.length>1&&<select aria-label="Staff role" className="cstaffRoleSwitch" value={role} onChange={e=>{const r=e.target.value;const a=selectedRoles.find(a=>a.staff_role===r);if(!a)return;setSelectedRole(r);setView('overview');setNotice('');try{sessionStorage.setItem(selectionKey,JSON.stringify({cohort_key:a.cohort_key,staff_role:a.staff_role,module_id:a.module_id}))}catch{}}}>{selectedRoles.map(a=><option key={a.staff_role} value={a.staff_role}>{roles[a.staff_role]||a.staff_role}</option>)}</select>}<button className="cstaffSignout" aria-label="Refresh workspace" onClick={()=>setReload(n=>n+1)} disabled={busy}><RefreshCw size={16}/><span>Refresh</span></button><button className="cstaffSignout" aria-label={preview?'Exit preview':'Sign out'} onClick={onSignOut}><LogOut size={16}/><span>{preview?'Exit preview':'Sign out'}</span></button></div></header>
    <main className="cstaffContent">
     {preview&&<div className="cstaff27Preview"><div><strong>Administrator preview</strong><small>Simulated learner records. Same staff interface; actions cannot change live records.</small></div><label>Role<select value={previewRole} onChange={e=>onPreviewRoleChange?.(e.target.value)}>{['programme_coordinator','programme_lead','programme_operations'].map(r=><option key={r} value={r}>{r==='programme_lead'?'Programme Manager':r==='programme_operations'?'Deputy Programme Manager (DPM)':roles[r]}</option>)}</select></label>{previewRole==='programme_coordinator'&&<label>Assigned module<select value={previewModule} onChange={e=>onPreviewModuleChange?.(e.target.value)}>{MODULES.map(m=><option key={m} value={m}>Module {m}</option>)}</select></label>}</div>}
-    <div className="cstaff27PageHeading"><div className="cstaffPageHead"><h1>{title}</h1></div>{!preview&&new Set(assignments.map(a=>a.cohort_key)).size>1&&<label className="cstaff27Select"><span>Assigned cohort</span><select value={cohort} onChange={e=>changeCohort(e.target.value)}>{[...new Set(assignments.map(a=>a.cohort_key))].map(k=><option key={k} value={k}>{labels[k]||k}</option>)}</select></label>}</div>
+    <div className={directHandbook?"cstaff27PageHeading handbookHeading":"cstaff27PageHeading"}>{!directHandbook&&<div className="cstaffPageHead"><h1>{title}</h1></div>}{!preview&&new Set(assignments.map(a=>a.cohort_key)).size>1&&<label className="cstaff27Select"><span>Assigned cohort</span><select value={cohort} onChange={e=>changeCohort(e.target.value)}>{[...new Set(assignments.map(a=>a.cohort_key))].map(k=><option key={k} value={k}>{labels[k]||k}</option>)}</select></label>}</div>
     {needsDashboard&&error&&<div className="cstaff27Alert" role="alert">{error} {!valid&&<button className="cstaffAction subtle" onClick={()=>setReload(n=>n+1)}>Retry</button>}</div>}
     {notice&&<p className="cstaffMsg" role="status">{notice}</p>}
     {recordError&&['overview','learners','reviews','attendance'].includes(page)&&<div className="cstaff27Alert" role="alert">{recordError} <button className="cstaffAction subtle" onClick={()=>setReload(n=>n+1)}>Retry</button></div>}
     {needsDashboard&&!valid?<div className="cstaffLoading" role="status"><BookOpen/><span>{error?'Workspace not available':'Opening authorised workspace…'}</span></div>:<>
-    {page==='overview'&&<>
+    {page==='overview'&&coordinator&&<CoordinatorOverview cohort={cohort} module={activeModule} schedule={currentSchedule} scheduleError={scheduleError} retry={()=>setReload(n=>n+1)} changePage={changePage} canHandbook={canHandbook}/>}
+    {page==='overview'&&!coordinator&&<>
      {canAttend&&<StaffAssessmentChart counts={counts} learners={wide?valid.active_learners:recordsReady?roster.length:null}/>}
      <div className="cstaff27OverviewGrid"><Panel title="Next live session" compact><div className="cstaff27Next"><CalendarDays/><div>{next?<><span>MODULE {next[0]}</span><h3>{shortTitle(cohort,next[0])}</h3><p>{toDate(next[1].starts_at)}</p><small>{next[1]?.speaker_name||'Speaker to be confirmed'}</small></>:<h3>{scheduleError?'Schedule unavailable':currentSchedule?'No upcoming session':'Loading schedule…'}</h3>}</div></div><button className="cstaffAction subtle" onClick={()=>changePage('schedule')}>Open schedule <ChevronRight size={15}/></button></Panel>
-     {coordinator&&<Panel title="Module operations" compact><div className="cstaff27Queue"><button onClick={()=>changePage('communications')}><MessageSquare/><span>Communications</span><ChevronRight/></button><button onClick={()=>changePage('spotlight')}><Sparkles/><span>Canopy Spotlight</span><ChevronRight/></button></div></Panel>}{canAttend&&<Panel title="Action queue" compact><div className="cstaff27Queue">{canReview&&<button onClick={()=>changePage('reviews')}><ClipboardCheck/><span>Assignments awaiting review</span><strong>{pending}</strong><ChevronRight/></button>}<button onClick={()=>changePage('attendance')}><CheckCircle2/><span>Attendance unrecorded · Module {activeModule}</span><strong>{recordsReady?roster.filter(r=>r.attended==null).length:'—'}</strong><ChevronRight/></button><button onClick={()=>changePage('learners')}><UsersRound/><span>Learner progress</span><strong>{recordsReady?roster.length:'—'}</strong><ChevronRight/></button></div></Panel>}</div>
+     {canAttend&&<Panel title="Action queue" compact><div className="cstaff27Queue">{canReview&&<button onClick={()=>changePage('reviews')}><ClipboardCheck/><span>Assignments awaiting review</span><strong>{pending}</strong><ChevronRight/></button>}<button onClick={()=>changePage('attendance')}><CheckCircle2/><span>Attendance unrecorded · Module {activeModule}</span><strong>{recordsReady?roster.filter(r=>r.attended==null).length:'—'}</strong><ChevronRight/></button><button onClick={()=>changePage('learners')}><UsersRound/><span>Learner progress</span><strong>{recordsReady?roster.length:'—'}</strong><ChevronRight/></button></div></Panel>}</div>
      {canAttend&&<Panel title="Module delivery overview"><StaffModuleChart counts={counts} modules={modules}/></Panel>}
     </>}
     {page==='learners'&&<LearnersPage key={cohort+activeModule} cohort={cohort} dashboard={valid} current={current} modules={modules} module={activeModule} onModule={setModule}/>}
@@ -141,11 +143,38 @@ export default function CohortStaffWorkspace({viewer,onSignOut,onLegacy=null,pre
     {page==='missions'&&wide&&<CanopyMissionAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} embedded/>}
     {page==='schedule'&&(wide?<Canopy2027ScheduleAdmin key={cohort} viewer={viewer} cohortKey={cohort} tester={preview} previewSchedule={currentSchedule}/>:currentSchedule?<Canopy2027ScheduleLearner cohortKey={cohort} schedule={currentSchedule} moduleIds={modules} tester={preview} embedded/>:<div role={scheduleError?'alert':'status'} className="cstaff27Alert">{scheduleError||'Loading schedule…'}{scheduleError&&<button className="cstaffAction" onClick={()=>setReload(n=>n+1)}>Retry</button>}</div>)}
     {page==='reports'&&<><StaffAssessmentChart counts={counts}/><Panel title="Module delivery report"><StaffModuleChart counts={counts} modules={modules}/></Panel><Panel title="Lesson progress"><StaffLessonChart learners={(valid.learners||[]).filter(r=>modules.includes(r.module_id))} modules={modules}/></Panel></>}
-    {page==='handbooks'&&<CanopyStaffHandbooks key={cohort+activeModule} viewer={viewer} embedded previewRole={preview?previewRole:null} previewModule={preview?previewModule:null}/>}
+    {page==='handbooks'&&<CanopyStaffHandbooks key={cohort+activeModule} viewer={viewer} embedded previewRole={preview?previewRole:null} previewModule={preview?previewModule:null} coordinatorModule={activeModule}/>}
     </>}
    </main>
   </div>
  </div>
+}
+function CoordinatorOverview({cohort,module,schedule,scheduleError,retry,changePage,canHandbook}){
+ const session=schedule?.live_sessions?.[module]||{};
+ const sessionDate=Number.isFinite(Date.parse(session.starts_at))?new Date(session.starts_at):null;
+ const dateLabel=sessionDate?.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const timeLabel=sessionDate?.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
+ const actions=[['communications','Communications','Learner messages and reminders',MessageSquare],['spotlight','Canopy Spotlight','Nominate and shortlist',Sparkles],...(canHandbook?[['handbooks','Coordinator handbook','',BookOpen]]:[])];
+ if(!module)return <div className="cstaff27Alert" role="status">No assigned module. Contact WOMATE.</div>;
+ return <section className="coordinatorOverview" aria-label="Assigned module overview">
+  <header className="coordinatorModule">
+   <div><span className="coordinatorModuleLabel">Module {module}</span><h2>{shortTitle(cohort,module)}</h2></div>
+  </header>
+  <div className="coordinatorOverviewGrid">
+   <section className="coordinatorSession">
+    <div className="coordinatorSectionHead"><h3>Live session</h3><button type="button" className="coordinatorTextAction" onClick={()=>changePage('schedule')}>Schedule <ChevronRight size={16}/></button></div>
+    {scheduleError?<div role="alert" className="coordinatorScheduleError"><span>{scheduleError}</span><button className="cstaffAction subtle" onClick={retry}>Retry</button></div>:!schedule?<p role="status" className="coordinatorSessionEmpty">Loading session…</p>:sessionDate?<div className="coordinatorSessionDate">
+      <div className="coordinatorDateTile"><span>{sessionDate.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})}</span><strong>{sessionDate.getUTCDate()}</strong></div>
+      <div><strong>{dateLabel}</strong><span><Clock size={15}/>{timeLabel} UTC</span></div>
+    </div>:<p className="coordinatorSessionEmpty"><CalendarDays size={20}/> Session date to be confirmed</p>}
+    {schedule&&<dl className="coordinatorSessionPeople"><div><dt>Guest speaker</dt><dd>{session.speaker_name||'To be confirmed'}</dd></div>{session.host_name&&<div><dt>Host</dt><dd>{session.host_name}</dd></div>}</dl>}
+   </section>
+   <section className="coordinatorActions" aria-label="Module workflows">
+    <h3>Module operations</h3>
+    {actions.map(([key,label,description,Icon])=><button type="button" key={key} onClick={()=>changePage(key)}><span className={'coordinatorActionIcon '+key}><Icon size={20}/></span><span className="coordinatorActionLabel"><strong>{label}</strong>{description&&<small>{description}</small>}</span><ChevronRight size={17} aria-hidden="true"/></button>)}
+   </section>
+  </div>
+ </section>;
 }
 function LearnersPage({dashboard,current,modules,module,onModule}){
  const [query,setQuery]=useState(''),[countries,setCountries]=useState([]),[page,setPage]=useState(0),[progressPage,setProgressPage]=useState(0);

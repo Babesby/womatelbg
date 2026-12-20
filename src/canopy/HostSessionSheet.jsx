@@ -2,9 +2,10 @@ import React from 'react';
 import './hostSessionSheet.css';
 
 const splitRow=line=>line.trim().slice(1,-1).split('|').map(cell=>cell.trim());
-export default function HostSessionSheet({body,module,role='HOST COORDINATOR'}){
+export default function HostSessionSheet({body,module,role='HOST COORDINATOR',primaryHeading=false}){
  const lines=String(body||'').split(/\r?\n/).filter(line=>line.trim());
  const blocks=[];
+ const Title=primaryHeading?'h1':'h2';
  for(let i=0;i<lines.length;){
   const line=lines[i];
   if(line.startsWith('|')&&line.endsWith('|')){
@@ -17,7 +18,7 @@ export default function HostSessionSheet({body,module,role='HOST COORDINATOR'}){
    continue;
   }
   const key=i++;
-  if(line.startsWith('# '))blocks.push(<h2 className="hostSheetTitle" key={key}>{line.slice(2)}</h2>);
+  if(line.startsWith('# '))blocks.push(<Title className="hostSheetTitle" key={key}>{line.slice(2)}</Title>);
   else if(line.startsWith('## '))blocks.push(<h3 className="hostSheetSection" key={key}>{line.slice(3)}</h3>);
   else if(line.startsWith('### '))blocks.push(<h4 key={key}>{line.slice(4)}</h4>);
   else if(line.startsWith('> '))blocks.push(<blockquote key={key}>{line.slice(2)}</blockquote>);
