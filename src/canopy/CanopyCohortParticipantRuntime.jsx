@@ -1,4 +1,5 @@
 import React from 'react';
+import './canopyEnrolmentWaiting.css';
 import Canopy2027DraftPreview from './Canopy2027DraftPreview';
 import Canopy2027Learning from './Canopy2027Learning';
 import CohortOpportunityCatalog from './CohortOpportunityCatalog';
@@ -67,15 +68,13 @@ function RuntimePlaceholder({runtime,section}){
 export default function CanopyCohortParticipantRuntime({viewer,cohortKey,path='/canopy/classroom',tester=false,membershipStatus='active'}){
   const runtime=canopyPost2026Runtime(cohortKey);
   if(!runtime)return null;
-  if(!tester&&membershipStatus!=='active')return <main className="canopyDashboard canopyCohortRuntime"><section aria-labelledby="cohort-waiting-title" style={{maxWidth:760,margin:'clamp(24px,6vw,80px) auto',padding:'clamp(24px,5vw,48px)',border:'1px solid #dce8e2',borderRadius:20,background:'#fff',color:'#123c35',textAlign:'left',boxSizing:'border-box'}}>
-    <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:28}}><span style={{display:'grid',placeItems:'center',width:44,height:44,borderRadius:12,background:'#e7f2eb',flexShrink:0}}><ShieldCheck size={24} aria-hidden="true"/></span><span className="canopyEyebrow" style={{lineHeight:1.5}}>SHE LEADS · {runtime.region.toUpperCase()} · 2027</span></div>
-    <h1 id="cohort-waiting-title" style={{fontSize:'clamp(26px,4vw,38px)',lineHeight:1.15,letterSpacing:'-.035em',margin:'0 0 14px'}}>Your learning journey starts soon.</h1>
-    <p style={{fontSize:16,lineHeight:1.7,color:'#52665e',margin:'0 0 28px'}}>Welcome to {runtime.fullName}. Your learning workspace will open once WOMATE activates your enrolment.</p>
-    <div style={{display:'grid',gap:18,borderTop:'1px solid #e1ebe5',paddingTop:24}}>
-      <div style={{display:'flex',alignItems:'flex-start',gap:14}}><LockKeyhole size={21} style={{flexShrink:0,marginTop:3}} aria-hidden="true"/><div><strong style={{display:'block',fontSize:15}}>Enrolment awaiting activation</strong><p style={{margin:'5px 0 0',fontSize:14,lineHeight:1.6,color:'#52665e'}}>No action is required to activate learning access. WOMATE will manage this for your cohort.</p></div></div>
-      {runtime.programmeOpenDate&&<div style={{display:'flex',alignItems:'center',gap:14,background:'#edf5ef',borderRadius:12,padding:16}}><CalendarDays size={23} style={{flexShrink:0}} aria-hidden="true"/><div><small style={{display:'block',fontSize:12,color:'#52665e',marginBottom:4}}>Scheduled programme opening</small><strong style={{fontSize:18}}>{new Date(runtime.programmeOpenDate+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</strong></div></div>}
-    </div>
-  </section></main>;
+  if(!tester&&membershipStatus!=='active')return <main className="canopyDashboard canopyCohortRuntime">
+    <section className="canopyEnrolmentWaiting" aria-labelledby="cohort-waiting-title">
+      <h1 id="cohort-waiting-title">Your learning journey starts soon.</h1>
+      <p>WOMATE will activate your enrolment when your learning workspace is ready. No action is needed.</p>
+      {runtime.programmeOpenDate&&<div className="canopyEnrolmentDate"><span>Programme begins</span><time dateTime={runtime.programmeOpenDate}>{new Date(runtime.programmeOpenDate+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time></div>}
+    </section>
+  </main>;
   const view=tester&&cohortKey==='she-leads-asia-c1-2027'&&path==='/canopy/test/celebration-asia'?'celebration-preview':path.includes('/assignments')?'assignments':path.includes('/progress')?'progress':path.includes('/certificate')?'certificate':path.includes('/graduation')?'graduation':path.includes('/course')?'course':path.includes('/schedule')?'schedule':path.includes('/portfolio')?'portfolio':path==='/canopy/opportunities'?'missions':path.includes('/opportunity-board')?'opportunities':path.includes('/funding')?'funding':path.includes('/talent')?'talent':path.includes('/resources')?'resources':path.includes('/canvas')?'canvas':path.includes('/notifications')?'notifications':path.includes('/help')?'help':path.includes('/profile')?'profile':'overview';
   if(['opportunities','funding'].includes(view)&&['she-leads-climate-c3-2027','she-leads-asia-c1-2027'].includes(cohortKey))return <CohortOpportunityCatalog key={cohortKey+':'+view+':'+viewer?.user?.id} viewer={viewer} cohortKey={cohortKey} kind={view} tester={tester}/>;
   if(cohortKey==='she-leads-climate-c3-2027'||cohortKey==='she-leads-asia-c1-2027')return <Canopy2027Learning key={cohortKey+':'+(viewer?.user?.id||'')+':'+tester} viewer={viewer} cohortKey={cohortKey} section={view} path={path} tester={tester}/>;

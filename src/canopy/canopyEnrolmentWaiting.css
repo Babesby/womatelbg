@@ -1,0 +1,8 @@
+.canopyCohortRuntime .canopyEnrolmentWaiting{max-width:760px;margin:clamp(44px,9vh,110px) auto;padding:clamp(12px,4vw,40px);color:var(--canopy-ink,#123c35);box-sizing:border-box}
+.canopyEnrolmentWaiting::before{content:'';display:block;width:52px;height:4px;background:#16856b;margin-bottom:28px;border-radius:2px}
+.canopyEnrolmentWaiting h1{font-size:clamp(29px,5vw,48px);font-weight:650;letter-spacing:-.045em;line-height:1.12;margin:0 0 16px;max-width:16ch}
+.canopyEnrolmentWaiting p{font-size:clamp(15px,2vw,17px);line-height:1.65;color:var(--canopy-muted,#52665e);max-width:54ch;margin:0}
+.canopyEnrolmentDate{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:26px;row-gap:6px;border-top:1px solid var(--canopy-line,#dce8e2);padding-top:20px;margin-top:32px}
+.canopyEnrolmentDate span{font-size:13px;color:var(--canopy-muted,#52665e)}
+.canopyEnrolmentDate time{font-size:20px;font-weight:650;letter-spacing:-.02em}
+@media(max-width:600px){.canopyCohortRuntime .canopyEnrolmentWaiting{margin:36px auto;padding:16px 8px}.canopyEnrolmentDate{flex-direction:column;margin-top:26px}}
