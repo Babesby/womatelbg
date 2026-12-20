@@ -15,9 +15,11 @@ export default function SelectionScratchCard(){
   let active=true;
   if(!/^[a-f0-9]{64}$/.test(token)){setError('Open the private selection link from your WOMATE email.');setBusy(false);return}
   if(!revealRequest.current)revealRequest.current=revealSelectionScratch(token);
-  revealRequest.current.then(x=>{if(!active)return;if(x?.ok)setOffer(x);else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
+  revealRequest.current.then(x=>{if(!active)return;if(x?.ok){setOffer(x);if(x.accepted===true&&!x.preview){if(!x.onboarding_complete)rememberAdmission(x);setRevealed(true);setProgress(100);setFinished(true)}}else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
   return()=>{active=false};
  },[]);
+ function rememberAdmission(x){try{localStorage.setItem('womate_admission_reference',x.reference);localStorage.setItem('womate_admission_email',x.email)}catch{}}
+ function prepareTesterCohort(x){try{const cohort=x.cohort_key;if(['she-leads-asia-c1-2027','she-leads-climate-c3-2027'].includes(cohort))sessionStorage.setItem('canopy_tester_cohort',cohort)}catch{}}
  function reveal(){painting.current=false;setProgress(100);setRevealed(true)}
  useLayoutEffect(()=>{
   if(!offer||revealed||!canvas.current)return;
@@ -52,10 +54,10 @@ export default function SelectionScratchCard(){
  const asia=offer?.cohort_key!=='she-leads-climate-c3-2027';
  async function decide(accept){
   if(!offer||busy||finished||declined||!revealed||(accept&&(!requirements.youtube||(asia&&!requirements.group))))return;setBusy(true);setStatus('');setError('');
-  if(offer.preview){setBusy(false);if(accept)setFinished(true);else{setDeclined(true);setStatus('Preview declined. No real admission was affected.')}return;}
+  if(offer.preview){setBusy(false);if(accept){prepareTesterCohort(offer);setFinished(true)}else{setDeclined(true);setStatus('Preview declined. No real admission was affected.')}return;}
   try{const r=await acceptCohortOffer(offer.reference,offer.email,offer.code,accept);
    if(!r?.ok)throw Error(r?.message||'Your response could not be saved');
-   if(accept){localStorage.setItem('womate_admission_reference',offer.reference);localStorage.setItem('womate_admission_email',offer.email);setFinished(true)}
+   if(accept){if(!r.preview)rememberAdmission(offer);setFinished(true)}
    else{setDeclined(true);setStatus('Your decision has been recorded.');}}
   catch(e){setError(e.message)}finally{setBusy(false)}
  }
@@ -68,16 +70,16 @@ export default function SelectionScratchCard(){
  return <main className="wsc-shell"><section className="wsc-panel" aria-labelledby="wsc-title">
   <header className="wsc-header"><a href="/" className="wsc-brand" aria-label="WOMATE home"><img src="/assets/img/womate-email-logo.png" alt="WOMATE"/></a></header>
   <div className="wsc-body">
-  <h1 id="wsc-title">Your selection card</h1>
+  <h1 id="wsc-title">{finished?'Your place is confirmed.':'Your selection card'}</h1>
   {busy&&!offer&&<p role="status">Verifying your invitation…</p>}
   {error&&<p className="wsc-error" role="alert">{error}</p>}
   {offer&&<>{offer.preview&&<p className="wsc-previewNote">Test preview · No real admission</p>}
-   <p className="wsc-greeting">Congratulations, {offer.name?.split(' ')[0]||'participant'}!</p>
+   {finished?<div className="wsc-success" role="status"><p>Create or sign in to your Canopy account using the same email address as your application, then complete onboarding.</p>{offer.preview&&<p className="wsc-previewNote">Test acceptance only. Sign in with your existing Canopy tester account to preview the {asia?'Asia':'Africa'} workspace.</p>}<a href="/canopy/login" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a></div>:<p className="wsc-greeting">Congratulations, {offer.name?.split(' ')[0]||'participant'}!</p>}
    <div className={'wsc-card'+(revealed?' is-revealed':'')}><div className="wsc-card-head"><span>Selection code</span><Sparkles size={21}/></div>
     <div className="wsc-reveal"><strong aria-hidden={!revealed} aria-label={revealed?'Your selection code':undefined}>{offer.code}</strong>{!revealed&&<canvas ref={canvas} className="wsc-canvas" aria-label="Scratch to reveal your selection code" onPointerDown={down} onPointerMove={e=>{if(painting.current)scratch(e)}} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}/>}</div>
     {!revealed?<><div className="wsc-progress" aria-hidden="true"><span style={{width:progress+'%'}}/></div><button type="button" className="wsc-textButton" onClick={reveal}>Reveal without scratching</button></>:<div className="wsc-revealed-actions"><span role="status"><CheckCircle2 size={16}/> Revealed · Keep private</span><button type="button" onClick={copyCode}><Copy size={15}/> {copied?'Copied':'Copy code'}</button></div>}
    </div>
-   <div className="wsc-expiry"><LockKeyhole size={17}/> <span>Accept by <strong>{expiry(offer.expires_at)}</strong></span></div>
+   {!finished&&!declined&&<div className="wsc-expiry"><LockKeyhole size={17}/> <span>Accept by <strong>{expiry(offer.expires_at)}</strong></span></div>}
    {revealed&&!declined&&<><a href="/selected" className="wsc-card-link">Create my selection graphic <ArrowRight size={17}/></a>
    {!finished&&<><section className="wsc-requirements"><h2>Before accepting</h2>
     {requirement('youtube',YOUTUBE,'Subscribe on YouTube','I have subscribed.')}
@@ -86,7 +88,6 @@ export default function SelectionScratchCard(){
     <a className="wsc-optional" href={CHANNEL} target="_blank" rel="noopener noreferrer">Follow WOMATE’s WhatsApp channel <ExternalLink size={13}/> <span>Optional</span></a>
    </section>
    <div className="wsc-actions"><button type="button" disabled={busy||!requirements.youtube||(asia&&!requirements.group)} onClick={()=>decide(true)} className="wsc-primary">Accept my offer <ArrowRight size={17}/></button><button type="button" disabled={busy} className="wsc-decline" onClick={()=>decide(false)}>Decline offer</button></div></>}
-   {finished&&<div className="wsc-success"><CheckCircle2/><h2>{offer.preview?'Preview accepted.':'Offer accepted.'}</h2><p>{offer.preview?'No actual enrolment was created.':'Continue to Canopy with your application email.'}</p>{!offer.preview&&<a href="/canopy/signup" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a>}</div>}
    </>}
    {status&&<p role="status">{status}</p>}
   </>}
