@@ -1551,7 +1551,8 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  const testerCohortKey=tester?(viewer.selectionPreviewCohort||testerSelection):'2026';
  const testerRuntimeCohort=tester&&isPost2026RuntimeCohort(testerCohortKey)?{cohort_key:testerCohortKey,membership_status:'active'}:null;
  const learnerRuntimeCohort=!tester&&!manager&&!operational&&isPost2026RuntimeCohort(viewer?.runtimeCohort?.cohort_key)?viewer.runtimeCohort:null;
- const runtimeCohort=testerRuntimeCohort||learnerRuntimeCohort;
+ const selectionLearnerPreview=!tester&&!manager&&!operational&&viewer.selectionPreviewCohort==='she-leads-asia-c1-2027'?{cohort_key:viewer.selectionPreviewCohort,membership_status:'pending'}:null;
+ const runtimeCohort=testerRuntimeCohort||learnerRuntimeCohort||selectionLearnerPreview;
  // Never default a new or unassociated learner to the historical workspace.
  const hasHistoricalAssociation=viewer.enrollments?.length>0||viewer.cohorts?.some(c=>Number(c.cohort_year)<2027);
  const independentRoute=path==='/canopy/onboarding'||path==='/canopy/team-access'||path==='/canopy/profile'||path==='/canopy/notifications'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
