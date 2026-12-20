@@ -226,6 +226,26 @@ function TemplateThumbnail({template,sample}){
   },[template,sample]);
   return <canvas ref={ref} width={288} height={288} aria-hidden="true"/>;
 }
+function StyleCarousel({label,items,selected,onChoose,kind}){
+  const track=useRef(null);
+  const [edges,setEdges]=useState({start:true,end:false});
+  const sync=()=>{const el=track.current;if(!el)return;setEdges({start:el.scrollLeft<=2,end:el.scrollLeft+el.clientWidth>=el.scrollWidth-2})};
+  const reveal=()=>{
+    const el=track.current;if(!el||!el.clientWidth)return;
+    const active=el.querySelector('[aria-pressed="true"]');if(!active)return;
+    const a=active.getBoundingClientRect(),r=el.getBoundingClientRect();
+    if(a.left<r.left||a.right>r.right)el.scrollTo({left:el.scrollLeft+(a.left-r.left)-(r.width-a.width)/2,behavior:'auto'});
+  };
+  useEffect(()=>{const el=track.current;if(!el)return;const ro=new ResizeObserver(()=>{reveal();sync()});ro.observe(el);reveal();sync();return()=>ro.disconnect()},[]);
+  useEffect(()=>{reveal();sync()},[selected]);
+  const scroll=direction=>{const el=track.current;if(!el)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollBy({left:direction*Math.max(96,el.clientWidth*.8),behavior:reduced?'auto':'smooth'})};
+  return <div className="cc-choice-block cc-styleCarousel"><div className="cc-styleCarouselHead"><span>{label}</span><div className="cc-styleCarouselNav"><button type="button" aria-label={'Previous '+label.toLowerCase()+' options'} disabled={edges.start} onClick={()=>scroll(-1)}><ChevronLeft size={17}/></button><button type="button" aria-label={'Next '+label.toLowerCase()+' options'} disabled={edges.end} onClick={()=>scroll(1)}><ChevronRight size={17}/></button></div></div>
+    <div className={'cc-styleRail cc-'+kind+'-grid'} ref={track} role="group" aria-label={label+' carousel'} tabIndex={0} onScroll={sync}>
+      {items.map(item=><button type="button" key={item.id} className={selected===item.id?'active':''} aria-pressed={selected===item.id} onClick={()=>onChoose(item.id)}>{kind==='palette'?<i style={{background:item.css}} aria-hidden="true"/>:<i className={'cc-texture-swatch texture-'+item.id} aria-hidden="true"/>}<b>{item.label}</b></button>)}
+    </div>
+  </div>;
+}
+
 function ArtworkCarousel({query,selected,onChoose}){
   const track=useRef(null);
   const list=canvasGraphics.filter(g=>g.label.toLowerCase().includes(query.trim().toLowerCase()));
@@ -339,8 +359,8 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
       </div>
       <details className="cc-options"><summary>Visual style</summary><div className="cc-options-body">
         <label>Typeface<select value={form.typeface} onChange={e=>update('typeface',e.target.value)}>{typefaces.map(x=><option key={x}>{x}</option>)}</select></label><label>Button shape<select value={form.buttonShape} onChange={e=>update('buttonShape',e.target.value)}>{buttonShapes.map(x=><option key={x}>{x}</option>)}</select></label>
-        <div className="cc-choice-block"><span>Background</span><div className="cc-palette-grid">{palettes.map(p=><button type="button" key={p.id} className={form.palette===p.id?'active':''} onClick={()=>update('palette',p.id)}><i style={{background:p.css}}/><b>{p.label}</b></button>)}</div></div>
-        <div className="cc-choice-block"><span>Texture</span><div className="cc-texture-grid">{textures.map(t=><button type="button" key={t.id} className={form.texture===t.id?'active':''} onClick={()=>update('texture',t.id)}><i className={`cc-texture-swatch texture-${t.id}`}/><b>{t.label}</b></button>)}</div></div>
+        <StyleCarousel label="Background" items={palettes} selected={form.palette} onChoose={id=>update('palette',id)} kind="palette"/>
+        <StyleCarousel label="Texture" items={textures} selected={form.texture} onChoose={id=>update('texture',id)} kind="texture"/>
       </div></details>
       <details className="cc-options cc-graphic-choice" open><summary>Campaign graphic </summary><div className="cc-options-body">
         <input className="cc-artSearch" type="search" aria-label="Search campaign graphics" placeholder="Search artwork" value={graphicQuery} onChange={e=>setGraphicQuery(e.target.value)}/><ArtworkCarousel query={graphicQuery} selected={form.graphic} onChoose={id=>update('graphic',id)}/>

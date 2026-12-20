@@ -73,3 +73,17 @@ html[data-canopy-theme="dark"] .cc-page .cc-artboard{background:#142723}
 /* Constrain intrinsic carousel widths inside the form grid. */
 .cc-page .cc-form,.cc-page .cc-livePreview{grid-template-columns:minmax(0,1fr)}
 .cc-page .cc-form>* ,.cc-page .cc-templateGrid,.cc-page .cc-options-body{min-width:0;max-width:100%}
+
+/* Compact, single-row swatch rails on every screen size. */
+.cc-page .cc-styleCarousel{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;max-width:100%}
+.cc-styleCarouselHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.cc-styleCarouselHead>span{font-size:13px;font-weight:650;color:var(--canopy-ink)}
+.cc-styleCarouselNav{display:flex;gap:5px}
+.cc-page .cc-styleCarouselNav button{display:grid;place-items:center;width:34px;height:34px;padding:0;background:transparent;border:1px solid var(--canopy-line);border-radius:7px;color:var(--canopy-ink);cursor:pointer}
+.cc-page .cc-styleCarouselNav button:disabled{opacity:.38;cursor:default}
+.cc-page .cc-styleRail{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto;grid-auto-columns:108px;gap:8px;min-width:0;max-width:100%;max-height:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:4px;overscroll-behavior-x:contain;scrollbar-width:thin;margin:0;padding:4px 4px 9px}
+.cc-page .cc-styleRail button{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:43px auto;gap:5px;align-content:start;scroll-snap-align:start;min-width:0;width:100%;padding:5px;border:1px solid var(--canopy-line,#d4e0db);border-radius:7px;background:var(--canopy-surface,#fff);color:var(--canopy-ink,#173b39);text-align:left;cursor:pointer}
+.cc-page .cc-styleRail button.active{border-color:#16856b;box-shadow:0 0 0 2px #16856b}
+.cc-page .cc-styleRail button i{display:block;width:100%;height:43px;border-radius:4px;border:1px solid #a0b6aa55;box-sizing:border-box}
+.cc-page .cc-styleRail button b{font-size:11px;line-height:1.25;min-height:28px;white-space:normal;overflow-wrap:anywhere}
+@container canvas-studio (max-width:440px){.cc-page .cc-styleRail{grid-auto-columns:104px}.cc-page .cc-styleCarouselNav button{width:44px;height:44px}}
