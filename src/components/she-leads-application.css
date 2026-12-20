@@ -169,3 +169,11 @@
 @media(max-width:360px){.sla-statusWrap{padding:20px 15px}.sla-statusIntro h2{font-size:1.65rem}}
 
 .sla-panelNote{font-size:12px;line-height:1.5;color:#fff;margin:14px 0}.sla-closedMessage button{min-height:44px;padding:10px 16px;border:1px solid #b6cfc2;background:#fff;color:#073b39;border-radius:8px;font-weight:700;cursor:pointer}.sla-page :focus-visible{outline:3px solid #278568;outline-offset:3px}.sla-declarations a{color:inherit;text-decoration:underline}.sla-formCard input,.sla-formCard textarea,.sla-formCard select{max-width:100%;min-width:0}.sla-programmePanel .sia-recruitClock strong{font-size:20px}.sla-programmePanel .sia-recruitClock small{font-size:9px}.sla-programmePanel .sia-recruitClock p{color:#fff}
+
+/* Asia application: concise copy, retain countdown and dates without duplicate labels. */
+.sla-page--asia .sla-programmePanel .sla-cohortIdentity h2{margin:0 0 8px}
+.sla-page--asia .sla-programmePanel .sia-recruitClock{margin-top:16px}
+.sla-page--asia .sla-closedMessage{min-height:180px;gap:14px}
+.sla-page--asia .sla-statusIntro h2{margin:0 0 8px}
+.sla-page--asia .sla-stepHead{padding-bottom:12px}
+@media(max-width:720px){.sla-page--asia .sla-programmePanel{gap:12px}.sla-page--asia .sla-programmePanel .sia-recruitClock{margin-top:0}.sla-page--asia .sla-closedMessage{min-height:0;padding:24px 20px}.sla-page--asia .sla-programmePanel .sla-cohortIdentity h2{margin:0}}

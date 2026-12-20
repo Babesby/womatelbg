@@ -49,7 +49,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
  const check=async e=>{e?.preventDefault?.();if(!lookup.reference.trim()||!lookup.email.trim()){setMessage('Enter your application reference and email address.');return;}setBusy(true);setMessage('');setResult(null);try{const r=await getApplicationStatus(lookup.reference.trim(),lookup.email.trim());if(r?.ok&&r.cohort_key&&r.cohort_key!==cohortKey){setMessage('This reference belongs to another cohort. Use its regional application page.');return;}if(r?.ok){setResult(r);setMessage('Application found.')}else{setMessage(r?.message||'We could not find an application matching those details.')}}catch(e){setMessage(e.message||'Could not check application status. Please try again.')}finally{setBusy(false)}};
  const offer=async accept=>{setBusy(true);setMessage('');try{const r=await acceptCohortOffer(lookup.reference,lookup.email,lookup.code,accept);if(!r?.ok)throw new Error(r?.message||'Unable to record your decision.');setResult(r);if(accept){localStorage.setItem('womate_admission_reference',lookup.reference.toUpperCase());localStorage.setItem('womate_admission_email',lookup.email.toLowerCase());setMessage('Offer accepted. Create or sign in to Canopy with this same email to continue.')}else setMessage('Offer declined. WOMATE has recorded your decision.')}catch(e){setMessage(e.message)}finally{setBusy(false)}};
 
- return <main className="sla-page">
+ return <main className={isAsia?"sla-page sla-page--asia":"sla-page"}>
   <section className="sla-masthead">
    <div className="sla-brandMark">W</div>
    <div className="sla-mastCopy">
@@ -63,25 +63,25 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
   {mode==='apply'&&<div className="sla-layout">
    <aside className="sla-programmePanel">
     <div className="sla-cohortIdentity">
-     <div className="sla-programmeBadge">WOMATE · SHE LEADS</div>
+     {!isAsia&&<div className="sla-programmeBadge">WOMATE · SHE LEADS</div>}
      <h2>{cohortLabel}</h2>
     </div>
     <div className={'sla-openState '+(open?'is-open':'')} aria-label="Application dates">
      {opensOn&&<p><strong>Opens</strong><span>{opensOn}</span></p>}
      {closesOn&&<p><strong>Closes</strong><span>{closesOn}</span></p>}
     </div>
-    <p className="sla-panelNote">Free programme · All dates UTC</p><RecruitmentClock phase={phase} seconds={seconds}/>
+    {!isAsia&&<p className="sla-panelNote">Free programme · All dates UTC</p>}<RecruitmentClock phase={phase} seconds={seconds} showLabel={!isAsia}/>
    </aside>
 
    <section className="sla-formCard">
     {open&&(!receipt?.received||editing)&&!checking&&<div className="sla-progress" aria-label={'Application step '+step+' of 3'}>{[1,2,3].map(n=><div key={n} aria-current={step===n?'step':undefined} className={step===n?'active':step>n?'done':''}><span>{step>n?<Check size={14}/>:n}</span><small>{n===1?'About you':n===2?'Study & motivation':'Commitment'}</small></div>)}</div>}
 
-    {checking?<p role="status">Checking application…</p>:receipt?.received&&!editing?<ApplicationReceipt receipt={receipt} onEdit={startEdit}/>:!open?<div className="sla-closedMessage" role="status"><span className="sla-closedEyebrow">{recruitmentLabels[phase].toUpperCase()}</span><h2>{loading?'Loading…':loadError?'Application details unavailable':phase==='closed'?'Applications have closed':phase==='paused'?'Applications are currently paused':'Applications are not open yet'}</h2><p>{loadError?'Please try again shortly.':opensOn&&closesOn?`Applications run from ${opensOn} to ${closesOn}.`:'Application dates will be announced here.'}</p>{loadError&&<button type="button" onClick={retry}>Retry</button>}<button type="button" onClick={()=>{setMode('status');setMessage('')}}>Check existing application status</button></div>:<form onFocusCapture={begin} onSubmit={submit}>
+    {checking?<p role="status">Checking application…</p>:receipt?.received&&!editing?<ApplicationReceipt receipt={receipt} onEdit={startEdit}/>:!open?<div className="sla-closedMessage" role="status">{!isAsia&&<span className="sla-closedEyebrow">{recruitmentLabels[phase].toUpperCase()}</span>}<h2>{loading?'Loading…':loadError?'Application details unavailable':phase==='closed'?'Applications have closed':phase==='paused'?'Applications are currently paused':'Applications are not open yet'}</h2>{(loadError||!isAsia||(!opensOn&&!closesOn&&!loading))&&<p>{loadError?'Please try again shortly.':opensOn&&closesOn?`Applications run from ${opensOn} to ${closesOn}.`:'Application dates will be announced here.'}</p>}{loadError&&<button type="button" onClick={retry}>Retry</button>}<button type="button" onClick={()=>{setMode('status');setMessage('')}}>Check existing application status</button></div>:<form onFocusCapture={begin} onSubmit={submit}>
      {step===1&&<section className="sla-step">
-      <div className="sla-stepHead"><span>01 · ABOUT YOU</span><h2>Tell us who you are.</h2><p>Use the email you plan to use for Canopy.</p></div>
+      <div className="sla-stepHead">{!isAsia&&<span>01 · ABOUT YOU</span>}<h2>{isAsia?'Personal details':'Tell us who you are.'}</h2>{!isAsia&&<p>Use the email you plan to use for Canopy.</p>}</div>
       <div className="sla-grid two">
        <Field label="Full Name"><input disabled={!open} required autoComplete="name" value={form.full_name} onChange={e=>change('full_name',e.target.value)} placeholder="Your full name"/></Field>
-       <Field label="Email Address"><input disabled={!open} readOnly={editing} required type="email" autoComplete="email" value={form.email} onChange={e=>change('email',e.target.value)} placeholder="you@example.com"/></Field>
+       <Field label="Email Address" hint={isAsia?"Use the email you plan to use for Canopy.":undefined}><input disabled={!open} readOnly={editing} required type="email" autoComplete="email" value={form.email} onChange={e=>change('email',e.target.value)} placeholder="you@example.com"/></Field>
        <Field label="Phone / WhatsApp Number"><input disabled={!open} required type="tel" autoComplete="tel" value={form.phone_whatsapp} onChange={e=>change('phone_whatsapp',e.target.value)} placeholder="+country code and number"/></Field>
        <Field label="Gender"><Select disabled={!open} value={form.gender} onChange={e=>change('gender',e.target.value)}><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></Select></Field>
        <Field label="Nationality"><input disabled={!open} required value={form.nationality} onChange={e=>change('nationality',e.target.value)} placeholder="Nationality"/></Field>
@@ -93,7 +93,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
      </section>}
 
      {step===2&&<section className="sla-step">
-      <div className="sla-stepHead"><span>02 · STUDY & MOTIVATION</span><h2>What brings you here?</h2><p>Tell us what motivates you and what you hope to learn.</p></div>
+      <div className="sla-stepHead">{!isAsia&&<span>02 · STUDY & MOTIVATION</span>}<h2>{isAsia?'Study & motivation':'What brings you here?'}</h2>{!isAsia&&<p>Tell us what motivates you and what you hope to learn.</p>}</div>
       <div className="sla-grid two">
        <Field label="University & Program of Study" required={false} hint="If not currently studying, enter your most recent programme or leave blank."><input disabled={!open} value={form.university_program} onChange={e=>change('university_program',e.target.value)} placeholder="University · programme"/></Field>
        <Field label="Year of Study" required={false}><Select disabled={!open} required={false} value={form.year_of_study} onChange={e=>change('year_of_study',e.target.value)}><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Final Year</option><option>Recent Graduate</option><option>Post graduate</option><option>Other</option></Select></Field>
@@ -103,7 +103,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
      </section>}
 
      {step===3&&<section className="sla-step">
-      <div className="sla-stepHead"><span>03 · COMMITMENT & DECLARATION</span><h2>Can you show up fully?</h2><p>Please confirm your availability and consent.</p></div>
+      <div className="sla-stepHead">{!isAsia&&<span>03 · COMMITMENT & DECLARATION</span>}<h2>{isAsia?'Commitment & declaration':'Can you show up fully?'}</h2>{!isAsia&&<p>Please confirm your availability and consent.</p>}</div>
       <Field label="Are you committed to attending all live sessions and completing all assignments?"><ChoiceGrid disabled={!open} name="commitment" value={commitChoice} onChange={v=>{setCommitChoice(v);change('committed_all_sessions',v==='Yes')}} options={['Yes','No']}/></Field>
       <Field label="How will you make time for the programme?" hint="Tell us briefly how you will protect time for lessons, live sessions and assignments."><textarea disabled={!open} required minLength={20} rows={4} value={form.commitment} onChange={e=>change('commitment',e.target.value)} placeholder="I will..."/></Field>
       <Field label="How did you hear about this program?"><ChoiceGrid disabled={!open} name="heard_about" value={form.heard_about} onChange={v=>change('heard_about',v)} options={['Social Media','Friend/Colleague','University Notice','WOMATE Community','Other']}/></Field>
@@ -124,7 +124,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
   </div>}
 
   {mode==='status'&&<section className="sla-statusWrap">
-   <div className="sla-statusIntro"><div className="sla-statusLabel"><span className="sla-statusIcon" aria-hidden="true"><ShieldCheck size={18}/></span><span>Application tracker</span></div><h2>Check your application.</h2><p>Use the reference issued after submission and the same email address used in your application.</p></div>
+   <div className="sla-statusIntro">{!isAsia&&<div className="sla-statusLabel"><span className="sla-statusIcon" aria-hidden="true"><ShieldCheck size={18}/></span><span>Application tracker</span></div>}<h2>{isAsia?'Application tracker':'Check your application.'}</h2><p>{isAsia?'Enter your application reference and original email address.':'Use the reference issued after submission and the same email address used in your application.'}</p></div>
    <form className="sla-statusForm" onSubmit={check}><Field label="Application reference"><input required value={lookup.reference} onChange={e=>setLookup(x=>({...x,reference:e.target.value.toUpperCase()}))} placeholder="WOM-XXXXXXXXXX"/></Field><Field label="Email address"><input required type="email" value={lookup.email} onChange={e=>setLookup(x=>({...x,email:e.target.value}))}/></Field><button disabled={busy}>{busy?'Checking…':'Check status'} <ArrowRight size={16}/></button></form>
    {result?.ok&&result.status&&<article className="sla-statusCard"><small>APPLICATION {result.reference}</small><h3>{String(result.status).replaceAll('_',' ')}</h3>{result.decision_note&&<p>{result.decision_note}</p>}{result.status==='selected'&&<><p className="sla-scratchHint">Your selection email has the private link to your scratch card. Reveal your unique code there before accepting your offer. If you have already revealed it, you may enter it below.</p><Field label="Offer / selection code"><input value={lookup.code} onChange={e=>setLookup(x=>({...x,code:e.target.value.toUpperCase()}))} placeholder="Enter your code"/></Field><div className="sla-statusActions"><button disabled={busy||lookup.code.length<6} onClick={()=>offer(true)}>Accept offer</button><button className="secondary" disabled={busy||lookup.code.length<6} onClick={()=>offer(false)}>Decline</button></div></>}{result.status==='offer_accepted'&&<div className="sla-next"><CheckCircle2/><div><strong>Offer accepted</strong><p>Continue to Canopy using this same email address.</p><a href="/canopy/signup">Create Canopy account <ArrowRight size={15}/></a><a href="/canopy/login">Already have an account? Sign in</a></div></div>}</article>}
   </section>}

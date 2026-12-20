@@ -15,8 +15,8 @@ export function useRecruitmentState(cohort){
  return {state,error,phase,seconds,retry:()=>setAttempt(v=>v+1)};
 }
 export const recruitmentLabels={loading:'Checking admissions',unavailable:'Admissions status unavailable',closed:'Applications closed',paused:'Applications currently paused',upcoming:'Applications opening soon',open:'Applications open'};
-export function RecruitmentClock({phase,seconds}){
+export function RecruitmentClock({phase,seconds,showLabel=true}){
  if(!['upcoming','open'].includes(phase))return null;
  const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
- return <div className="sia-recruitClock" aria-label={phase==='upcoming'?'Time until applications open':'Time until applications close'}><p>{phase==='upcoming'?'Opening countdown':'Closing countdown'} · UTC</p><div>{values.map((v,i)=><span key={i}><strong>{String(v).padStart(2,'0')}</strong><small>{['Days','Hours','Minutes','Seconds'][i]}</small></span>)}</div></div>
+ return <div className="sia-recruitClock" aria-label={phase==='upcoming'?'Time until applications open':'Time until applications close'}>{showLabel&&<p>{phase==='upcoming'?'Opening countdown':'Closing countdown'} · UTC</p>}<div>{values.map((v,i)=><span key={i}><strong>{String(v).padStart(2,'0')}</strong><small>{['Days','Hours','Minutes','Seconds'][i]}</small></span>)}</div></div>
 }
