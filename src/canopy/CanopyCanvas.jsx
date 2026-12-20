@@ -160,8 +160,19 @@ function loadImage(src){return new Promise(resolve=>{const img=new Image();img.o
 export default function CanopyCanvas({viewer,cohortKey,tester=false}){
   const initial={template:'editorial',typeface:'Editorial serif',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'community-climate-circle',graphicLayout:'Bottom scene',message:''};
   const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
-  const[form,setForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
-  useEffect(()=>{if(draftKey)try{sessionStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
+  const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
+  useEffect(()=>{if(draftKey)try{localStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
+  const [history,setHistory]=useState({past:[],future:[]});
+  const current=useRef(form);current.current=form;
+  const setForm=next=>{const prev=current.current;const value=typeof next==='function'?next(prev):next;if(JSON.stringify(prev)===JSON.stringify(value))return;current.current=value;setHistory(h=>({past:[...h.past.slice(-49),prev],future:[]}));setRawForm(value)};
+  const undo=()=>{if(!history.past.length)return;const prev=history.past.at(-1);setHistory({past:history.past.slice(0,-1),future:[current.current,...history.future]});current.current=prev;setRawForm(prev)};
+  const redo=()=>{if(!history.future.length)return;const next=history.future[0];setHistory({past:[...history.past,current.current],future:history.future.slice(1)});current.current=next;setRawForm(next)};
+  const [zoom,setZoom]=useState(100);
+  const [exportType,setExportType]=useState('png');
+  const [projects,setProjects]=useState(()=>{try{return draftKey?JSON.parse(localStorage.getItem(draftKey+':projects')||'[]'):[]}catch{return[]}});
+  const [projectName,setProjectName]=useState('');
+  const saveProjects=items=>{try{if(draftKey)localStorage.setItem(draftKey+':projects',JSON.stringify(items));setProjects(items)}catch{setNote('Storage is full. Remove an older project.')}};
+  const saveProject=()=>{if(!projectName.trim())return;saveProjects([{id:crypto.randomUUID(),name:projectName.trim(),form:{...form}},...projects].slice(0,30));setProjectName('');};
   const palette=palettes.find(x=>x.id===form.palette)||palettes[0];
   const selectedGraphic=canvasGraphics.find(x=>x.id===form.graphic)||canvasGraphics[0];
   const dims=useMemo(()=>sizes[form.format]||sizes['Square post'],[form.format]);
@@ -209,13 +220,13 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
     return c;
   };
   useEffect(()=>{const seq=++renderSequence.current;renderCampaign().then(c=>{if(seq!==renderSequence.current||!previewRef.current)return;const dest=previewRef.current;dest.width=c.width;dest.height=c.height;dest.getContext('2d').drawImage(c,0,0)}).catch(()=>{if(seq===renderSequence.current)setNote('Preview could not be rendered.')});return()=>{renderSequence.current++}},[form,dims,suggestion,palette,selectedGraphic]);
-  const makeBlob=async()=>{const c=await renderCampaign();return new Promise(resolve=>c.toBlob(resolve,'image/png'))};
+  const makeBlob=async()=>{const c=await renderCampaign();return new Promise(resolve=>c.toBlob(resolve,exportType==='jpeg'?'image/jpeg':'image/png',.94))};
   async function download(){
-    if(exporting)return;setExporting(true);setNote('Preparing your graphic…');try{const blob=await makeBlob();if(!blob)throw new Error('The graphic could not be prepared.');const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`canopycanvas-${form.cause.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1200);setNote('Graphic downloaded. Share its Drive link in your assignment.')}catch(e){setNote(e?.message||'Unable to download the graphic. Try again.')}finally{setExporting(false)}
+    if(exporting)return;setExporting(true);setNote('Preparing your graphic…');try{const blob=await makeBlob();if(!blob)throw new Error('The graphic could not be prepared.');const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`canopycanvas-${form.cause.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.${exportType==='jpeg'?'jpg':'png'}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1200);setNote('Graphic downloaded. Share its Drive link in your assignment.')}catch(e){setNote(e?.message||'Unable to download the graphic. Try again.')}finally{setExporting(false)}
   }
 
-  return <section className="cc-page"><div className="cc-head"><h1>Canvas</h1><button type="button" className="cc-download cc-topDownload" disabled={exporting} onClick={download}><Download size={16}/>{exporting?"Preparing…":"Download PNG"}</button></div>
-    <div className="cc-grid cc-grid-upgraded"><div className="cc-form">
+  return <section className="cc-page"><div className="cc-head"><h1>Canvas</h1><button type="button" className="cc-download cc-topDownload" disabled={exporting} onClick={download}><Download size={16}/>{exporting?"Preparing…":"Download "+exportType.toUpperCase()}</button></div>
+    <div className="cc-core-fields" style={{marginBottom:16}}><div className="cc-two"><label>Export format<select value={exportType} onChange={e=>setExportType(e.target.value)}><option value="png">PNG · high quality</option><option value="jpeg">JPEG · smaller file</option></select></label><label>Preview zoom<select value={zoom} onChange={e=>setZoom(Number(e.target.value))}>{[50,75,100,125,150].map(n=><option key={n} value={n}>{n}%</option>)}</select></label></div><div className="cc-canvas-actions"><button className="cc-reset" disabled={!history.past.length} onClick={undo}>Undo</button><button className="cc-reset" disabled={!history.future.length} onClick={redo}>Redo</button><span>{draftKey?'Draft saved on this device':'Session preview'}</span></div><details className="cc-options"><summary>My projects</summary><div className="cc-options-body"><label>Project name<input value={projectName} maxLength={80} onChange={e=>setProjectName(e.target.value)}/></label><button className="cc-reset" disabled={!projectName.trim()} onClick={saveProject}>Save a copy</button>{projects.map(p=><div className="cc-canvas-actions" key={p.id}><button className="cc-reset" onClick={()=>setForm({...p.form})}>{p.name}</button><button className="cc-reset" aria-label={'Delete '+p.name} onClick={()=>saveProjects(projects.filter(x=>x.id!==p.id))}>Remove</button></div>)}</div></details></div><div className="cc-grid cc-grid-upgraded"><div className="cc-form">
       <div className="cc-templatePicker"><h2>Design</h2><div className="cc-templateGrid">{templates.map(t=>{const p=palettes.find(x=>x.id===t.palette),g=canvasGraphics.find(x=>x.id===t.graphic);return <button key={t.id} type="button" aria-pressed={form.template===t.id} onClick={()=>applyTemplate(t)}><span className={'cc-templateThumb cc-template-'+t.id} style={{background:p.css,color:p.text,'--template-accent':p.accent}}><i/> <img src={g.src} alt="" loading="lazy"/><strong>Aa</strong></span><b>{t.label}</b></button>})}</div></div><div className="cc-core-fields">
         <label>Cause<select value={form.cause} onChange={e=>choose('cause',e.target.value)}>{causes.map(x=><option key={x}>{x}</option>)}</select></label>
         <div className="cc-two"><label>Audience<select value={form.audience} onChange={e=>choose('audience',e.target.value)}>{audiences.map(x=><option key={x}>{x}</option>)}</select></label><label>Action<select value={form.actionTarget} onChange={e=>choose('actionTarget',e.target.value)}>{actions.map(x=><option key={x}>{x}</option>)}</select></label></div>
@@ -233,7 +244,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
       </div></details>
       <div className="cc-canvas-actions"><button type="button" className="cc-reset" onClick={()=>{setForm({...initial});setNote('');lastSuggested.current=''}}><RefreshCw size={15}/> Reset design</button>{note&&<p className="cc-note" role="status">{note}</p>}</div>
     </div>
-      <div className="cc-livePreview"><div className="cc-previewToolbar"><span>Preview</span><span>{dims[0]} × {dims[1]} px</span></div><div className="cc-artboard"><canvas ref={previewRef} width={dims[0]} height={dims[1]} role="img" aria-label="Campaign graphic preview" style={{aspectRatio:dims[0]+' / '+dims[1]}}/></div></div>
+      <div className="cc-livePreview"><div className="cc-previewToolbar"><span>Preview</span><span>{dims[0]} × {dims[1]} px</span></div><div className="cc-artboard" style={{overflow:"auto"}}><canvas ref={previewRef} width={dims[0]} height={dims[1]} role="img" aria-label="Campaign graphic preview" style={{aspectRatio:dims[0]+' / '+dims[1],width:zoom+'%',maxWidth:'none'}}/></div></div>
     </div>
   </section>
 }
