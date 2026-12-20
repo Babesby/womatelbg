@@ -1552,6 +1552,12 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  const testerRuntimeCohort=tester&&isPost2026RuntimeCohort(testerCohortKey)?{cohort_key:testerCohortKey,membership_status:'active'}:null;
  const learnerRuntimeCohort=!tester&&!manager&&!operational&&isPost2026RuntimeCohort(viewer?.runtimeCohort?.cohort_key)?viewer.runtimeCohort:null;
  const runtimeCohort=testerRuntimeCohort||learnerRuntimeCohort;
+ // Never default a new or unassociated learner to the historical workspace.
+ const hasHistoricalAssociation=viewer.enrollments?.length>0||viewer.cohorts?.some(c=>Number(c.cohort_year)<2027);
+ const independentRoute=path==='/canopy/onboarding'||path==='/canopy/team-access'||path==='/canopy/profile'||path==='/canopy/notifications'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
+ if(!tester&&!manager&&!operational&&!runtimeCohort&&!hasHistoricalAssociation&&!independentRoute){
+   return <main className="canopyLockedModule"><Lock/><h1>{viewer.selectionPreviewCohort?'She Leads Asia · Cohort 1, 2027':'Your Canopy enrolment'}</h1><p>{viewer.selectionPreviewCohort?'This is a selection preview. Learning access requires an activated Asia 2027 enrolment.':'No programme enrolment is associated with this account. Historical cohorts are closed to new learners.'}</p><button className="canopyPrimary" onClick={()=>go('/canopy/onboarding')}>Check enrolment</button><button className="canopySecondary" onClick={async()=>{await signOut();go('/canopy/login')}}>Sign out</button></main>;
+ }
  const active=tester||viewer.enrollments?.some(e=>e.status==='active')||Boolean(learnerRuntimeCohort?.membership_status==='active');let content;
  if(manager&&viewer?.profile?.role==='admin'&&path.startsWith('/canopy/manage')&&!(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))&&!selectedAdminCohort){
     content=<main className="canopyManager canopyCohortEmpty">{cohortCatalogStatus==='loading'?<p role="status">Loading cohorts…</p>:<><h1>Cohort unavailable</h1><button type="button" className="canopyPrimary" onClick={()=>loadAdminCohorts()}>Retry</button></>}</main>;
@@ -1560,7 +1566,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  } else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/mission-mentorship'){
  content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyMissionMentorship viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to manage Mission mentorship.</h1></main>;
  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
-    content=viewer.selectionPreviewCohort?<CanopyRedirect to="/canopy/classroom" replace/>:<CanopyAdmissionsOnboarding viewer={viewer}/>;
+    content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
   } else if(tester&&path==='/canopy/test/mission-closed'){
     content=<CanopyMissionClosedPreview/>;
   } else if(tester&&path==='/canopy/test/celebration-asia'){
