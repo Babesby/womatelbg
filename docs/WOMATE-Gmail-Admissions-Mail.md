@@ -79,3 +79,7 @@ Gmail/Google Workspace sending limits still apply. Do not burst thousands of mes
 - Admissions and mail queue tables are protected by RLS and do not grant direct read access to anonymous or ordinary authenticated users.
 - The Edge Function requires WOMATE's internal worker token before it processes queued messages.
 - The worker is disabled until WOMATE Gmail authorization is complete.
+
+## Asia programme team recruitment — owner-approved 20 December 2026
+
+Automated verification, recruitment acknowledgement, shortlist, selected-for-next-steps, appointment confirmation and staff onboarding messages are permanently retired. Issue one personalized `asia_team_offer` for a selected Guest Speaker, Programme Host / Moderator or Learning Experience Coordinator after independent email ownership confirmation and final module confirmation. It contains the role, module, session timing, role-specific next steps and a private digital engagement acceptance/decline link. The existing unsuccessful-applicant template remains available. Record final appointment internally; retain acceptance, approved host session sheet, module and verified email guards. Canopy activation still requires a confirmed appointment and verified account. Do not mark unverified applicants as verified. Keep the recruitment email switch paused until the programme owner enables delivery. The 137 previously held verification rows (102 speakers, 35 hosts) were cancelled without sending; all application records remain intact. Participant admissions mail is unaffected.
