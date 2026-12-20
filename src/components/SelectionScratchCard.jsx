@@ -1,68 +1,95 @@
-import React,{useEffect,useRef,useState} from 'react';
-import {ArrowRight,CheckCircle2,ExternalLink,LockKeyhole} from 'lucide-react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {ArrowRight,CheckCircle2,Copy,ExternalLink,LockKeyhole,Sparkles} from 'lucide-react';
 import {revealSelectionScratch,acceptCohortOffer} from '../canopy/canopyAdmissionsApi.js';
 import './selection-scratch.css';
 const YOUTUBE='https://www.youtube.com/@womategh';
 const GROUP='https://chat.whatsapp.com/Kl9MuJX2TrVEzKoCSx8DOU';
 const CHANNEL='https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A';
 export default function SelectionScratchCard(){
- const [offer,setOffer]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[revealed,setRevealed]=useState(false),[finished,setFinished]=useState(false),[requirements,setRequirements]=useState({youtube:false,group:false}),[status,setStatus]=useState('');
- const canvas=useRef(null),painting=useRef(false),scratches=useRef(0);
+ const [offer,setOffer]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[revealed,setRevealed]=useState(false),[progress,setProgress]=useState(0),[finished,setFinished]=useState(false),[declined,setDeclined]=useState(false),[opened,setOpened]=useState({youtube:false,group:false}),[requirements,setRequirements]=useState({youtube:false,group:false}),[status,setStatus]=useState(''),[copied,setCopied]=useState(false);
+ const canvas=useRef(null),painting=useRef(false),lastPoint=useRef(null),lastSample=useRef(0);
+ const incomingToken=useRef(new URLSearchParams(window.location.hash.replace(/^#/, '')).get('token')||''),revealRequest=useRef(null);
  useEffect(()=>{
-  const token=new URLSearchParams(window.location.hash.replace(/^#/,'')).get('token')||'';
+  const token=incomingToken.current;
   window.history.replaceState(window.history.state,'',window.location.pathname);
   let active=true;
-  if(!/^[a-f0-9]{64}$/.test(token)){setError('Open the private selection link from your official WOMATE email.');setBusy(false);return}
-  revealSelectionScratch(token).then(x=>{if(!active)return;if(x?.ok)setOffer(x);else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
+  if(!/^[a-f0-9]{64}$/.test(token)){setError('Open the private selection link from your WOMATE email.');setBusy(false);return}
+  if(!revealRequest.current)revealRequest.current=revealSelectionScratch(token);
+  revealRequest.current.then(x=>{if(!active)return;if(x?.ok)setOffer(x);else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
   return()=>{active=false};
  },[]);
- useEffect(()=>{
+ function reveal(){painting.current=false;setProgress(100);setRevealed(true)}
+ useLayoutEffect(()=>{
   if(!offer||revealed||!canvas.current)return;
-  const el=canvas.current,b=el.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);
-  el.width=Math.round(b.width*ratio);el.height=Math.round(b.height*ratio);
-  const ctx=el.getContext('2d');ctx.scale(ratio,ratio);
-  const coating=ctx.createLinearGradient(0,0,b.width,b.height);coating.addColorStop(0,'#d7dfdc');coating.addColorStop(.5,'#aebfba');coating.addColorStop(1,'#e3e8df');
-  ctx.fillStyle=coating;ctx.fillRect(0,0,b.width,b.height);ctx.fillStyle='#29564d';ctx.font='600 13px Arial';ctx.textAlign='center';ctx.fillText('SCRATCH TO REVEAL',b.width/2,b.height/2+4);scratches.current=0;
+  const el=canvas.current;
+  const paint=()=>{
+   const b=el.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);
+   if(!b.width||!b.height)return;
+   el.width=Math.round(b.width*ratio);el.height=Math.round(b.height*ratio);
+   const ctx=el.getContext('2d',{willReadFrequently:true});ctx.scale(ratio,ratio);
+   const gradient=ctx.createLinearGradient(0,0,b.width,b.height);
+   gradient.addColorStop(0,'#a8c9bb');gradient.addColorStop(.25,'#eff7e6');gradient.addColorStop(.48,'#a5c1b6');gradient.addColorStop(.7,'#e1efd5');gradient.addColorStop(1,'#93b7a9');
+   ctx.fillStyle=gradient;ctx.fillRect(0,0,b.width,b.height);
+   ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;
+   for(let x=-b.height;x<b.width;x+=12){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+b.height,b.height);ctx.stroke()}
+   ctx.fillStyle='#174f43';ctx.font='800 16px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Scratch here',b.width/2,b.height/2-9);
+   ctx.font='500 11px system-ui, sans-serif';ctx.fillText('Reveal your personal code',b.width/2,b.height/2+15);ctx.setTransform(1,0,0,1,0,0);
+   lastPoint.current=null;lastSample.current=0;setProgress(0);
+  };
+  paint();const resize=new ResizeObserver(()=>{if(el.width!==Math.round(el.getBoundingClientRect().width*Math.min(window.devicePixelRatio||1,2)))paint()});resize.observe(el);return()=>resize.disconnect();
  },[offer,revealed]);
  const scratch=e=>{
   if(!canvas.current||revealed)return;const c=canvas.current,b=c.getBoundingClientRect(),ratio=c.width/b.width;
-  const x=e.clientX-b.left,y=e.clientY-b.top,ctx=c.getContext('2d');
-  ctx.save();ctx.scale(ratio,ratio);ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,21,0,Math.PI*2);ctx.fill();ctx.restore();
-  if(++scratches.current>=28)setRevealed(true);
+  const x=e.clientX-b.left,y=e.clientY-b.top,ctx=c.getContext('2d',{willReadFrequently:true}),prev=lastPoint.current||{x,y};
+  ctx.save();ctx.scale(ratio,ratio);ctx.globalCompositeOperation='destination-out';ctx.lineWidth=46;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(x+.001,y+.001);ctx.stroke();ctx.restore();lastPoint.current={x,y};
+  if(performance.now()-lastSample.current<75)return;lastSample.current=performance.now();
+  const data=ctx.getImageData(0,0,c.width,c.height).data;let empty=0,total=0;
+  for(let yy=4;yy<c.height;yy+=12)for(let xx=4;xx<c.width;xx+=12){total++;if(data[(yy*c.width+xx)*4+3]<25)empty++}
+  const percent=Math.round(100*empty/Math.max(1,total));setProgress(Math.min(100,Math.round(percent/0.55)));if(percent>=55)reveal();
  };
- const down=e=>{painting.current=true;e.currentTarget.setPointerCapture(e.pointerId);scratch(e)};
+ const down=e=>{if(e.button!==0&&e.pointerType==='mouse')return;painting.current=true;lastPoint.current=null;e.currentTarget.setPointerCapture(e.pointerId);scratch(e)};
+ const stop=()=>{painting.current=false;lastPoint.current=null};
+ const asia=offer?.cohort_key!=='she-leads-climate-c3-2027';
  async function decide(accept){
-  if(!offer||busy)return;setBusy(true);setStatus('');setError('');
-  if(offer.preview){setBusy(false);if(accept)setFinished(true);else setStatus('Preview declined. No real admission was affected.');return;}
+  if(!offer||busy||finished||declined||!revealed||(accept&&(!requirements.youtube||(asia&&!requirements.group))))return;setBusy(true);setStatus('');setError('');
+  if(offer.preview){setBusy(false);if(accept)setFinished(true);else{setDeclined(true);setStatus('Preview declined. No real admission was affected.')}return;}
   try{const r=await acceptCohortOffer(offer.reference,offer.email,offer.code,accept);
    if(!r?.ok)throw Error(r?.message||'Your response could not be saved');
    if(accept){localStorage.setItem('womate_admission_reference',offer.reference);localStorage.setItem('womate_admission_email',offer.email);setFinished(true)}
-   else setStatus('Your decision has been recorded.');}
+   else{setDeclined(true);setStatus('Your decision has been recorded.');}}
   catch(e){setError(e.message)}finally{setBusy(false)}
  }
- const asia=offer?.cohort_key!=='she-leads-climate-c3-2027';
+ async function copyCode(){try{await navigator.clipboard.writeText(offer.code);setCopied(true)}catch{setStatus('Select and copy the code above.')}}
  const expiry=value=>value?new Date(value).toLocaleString(undefined,{dateStyle:'long',timeStyle:'short'}):'';
+ const requirement=(key,link,heading,confirmation)=><div className="wsc-requirement">
+  <a href={link} target="_blank" rel="noopener noreferrer" onClick={()=>setOpened(v=>({...v,[key]:true}))}>{heading}<ExternalLink size={14}/></a>
+  <label><input type="checkbox" checked={requirements[key]} disabled={!opened[key]||finished||declined} onChange={e=>setRequirements(v=>({...v,[key]:e.target.checked}))}/><span>{confirmation}</span></label>
+ </div>;
  return <main className="wsc-shell"><section className="wsc-panel" aria-labelledby="wsc-title">
-  <a href="/" className="wsc-brand"><span>WOMATE<span className="wsc-leaf">✦</span></span><small>WOMEN IN CLIMATE</small></a>
-  <div className="wsc-body"><span className="wsc-kicker">{asia?'SHE LEADS ASIA · COHORT 1, 2027':'SHE LEADS AFRICA · COHORT 3, 2027'}</span>
-  <h1 id="wsc-title">Your selection card.</h1><p className="wsc-intro">A new chapter in climate leadership starts here.</p>
+  <header className="wsc-header"><a href="/" className="wsc-brand" aria-label="WOMATE home"><img src="/assets/img/womate-email-logo.png" alt="WOMATE"/></a></header>
+  <div className="wsc-body">
+  <h1 id="wsc-title">Your selection card</h1>
   {busy&&!offer&&<p role="status">Verifying your invitation…</p>}
   {error&&<p className="wsc-error" role="alert">{error}</p>}
-  {offer&&<><p>Dear {offer.name?.split(' ')[0]||'participant'}, {offer.preview?'congratulations on your selection.':'congratulations on your selection.'}</p>
-   <div className="wsc-card"><span>YOUR PERSONAL OFFER CODE</span><div className="wsc-reveal"><strong aria-label={revealed?'Your offer code':'Offer code concealed'}>{revealed?offer.code:'••••••••••••'}</strong>{!revealed&&<canvas ref={canvas} className="wsc-canvas" aria-label="Scratch to reveal your offer code" onPointerDown={down} onPointerMove={e=>{if(painting.current)scratch(e)}} onPointerUp={()=>painting.current=false} onPointerCancel={()=>painting.current=false}/>}</div>
-   {!revealed?<button type="button" className="wsc-textButton" onClick={()=>setRevealed(true)}>Reveal without scratching</button>:<small role="status">Code revealed. Keep it private.</small>}
-   {revealed&&!offer.preview&&<p className="wsc-selectionCardAction"><a href="/selected" className="wsc-primary">Create my “I’m Selected” card <ArrowRight size={16}/></a><small>Use your application email and the code revealed above. Upload your photo, then download or share your official selection image—the same process used by Cohort 2.</small></p>}
+  {offer&&<>{offer.preview&&<p className="wsc-previewNote">Test preview · No real admission</p>}
+   <p className="wsc-greeting">Congratulations, {offer.name?.split(' ')[0]||'participant'}!</p>
+   <div className={'wsc-card'+(revealed?' is-revealed':'')}><div className="wsc-card-head"><span>Selection code</span><Sparkles size={21}/></div>
+    <div className="wsc-reveal"><strong aria-hidden={!revealed} aria-label={revealed?'Your selection code':undefined}>{offer.code}</strong>{!revealed&&<canvas ref={canvas} className="wsc-canvas" aria-label="Scratch to reveal your selection code" onPointerDown={down} onPointerMove={e=>{if(painting.current)scratch(e)}} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}/>}</div>
+    {!revealed?<><div className="wsc-progress" aria-hidden="true"><span style={{width:progress+'%'}}/></div><button type="button" className="wsc-textButton" onClick={reveal}>Reveal without scratching</button></>:<div className="wsc-revealed-actions"><span role="status"><CheckCircle2 size={16}/> Revealed · Keep private</span><button type="button" onClick={copyCode}><Copy size={15}/> {copied?'Copied':'Copy code'}</button></div>}
    </div>
-   <div className="wsc-expiry"><LockKeyhole size={17}/> Accept before <strong>{expiry(offer.expires_at)}</strong></div>
-   <div className="wsc-requirements"><h2>Before you continue</h2>
-    <label><input type="checkbox" checked={requirements.youtube} onChange={e=>setRequirements(v=>({...v,youtube:e.target.checked}))}/><span>I have subscribed to the <a href={YOUTUBE} target="_blank" rel="noopener noreferrer">official WOMATE YouTube channel <ExternalLink size={13}/></a> <b>Required</b></span></label>
-    {asia?<label><input type="checkbox" checked={requirements.group} onChange={e=>setRequirements(v=>({...v,group:e.target.checked}))}/><span>I have joined the <a href={GROUP} target="_blank" rel="noopener noreferrer">Asia Cohort WhatsApp group <ExternalLink size={13}/></a> <b>Required</b></span></label>:<p>Your official Africa cohort community invitation will be shared by WOMATE separately.</p>}
-    <p>Optional: <a href={CHANNEL} target="_blank" rel="noopener noreferrer">Follow the WOMATE WhatsApp channel <ExternalLink size={13}/></a></p>
-   </div>
-   {!finished&&<div className="wsc-actions"><button type="button" disabled={busy||!revealed||!requirements.youtube||(asia&&!requirements.group)} onClick={()=>decide(true)} className="wsc-primary">Accept my offer <ArrowRight size={17}/></button><button type="button" disabled={busy||!revealed} className="wsc-decline" onClick={()=>decide(false)}>Decline offer</button></div>}
-   {finished&&<div className="wsc-success"><CheckCircle2/><h2>Offer accepted.</h2><p>Continue to Canopy with the same application email to complete onboarding.</p>{!offer.preview&&<a href="/canopy/signup" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a>}</div>}
+   <div className="wsc-expiry"><LockKeyhole size={17}/> <span>Accept by <strong>{expiry(offer.expires_at)}</strong></span></div>
+   {revealed&&!declined&&<><a href="/selected" className="wsc-card-link">Create my selection graphic <ArrowRight size={17}/></a>
+   {!finished&&<><section className="wsc-requirements"><h2>Before accepting</h2>
+    {requirement('youtube',YOUTUBE,'Subscribe on YouTube','I have subscribed.')}
+    {asia?requirement('group',GROUP,'Join the Asia WhatsApp group','I have joined.'): <p>WOMATE will share your Africa cohort group invitation separately.</p>}
+    <p className="wsc-verify-note">Open each required link, complete the action, then confirm. WOMATE will verify your participation.</p>
+    <a className="wsc-optional" href={CHANNEL} target="_blank" rel="noopener noreferrer">Follow WOMATE’s WhatsApp channel <ExternalLink size={13}/> <span>Optional</span></a>
+   </section>
+   <div className="wsc-actions"><button type="button" disabled={busy||!requirements.youtube||(asia&&!requirements.group)} onClick={()=>decide(true)} className="wsc-primary">Accept my offer <ArrowRight size={17}/></button><button type="button" disabled={busy} className="wsc-decline" onClick={()=>decide(false)}>Decline offer</button></div></>}
+   {finished&&<div className="wsc-success"><CheckCircle2/><h2>{offer.preview?'Preview accepted.':'Offer accepted.'}</h2><p>{offer.preview?'No actual enrolment was created.':'Continue to Canopy with your application email.'}</p>{!offer.preview&&<a href="/canopy/signup" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a>}</div>}
+   </>}
    {status&&<p role="status">{status}</p>}
   </>}
-  </div><footer>WOMATE · Women in Climate · <a href="https://www.womate.org">womate.org</a></footer>
+  </div>
  </section></main>
 }

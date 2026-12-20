@@ -1,4 +1,4 @@
-﻿const SIZE=1080;
+const SIZE=1080;
 
 const GREEN='#0E4D4A';
 const LIME='#C6FF52';
@@ -12,13 +12,16 @@ function roundedRect(ctx,x,y,w,h,r){
   ctx.roundRect(x,y,w,h,r);
 }
 
+const images=new Map();
 function loadImage(src){
-  return new Promise((resolve,reject)=>{
+  if(images.has(src))return images.get(src);
+  const promise=new Promise((resolve,reject)=>{
     const img=new Image();
     img.onload=()=>resolve(img);
     img.onerror=reject;
     img.src=src;
   });
+  images.set(src,promise);promise.catch(()=>images.delete(src));return promise;
 }
 
 function fitText(ctx,text,maxWidth,startSize,minSize=36){
@@ -90,21 +93,41 @@ function drawDecor(ctx){
   ctx.restore();
 }
 
-async function drawLogo(ctx){
-  try{
-    const img=await loadImage('/assets/img/logo.svg');
-    const ratio=img.width/img.height;
-    const h=62;
-    const w=Math.min(250,h*ratio);
-
-    ctx.drawImage(img,68,900,w,h);
-  }catch{
-    ctx.fillStyle=WHITE;
-    ctx.font='700 46px Arial, Helvetica, sans-serif';
-    ctx.fillText('WOMATE',68,947);
-  }
+async function drawLogo(ctx,x=68,y=905,w=240,h=85){
+  const img=await loadImage('/assets/img/womate-email-logo.png');
+  const scale=Math.min(w/img.width,h/img.height),iw=img.width*scale,ih=img.height*scale;
+  ctx.fillStyle=WHITE;roundedRect(ctx,x,y,w,h,7);ctx.fill();
+  ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
 }
 
+async function renderAsiaSelection(canvas,props){
+ const [header,footer]=await Promise.all([
+  loadImage('/assets/asia/selection-graphic-header.webp'),
+  loadImage('/assets/asia/selection-graphic-footer.webp')
+ ]);
+ // A 4:5 image keeps both supplied 3:1 banners intact while giving the portrait
+ // and personalised name sufficient space. No other overlays touch the banners.
+ canvas.width=1080;canvas.height=1350;
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ const hh=Math.round(W*header.height/header.width),fh=Math.round(W*footer.height/footer.width);
+ ctx.fillStyle='#F4F9F4';ctx.fillRect(0,0,W,H);
+ ctx.drawImage(header,0,0,W,hh);
+ ctx.drawImage(footer,0,H-fh,W,fh);
+ const px=62,py=hh+57,pw=422,ph=H-fh-py-57;
+ ctx.save();roundedRect(ctx,px,py,pw,ph,18);ctx.clip();
+ if(props.photo)drawCover(ctx,props.photo,px,py,pw,ph,props.zoom,props.offsetX,props.offsetY);
+ else{ctx.fillStyle='#dbe8de';ctx.fillRect(px,py,pw,ph);ctx.fillStyle='#aec9bc';ctx.beginPath();ctx.arc(px+pw/2,py+ph*.34,76,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(px+pw/2,py+ph*.97,174,145,0,0,Math.PI*2);ctx.fill()}
+ ctx.restore();
+ const tx=538,tw=W-tx-62,center=hh+(H-hh-fh)/2;
+ const name=String(props.fullName||'Participant').trim();
+ let size=55,lines=[];
+ for(;size>=20;size-=1){ctx.font='750 '+size+'px Arial, sans-serif';lines=wrapText(ctx,name,tw);if(lines.length<=4&&lines.every(line=>ctx.measureText(line).width<=tw))break}
+ const lineHeight=size*1.17,top=center-(lines.length*lineHeight)/2;
+ ctx.fillStyle='#0E4D4A';ctx.fillRect(tx,top-34,64,5);
+ ctx.fillStyle='#0E4D4A';ctx.font='750 '+size+'px Arial, sans-serif';ctx.textBaseline='top';
+ lines.forEach((line,i)=>ctx.fillText(line,tx,top+i*lineHeight,tw));
+ ctx.textBaseline='alphabetic';
+}
 
 const SELECTED_2027_VARIANTS={
  'she-leads-climate-c3-2027':{region:'AFRICA',edition:'COHORT 03 · 2027',deep:'#073B39',mid:'#126154',accent:'#C6FF52',paper:'#F7F8F0',motto:'ROOTED IN ACTION. READY TO LEAD.',art:'rings'},
@@ -135,12 +158,11 @@ async function renderSelected2027(canvas,props,v){
  wrapText(ctx,programme,500).slice(0,3).forEach((line,i)=>ctx.fillText(line,494,y+57+i*32));
  ctx.fillStyle=v.mid;ctx.font='800 20px Arial, sans-serif';wrapText(ctx,String(props.cohortLabel||v.edition).toUpperCase(),500).slice(0,2).forEach((line,i)=>ctx.fillText(line,494,Math.min(790,y+178)+i*29));
  ctx.fillStyle=v.deep;ctx.font='800 17px Arial, sans-serif';ctx.fillText(v.motto,66,908);
- ctx.fillStyle=v.deep;ctx.fillRect(0,939,1080,141);ctx.fillStyle=v.accent;ctx.fillRect(66,969,56,4);
- ctx.fillStyle='#fff';ctx.font='800 37px Arial, sans-serif';ctx.fillText('WOMATE',66,1020);ctx.font='400 16px Arial, sans-serif';ctx.fillText('WOMEN IN CLIMATE',66,1047);
+ ctx.fillStyle=v.deep;ctx.fillRect(0,939,1080,141);await drawLogo(ctx,66,963,245,88);
  ctx.textAlign='right';ctx.fillStyle=v.accent;ctx.font='700 20px Arial, sans-serif';ctx.fillText('womate.org',1012,1020);ctx.textAlign='left';
 }
 
-export async function renderSelectedCard(canvas,{
+async function renderSelectedCardToCanvas(canvas,{
   fullName,
   programmeName,
   cohortLabel,
@@ -151,6 +173,7 @@ export async function renderSelectedCard(canvas,{
   offsetY=0
 }){
   if(!canvas) return;
+  if(programmeSlug==='she-leads-asia-c1-2027')return renderAsiaSelection(canvas,{fullName,photo,zoom,offsetX,offsetY});
   const variant=SELECTED_2027_VARIANTS[String(programmeSlug||'')];
   if(variant)return renderSelected2027(canvas,{fullName,programmeName,cohortLabel,photo,zoom,offsetX,offsetY},variant);
 
@@ -297,15 +320,7 @@ export async function renderSelectedCard(canvas,{
   ctx.fillStyle=GREEN;
   ctx.fillRect(0,845,SIZE,235);
 
-  await drawLogo(ctx);
-
-  ctx.fillStyle=WHITE;
-  ctx.font='400 22px Arial, Helvetica, sans-serif';
-  ctx.fillText(
-    'Women in Climate',
-    68,
-    1005
-  );
+  await drawLogo(ctx,68,894,260,92);
 
   ctx.textAlign='right';
 
@@ -322,6 +337,18 @@ export async function renderSelectedCard(canvas,{
   );
 
   ctx.textAlign='left';
+}
+
+// Paint into a detached canvas, then publish only the newest completed render.
+const renderEpoch=new WeakMap();
+export async function renderSelectedCard(canvas,props){
+ if(!canvas)return;
+ const epoch=(renderEpoch.get(canvas)||0)+1;renderEpoch.set(canvas,epoch);
+ const buffer=document.createElement('canvas');
+ await renderSelectedCardToCanvas(buffer,props);
+ if(renderEpoch.get(canvas)!==epoch)return;
+ canvas.width=buffer.width;canvas.height=buffer.height;
+ canvas.getContext('2d').drawImage(buffer,0,0);
 }
 
 export function downloadCanvas(canvas,filename){

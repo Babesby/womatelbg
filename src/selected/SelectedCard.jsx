@@ -37,6 +37,7 @@ export default function SelectedCard(){
   const [offsetY,setOffsetY]=useState(0);
 
   const canvasRef=useRef(null);
+  const [renderReady,setRenderReady]=useState(false);
 
   useEffect(()=>{
     document.title='I Have Been Selected | WOMATE';
@@ -45,16 +46,11 @@ export default function SelectedCard(){
   useEffect(()=>{
     if(!verified || !canvasRef.current) return;
 
-    renderSelectedCard(
-      canvasRef.current,
-      {
-        ...verified,
-        photo,
-        zoom,
-        offsetX,
-        offsetY
-      }
-    );
+    let active=true;setRenderReady(false);
+    renderSelectedCard(canvasRef.current,{...verified,photo,zoom,offsetX,offsetY})
+      .then(()=>{if(active)setRenderReady(true)})
+      .catch(()=>{if(active)setError('Could not load the selection artwork. Please retry.')});
+    return()=>{active=false};
   },[
     verified,
     photo,
@@ -153,7 +149,7 @@ export default function SelectedCard(){
       .replace(/^_|_$/g,'')}.png`;
 
   function download(){
-    if(!photo || !canvasRef.current) return;
+    if(!photo || !renderReady || !canvasRef.current) return;
 
     downloadCanvas(
       canvasRef.current,
@@ -162,7 +158,7 @@ export default function SelectedCard(){
   }
 
   async function share(){
-    if(!photo || !canvasRef.current) return;
+    if(!photo || !renderReady || !canvasRef.current) return;
 
     setNotice('');
 
@@ -223,7 +219,7 @@ export default function SelectedCard(){
 
         <section className="selectedIntro">
           <h1>
-            You've been selected.
+            {verified?'Your selection graphic':"You've been selected."}
           </h1>
         </section>
 
@@ -231,7 +227,6 @@ export default function SelectedCard(){
 
           <section className="selectedVerify">
 
-            <p className="selectedVerifyInstruction">Use the email and code from your WOMATE selection message.</p>
 
             <form onSubmit={verify}>
 
@@ -453,7 +448,7 @@ export default function SelectedCard(){
 
                 <button
                   type="button"
-                  disabled={!photo}
+                  disabled={!photo||!renderReady}
                   onClick={download}
                 >
                   Download PNG
@@ -462,7 +457,7 @@ export default function SelectedCard(){
                 <button
                   type="button"
                   className="selectedShare"
-                  disabled={!photo}
+                  disabled={!photo||!renderReady}
                   onClick={share}
                 >
                   Share card
@@ -491,15 +486,7 @@ export default function SelectedCard(){
 
       </main>
 
-      <footer className="selectedFooter">
-        <span>
-          WOMATE · Women in Climate
-        </span>
 
-        <a href="/">
-          womate.org
-        </a>
-      </footer>
 
     </div>
   );

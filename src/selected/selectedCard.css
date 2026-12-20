@@ -465,3 +465,9 @@ body{
 .selectedPage .selectedMain{width:100%;flex:1}
 .selectedPage .selectedVerify input{font-weight:400}
 .selectedPage .selectedMain:has(.selectedVerify)>.selected-directory:not(:has(details[open])){max-width:500px;align-self:center}
+.selectedPage .selectedMain{padding-bottom:34px}
+.selectedPage .selectedVerify{gap:0}
+.selectedPage .selectedPreview{min-width:0}
+.selectedAsia2027 .selectedCanvasWrap{width:min(100%,560px);aspect-ratio:4/5}
+.selectedAsia2027 .selectedCanvasWrap canvas{width:100%;height:auto}
+.selectedAsia2027 .selectedActions{margin-top:16px}
