@@ -1,29 +1,31 @@
-import React,{useEffect,useMemo,useState} from 'react';
-import {Download,RefreshCw,ShieldCheck} from 'lucide-react';
+import React,{useEffect,useState} from 'react';
 import {getCanopyCredentialCandidates,updateCanopyCredentialStatus} from './canopyApi';
-import {OperationsPages,OperationsMetrics,OperationsSearch} from './CanopyOperationsUI';
-import './CanopyCredentialAdmin.css';
-const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+import {countryLabel} from './CanopyOperationsUI';
+import CanopyRegistryLayout from './CanopyRegistryLayout';
+const quote=v=>{let s=String(v??'');if(/^[=+@-]/.test(s.trim()))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+const matchesStatus=(r,s)=>s==='all'||s==='issued'&&r.credential_status==='issued'||s==='revoked'&&r.credential_status==='revoked'||s==='baseline'&&r.baseline_met||s==='pending'&&!r.baseline_met||s==='checkedin'&&r.latest_checkin_at||s==='notcheckedin'&&!r.latest_checkin_at;
 export default function CanopyCredentialAdmin({viewer}){
- const [data,setData]=useState(null),[search,setSearch]=useState(''),[scope,setScope]=useState('baseline'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[note,setNote]=useState(''),[country,setCountry]=useState('all'),[page,setPage]=useState(0);
+ const [data,setData]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[note,setNote]=useState('');
  async function load(){setBusy(true);setError('');try{setData(await getCanopyCredentialCandidates(viewer.session))}catch(e){setError(e.message)}finally{setBusy(false)}}
  useEffect(()=>{load()},[viewer?.session?.access_token]);
- const rows=useMemo(()=>((data?.rows||[]).filter(x=> (scope==='all'||scope==='issued'&&['issued','revoked'].includes(x.credential_status)||scope==='baseline'&&x.baseline_met||scope==='pending'&&!x.baseline_met||scope==='checkedin'&&x.latest_checkin_at||scope==='notcheckedin'&&!x.latest_checkin_at) && (country==='all'||x.country===country) && (!search.trim()||[x.full_name,x.country,x.credential_id,x.latest_checkin_period].join(' ').toLowerCase().includes(search.toLowerCase())))),[data,search,scope,country]);
- const current=Math.min(page,Math.max(0,Math.ceil(rows.length/25)-1));
- useEffect(()=>setPage(0),[search,scope,country]);
- const exportCsv=()=>{
- const columns=['rank','full_name','country','assignments_completed','assignments_submitted','lessons','attendance','selection_code','baseline_met','credential_id','credential_status','latest_checkin_period','latest_checkin_at'];
- const csv=[columns.join(','),...rows.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\r\n');
- const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='WOMATE-Cohort2-Prospective-Graduates-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
+ const exportCsv=rows=>{
+  const columns=['rank','full_name','country','assignments_completed','assignments_submitted','lessons','attendance','selection_code','baseline_met','credential_id','credential_status','latest_checkin_period','latest_checkin_at'];
+  const csv=[columns.join(','),...rows.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='WOMATE-Cohort2-Prospective-Graduates-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
  };
  async function change(row){const revoke=row.credential_status!=='revoked';const reason=revoke?window.prompt('Enter the formal reason for revoking '+row.credential_id+'. Minimum 12 characters.'):'';if(revoke&&(!reason||reason.trim().length<12))return;
  if(!window.confirm((revoke?'Revoke':'Reinstate')+' the credential '+row.credential_id+'?'))return;
  setBusy(true);setError('');setNote('');try{await updateCanopyCredentialStatus(viewer.session,row.credential_id,revoke?'revoked':'issued',reason);setNote('Credential status updated.');await load()}catch(e){setError(e.message)}finally{setBusy(false)}}
- return <main className="wca co-compactWorkspace"><h1>Graduate registry</h1><OperationsMetrics items={[[ 'Active learners',data?.total],['Baseline met',data?.baseline_count],['Latest certificate ID',data?.latest_credential_id],['IDs reserved',data?.reserved_count],['Certificates issued',data?.issued_count],['Alumni checked in',data?.checked_in_count]]}/>
- <div className="wca-tools"><OperationsSearch label="Search candidates" value={search} onChange={setSearch}/><select aria-label="Country" value={country} onChange={e=>setCountry(e.target.value)}><option value="all">All countries</option>{[...new Set((data?.rows||[]).map(r=>r.country).filter(Boolean))].sort().map(c=><option key={c}>{c}</option>)}</select><select aria-label="Candidate filter" value={scope} onChange={e=>setScope(e.target.value)}><option value="baseline">Meets baseline</option><option value="pending">Still progressing</option><option value="issued">Credentials issued</option><option value="checkedin">Alumni checked in</option><option value="notcheckedin">No alumni check-in</option><option value="all">All active learners</option></select><button onClick={load} disabled={busy}><RefreshCw size={16}/> Refresh</button><button onClick={exportCsv} disabled={busy||!rows.length}><Download size={16}/> Export current list</button></div>
- {error&&<p role="alert">{error}</p>}{note&&<p role="status">{note}</p>}
- <details><summary>Baseline definition</summary><p className="wca-count">{rows.length} learners shown · snapshot {data?.as_of?new Date(data.as_of).toLocaleString('en-GB'): 'loading'}. “Baseline met” is cumulative: once a learner has met the verified minimum or received a reserved/issued credential, they remain in this count even if their enrollment is later paused. It must never be lower than IDs reserved or certificates issued. Minimum: 3 satisfactorily reviewed assignments, 10 lessons, at least 3 of 5 recorded live sessions, and a generated selection code.</p></details>
- <div className="wca-scroll"><table><thead><tr>{['Rank','Graduate candidate','Country','Reviewed assignments','Lessons','Attendance','Selection code','Status','Certificate ID','Latest alumni check-in'].map(k=><th key={k}>{k}</th>)}</tr></thead><tbody>{rows.slice(current*25,current*25+25).map(r=><tr key={r.user_id}><td>{r.rank}</td><td><strong>{r.full_name}</strong></td><td>{r.country||'—'}</td><td>{r.assignments_completed}/5</td><td>{r.lessons}/20</td><td>{r.attendance}/5</td><td>{r.selection_code?'Generated':'Not generated'}</td><td>{r.credential_id?(r.credential_status==='reserved'?'ID reserved, not issued':r.credential_status):r.baseline_met?'Baseline met':'In progress'}</td><td>{r.credential_id?<><code>{r.credential_id}</code>{['issued','revoked'].includes(r.credential_status)&&<button className="wca-small" onClick={()=>change(r)} disabled={busy}>{r.credential_status==='revoked'?'Reinstate':'Revoke'}</button>}</>:'Not assigned'}</td><td>{r.latest_checkin_at?<><strong>{r.latest_checkin_period}</strong><br/><small>{new Date(r.latest_checkin_at).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</small></>:'No check-in yet'}</td></tr>)}</tbody></table></div>
- <OperationsPages page={current} setPage={setPage} total={rows.length}/><details><summary>Credential rules</summary><div className="wca-foot"><ShieldCheck size={17}/> Unique IDs are automatically reserved when learners meet all four minimum requirements. A reserved ID does not authenticate a certificate. WOMATE must separately issue the corresponding certificate through Admin → Certificates before public verification confirms it.</div></details>
- </main>
+ const columns=[
+  {label:'Candidate',render:r=><div><strong>{r.full_name}</strong><small>Rank {r.rank??'—'}</small></div>},
+  {label:'Country',render:r=>countryLabel(r.country)||'—'},
+  {label:'Assignments',render:r=>r.assignments_completed+'/5'},
+  {label:'Lessons',render:r=>r.lessons+'/20'},
+  {label:'Attendance',render:r=>r.attendance+'/5'},
+  {label:'Selection code',render:r=>r.selection_code?'Generated':'Not generated'},
+  {label:'Status',render:r=><span className={'co-status '+(r.credential_status==='issued'?'is-good':r.credential_status==='revoked'?'is-danger':'')}>{r.credential_id?(r.credential_status==='reserved'?'ID reserved':r.credential_status==='issued'?'Issued':r.credential_status==='revoked'?'Revoked':r.credential_status):r.baseline_met?'Baseline met':'In progress'}</span>},
+  {label:'Certificate ID',render:r=>r.credential_id?<><code>{r.credential_id}</code>{['issued','revoked'].includes(r.credential_status)&&<button type="button" className="co-textAction" disabled={busy} onClick={()=>change(r)}>{r.credential_status==='revoked'?'Reinstate':'Revoke'}</button>}</>:'—'},
+  {label:'Alumni check-in',render:r=>r.latest_checkin_at?<><strong>{r.latest_checkin_period}</strong><small>{new Date(r.latest_checkin_at).toLocaleDateString('en-GB')}</small></>:'Not yet'}
+ ];
+ return <main className="co-compactWorkspace co-registryPage"><h1>Graduate registry</h1><CanopyRegistryLayout rows={data?.rows||[]} columns={columns} metrics={[[ 'Active learners',data?.total],['Baseline met',data?.baseline_count],['Latest certificate ID',data?.latest_credential_id],['IDs reserved',data?.reserved_count],['Certificates issued',data?.issued_count],['Alumni checked in',data?.checked_in_count]]} statuses={[[ 'all','All active learners'],['baseline','Meets baseline'],['pending','Still progressing'],['issued','Certificates issued'],['revoked','Revoked credentials'],['checkedin','Alumni checked in'],['notcheckedin','No alumni check-in']]} initialStatus="baseline" matchesStatus={matchesStatus} searchText={r=>[r.full_name,r.country,countryLabel(r.country),r.credential_id,r.latest_checkin_period].join(' ')} exportRows={exportCsv} onRefresh={load} busy={busy} error={error} note={note} rules="Africa 2026: 3 satisfactorily reviewed assignments, 10 lessons, 3 of 5 live sessions and a generated selection code. Baseline counts are cumulative; reservation of an ID is not certificate issuance."/></main>;
 }

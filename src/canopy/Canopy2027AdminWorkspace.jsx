@@ -1,3 +1,4 @@
+import Canopy2027CertificateAdmin from './Canopy2027CertificateAdmin';
 import CanopyDriveVisibility from './CanopyDriveVisibility';
 import AsiaAssignmentReviewQueue from './AsiaAssignmentReviewQueue';
 import CanopyAttendance from './CanopyAttendance';
@@ -127,8 +128,8 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
 
 )}
   {selected==='attendance'&&<CanopyAttendance key={key} viewer={viewer} cohortKey={key} preview={tester} embedded/>}
-  {selected==='certificates'&&<AdminList key={key+'-certificates'} title="Eligibility & certificates" kind="certificates" rows={progress} cohortKey={key} busy={busy||loading} requirements={requirements} notes={notes} urls={urls} onApprove={onApprove} onIssue={onIssue} update={updateField}/>}
-  {selected==='registry'&&<Canopy2027GraduateRegistry viewer={viewer} cohort={cohort} members={members} progress={progress} requirements={requirements} tester={tester}/>}
+  {selected==='certificates'&&<Canopy2027CertificateAdmin key={key+'-certificates'} progress={progress} members={members} busy={busy} loading={loading} tester={tester} requirements={requirements} notes={notes} urls={urls} onApprove={onApprove} onIssue={onIssue} update={updateField} onRefresh={load}/>}
+  {selected==='registry'&&<Canopy2027GraduateRegistry loading={loading} onRefresh={load} viewer={viewer} cohort={cohort} members={members} progress={progress} requirements={requirements} tester={tester}/>}
   {selected==='graduation'&&(tester?<section className="c27-gradAdmin"><h2>Graduation & reflection wall</h2><p>Tester preview: milestone criteria, eligibility approval and moderated reflection queue will appear here for the administrator. No real learner records are shown.</p></section>:<Canopy2027GraduationAdmin viewer={viewer} cohort={cohort} progress={progress} members={members} requirements={requirements}/>)}
   {selected==='reports'&&<Canopy2027EvidenceReport cohort={cohort} members={members} submissions={subs} progress={progress} requirements={requirements}/>}
   {selected==='communications'&&<CommunicationTabs value={commFilter} admissions onChange={id=>{setCommFilter(id);window.history.replaceState({},'', '/canopy/manage/communications'+(id==='warnings'?'':'#'+id))}}/>}
