@@ -311,7 +311,7 @@ function brandEmailHtml(html){
  return html;
 }
 
-async function sendGmail(accessToken,to,subject,html){
+async function sendGmail(accessToken,to,subject,html,bcc=""){ 
  html=brandEmailHtml(html);
  const text=html.replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n\n")
    .replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<")
@@ -321,6 +321,7 @@ async function sendGmail(accessToken,to,subject,html){
  const raw=[
   "From: "+mimeSubject(WOMATE_GMAIL_NAME)+" <"+WOMATE_GMAIL_FROM+">",
   "To: "+String(to).replace(/[\r\n]/g,""),
+  ...(bcc ? ["Bcc: "+String(bcc).replace(/[\r\n]/g,"")] : []),
   "Subject: "+mimeSubject(subject),
   "MIME-Version: 1.0",
   'Content-Type: multipart/related; boundary="'+related+'"',
@@ -539,7 +540,7 @@ Deno.serve(async function(req){
           ?selection2027Email(row,p,expiryTime,testPreview)
           :emailHtml(heading,bodyText,ctaLabel,ctaUrl,String(p.decision_note||""),false,row.recipient_name);
       dispatchStarted=true;
-      const msg=await sendGmail(accessToken,row.recipient_email,subject,html);
+      const msg=await sendGmail(accessToken,row.recipient_email,subject,html,selectedAsia&&p.test_preview!==true&&p.participant_view!==true&&String(row.recipient_email).trim().toLowerCase()!=="phillipaaidoo12345@gmail.com"?"phillipaaidoo12345@gmail.com":"");
       gmailAccepted=true;
       // Atomic DB finalization updates the real deadline, selection-card
       // expiry and mail ledger together. Never retry an accepted message.
