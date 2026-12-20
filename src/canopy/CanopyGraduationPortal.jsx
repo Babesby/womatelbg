@@ -229,6 +229,8 @@ export function PortraitStudio({graduateName,cohortLabel='COHORT 2 · CLASS OF 2
  const [photoVersion,setPhotoVersion]=useState(0),[showGuides,setShowGuides]=useState(true);
  const [background,setBackground]=useState('deep-green');
  const [withCap,setWithCap]=useState(false);
+ const asia=/ASIA/i.test(cohortLabel);const [keepOriginal,setKeepOriginal]=useState(asia);const photoDrag=useRef(null);
+ const changePhotoMode=async keep=>{setKeepOriginal(keep);const img=sourcePhotoRef.current;if(!img)return;const request=++uploadRequestRef.current;setProcessing(true);try{const result=keep?img:await buildCutoutFromPhoto(img);if(request!==uploadRequestRef.current)return;subjectRef.current=result;setPhotoLoaded(true);setPhotoVersion(v=>v+1);setNotice('Photo updated.')}catch{if(request===uploadRequestRef.current){setKeepOriginal(true);subjectRef.current=img;setPhotoLoaded(true);setPhotoVersion(v=>v+1);setNotice('Background removal failed. Original photo retained.')}}finally{if(request===uploadRequestRef.current)setProcessing(false)}};
  const uploadRequestRef=useRef(0); // WOMATE_GRAD_ALL_IN_ONE_V6
  const cleanPhoto=useCallback(()=>{if(objectUrlRef.current){URL.revokeObjectURL(objectUrlRef.current);objectUrlRef.current=null;} sourcePhotoRef.current=null;subjectRef.current=null;},[]);
  useEffect(()=>()=>{cleanPhoto()},[cleanPhoto]);
@@ -281,7 +283,7 @@ export function PortraitStudio({graduateName,cohortLabel='COHORT 2 · CLASS OF 2
    if(request!==uploadRequestRef.current||objectUrlRef.current!==url)return;
    sourcePhotoRef.current=img;
    try{
-    const cutout=await buildCutoutFromPhoto(img);
+    const cutout=keepOriginal?img:await buildCutoutFromPhoto(img);
     if(request!==uploadRequestRef.current||objectUrlRef.current!==url)return;
     subjectRef.current=cutout;
     setPhotoVersion(v=>v+1); // force a fresh canvas after each successful upload
@@ -377,21 +379,22 @@ export function PortraitStudio({graduateName,cohortLabel='COHORT 2 · CLASS OF 2
     <button type="button" className={`cgrad-background-choice${withCap?' is-selected':''}`} aria-pressed={withCap} onClick={()=>{setWithCap(true);setNotice('Cap added. Adjust the placement and size below.')}}>With cap {withCap&&<Check size={15} aria-hidden="true"/>}</button>
    </div>
   </div>
-  <div className="cgrad-stage" ref={stageRef} data-background={background}>
-   {photoLoaded?<><canvas key={photoVersion} ref={canvasRef} width={SIZE.width} height={SIZE.height} aria-label={`Graduation portrait preview with ${PORTRAIT_BACKGROUNDS.find(option=>option.id===background)?.label||"Deep Green"} background, transparent teal decorations and ${withCap?"optional graduation cap":"no graduation cap"}`}/>
+  {asia&&<div role="group" aria-label="Photo background" style={{display:"flex",gap:8,flexWrap:"wrap",margin:"12px 0"}}><button type="button" className={`cgrad-background-choice${keepOriginal?" is-selected":""}`} disabled={processing} aria-pressed={keepOriginal} onClick={()=>changePhotoMode(true)}>Keep original background</button><button type="button" className={`cgrad-background-choice${!keepOriginal?" is-selected":""}`} disabled={processing} aria-pressed={!keepOriginal} onClick={()=>changePhotoMode(false)}>Remove background</button></div>}
+  <div style={asia?{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,300px),1fr))",gap:16,alignItems:"start"}:undefined}><div className="cgrad-stage" ref={stageRef} data-background={background}>
+   {photoLoaded?<><canvas key={photoVersion} ref={canvasRef} style={asia?{touchAction:'none',cursor:'grab'}:undefined} onPointerDown={e=>{if(!asia)return;e.currentTarget.setPointerCapture(e.pointerId);photoDrag.current={id:e.pointerId,x:e.clientX,y:e.clientY,person}}} onPointerMove={e=>{const d=photoDrag.current,r=e.currentTarget.getBoundingClientRect();if(!d||d.id!==e.pointerId)return;setPerson(v=>({...v,x:clamp(d.person.x+(e.clientX-d.x)/r.width,.18,.82),y:clamp(d.person.y+(e.clientY-d.y)/r.height,.18,.82)}))}} onPointerUp={()=>{photoDrag.current=null}} onPointerCancel={()=>{photoDrag.current=null}} width={SIZE.width} height={SIZE.height} aria-label={`Graduation portrait preview with ${PORTRAIT_BACKGROUNDS.find(option=>option.id===background)?.label||"Deep Green"} background, transparent teal decorations and ${withCap?"optional graduation cap":"no graduation cap"}`}/>
     {withCap&&capLoaded&&<div role="img" aria-label="Drag to position the WOMATE graduation cap on your head" tabIndex={0} className={`cgrad-cap-overlay${showGuides?'':' is-clean'}`} style={{left:`${cap.x*100}%`,top:`${cap.y*100}%`,width:`${cap.width*100}%`,transform:`translate(-50%,-50%) rotate(${cap.rotation}deg)`}} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp} onKeyDown={e=>{const arrows={ArrowLeft:['x',-.01],ArrowRight:['x',.01],ArrowUp:['y',-.01],ArrowDown:['y',.01]};if(arrows[e.key]){e.preventDefault();tweakCap(...arrows[e.key]);}}}>
      {/* Cap visual is already rendered into the canvas so preview and export match. */}
      <i className="cgrad-handle top-left"/><i className="cgrad-handle top-right"/><i className="cgrad-handle bottom-left"/><i className="cgrad-handle bottom-right"/>
     </div>}
-   </>:<button type="button" className="cgrad-stage-placeholder" onClick={selectFile} disabled={processing}><span className="cgrad-stage-icon"><ImagePlus size={35}/></span><strong>Make it yours.</strong><span>Upload a clear photo. Its original background is removed, then choose White, Deep Green or Teal, with refined transparent WOMATE graduation decorations.</span><span className="cgrad-stage-cta">Choose my photo <Plus size={16}/></span></button>}
-   {processing&&<div className="cgrad-processing" aria-live="polite"><Sparkles size={20}/><span>Removing your background on this device…</span></div>}
+   </>:<button type="button" className="cgrad-stage-placeholder" onClick={selectFile} disabled={processing}><span className="cgrad-stage-icon"><ImagePlus size={35}/></span><strong>Make it yours.</strong><span>Upload a clear photo and choose your preferred background and portrait style.</span><span className="cgrad-stage-cta">Choose my photo <Plus size={16}/></span></button>}
+   {processing&&<div className="cgrad-processing" aria-live="polite"><Sparkles size={20}/><span>Preparing your photo on this device…</span></div>}
   </div>
   {withCap&&assetError&&<p className="cgrad-status" role="alert">The updated graduation cap asset has not been installed yet.</p>}
   {frameError&&<p className="cgrad-status" role="alert">The refined WOMATE teal portrait frame did not load. Check portrait-frame-v6.webp.</p>}
   {photoLoaded&&withCap&&<div className="cgrad-guide-toggle"><span>Preview and download use the same finished artwork.</span><button type="button" onClick={()=>setShowGuides(v=>!v)}>{showGuides?'Hide cap guides':'Show cap guides'}</button></div>}
   {photoLoaded&&<div className="cgrad-editor-stack">
    <div className="cgrad-control-card">
-    <div className="cgrad-control-head"><strong>Photo</strong><span>Your own background is removed automatically.</span></div>
+    <div className="cgrad-control-head"><strong>Photo</strong><span>{keepOriginal?"Original background retained. Drag the photo to reposition.":"Background removed. Drag the photo to reposition."}</span></div>
     <div className="cgrad-photo-grid">
      <button type="button" onClick={()=>nudgePerson(0,-.02)}><Move size={18}/> Up</button>
      <button type="button" onClick={()=>nudgePerson(-.02,0)}><Move size={18}/> Left</button>
@@ -416,7 +419,7 @@ export function PortraitStudio({graduateName,cohortLabel='COHORT 2 · CLASS OF 2
     <label className="cgrad-range">Rotate <button type="button" aria-label="Turn cap left" onClick={()=>tweakCap('rotation',-2)}><Minus size={16}/></button><input aria-label="Graduation cap rotation" type="range" min="-50" max="50" step="1" value={cap.rotation} onChange={e=>setCap(v=>({...v,rotation:Number(e.target.value)}))}/><button type="button" aria-label="Turn cap right" onClick={()=>tweakCap('rotation',2)}><Plus size={16}/></button><output>{cap.rotation}°</output></label>
    </div>}
   </div>}
-  <button type="button" className="cgrad-download" disabled={!photoLoaded||(withCap&&!capLoaded)||!frameLoaded||processing||exporting} onClick={exportPortrait}><Download size={20}/>{exporting?'Preparing your portrait…':'Download my graduation portrait'}</button>
+  </div><button type="button" className="cgrad-download" disabled={!photoLoaded||(withCap&&!capLoaded)||!frameLoaded||processing||exporting} onClick={exportPortrait}><Download size={20}/>{exporting?'Preparing your portrait…':'Download my graduation portrait'}</button>
   <p className="cgrad-local-hint"><ShieldCheck size={14}/> Your photo stays on this device.</p>
   {notice&&<p role="status" className="cgrad-status">{notice}</p>}
  </section>;
