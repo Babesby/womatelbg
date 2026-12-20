@@ -108,7 +108,7 @@ export const changeAsiaDocument=(id,version,action,body,s)=>rpc('womate_asia_doc
 export const getCourseAdminWorkspace=(filters,s)=>rpc('womate_course_admin_workspace',filters,s);
 export const bulkApproveCohortEligibility=(cohort,users,s)=>rpc('canopy_27_bulk_approve_eligibility',{p_cohort:cohort,p_users:users},s);
 export const getGraduationFeedbackStatus=(cohort,s)=>rpc('canopy_27_feedback_status',{p_cohort:cohort},s);
-export const submitGraduationFeedback=(cohort,form,s)=>rpc('canopy_27_submit_feedback',{p_cohort:cohort,p_satisfaction:Number(form.satisfaction),p_relevance:Number(form.relevance),p_confidence:Number(form.confidence),p_support:Number(form.support),p_most_useful:form.most_useful,p_improvements:form.improvements},s);
+export const submitGraduationFeedback=(cohort,form,s)=>rpc('canopy_27_submit_evaluation',{p_cohort:cohort,p_satisfaction:Number(form.satisfaction),p_relevance:Number(form.relevance),p_confidence:Number(form.confidence),p_support:Number(form.support),p_most_useful:form.most_useful,p_improvements:form.improvements,p_full_name:form.full_name,p_nationality:form.nationality,p_overall_feedback:form.overall_feedback,p_publicity_consent:form.publicity_consent==='yes',p_recommend:form.recommend},s);
 export const getAdminGraduationFeedback=(cohort,s)=>rpc('canopy_27_admin_feedback',{p_cohort:cohort},s);
 
 export const getCohortStaffWorkflows=(cohort,s)=>rpc('canopy_27_staff_workflows',{p_cohort:cohort},s);

@@ -696,3 +696,35 @@ html[data-canopy-theme="dark"] .cf-icon{border-color:#3b5b50}
     height:18px;
   }
 }
+
+/* Funding shares the Opportunity Board's quieter browsing pattern. */
+.cf-page{width:100%;min-width:0;padding:24px clamp(14px,3vw,32px) 48px;gap:14px}
+.cf-page .cf-hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--canopy-line)}
+.cf-page .cf-hero h1{font-family:inherit;font-weight:750;line-height:1.15;font-size:clamp(25px,3vw,34px);letter-spacing:-.03em;margin:0}
+.cf-matchCount{font-size:13px;font-weight:650;color:var(--canopy-muted)}
+.cf-page .cf-toolbar{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.cf-page .cf-tabs{display:flex;flex-wrap:wrap;gap:3px;background:transparent;padding:0;border:0;box-shadow:none}
+.cf-page .cf-tabs button,.cf-page .cf-types button,.cf-page .cf-types select{min-height:36px;border-radius:7px;padding:7px 10px;font-size:12px;box-shadow:none;border:1px solid var(--canopy-line);font-weight:650;background:transparent;color:var(--canopy-ink)}
+.cf-page .cf-tabs button.on,.cf-page .cf-types button.on{background:#e5f1e8;color:#073b39;border-color:#aecbb6}
+.cf-page .cf-types{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
+.cf-page .cf-list{gap:0}
+.cf-page .cf-list>article{padding:16px 0;border:0;border-bottom:1px solid var(--canopy-line);border-radius:0;background:transparent;box-shadow:none;min-width:0}
+.cf-page .cf-call-head{grid-template-columns:36px minmax(0,1fr) auto;gap:13px}
+.cf-page .cf-icon{width:36px;height:36px;border-radius:8px}
+.cf-page .cf-title{min-width:0;overflow-wrap:anywhere}
+.cf-page .cf-title h2{font-size:18px;line-height:1.35;margin:5px 0}
+.cf-page .cf-meta{gap:6px;flex-wrap:wrap}
+.cf-page .cf-amount{font-size:12px;border-radius:6px;max-width:180px;white-space:normal;overflow-wrap:anywhere}
+.cf-page .cf-description{margin:8px 0 3px 49px;font-size:13px}
+.cf-page .cf-description summary{width:fit-content;color:var(--canopy);font-weight:650;cursor:pointer}
+.cf-page .cf-description p{margin:8px 0;display:block;font-size:13px}
+.cf-page .cf-fit,.cf-page .cf-wait,.cf-page .cf-status,.cf-page .cf-actions,.cf-page .cf-apply{margin-left:49px;max-width:100%;overflow-wrap:anywhere}
+.cf-page .cf-fit,.cf-page .cf-wait{font-size:12px}
+.cf-page .cf-actions{gap:6px;justify-content:flex-start;margin-top:9px}
+.cf-page .cf-actions a,.cf-page .cf-actions button,.cf-page .cf-submit,.cf-page .cf-reset{border-radius:7px;padding:7px 11px;font-size:12px;min-height:36px;white-space:normal;flex:none}
+.cf-page .cf-empty{padding:22px 0}
+.cf-page .cf-empty h2{font-size:16px}
+.cf-page .cf-apply{border-radius:8px;padding:14px}
+.cf-page .cf-apply .cf-consent{display:flex;align-items:flex-start;gap:8px;font-size:12px}
+.cf-page .cf-apply .cf-consent input{width:16px;height:16px;flex:none;margin:3px 0;padding:0}
+@media(max-width:660px){.cf-page .cf-call-head{grid-template-columns:36px minmax(0,1fr)}.cf-page .cf-amount{grid-column:2;justify-self:start;max-width:100%}.cf-page .cf-apply{margin-left:0}.cf-page .cf-toolbar .co-iconSearch.is-expanded{flex-basis:100%}}

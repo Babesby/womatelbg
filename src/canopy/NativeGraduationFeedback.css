@@ -1,2 +1,25 @@
 .cfb-dialog{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:0;border:1px solid #d5e5db;border-radius:14px;color:#123d32;background:#fff;box-shadow:0 24px 80px #092d2655}.cfb-dialog::backdrop{background:#092d26ba}.cfb-dialogBody,.cfb-preview{padding:clamp(16px,3vw,26px);box-sizing:border-box;min-width:0}.cfb-preview{max-width:620px;margin:auto}.cfb-dialog h1,.cfb-preview h1{font-size:clamp(22px,3vw,28px);margin:0 0 14px;line-height:1.2}.cfb-form{display:grid;gap:14px;font-size:14px;min-width:0}.cfb-form p{line-height:1.5;margin:0;color:#526b60}.cfb-form fieldset{margin:0;padding:0;border:0;min-width:0}.cfb-form legend,.cfb-form>label{font-weight:650;font-size:13px}.cfb-rating{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:6px 0}.cfb-rating label{position:relative;display:block}.cfb-rating input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.cfb-rating span{display:grid;place-items:center;min-height:38px;border:1px solid #c7d9d0;border-radius:7px;background:#f7faf8}.cfb-rating input:checked+span{background:#146347;color:white;border-color:#146347}.cfb-rating input:focus-visible+span{outline:2px solid #146347;outline-offset:2px}.cfb-ratingScale{display:flex;justify-content:space-between;font-size:11px;color:#526b60}.cfb-form>label{display:grid;gap:6px}.cfb-form textarea{width:100%;box-sizing:border-box;font:inherit;min-width:0;padding:9px;border:1px solid #c7d9d0;border-radius:7px;resize:vertical;background:#fff;color:#123d32}.cfb-submit{border:0;border-radius:8px;min-height:44px;background:#146347;color:#fff;padding:10px 14px;font:700 14px inherit;cursor:pointer}.cfb-submit:disabled{opacity:.5;cursor:default}
 .cfb-signout{display:block;margin:14px auto 0;border:0;background:transparent;color:#526b60;font-size:12px;text-decoration:underline;cursor:pointer;padding:7px}.cfb-dialogBody>p{font-size:13px;color:#526b60;margin:0 0 12px}
+
+/* Modal uses its own viewport constraints, avoiding inherited page/dialog dimensions. */
+dialog.cfb-dialog{position:fixed!important;inset:12px!important;margin:auto!important;transform:none!important;width:min(680px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;height:auto!important;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;border-radius:12px!important;padding:0!important;box-sizing:border-box}
+.cfb-dialogBody{width:100%;padding:clamp(16px,3vw,26px);min-width:0}
+.cfb-form,.cfb-form *{box-sizing:border-box;min-width:0}
+.cfb-form{gap:16px}
+.cfb-intro{display:grid;gap:8px;font-size:13px;line-height:1.55}
+.cfb-form input:not([type=radio]),.cfb-form textarea{display:block;width:100%;max-width:100%;min-width:0;padding:9px 10px;border:1px solid #c7d9d0;border-radius:7px;box-shadow:none;background:white;color:#123d32;font:inherit;line-height:1.5}
+.cfb-form input[readonly]{background:#f4f7f5}
+.cfb-identity,.cfb-ratings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cfb-identity label{display:grid;gap:6px;font-size:13px;font-weight:650}
+.cfb-consent{display:grid;gap:8px;padding:12px;background:#f4f7f5;border:1px solid #d5e5db;border-radius:8px}
+.cfb-consent>strong{font-size:14px}
+.cfb-consent p{font-size:12px}
+.cfb-radioRow{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:8px}
+.cfb-radioRow label{display:inline-flex!important;align-items:center;gap:7px;margin:0;font-size:13px;cursor:pointer}
+.cfb-radioRow input[type=radio]{appearance:auto;width:17px!important;height:17px!important;min-width:17px!important;margin:0!important;padding:0!important;accent-color:#146347;flex:none}
+.cfb-rating label{min-width:0}
+.cfb-rating input[type=radio]{border:0!important;padding:0!important;position:absolute;inset:0;width:100%!important;height:100%!important}
+.cfb-rating span{min-height:36px;font-size:13px}
+.cfb-ratingScale{gap:4px}
+.cfb-form .cfb-submit{justify-self:start;min-height:40px;width:auto;max-width:100%;padding:8px 14px;font-weight:700;font-size:14px;line-height:1.4;border-radius:7px}
+@media(max-width:500px){dialog.cfb-dialog{inset:8px!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}.cfb-dialogBody{padding:16px}.cfb-identity,.cfb-ratings{grid-template-columns:minmax(0,1fr)}.cfb-intro{font-size:12px}.cfb-rating{gap:5px}}
