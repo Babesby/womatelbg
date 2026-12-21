@@ -30,4 +30,4 @@ BEGIN
  VALUES(NULL,a.id,a.cohort_key,a.email,a.full_name,'asia_team_final_selection','WOMATE She Leads Asia 2027 | Selection as '||v_role,v_details,'asia-team:'||a.id::text||':final-selection',CASE WHEN v_enabled THEN now() ELSE 'infinity'::timestamptz END);
  UPDATE private.womate_asia_team_applications SET status='appointed',review_note=coalesce(p_note,review_note,''),reviewed_by=auth.uid(),updated_at=now() WHERE id=a.id;
  RETURN true;
-END $function$
+END $function$;
