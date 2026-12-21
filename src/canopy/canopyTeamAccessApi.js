@@ -64,10 +64,16 @@ export const getCohortStaffRegister=(session,cohort)=>rpc(session,'womate_2027_s
 export const getCohortStaffRecords=(session,cohort,module)=>rpc(session,'womate_27_staff_records',{p_cohort:cohort,p_module:module});
 
 
+export async function getAsiaCoordinatorAccessStatus(session){
+ return first(await rpc(session,'womate_2027_asia_coordinator_access_status',{}));
+}
+
 export async function claimAsiaStaffAppointment(session){
- return first(await rpc(
-  session,
-  'womate_asia_claim_staff_appointment',
-  {}
- ));
+ const readiness=await getAsiaCoordinatorAccessStatus(session);
+ if(!readiness?.eligible){
+  throw new Error(readiness?.reason==='verified_email_required'?'Verify your account email before activating your appointment.':'No confirmed coordinator appointment for your verified email.');
+ }
+ const access=first(await rpc(session,'womate_asia_claim_staff_appointment',{}));
+ if(!access?.activated||access.cohort_key!==readiness.cohort_key||access.module_id!==readiness.module_id)throw new Error('Appointment activation could not be verified. Contact WOMATE support.');
+ return access;
 }
