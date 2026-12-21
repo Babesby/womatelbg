@@ -358,7 +358,7 @@ function staffSelectionEmail(p,preview=false){
  "Your approved Host Session Instruction Sheet is attached, including the session structure and moderation guide.",
  "To prepare your official session artwork, kindly reply with a high-resolution portrait photograph, your preferred name and professional title, institutional affiliation (if applicable), and a brief professional biography."
  ];
- const onboarding=(p.role_key==="coordinators"||p.role_key==="hosts")?'<h2 style="font-size:19px;color:#fff;margin:24px 0 12px">Onboarding &amp; communications</h2>'+para("Please join the official She Leads Asia Coordinators WhatsApp group for onboarding, session preparation, technical arrangements and programme communications with the WOMATE team.")+'<p style="margin:18px 0 24px"><a href="https://chat.whatsapp.com/JljwDMAiAG8KbuOgqj73O4" style="background:#C6FF52;color:#073b39;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;border-radius:6px">Join the Coordinators WhatsApp Group</a></p>':"";
+ const onboarding=!preview&&(p.role_key==="coordinators"||p.role_key==="hosts")?'<h2 style="font-size:19px;color:#fff;margin:24px 0 12px">Onboarding &amp; communications</h2>'+para("Please join the official She Leads Asia Coordinators WhatsApp group for onboarding, session preparation, technical arrangements and programme communications with the WOMATE team.")+'<p style="margin:18px 0 24px"><a href="https://chat.whatsapp.com/JljwDMAiAG8KbuOgqj73O4" style="background:#C6FF52;color:#073b39;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;border-radius:6px">Join the Coordinators WhatsApp Group</a></p>':"";
  const cta=isCoordinator&&!preview?'<p style="margin:22px 0"><a href="https://www.womate.org/canopy/team-access" style="background:#fff;color:#073b39;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;border-radius:6px">Open Canopy</a></p>':"";
  const flag=preview?'<p style="font-size:13px;line-height:1.5;padding:12px;background:#164e48;color:#fff;border-left:3px solid #C6FF52">TEST PREVIEW ONLY — no actual selection, appointment or access granted. The attached guide is a sample approved module guide.</p>':"";
  return '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;background:#f2f6f3;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2f6f3"><tr><td align="center" style="padding:24px 10px"><table role="presentation" data-womate-standard="true" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;border-collapse:collapse;background:#073B39">'+standardHeaderRow()+'<tr><td bgcolor="#073B39" style="background:#073B39;padding:32px 26px;color:#fff">'+flag+'<div style="font-size:11px;letter-spacing:1.6px;color:#C6FF52;font-weight:700;margin-bottom:12px">'+(isCoordinator?"WOMATE 2027 INTERNSHIP":"SHE LEADS CLIMATE MENTORSHIP · ASIA 2027")+'</div><h1 style="font:700 31px/1.17 Georgia,serif;color:#fff;margin:0 0 24px">Congratulations on your selection.</h1>'+para("Dear "+name+",")+para(isCoordinator?"Congratulations on your selection for the WOMATE 2027 internship as a Learning Experience Coordinator, supporting She Leads Asia Cohort 1 and Africa Cohort 3.":"On behalf of WOMATE, we are delighted to confirm your selection as "+role+" for the She Leads Climate Mentorship Programme, Asia Cohort 1, 2027. Thank you for confirming your availability and interest during the application process.")+'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#164e48;margin:20px 0 24px;border-left:3px solid #C6FF52">'+info+'</table>'+details.map(para).join("")+onboarding+cta+para("We look forward to working with you to create a meaningful and inspiring learning experience for our participants.")+'<p style="font-size:15px;line-height:1.6;color:#fff;margin:24px 0 0">Warm regards,<br><strong>WOMATE Programme Team</strong><br>Women in Climate</p></td></tr>'+standardFooterRow()+'</table></td></tr></table></body></html>';
@@ -510,6 +510,18 @@ Deno.serve(async function(req){
   }
 
 
+  // Isolated coordinator preview: fixed recipient, no applicant or staff assignment changes.
+  const coordinatorTest=await rest("rpc/womate_claim_coordinator_mail_test",{method:"POST",body:"{}"});
+  if(coordinatorTest?.module_id){
+    let messageId=null;
+    try{
+      const token=await gmailAccessToken();
+      const result=await sendGmail(token,"phillipaaidoo12345@gmail.com","[TEST] Your WOMATE 2027 Internship Placement Is Confirmed · Module "+coordinatorTest.module_id,staffSelectionEmail(coordinatorTest,true),"",false,staffGuideAttachment(coordinatorTest));
+      messageId=result.id||null;
+    }catch(e){console.error("Coordinator preview delivery uncertain",String(e?.message||e).slice(0,200))}
+    await rest("rpc/womate_finish_coordinator_mail_test",{method:"POST",body:JSON.stringify({p_module:coordinatorTest.module_id,p_message:messageId})});
+    return json({ok:!!messageId,coordinator_test:true,module:coordinatorTest.module_id,gmail_message_id:messageId,applicant_queue_unchanged:true});
+  }
   // WOMATE policy: send at most 200 admissions messages in any rolling 24 hours.
   // Small batches avoid bursts and preserve Gmail allowance for regular account use.
   const DAILY_LIMIT=200;
