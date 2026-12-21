@@ -9,6 +9,8 @@ BEGIN
  INSERT INTO public.womate_graduate_placement_interests(user_id,full_name,email,country,placement_types,experience,motivation,available_hours,availability) VALUES(test_id,'Synthetic Regression Graduate',test_email,'Ghana',ARRAY['Remote internship'],'Synthetic regression experience only','Synthetic regression motivation only',10,'Available for regression testing');
  PERFORM set_config('request.jwt.claim.sub',admin_id::text,true);
  app:=public.womate_admin_2027_appoint_asia_intern(test_id,'01','Rollback-only synthetic regression');
+ IF NOT EXISTS(SELECT 1 FROM public.womate_admin_2027_internship_candidates() c WHERE c.user_id=test_id AND c.application_state='appointed') THEN RAISE EXCEPTION 'Pool appointment status incorrect'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.womate_graduate_placement_interests g WHERE g.user_id=test_id AND g.state='submitted') THEN RAISE EXCEPTION 'Historical source state changed'; END IF;
  again:=public.womate_admin_2027_appoint_asia_intern(test_id,'01','Rollback-only synthetic regression');
  IF app IS NULL OR app IS DISTINCT FROM again THEN RAISE EXCEPTION 'Appointment idempotency failed'; END IF;
  IF (SELECT count(*) FROM public.womate_admissions_email_queue WHERE recruitment_application_id=app AND template_key='asia_team_final_selection')<>1 THEN RAISE EXCEPTION 'Email queue idempotency failed'; END IF;
@@ -34,6 +36,8 @@ BEGIN
  INSERT INTO public.womate_graduate_placement_interests(user_id,full_name,email,country,placement_types,experience,motivation,available_hours,availability) VALUES(test_id,'Synthetic Regression Graduate',test_email,'Ghana',ARRAY['Remote internship'],'Synthetic regression experience only','Synthetic regression motivation only',10,'Available for regression testing');
  PERFORM set_config('request.jwt.claim.sub',admin_id::text,true);
  app:=public.womate_admin_2027_appoint_asia_intern(test_id,'02','Rollback-only synthetic regression');
+ IF NOT EXISTS(SELECT 1 FROM public.womate_admin_2027_internship_candidates() c WHERE c.user_id=test_id AND c.application_state='appointed') THEN RAISE EXCEPTION 'Pool appointment status incorrect'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.womate_graduate_placement_interests g WHERE g.user_id=test_id AND g.state='submitted') THEN RAISE EXCEPTION 'Historical source state changed'; END IF;
  again:=public.womate_admin_2027_appoint_asia_intern(test_id,'02','Rollback-only synthetic regression');
  IF app IS NULL OR app IS DISTINCT FROM again THEN RAISE EXCEPTION 'Appointment idempotency failed'; END IF;
  IF (SELECT count(*) FROM public.womate_admissions_email_queue WHERE recruitment_application_id=app AND template_key='asia_team_final_selection')<>1 THEN RAISE EXCEPTION 'Email queue idempotency failed'; END IF;
@@ -59,6 +63,8 @@ BEGIN
  INSERT INTO public.womate_graduate_placement_interests(user_id,full_name,email,country,placement_types,experience,motivation,available_hours,availability) VALUES(test_id,'Synthetic Regression Graduate',test_email,'Ghana',ARRAY['Remote internship'],'Synthetic regression experience only','Synthetic regression motivation only',10,'Available for regression testing');
  PERFORM set_config('request.jwt.claim.sub',admin_id::text,true);
  app:=public.womate_admin_2027_appoint_asia_intern(test_id,'03','Rollback-only synthetic regression');
+ IF NOT EXISTS(SELECT 1 FROM public.womate_admin_2027_internship_candidates() c WHERE c.user_id=test_id AND c.application_state='appointed') THEN RAISE EXCEPTION 'Pool appointment status incorrect'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.womate_graduate_placement_interests g WHERE g.user_id=test_id AND g.state='submitted') THEN RAISE EXCEPTION 'Historical source state changed'; END IF;
  again:=public.womate_admin_2027_appoint_asia_intern(test_id,'03','Rollback-only synthetic regression');
  IF app IS NULL OR app IS DISTINCT FROM again THEN RAISE EXCEPTION 'Appointment idempotency failed'; END IF;
  IF (SELECT count(*) FROM public.womate_admissions_email_queue WHERE recruitment_application_id=app AND template_key='asia_team_final_selection')<>1 THEN RAISE EXCEPTION 'Email queue idempotency failed'; END IF;
@@ -84,6 +90,8 @@ BEGIN
  INSERT INTO public.womate_graduate_placement_interests(user_id,full_name,email,country,placement_types,experience,motivation,available_hours,availability) VALUES(test_id,'Synthetic Regression Graduate',test_email,'Ghana',ARRAY['Remote internship'],'Synthetic regression experience only','Synthetic regression motivation only',10,'Available for regression testing');
  PERFORM set_config('request.jwt.claim.sub',admin_id::text,true);
  app:=public.womate_admin_2027_appoint_asia_intern(test_id,'04','Rollback-only synthetic regression');
+ IF NOT EXISTS(SELECT 1 FROM public.womate_admin_2027_internship_candidates() c WHERE c.user_id=test_id AND c.application_state='appointed') THEN RAISE EXCEPTION 'Pool appointment status incorrect'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.womate_graduate_placement_interests g WHERE g.user_id=test_id AND g.state='submitted') THEN RAISE EXCEPTION 'Historical source state changed'; END IF;
  again:=public.womate_admin_2027_appoint_asia_intern(test_id,'04','Rollback-only synthetic regression');
  IF app IS NULL OR app IS DISTINCT FROM again THEN RAISE EXCEPTION 'Appointment idempotency failed'; END IF;
  IF (SELECT count(*) FROM public.womate_admissions_email_queue WHERE recruitment_application_id=app AND template_key='asia_team_final_selection')<>1 THEN RAISE EXCEPTION 'Email queue idempotency failed'; END IF;
@@ -109,6 +117,8 @@ BEGIN
  INSERT INTO public.womate_graduate_placement_interests(user_id,full_name,email,country,placement_types,experience,motivation,available_hours,availability) VALUES(test_id,'Synthetic Regression Graduate',test_email,'Ghana',ARRAY['Remote internship'],'Synthetic regression experience only','Synthetic regression motivation only',10,'Available for regression testing');
  PERFORM set_config('request.jwt.claim.sub',admin_id::text,true);
  app:=public.womate_admin_2027_appoint_asia_intern(test_id,'05','Rollback-only synthetic regression');
+ IF NOT EXISTS(SELECT 1 FROM public.womate_admin_2027_internship_candidates() c WHERE c.user_id=test_id AND c.application_state='appointed') THEN RAISE EXCEPTION 'Pool appointment status incorrect'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.womate_graduate_placement_interests g WHERE g.user_id=test_id AND g.state='submitted') THEN RAISE EXCEPTION 'Historical source state changed'; END IF;
  again:=public.womate_admin_2027_appoint_asia_intern(test_id,'05','Rollback-only synthetic regression');
  IF app IS NULL OR app IS DISTINCT FROM again THEN RAISE EXCEPTION 'Appointment idempotency failed'; END IF;
  IF (SELECT count(*) FROM public.womate_admissions_email_queue WHERE recruitment_application_id=app AND template_key='asia_team_final_selection')<>1 THEN RAISE EXCEPTION 'Email queue idempotency failed'; END IF;
