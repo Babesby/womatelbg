@@ -36,6 +36,9 @@ begin
     where application_id=x.id and template_key='selected' and status in ('pending','sending','failed')) then
     raise exception 'A selection email is already awaiting delivery';
   end if;
+  -- Revoke every previously delivered scratch token for this application.
+  -- A reopened offer must never be reachable through an old selection email.
+  delete from private.womate_selection_scratch_links where application_id=x.id;
   v_code:=upper(substr(replace(gen_random_uuid()::text,'-',''),1,12));
   update public.womate_selected_card_invites set status='revoked'
     where lower(email)=lower(x.email) and programme_slug=x.cohort_key and status='active';
