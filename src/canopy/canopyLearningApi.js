@@ -9,7 +9,7 @@ async function rpc(method,body={},session=null){
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
   try{
     const response=await fetch(`${URL}/rest/v1/rpc/${method}`,{method:'POST',signal:controller.signal,headers:{apikey:KEY,Authorization:`Bearer ${s.access_token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    let data;try{data=await response.json()}catch{if(controller.signal.aborted)throw new Error('Canopy request timed out. Refresh before retrying an action.');throw new Error('Canopy returned an invalid response. Please refresh.')}
+    let data=null;const raw=await response.text();if(raw.trim()){try{data=JSON.parse(raw)}catch{throw new Error('Canopy returned an invalid response. Please refresh.')}}
     if(!response.ok)throw new Error(data?.message||data?.error||'Unable to complete your request');
     return data;
   }catch(e){if(controller.signal.aborted)throw new Error('Canopy request timed out. Refresh before retrying an action.');throw e}
