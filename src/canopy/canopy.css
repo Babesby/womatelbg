@@ -5459,3 +5459,24 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
     padding:10px 24px;
   }
 }
+
+/* Release 07.2 QA: compact the awaiting-acceptance screen on desktop.
+   Keep natural document flow and scrolling for short viewports and mobile. */
+@media (min-width: 900px) and (min-height: 680px) {
+  .canopyAdmissionStandalone:has(.canopyAwaitingOffer) {
+    min-height: 100dvh;
+    padding: clamp(16px, 2.5vh, 28px) 24px;
+    align-items: center;
+  }
+  .canopyAdmissionStandalone:has(.canopyAwaitingOffer) .canopyAdmissionInner {
+    gap: clamp(12px, 2vh, 22px);
+  }
+  .canopyAdmissionStandalone .canopyAwaitingOffer {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .canopyAdmissionStandalone .canopyAwaitingOffer .canopyReviewCard {
+    padding: clamp(22px, 3vh, 34px) clamp(28px, 3vw, 42px);
+  }
+}
