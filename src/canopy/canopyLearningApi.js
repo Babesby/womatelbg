@@ -123,3 +123,5 @@ export const getScopedOperations=(cohort,view,s)=>rpc('canopy_27_admin_workspace
 export const getModuleCommunications=(cohort,module,s)=>rpc('canopy_27_module_communications',{p_cohort:cohort,p_module:module},s);
 export const sendModuleCommunication=(cohort,module,users,kind,subject,message,s)=>rpc('canopy_27_send_module_communication',{p_cohort:cohort,p_module:module,p_users:users,p_kind:kind,p_subject:subject,p_message:message},s);
 export const spotlightRequest=(method,body,s)=>rpc(method,body,s);
+
+export const getAsiaDocumentHistory=(id,s)=>rpc('womate_asia_document_history',{p_id:id},s);
