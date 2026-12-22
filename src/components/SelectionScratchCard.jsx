@@ -47,7 +47,7 @@ export default function SelectionScratchCard(){
   if(performance.now()-lastSample.current<75)return;lastSample.current=performance.now();
   const data=ctx.getImageData(0,0,c.width,c.height).data;let empty=0,total=0;
   for(let yy=4;yy<c.height;yy+=12)for(let xx=4;xx<c.width;xx+=12){total++;if(data[(yy*c.width+xx)*4+3]<25)empty++}
-  const percent=Math.round(100*empty/Math.max(1,total));setProgress(Math.min(100,Math.round(percent/0.9)));if(percent>=90)reveal();
+  const percent=Math.round(100*empty/Math.max(1,total));setProgress(Math.min(100,Math.round(percent/0.9)));if(percent>=98)reveal();
  };
  const down=e=>{if(e.button!==0&&e.pointerType==='mouse')return;painting.current=true;lastPoint.current=null;e.currentTarget.setPointerCapture(e.pointerId);scratch(e)};
  const stop=()=>{painting.current=false;lastPoint.current=null};
