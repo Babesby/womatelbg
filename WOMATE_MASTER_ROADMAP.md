@@ -520,6 +520,63 @@ Combined academic deliverables:
 - [ ] Open enrolment only after approval.
 - [ ] Establish operational monitoring.
 
+
+
+### 15.15–15.22 — Existing-brand premium UI refinement (owner-directed, 22 December 2026)
+
+Status: PLANNED / AUDIT FIRST / NO VISUAL OR PRODUCTION CHANGE AUTHORISED. This work extends Release 15; it does not replace or renumber the approved 15.1–15.14 Courses & Professional Learning scope. Execute after Release 14 acceptance is completed, without reopening closed 14.01–14.04 owner approvals. Current 14.04.18 document download/PDF defect and remaining technical verification must be resolved separately before the Release 15 gate.
+
+**Non-negotiable identity preservation:** WOMATE's existing logo, brand colours, typography where effective, established visual language, imagery rights, copy voice, programme identity, public routes, navigation semantics, CANOPY roles and workflows, historical data, certificates, admissions, email templates, consent and security controls are the baseline. Do not apply a new palette, generic luxury theme, third-party aesthetic, rebrand, broad rewrite, new paid service, or speculative feature without explicit owner approval. Do not remove successful sections merely for visual novelty. Preserve mobile and low-bandwidth usability.
+
+#### 15.15 — Evidence-led UI inventory and baseline
+- [ ] Inventory every public route and authenticated CANOPY role/page, actual rendered components, existing design tokens, CSS, assets, fonts, responsive states, menus, forms, modals, email and document branding.
+- [ ] Capture owner-reviewable desktop/tablet/mobile before screenshots, current performance and Core Web Vitals, accessibility, keyboard behaviour, conversion paths, errors, broken links and layout shifts.
+- [ ] Audit current GitHub architecture and Supabase schemas, RLS and storage dependencies in read-only mode; document reusable components and dependencies. Avoid sensitive data exports.
+- [ ] Classify each proposed change as preserve / subtle polish / functional correction / optional new capability; document concrete reason, affected routes, risk and rollback.
+- [ ] Owner approves the inventory and precise scope before design implementation.
+
+#### 15.16 — WOMATE design-system refinement, not rebrand
+- [ ] Extract and retain actual production brand tokens and logo assets; consolidate only inconsistent component variants.
+- [ ] Improve spacing, typography hierarchy, alignment, accessible contrast, icon consistency, hover/focus/active states, card rhythm, media cropping and responsive polish within existing identity.
+- [ ] Create before/after comparisons and visual-regression snapshots for all changed shared components; retain approved originals as rollback reference.
+- [ ] No gratuitous gradients, metallic gold, 3D effects, autoplay, oversized motion or expensive media.
+
+#### 15.17 — Homepage surgical enhancement
+- [ ] Preserve successful existing hero, WOMATE positioning, signature programmes, impact evidence, leader stories and trusted partner presentation.
+- [ ] Audit visual hierarchy, first-screen clarity, hero media, CTAs, mobile crop, section transitions, readability, navigation and footer; refine only verified weaknesses.
+- [ ] Keep real people, approved imagery, authentic results and partner claims; no invented metrics or AI-generated people presented as participants.
+- [ ] Test existing user journeys and conversion baselines against a staging preview; do not replace the live homepage wholesale.
+
+#### 15.18 — Public page-by-page consistency
+- [ ] Audit About, leadership, She Leads Africa/Asia, Circle, WoK Action, Research, Publications, Climate Honours, Resilient Minds, opportunities, funding, talent, volunteering, merchandise, donation and course pages where implemented.
+- [ ] Preserve each programme's personality while tightening common header/footer, content width, typography, spacing, breadcrumbs, imagery, CTAs, forms, responsive behaviour, metadata and accessibility.
+- [ ] Keep URLs, redirects, SEO metadata, structured data and existing approved content; review any proposed information-architecture changes separately.
+
+#### 15.19 — CANOPY and document experience polish
+- [ ] Preserve role-scoped dashboards, cohort separation, curriculum, assignments, grades, progress, applications, graduation and certificates.
+- [ ] Improve only evidenced navigation, empty/error/loading states, mobile controls, consistent components, document previews and clear status feedback.
+- [ ] Do not treat styling as a fix for the Release 14 document-version/approval/download defects. Verify correct approved version, PDF MIME/bytes, branded assets, permissions, audit trail and attachments in their dedicated technical acceptance work.
+- [ ] No new email campaigns, admission decisions, data migrations or access changes from UI refinement.
+
+#### 15.20 — Optional future capabilities, individually gated
+- [ ] Evaluate unified WOMATE identity, verified credentials, opportunity discovery, global Atlas, opt-in professional directory, responsible AI assistance and evidence-led impact reporting only against existing infrastructure and actual user needs.
+- [ ] Produce feasibility, privacy, RLS, operating cost, maintenance, accessibility and duplication assessments; implement none automatically.
+- [ ] Require separate owner approval and security review for each feature.
+
+#### 15.21 — Non-regression and technical acceptance
+- [ ] Staging branch/preview first; preserve baseline commit and documented rollback.
+- [ ] Run build, lint/type checks, automated visual diffs, responsive and cross-browser checks, WCAG-oriented accessibility tests and performance budgets.
+- [ ] Test authenticated role-by-role CANOPY flows and public forms; verify historical 2026 and Asia 2027 cohort isolation, email and certificate verification, document PDF/download/approval, payments where present, RLS and storage policies.
+- [ ] No destructive schema changes; use additive, reviewed migrations only if separately approved.
+- [ ] Record actual evidence, owner acceptance and failures; any material regression blocks release.
+
+#### 15.22 — Controlled rollout
+- [ ] Ship in small reversible batches: shared design tokens/components, homepage, public programme pages, CANOPY polish, then separately approved enhancements.
+- [ ] Compare staging to baseline and obtain owner approval before each production rollout; monitor errors, performance and user journeys after deployment.
+- [ ] Keep Release 15 Courses 15.1–15.14 acceptance independent, and do not claim either workstream complete until tested.
+
+**Selection-email verification dependency:** Inspect admissions template records, selection/acceptance wording, queue delivery state, sender authentication and actual received test evidence separately from UI work. No live campaign send or recipient data modification without owner approval. A database queue entry is not proof of inbox delivery.
+
 ### Permanent Release 15 safeguards
 
 Reuse existing WOMATE and Canopy course infrastructure.
