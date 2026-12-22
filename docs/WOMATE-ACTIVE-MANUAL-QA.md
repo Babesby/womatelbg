@@ -1,6 +1,6 @@
 # WOMATE & CANOPY — ONE ACTIVE MASTER MANUAL QA CHECKLIST
 
-**Reorganized:** 22 December 2026. **START: 01.002. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
+**Reorganized:** 22 December 2026. **START: 01.003. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
 
 ## Read this first
 
@@ -23,17 +23,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 ## Active checkpoints: where, how, expected result, evidence
 
 ## Release 01 — UI/UX and 2026 design parity
-
-### 01.002 — Learning journey, course/module/lesson interfaces.
-
-- [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
 ### 01.003 — Quizzes, brain teasers, games and read-aloud.
 
@@ -2148,6 +2137,8 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 | Historical 14.04–14.06 | 20 Dec 2026 or approved record | Launch acceptance register | Permanently closed owner approvals; unrelated technical tests remain active |
 
 | 01.001 | 22 Dec 2026 | Owner-reported: six Pass results; Asia 2027 learner dashboard countdown N/A by owner decision; screenshots of sidebar supplied; other metadata/evidence not supplied | Closed on explicit owner instruction. No independent functional verification claimed. Separate unresolved requested navigation gating: Community & opportunities locked through Module 2; Graduation & alumni locked through Module 4. No code fix or retest performed; retain as outstanding implementation request. |
+
+| 01.002 | 22 Dec 2026 | Owner-reported seven Pass results: Asia 2027 learner learning journey, courses/My Courses, module and lesson interfaces, locked content, progress persistence, mobile/desktop; no independent verification claimed | Closed on explicit owner instruction. Asia 2027 has no instructor account; instructor test not applicable. Expert Studio / Expert Courses UI currently appears demo-like; full UI/UX and functional build rolled over to later work, not approved or passed. |
 
 ## Safe test-account cleanup — pending identification
 
