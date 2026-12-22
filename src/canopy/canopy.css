@@ -5335,3 +5335,10 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 .canopyAdmissionIntro h1{display:block;text-align:center;font-size:clamp(2.15rem,4.8vw,4.1rem);line-height:1.15;letter-spacing:-.045em;overflow-wrap:anywhere}
 .canopyAdmissionIntro p{text-align:center}
 @media(max-width:620px){.canopyAdmissionBrand img{width:180px;max-height:85px}.canopyAdmissionIntro h1{font-size:clamp(2rem,8vw,2.9rem)}}
+
+
+/* Supplied pathway artwork replaces generic icon glyphs */
+.canopyPathwayIcon img{display:block;width:68px;height:68px;object-fit:contain;object-position:center;margin:auto}
+.canopyAdmissionChoices button:nth-child(3) .canopyPathwayIcon{background:#470653}
+.canopyAdmissionChoices button:nth-child(3) .canopyPathwayIcon img{width:70px;height:70px}
+@media(max-width:620px){.canopyPathwayIcon img{width:51px;height:51px}.canopyAdmissionChoices button:nth-child(3) .canopyPathwayIcon img{width:53px;height:53px}}
