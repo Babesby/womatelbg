@@ -94,6 +94,7 @@ function selection2027Email(row,p,deadline,isPreview){
  const safe=s=>esc(s);
  const firstName=String(row.recipient_name||"participant").trim().split(/\s+/)[0];
  const isAsia=row.cohort_key==="she-leads-asia-c1-2027";
+ const prestige=isAsiaPrestigeEligible(row,p,isPreview);
  const region=isAsia?"Asia":"Africa",ordinal=isAsia?"1":"3";
  const formatDate=value=>value&&Number.isFinite(Date.parse(value))?new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(value)):"";
  const programmeStart=isAsia?formatDate(p.cohort_starts_at):"",firstSession=isAsia?formatDate(p.first_session_at):"";
