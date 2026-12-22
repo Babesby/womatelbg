@@ -23,3 +23,9 @@ This file contains **only remaining Release 07 work**. Completed work is recorde
 Do not reintroduce completed Release 07 items into this active-only list unless a newly verified regression is explicitly reopened. Do not alter the closed Batch 14 tracker.
 
 Release 07.1 owner acceptance was reported on 2026-12-22: nine of nine production tests passed, no feedback issues. This note records closure evidence without adding a completed row to the active table. An independent deployment-build or CI confirmation was not obtained from this tracker update; the production functionality was accepted by the owner.
+
+## 07.2 acceptance checkpoint — 2026-12-22
+
+Owner-reported production testing: **10 passed, 5 pending, 0 failed**. Release 07.2 remains open. Pending: correct Asia 2027 waiting dashboard (1), correct personalised welcome/cohort (2), countdown correctness (4), sidebar permissions (6), and unavailable-feature behaviour (9). Passed: programme date (3), no inherited 2026 content (5), logo/Home (7), visible navigation routes (8), mobile sidebar (10), premium design (11), visual consistency (12), desktop fit (13), tablet/mobile layout (14), loading/empty/error states (15).
+
+A separate controlled **test-only** Asia 2027 accepted-offer fixture was created for `fkyiisgh@gmail.com`, reference `WOM-TEST-FKY-072`. This is **not** a genuine programme selection and must be cleaned up after testing. Do not count a fixture as a real admitted learner. Do not close 07.2 until all five pending items are production-tested and approved.
