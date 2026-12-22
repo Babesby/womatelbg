@@ -522,6 +522,25 @@ Combined academic deliverables:
 
 
 
+### Release 15 brand experience north star — institutional authority, existing WOMATE identity
+
+**Owner's guiding vision (22 December 2026):** “WOMATE should not look like a typical NGO website. It should look and operate like a globally respected institution that happens to be advancing women in climate leadership.”
+
+WOMATE should combine the authority of an international institution, the elegance and considered craft of a luxury house, the simplicity of Apple, the humanity of Airbnb, the technological sophistication of Tesla, and the operational intelligence of Amazon. **This is a benchmark for quality and trust, not a licence to imitate any company's visual identity or to rebrand WOMATE.** WOMATE's current brand is already strong and must be improved, not displaced.
+
+**Institutional experience ambition:** WOMATE is a premium global climate leadership ecosystem in which membership, education, recognition, research, professional opportunity and institutional influence connect coherently. It must not be reduced to generic NGO conventions: repetitive green cards, stock climate photography, endless application buttons or disconnected programme announcements. However, retain existing sections and patterns that already work; audit and demonstrate the benefit before altering them.
+
+**Meaning of premium:** Premium is not making everything look expensive. Every detail should feel considered, reliable, substantial, accessible and worth trusting. Substance, authenticity, credibility, usability, security and performance take precedence over decorative spectacle.
+
+**Reference principles, translated into WOMATE's own design language:**
+- **Apple — radical refinement:** clearer hierarchy, intentional restraint, excellent photography, consistent components, fewer unnecessary words and one compelling idea per view. Do not remove essential programme detail or accessibility support.
+- **Airbnb — human belonging:** centre real WOMATE women and their authentic stories; improve consent-based profiles, regional discovery, community and mentorship experiences where feasible. Protect privacy and avoid fabricated testimonials.
+- **Tesla — cinematic confidence:** strong visual storytelling, ambitious presentation, precise responsive design and focused user journeys. Motion must be purposeful, optional/reduced-motion aware and performance-safe; avoid autoplay bloat.
+- **Amazon — operational intelligence:** reliable search and discovery, coherent account experiences, clear applications and statuses, notifications, trustworthy transactions and measurable outcomes. Reuse existing infrastructure, avoid crowded retail aesthetics, and never assume unapproved features are live.
+- **International institution + luxury-house craft:** authoritative evidence, impeccable editorial hierarchy, accessible documentation, consistent governance, credible partnerships, mature typography, thoughtful spacing and authentic materials. No arbitrary gold palette, new logos or expensive visual effects.
+
+**Required application:** Use these principles as evaluation criteria during the 15.15 inventory and every 15.16–15.22 proposal. Produce a baseline screenshot and a specific before/after improvement rationale per page; separate existing strengths from proven issues. Keep current WOMATE colours, logos, assets, routes, programme architecture, approved content, CANOPY workflows and historical records unless the owner explicitly approves a narrowly scoped change. No design implementation before Release 14 closure and owner approval of the audit.
+
 ### 15.15–15.22 — Existing-brand premium UI refinement (owner-directed, 22 December 2026)
 
 Status: PLANNED / AUDIT FIRST / NO VISUAL OR PRODUCTION CHANGE AUTHORISED. This work extends Release 15; it does not replace or renumber the approved 15.1–15.14 Courses & Professional Learning scope. Execute after Release 14 acceptance is completed, without reopening closed 14.01–14.04 owner approvals. Current 14.04.18 document download/PDF defect and remaining technical verification must be resolved separately before the Release 15 gate.
