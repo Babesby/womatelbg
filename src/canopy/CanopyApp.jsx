@@ -810,8 +810,29 @@ function Quiz({moduleId,session,tester=false}){
  const m=modules.find(x=>x.id===moduleId);
  if(!m)return <main className="canopyLockedModule"><Lock/><h1>Module not found.</h1><button className="canopySecondary" onClick={()=>go('/canopy/course/she-leads')}>Back to course</button></main>;
  if(!tester&&!canopyModuleIsOpen(m))return <main className="canopyLockedModule"><Lock/><h1>This module opens with the cohort.</h1><p>Knowledge checks become available with their scheduled module.</p><button className="canopySecondary" onClick={()=>go('/canopy/course/she-leads')}>Back to course</button></main>;
- const[answers,setAnswers]=useState({});const[result,setResult]=useState(null);const submit=async e=>{e.preventDefault();primeCanopyFeedbackAudio();let score=0;m.quiz.forEach((q,i)=>{if(Number(answers[i])===q.answer)score++});setResult({score,total:m.quiz.length});if(score===m.quiz.length)playCanopyCorrectSound();else playCanopyErrorSound();try{await saveQuiz(session,m.id,score,m.quiz.length)}catch(err){console.error('Canopy quiz save failed:',err)}};
- return <main className="canopyQuiz"><button className="canopyBack" onClick={()=>go(`/canopy/course/she-leads/${m.id}/${m.lessons[m.lessons.length-1].id}`)}><ArrowLeft/> Back to module</button><section><span className="canopyEyebrow">MODULE {m.number} · KNOWLEDGE CHECK</span><h1>{m.title}</h1><p>Check your understanding. You can review the module and try again.</p><form onSubmit={submit}>{m.quiz.map((q,i)=><fieldset key={q.q}><legend>{i+1}. {q.q}</legend>{q.options.map((o,j)=><label key={o}><input type="radio" name={`q${i}`} value={j} checked={String(answers[i])===String(j)} onChange={e=>setAnswers({...answers,[i]:e.target.value})}/><span>{o}</span></label>)}</fieldset>)}<button className="canopyPrimary" disabled={Object.keys(answers).length!==m.quiz.length}>Check answers</button></form>{result&&<div className="canopyQuizResult"><strong>{result.score}/{result.total}</strong><div><h3>{result.score===result.total?'Strong work.':'Keep building the foundation.'}</h3><p>{result.score===result.total?'You answered every question correctly.':'Review any concepts you missed, then try again when ready.'}</p><button className="canopyTextBtn" onClick={()=>go('/canopy/assignments')}>Go to assignments <ArrowRight/></button></div></div>}</section></main>
+ const[answers,setAnswers]=useState({});
+ const[result,setResult]=useState(null);
+ const[missing,setMissing]=useState([]);
+ const[isSubmitting,setIsSubmitting]=useState(false);
+ const submit=async e=>{
+  e.preventDefault();
+  if(isSubmitting)return;
+  const unanswered=m.quiz.map((_,i)=>i).filter(i=>answers[i]===undefined||answers[i]==='');
+  if(unanswered.length){setMissing(unanswered);return;}
+  setMissing([]);
+  setIsSubmitting(true);
+  primeCanopyFeedbackAudio();
+  let score=0;
+  m.quiz.forEach((q,i)=>{if(Number(answers[i])===q.answer)score++});
+  try{
+   await saveQuiz(session,m.id,score,m.quiz.length);
+   setResult({score,total:m.quiz.length});
+   if(score===m.quiz.length)playCanopyCorrectSound();else playCanopyErrorSound();
+  }catch(err){console.error('Canopy quiz save failed:',err);setMissing(['save']);}
+  finally{setIsSubmitting(false);}
+ };
+ const retry=()=>{setAnswers({});setMissing([]);setResult(null);};
+ return <main className="canopyQuiz"><button className="canopyBack" onClick={()=>go(`/canopy/course/she-leads/${m.id}/${m.lessons[m.lessons.length-1].id}`)}><ArrowLeft/> Back to module</button><section><span className="canopyEyebrow">MODULE {m.number} · KNOWLEDGE CHECK</span><h1>{m.title}</h1><p>{result?'Your knowledge check is complete. Review your result or choose Retry Quiz.':'Check your understanding. Answer every question before submitting.'}</p>{result?<div className="canopyQuizResult" role="status"><strong>{result.score}/{result.total}</strong><div><h3>{result.score===result.total?'Strong work.':'Keep building the foundation.'}</h3><p>{result.score===result.total?'You answered every question correctly.':'Review any concepts you missed, then try again when ready.'}</p><button className="canopySecondary" type="button" onClick={retry}>Retry Quiz</button><button className="canopyTextBtn" type="button" onClick={()=>go('/canopy/assignments')}>Go to assignments <ArrowRight/></button></div></div>:<form onSubmit={submit} noValidate>{m.quiz.map((q,i)=><fieldset key={q.q} aria-invalid={missing.includes(i)}><legend>{i+1}. {q.q}</legend>{q.options.map((o,j)=><label key={o}><input type="radio" name={`q${i}`} value={j} checked={String(answers[i])===String(j)} onChange={e=>{setAnswers(prev=>({...prev,[i]:e.target.value}));setMissing(prev=>prev.filter(x=>x!==i));}}/><span>{o}</span></label>)}{missing.includes(i)&&<p role="alert">Please answer this question before submitting.</p>}</fieldset>)}{missing.includes('save')&&<p role="alert">Your result could not be saved. Please try again.</p>}<button className="canopyPrimary" type="submit" disabled={isSubmitting}>{isSubmitting?'Saving result…':'Check answers'}</button></form>}</section></main>
 }
 
 function Progress({progress,submissions=[]}){
