@@ -117,7 +117,7 @@ function selection2027Email(row,p,deadline,isPreview){
  <p style="font-size:16px;line-height:1.5;color:#073b39;font-weight:700;margin:0 0 12px">Dear ${safe(firstName)},</p>
  <p style="font-size:15px;line-height:1.7;color:#3a574c;margin:0 0 16px">We are delighted to confirm your selection for the <strong>She Leads Climate Mentorship Programme — ${region} Cohort ${ordinal}, 2027.</strong>${prestige?` You are among 1,000 participants selected from ${Number(p.live_application_count).toLocaleString("en-GB")} applications received for this cohort.`:""}</p>
  <p style="font-size:15px;line-height:1.65;color:#3a574c;margin:0 0 20px">${programmeStart?`Programme onboarding begins <strong>${safe(programmeStart)}</strong>. `:""}${firstSession?`Your first live session is scheduled for <strong>${safe(firstSession)}</strong>. `:""}Your five-week learning experience includes expert-led live sessions, Canopy lessons, practical assignments and a community of emerging climate leaders.</p>
- <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;background:#eef6e9;border-radius:8px"><tr><td class="mail-deadline" style="padding:16px 18px"><p style="font-size:12px;font-weight:700;color:#42674e;margin:0 0 5px">Accept your offer by</p><p style="font-size:17px;line-height:1.4;font-weight:700;color:#073b39;margin:0">${safe(displayDeadline)}</p><p style="font-size:12px;line-height:1.5;color:#526b5a;margin:6px 0 0">Your offer is valid for seven days.</p></td></tr></table>
+ <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;background:#eef6e9;border-radius:8px"><tr><td class="mail-deadline" style="padding:16px 18px"><p style="font-size:12px;font-weight:700;color:#42674e;margin:0 0 5px">Accept your offer by</p><p style="font-size:17px;line-height:1.4;font-weight:700;color:#073b39;margin:0">${safe(displayDeadline)}</p><p style="font-size:12px;line-height:1.5;color:#526b5a;margin:6px 0 0">Your offer is valid for ${p.reopened_offer===true?'24 hours':'seven days'}.</p></td></tr></table>
  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;margin:16px 0 0"><tr><td align="center" bgcolor="#0e4d4a" style="background:#0e4d4a;border-radius:8px"><a class="mail-cta" href="${safe(p.scratch_path)}" target="_blank" style="display:block;padding:14px 12px;color:#fff;font-size:15px;line-height:1.4;font-weight:700;text-decoration:none">Reveal my selection code</a></td></tr></table>
  <p style="font-size:12px;line-height:1.5;color:#61776d;margin:9px 0 0">Keep your selection link and personal code private.</p>
  </td></tr>
@@ -398,8 +398,8 @@ Deno.serve(async function(req){
         const allowed=await rest("rpc/womate_asia_validate_final_selection_mail",{method:"POST",body:JSON.stringify({p_queue:row.id})});
         if(allowed!==true)throw Error("Final selection mail held: appointment, module, guide or delivery configuration no longer matches");
       }
-      // Every selected person receives seven full days beginning when Gmail
-      // accepts their own email, regardless of their batch position.
+      // Original offers receive seven days; reopened offers receive 24 hours.
+      // The clock starts when Gmail accepts the individual message.
       const offerTime=new Date();
       const reopenedOffer=row.template_key==='selected'&&p.reopened_offer===true;
       const acceptanceDays=reopenedOffer?1:7;
