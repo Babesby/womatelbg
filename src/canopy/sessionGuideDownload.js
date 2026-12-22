@@ -2,6 +2,19 @@
 // Rasterize the element itself (not an off-screen viewport) and slice the
 // resulting canvas into A4 pages without horizontal offsets or blank pages.
 let pdfLoader;
+let canvasLoader;
+function loadCanvasEngine(){
+ if(window.html2canvas)return Promise.resolve(window.html2canvas);
+ if(!canvasLoader)canvasLoader=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  script.crossOrigin='anonymous';
+  script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(Error('Capture engine unavailable'));
+  script.onerror=()=>reject(Error('Unable to load capture engine'));
+  document.head.appendChild(script);
+ }).catch(e=>{canvasLoader=null;throw e});
+ return canvasLoader;
+}
 function loadPdfEngine(){
  if(window.html2pdf)return Promise.resolve(window.html2pdf);
  if(!pdfLoader)pdfLoader=new Promise((resolve,reject)=>{
@@ -41,7 +54,7 @@ async function loadLogo(clone){
 export async function downloadSessionGuide(row,element){
  if(!row?.body)throw Error('Document content is unavailable.');
  if(!element)throw Error('Handbook preview must be visible to download.');
- const html2pdf=await loadPdfEngine();
+ await loadCanvasEngine();
  const clone=element.cloneNode(true);
  const stage=document.createElement('div');
  const width=760;
