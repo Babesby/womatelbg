@@ -5342,3 +5342,47 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 .canopyAdmissionChoices button:nth-child(3) .canopyPathwayIcon{background:#470653}
 .canopyAdmissionChoices button:nth-child(3) .canopyPathwayIcon img{width:70px;height:70px}
 @media(max-width:620px){.canopyPathwayIcon img{width:51px;height:51px}.canopyAdmissionChoices button:nth-child(3) .canopyPathwayIcon img{width:53px;height:53px}}
+
+
+/* Mobile-first vertical Canopy pathway selection */
+@media (max-width: 620px) {
+  .canopyAdmissionChoices {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+  .canopyAdmissionChoices button {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 18px;
+    padding: 12px 16px;
+    min-height: 88px;
+    border-radius: 16px;
+  }
+  .canopyAdmissionChoices .canopyPathwayIcon {
+    width: 64px;
+    height: 64px;
+    border-radius: 17px;
+    flex: 0 0 64px;
+  }
+  .canopyAdmissionChoices .canopyPathwayIcon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .canopyAdmissionChoices strong {
+    font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+    line-height: 1.25;
+  }
+  .canopyPathwayHint {
+    margin-top: 20px;
+    text-align: center;
+  }
+}
