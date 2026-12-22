@@ -5327,3 +5327,11 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 .canopyAdmissionStandalone .canopyManualReview .canopyPrimary{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
 .canopyAdmissionStandalone .canopyAdmissionBack{margin:0 auto}
 @media(max-width:620px){.canopyAdmissionInner{width:100%}.canopyAdmissionIntro h1{font-size:clamp(1.85rem,7.5vw,2.7rem)}.canopyInlineLogo{height:clamp(34px,9vw,52px)}.canopyPathwaySection{padding:12px 0}.canopyPathwayIcon{width:66px;height:66px;border-radius:18px}.canopyAdmissionStandalone .canopyManualReview{flex-direction:column;align-items:stretch}.canopyAdmissionStandalone .canopyManualReview label,.canopyAdmissionStandalone .canopyManualReview .canopyPrimary{width:100%;flex:auto}.canopyAdmissionStandalone .canopyReviewCard{padding:28px 0}.canopyAdmissionInfo{padding:34px 8px}}
+
+
+/* Final welcome masthead alignment */
+.canopyAdmissionBrand{width:100%;display:flex;justify-content:center;align-items:center}
+.canopyAdmissionBrand img{width:clamp(170px,23vw,260px);max-height:112px;object-fit:contain}
+.canopyAdmissionIntro h1{display:block;text-align:center;font-size:clamp(2.15rem,4.8vw,4.1rem);line-height:1.15;letter-spacing:-.045em;overflow-wrap:anywhere}
+.canopyAdmissionIntro p{text-align:center}
+@media(max-width:620px){.canopyAdmissionBrand img{width:180px;max-height:85px}.canopyAdmissionIntro h1{font-size:clamp(2rem,8vw,2.9rem)}}
