@@ -118,7 +118,7 @@ Development was consolidated through commit cbf5a693735432b3e431c3900ebb6fb87814
 
 ## Release 07 — UI/UX and 2026 design parity
 
-- [ ] 07.1 Authentication, registration, verification, recovery, onboarding.
+- [x] 07.1 Authentication, registration, verification, recovery, onboarding — owner production acceptance 22 December 2026 (9/9 checks passed; no issues reported).
 - [ ] 07.2 Dashboard, sidebar, navigation, welcome and countdown.
 - [ ] 07.3 Learning journey, course/module/lesson interfaces.
 - [ ] 07.4 Quizzes, brain teasers, games and read-aloud.
