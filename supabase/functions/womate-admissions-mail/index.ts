@@ -89,7 +89,7 @@ async function liveAsiaApplicationCounts(){
  };
  return {received:await count(""),selected:await count("&status=eq.selected")};
 }
-function isAsiaPrestigeEligible(row,p,isPreview){return row.cohort_key==="she-leads-asia-c1-2027"&&!isPreview&&p.live_application_count>2000;}
+function isAsiaPrestigeEligible(row,p,isPreview){return row.cohort_key==="she-leads-asia-c1-2027"&&((!isPreview&&p.live_application_count>2000)||(isPreview&&p.prestige_demo===true&&p.live_application_count===2501));}
 function selection2027Email(row,p,deadline,isPreview){
  const safe=s=>esc(s);
  const firstName=String(row.recipient_name||"participant").trim().split(/\s+/)[0];
@@ -112,7 +112,7 @@ function selection2027Email(row,p,deadline,isPreview){
  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;background:#f2f6f2"><tr><td align="center" class="mail-outer" style="padding:24px 12px">
  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;max-width:640px;background:#fff;border-collapse:collapse;table-layout:fixed">
  <tr><td>${header}</td></tr>
- ${isPreview?'<tr><td class="mail-content" style="background:#eef4e5;padding:12px 26px;color:#315d46;font-size:12px;font-weight:700">TEST PREVIEW — NOT AN OFFICIAL ADMISSION OR RESERVED SEAT.</td></tr>':''}
+ ${isPreview?`<tr><td class="mail-content" style="background:#eef4e5;padding:12px 26px;color:#315d46;font-size:12px;font-weight:700">TEST PREVIEW — NOT AN OFFICIAL ADMISSION OR RESERVED SEAT. ${p.prestige_demo===true?"SIMULATED 2,501 APPLICATIONS — NOT ACTUAL CANOPY DATA.":""}</td></tr>`:""}
  <tr><td class="mail-content" style="padding:26px 26px 20px;overflow-wrap:break-word">
  <p style="font-size:16px;line-height:1.5;color:#073b39;font-weight:700;margin:0 0 12px">Dear ${safe(firstName)},</p>
  <p style="font-size:15px;line-height:1.7;color:#3a574c;margin:0 0 16px">We are delighted to confirm your selection for the <strong>She Leads Climate Mentorship Programme — ${region} Cohort ${ordinal}, 2027.</strong>${prestige?` You are among 1,000 participants selected from ${Number(p.live_application_count).toLocaleString("en-GB")} applications received for this cohort.`:""}</p>
@@ -407,7 +407,7 @@ Deno.serve(async function(req){
       const selectedAfrica=row.template_key==="selected"&&row.cohort_key==="she-leads-climate-c3-2027";
       const selected2027=selectedAsia||selectedAfrica;
       const testPreview=selected2027&&p.test_preview===true&&p.participant_view!==true;
-      if(selectedAsia){try{const counts=await liveAsiaApplicationCounts();p.live_application_count=counts.received;p.live_selected_count=counts.selected;}catch(e){console.warn("Prestige copy suppressed: live application totals unavailable");p.live_application_count=0;p.live_selected_count=0;}}
+      if(selectedAsia){try{const counts=await liveAsiaApplicationCounts();p.live_application_count=counts.received;p.live_selected_count=counts.selected;}catch(e){console.warn("Prestige copy suppressed: live application totals unavailable");p.live_application_count=0;p.live_selected_count=0;}} if(testPreview&&p.prestige_demo===true){p.live_application_count=2501;}
       if(selectedAsia){const cohorts=await rest("canopy_programme_cohorts?cohort_key=eq.she-leads-asia-c1-2027&select=starts_at,delivery_rules");const cohort=cohorts?.[0];if(!cohort?.starts_at||!cohort?.delivery_rules?.live_sessions?.["01"]?.starts_at)throw Error("Asia programme schedule missing; delivery held");p.cohort_starts_at=cohort.starts_at;p.first_session_at=cohort.delivery_rules.live_sessions["01"].starts_at;}
       if(selectedAfrica&&!testPreview)throw Error("Africa 2027 selection delivery held pending programme activation");
       if(selected2027&&!p.scratch_path)throw new Error("Missing secure 2027 selection scratch link; delivery held");
