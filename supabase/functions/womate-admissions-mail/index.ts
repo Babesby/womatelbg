@@ -133,10 +133,10 @@ function selection2027Email(row,p,deadline,isPreview){
  <p style="font-size:12px;line-height:1.55;color:#526b5a;margin:13px 0 10px">Complete the required actions before confirming. WOMATE will verify them. Sharing your selection graphic is optional.</p>
  <p style="font-size:13px;line-height:1.5;margin:0"><a href="${channel}" style="color:#0e4d4a;font-weight:700;text-decoration:none">Follow WOMATE’s WhatsApp channel</a> (optional).</p>
  </td></tr>
- <tr><td class="mail-content" style="padding:24px 26px;background:#f5f9f4;overflow-wrap:break-word">
+ <tr><td class="mail-content" bgcolor="#ffffff" style="padding:18px 26px 16px;background-color:#ffffff;overflow-wrap:break-word;border-top:1px solid #e7eee8">
  <h2 style="font-size:20px;line-height:1.3;color:#073b39;margin:0 0 10px">Your five learning modules</h2>
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse">${moduleRows}</table>
- <p style="font-size:14px;line-height:1.65;color:#425d53;margin:18px 0 0">Your Certificate of Completion is earned through the published lesson, assignment and live-attendance requirements, subject to WOMATE’s final review.</p>
+ <p style="font-size:14px;line-height:1.6;color:#425d53;margin:12px 0 0">Your Certificate of Completion is earned through the published lesson, assignment and live-attendance requirements, subject to WOMATE’s final review.</p>
  </td></tr>
  <tr><td class="mail-content" style="padding:24px 26px"><p style="font-size:15px;line-height:1.65;color:#3a574c;margin:0 0 8px">Congratulations once again. We look forward to learning alongside you.</p><p style="font-size:14px;line-height:1.65;color:#3a574c;margin:0">Warm regards,<br><strong>WOMATE Team</strong></p></td></tr>
  ${footer?`<tr><td>${footer}</td></tr>`:""}
