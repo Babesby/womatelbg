@@ -103,7 +103,7 @@ async function drawLogo(ctx,x=68,y=905,w=240,h=85){
 async function renderAsiaSelection(canvas,props){
  const [header,footer]=await Promise.all([
   loadImage('/assets/asia/selection-graphic-header.webp'),
-  loadImage('/assets/asia/selection-graphic-footer.webp')
+  loadImage('/assets/asia/green-leaf-swoosh-divider.webp')
  ]);
  // The supplied banners retain their original proportions. The portrait is
  // full bleed between them, and the central field continues the footer colour.
