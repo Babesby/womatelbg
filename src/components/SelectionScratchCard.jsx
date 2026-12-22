@@ -5,7 +5,7 @@ import './selection-scratch.css';
 const YOUTUBE='https://www.youtube.com/@womategh';
 const GROUP='https://chat.whatsapp.com/Dc1FruYOtjy3OQaOxJqlic';
 export default function SelectionScratchCard(){
- const [offer,setOffer]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[revealed,setRevealed]=useState(false),[progress,setProgress]=useState(0),[finished,setFinished]=useState(false),[declined,setDeclined]=useState(false),[opened,setOpened]=useState({youtube:false,group:false}),[requirements,setRequirements]=useState({youtube:false,group:false}),[status,setStatus]=useState(''),[copied,setCopied]=useState(false);
+ const [confirmDecline,setConfirmDecline]=useState(false);const [offer,setOffer]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[revealed,setRevealed]=useState(false),[progress,setProgress]=useState(0),[finished,setFinished]=useState(false),[declined,setDeclined]=useState(false),[opened,setOpened]=useState({youtube:false,group:false}),[requirements,setRequirements]=useState({youtube:false,group:false}),[status,setStatus]=useState(''),[copied,setCopied]=useState(false);
  const canvas=useRef(null),painting=useRef(false),lastPoint=useRef(null),lastSample=useRef(0);
  const incomingToken=useRef(new URLSearchParams(window.location.hash.replace(/^#/, '')).get('token')||''),revealRequest=useRef(null);
  useEffect(()=>{
@@ -52,7 +52,7 @@ export default function SelectionScratchCard(){
  const stop=()=>{painting.current=false;lastPoint.current=null};
  const asia=offer?.cohort_key!=='she-leads-climate-c3-2027';
  async function decide(accept){
-  if(!offer||busy||finished||declined||!revealed||(accept&&(!requirements.youtube||(asia&&!requirements.group))))return;if(!accept&&!offer.preview&&!window.confirm('Declining your offer is final in Canopy. You cannot reverse it yourself. If this is a mistake, WOMATE admissions must review your request. Do you want to decline?'))return;setBusy(true);setStatus('');setError('');
+  if(!offer||busy||finished||declined||!revealed||(accept&&(!requirements.youtube||(asia&&!requirements.group))))return;setBusy(true);setStatus('');setError('');
   if(offer.preview){setBusy(false);if(accept){prepareTesterCohort(offer);setFinished(true)}else{setDeclined(true);setStatus('Preview declined. No real admission was affected.')}return;}
   try{const r=await acceptCohortOffer(offer.reference,offer.email,offer.code,accept);
    if(!r?.ok)throw Error(r?.message||'Your response could not be saved');
@@ -85,8 +85,9 @@ export default function SelectionScratchCard(){
     {asia?requirement('group',GROUP,'Join the Asia WhatsApp group','I have joined.'): <p>WOMATE will share your Africa cohort group invitation separately.</p>}
     <p className="wsc-verify-note">Open each required link, complete the action, then confirm. WOMATE will verify your participation.</p>
    </section>
-   <div className="wsc-actions"><button type="button" disabled={busy||!requirements.youtube||(asia&&!requirements.group)} onClick={()=>decide(true)} className="wsc-primary">Accept my offer <ArrowRight size={17}/></button><button type="button" disabled={busy} className="wsc-decline" onClick={()=>decide(false)}>Decline offer</button></div></>}
+   <div className="wsc-actions"><button type="button" disabled={busy||!requirements.youtube||(asia&&!requirements.group)} onClick={()=>decide(true)} className="wsc-primary">Accept my offer <ArrowRight size={17}/></button><button type="button" disabled={busy} className="wsc-decline" onClick={()=>setConfirmDecline(true)}>Decline offer</button></div></>}
    </>}
+   {confirmDecline&&!finished&&!declined&&<div className="wsc-declineConfirm" role="group" aria-label="Confirm decline"><h2>Decline this offer?</h2><p>A real declined offer cannot be accepted again without WOMATE admissions reviewing and reopening it. If you clicked by mistake, contact admissions for assistance.</p><div><button type="button" onClick={()=>setConfirmDecline(false)}>Keep my offer</button><button type="button" disabled={busy} onClick={()=>{setConfirmDecline(false);decide(false)}}>Confirm decline</button></div></div>}
    {status&&<p role="status">{status}</p>}
   </>}
   </div>
