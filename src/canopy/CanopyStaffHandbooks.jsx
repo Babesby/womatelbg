@@ -26,7 +26,37 @@ export default function CanopyStaffHandbooks({viewer,embedded=false,admin=false,
  const loadHistory=async()=>{if(!current||!admin||safePreview)return;setHistoryBusy(true);setHistoryError('');try{const rows=await getAsiaDocumentHistory(current.id,viewer.session);if(!Array.isArray(rows))throw Error('Version history unavailable');setHistory(rows);setHistoryOpen(true);setHistoricalVersion(null)}catch(e){setHistoryError(e.message||'Unable to load version history')}finally{setHistoryBusy(false)}};
  const download=async (row,event)=>{try{setError('');const root=event.currentTarget.closest('.coordinatorHandbook,.canopyTeamAdminSection');const preview=root?.querySelector('.hostSheet')||root?.querySelector('.canopyDocumentBody');await downloadSessionGuide(row,preview)}catch(e){setError(e.message||'PDF download failed')}};
  const choose=id=>{setSelected(id);setEditing(false);setHistoryOpen(false);setHistoricalVersion(null);setError('');setNotice('')};
- const act=async action=>{if(!current||busy||!admin||safePreview)return;if(action==='approve'&&current.status!=='draft'){setError('This version is already approved. Select a draft to approve.');return;}setBusy(true);setError('');setNotice('');try{setNotice(action==='approve'?'Approving version… please wait.':'Saving new draft… please wait.');await changeAsiaDocument(current.id,current.version,action,action==='revise'?body:null,viewer.session);setNotice('Updating handbook display…');let refreshed=null;for(let attempt=0;attempt<4;attempt++){const rows=await getAsiaDocuments(viewer.session);if(Array.isArray(rows)&&rows.some(r=>r.id===current.id&&(action==='revise'?r.version>current.version:r.version===current.version&&r.status==='approved'))){refreshed=rows;break;}await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));}if(!refreshed)throw Error('The action was submitted, but the updated version is not visible yet. Please check the document status before clicking again.');setState({loading:false,rows:refreshed,error:''});setEditing(false);setNotice(action==='approve'?'Version approved and displayed.':'New draft version saved and displayed.');setHistoryOpen(false);setHistoricalVersion(null)}catch(e){setNotice('');setError(e.message||'Unable to complete action. Check the latest version before trying again.')}finally{setBusy(false)}};
+ const act=async action=>{
+  if(!current||busy||!admin||safePreview)return;
+  if(action==='approve'&&current.status!=='draft'){setError('This version is already approved. Select a draft to approve.');return;}
+  const documentId=current.id,previousVersion=current.version,savedBody=body;
+  setBusy(true);setError('');setNotice(action==='approve'?'Approving version…':'Saving document…');
+  let mutationSucceeded=false;
+  try{
+   await changeAsiaDocument(documentId,previousVersion,action,action==='revise'?savedBody:null,viewer.session);
+   mutationSucceeded=true;
+   // Leave the editor as soon as the server confirms the save; Cancel must not be required.
+   setEditing(false);
+   setHistoryOpen(false);setHistoricalVersion(null);
+   // Show the confirmed operation immediately, while reconciling with the server.
+   const expectedVersion=action==='revise'?previousVersion+1:previousVersion;
+   setState(previous=>({...previous,loading:false,rows:previous.rows.map(row=>row.id===documentId?{...row,version:expectedVersion,status:action==='revise'?'draft':'approved',body:action==='revise'?savedBody:row.body,approved_at:action==='approve'?new Date().toISOString():null}:row)}));
+   setNotice(action==='approve'?'Approved successfully. Updating the document…':'Saved successfully. Showing the saved document…');
+   let refreshed=null;
+   for(let attempt=0;attempt<5;attempt++){
+    try{
+     const rows=await getAsiaDocuments(viewer.session);
+     if(Array.isArray(rows)&&rows.some(row=>row.id===documentId&&row.version>=expectedVersion&&(action==='revise'||row.status==='approved'))){refreshed=rows;break;}
+    }catch(fetchError){if(attempt===4)break;}
+    await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)));
+   }
+   if(refreshed)setState({loading:false,rows:refreshed,error:''});
+   setNotice(action==='approve'?'Approved successfully. The approved handbook is now displayed.':'Saved successfully. The saved handbook is now displayed as a draft, ready for approval.');
+   if(!refreshed)setError('The change succeeded, but the latest server view could not be confirmed yet. Do not click again; reload later if the displayed version differs.');
+  }catch(e){
+   if(!mutationSucceeded){setNotice('');setError(e.message||'Unable to complete action. Check the latest version before trying again.');}
+  }finally{setBusy(false);}
+ };
  if(directCoordinator){
   return <section className="coordinatorHandbook" aria-label="Assigned coordinator handbook">
    {state.loading?<p role="status">Loading handbook…</p>:state.error?<div className="cstaff27Alert" role="alert">{state.error}<button type="button" className="cstaffAction subtle" onClick={()=>setRetry(n=>n+1)}>Retry</button></div>:current?<><div className="coordinatorHandbookTools"><button type="button" className="cstaffAction subtle" onClick={e=>download(current,e)}><Download size={16}/> Download PDF</button></div><HostSessionSheet body={current.body} module={coordinatorModule} role="LEARNING EXPERIENCE COORDINATOR" primaryHeading/></>:<p role="status">No approved handbook is available for your assigned module.</p>}
