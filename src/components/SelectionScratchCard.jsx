@@ -15,7 +15,7 @@ export default function SelectionScratchCard(){
   let active=true;
   if(!/^[a-f0-9]{64}$/.test(token)){setError('Open the private selection link from your WOMATE email.');setBusy(false);return}
   if(!revealRequest.current)revealRequest.current=revealSelectionScratch(token);
-  revealRequest.current.then(x=>{if(!active)return;if(x?.ok){setOffer(x);if(x.accepted===true&&!x.preview){if(!x.onboarding_complete)rememberAdmission(x);setFinished(true)}}else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
+  revealRequest.current.then(x=>{if(!active)return;if(x?.declined){setDeclined(true);setBusy(false);return;}if(x?.ok){setOffer(x);if(x.accepted===true&&!x.preview){if(!x.onboarding_complete)rememberAdmission(x);setFinished(true)}}else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
   return()=>{active=false};
  },[]);
  function rememberAdmission(x){try{localStorage.setItem('womate_admission_reference',x.reference);localStorage.setItem('womate_admission_email',x.email)}catch{}}
@@ -72,8 +72,9 @@ export default function SelectionScratchCard(){
   <div className="wsc-body">
   <h1 id="wsc-title">{finished&&revealed?'Your place is confirmed.':'Your selection card'}</h1>
   {busy&&!offer&&<p role="status">Verifying your invitation…</p>}
+  {declined&&<section className="wsc-declinedOutcome" role="status"><span className="wsc-declinedMark" aria-hidden="true">✓</span><h2>Your decision has been recorded</h2><p>You have declined your admission offer to the WOMATE Climate Leadership Programme.</p><p>Your offer is no longer active, and Canopy access is unavailable. If this was a mistake, contact the Admissions Team to request that your offer be reopened.</p><a className="wsc-primary" href="mailto:womatead@gmail.com?subject=Request%20to%20Reopen%20Declined%20WOMATE%20Admission%20Offer">Contact Admissions Team</a></section>}
   {error&&<p className="wsc-error" role="alert">{error}</p>}
-  {offer&&<>{offer.preview&&<p className="wsc-previewNote">Test preview · No real admission</p>}
+  {offer&&!declined&&<>{offer.preview&&<p className="wsc-previewNote">Test preview · No real admission</p>}
    {finished&&revealed?<div className="wsc-success" role="status"><p>{offer.onboarding_complete?'Your onboarding is complete. Sign in with the same email address to open your Canopy workspace.':'Sign in to Canopy using the same email address as your application. If onboarding is still required, complete it there.'}</p>{offer.preview&&<p className="wsc-previewNote">Test acceptance only. Sign in with your existing Canopy tester account to preview the {asia?'Asia':'Africa'} workspace.</p>}<a href="/canopy/login" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a></div>:<p className="wsc-greeting">Congratulations, {offer.name?.split(' ')[0]||'participant'}!</p>}
    <div className={'wsc-card'+(revealed?' is-revealed':'')}><div className="wsc-card-head"><span>Selection code</span><Sparkles size={21}/></div>
     <div className="wsc-reveal"><strong aria-hidden={!revealed} aria-label={revealed?'Your selection code':undefined}>{offer.code}</strong>{!revealed&&<canvas ref={canvas} className="wsc-canvas" aria-label="Scratch to reveal your selection code" onPointerDown={down} onPointerMove={e=>{if(painting.current)scratch(e)}} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}/>}</div>
