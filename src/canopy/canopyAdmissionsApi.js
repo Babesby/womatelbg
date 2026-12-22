@@ -66,3 +66,5 @@ export const getAdmissionsMailStatus=(session)=>rpc('womate_admin_mail_status',{
 export const setAdmissionsMailEnabled=(enabled,session)=>rpc('womate_admin_set_mail_enabled',{p_enabled:Boolean(enabled)},session);
 
 export const revealSelectionScratch=token=>rpc('womate_reveal_selection_scratch',{p_token:token});
+
+export const reopenDeclinedOffer=(applicationId,session)=>rpc('womate_admin_reopen_declined_offer',{p_application:applicationId},session);
