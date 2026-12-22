@@ -33,3 +33,7 @@ A separate controlled **test-only** Asia 2027 accepted-offer fixture was created
 ### 07.2 official selection-email QA correction
 
 Owner requires all WOMATE admissions mail exclusively through the Supabase admissions worker and official WOMATE sender. The earlier manually fabricated `sent` selection queue row without Gmail receipt was cancelled. New official `selected` template row `ee87fc30-2d2d-4d2d-8e2c-688ac6594d64` for test-only `fkyiisgh@gmail.com` is **pending**, not verified sent. The test fixture `WOM-TEST-FKY-072` was temporarily reset to `selected` for normal worker delivery. **Before testing accepted-offer bypass**, verify the queue is `sent` with a real Gmail message ID, then restore the test fixture to `offer_accepted` (with accepted timestamp); do not restore while delivery is pending because normal delivery confirmation requires selected status. Release 07.2 remains open; Batch 14 stays closed.
+
+### Official selection email dispatched (22 Dec 2026)
+
+Official Supabase `womate-admissions-mail` worker was invoked directly through the configured authenticated pg_net workflow (request 10974). The test-only selection queue `ee87fc30-2d2d-4d2d-8e2c-688ac6594d64` was confirmed `sent` at 15:03:22 UTC, Gmail message ID `1a29e474e9c9382d`, no error. Test fixture `WOM-TEST-FKY-072` restored to `offer_accepted` for already-accepted card login testing. Onboarding is **not complete**; do not claim skip until onboarding completed and retested. Release 07.2 open, Batch 14 closed.
