@@ -27,21 +27,21 @@ const byteString=bytes=>{let out='';for(let i=0;i<bytes.length;i+=8192)out+=Stri
 function pdfFromJpegs(images){
  const encoder=new TextEncoder(),chunks=[],offsets=[0];let length=0;
  const push=x=>{const b=typeof x==='string'?encoder.encode(x):x;chunks.push(b);length+=b.length};
- const obj=(n,body)=>{offsets[n]=length;push(n+' 0 obj\\n');push(body);push('\\nendobj\\n')};
- push('%PDF-1.4\\n');
+ const obj=(n,body)=>{offsets[n]=length;push(n+' 0 obj\n');push(body);push('\nendobj\n')};
+ push('%PDF-1.4\n');
  const count=2+images.length*3;
  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
  obj(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ') +'] >>');
  images.forEach((bytes,i)=>{
   const page=3+i*3,img=page+1,content=page+2;
   obj(page,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im'+i+' '+img+' 0 R >> >> /Contents '+content+' 0 R >>');
-  offsets[img]=length;push(img+' 0 obj\\n<< /Type /XObject /Subtype /Image /Width 1190 /Height 1684 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\\nstream\\n');push(bytes);push('\\nendstream\\nendobj\\n');
+  offsets[img]=length;push(img+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 1190 /Height 1684 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');push(bytes);push('\nendstream\nendobj\n');
   const stream='q 595 0 0 842 0 0 cm /Im'+i+' Do Q';
-  obj(content,'<< /Length '+stream.length+' >>\\nstream\\n'+stream+'\\nendstream');
+  obj(content,'<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
  });
- const xref=length;push('xref\\n0 '+(count+1)+'\\n0000000000 65535 f \\n');
- for(let i=1;i<=count;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \\n');
- push('trailer\\n<< /Size '+(count+1)+' /Root 1 0 R >>\\nstartxref\\n'+xref+'\\n%%EOF');
+ const xref=length;push('xref\n0 '+(count+1)+'\n0000000000 65535 f \n');
+ for(let i=1;i<=count;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ push('trailer\n<< /Size '+(count+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
  return new Blob(chunks,{type:'application/pdf'});
 }
 export async function downloadSessionGuide(row){
@@ -64,16 +64,16 @@ export async function downloadSessionGuide(row){
   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);pages.push(bytes)};
  const ensure=h=>{if(y+h>1550){finish();page()}};
  const line=(value,size=22,bold=false,indent=0,color=ink)=>{
-  font(size,bold);const words=String(value).split(/\\s+/);let part='';
+  font(size,bold);const words=String(value).split(/\s+/);let part='';
   const emit=()=>{ensure(size*1.55);ctx.fillStyle=color;ctx.fillText(part,left+indent,y);y+=size*1.55;part=''};
   for(const word of words){const test=part?part+' '+word:word;if(ctx.measureText(test).width>right-left-indent&&part)emit();part=part?part+' '+word:word}
   if(part)emit();
  };
  page();
- const lines=String(row.body).split(/\\r?\\n/);
+ const lines=String(row.body).split(/\r?\n/);
  for(let i=0;i<lines.length;i++){
   const t=lines[i].trim();if(!t){y+=12;continue}
-  if(/^\\|.*\\|$/.test(t)){
+  if(/^\|.*\|$/.test(t)){
    const cells=t.slice(1,-1).split('|').map(v=>v.trim());
    if(cells.every(v=>/^:?-+:?$/.test(v)))continue;
    ensure(68);ctx.fillStyle='#f0f6f2';ctx.fillRect(left,y-23,right-left,60);
@@ -87,6 +87,6 @@ export async function downloadSessionGuide(row){
  }
  finish();
  const pdf=pdfFromJpegs(pages),url=URL.createObjectURL(pdf),a=document.createElement('a');
- a.href=url;a.download=String(row.title||row.id).replace(/[^a-z0-9 -]/gi,'').trim().replace(/\\s+/g,'-')+(row.status==='approved'?'':'-DRAFT')+'.pdf';
+ a.href=url;a.download=String(row.title||row.id).replace(/[^a-z0-9 -]/gi,'').trim().replace(/\s+/g,'-')+(row.status==='approved'?'':'-DRAFT')+'.pdf';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
