@@ -19,11 +19,30 @@ export async function downloadSessionGuide(row,element){
  const engine=await loadPdfEngine();
  const clone=element.cloneNode(true);
  const stage=document.createElement('div');
- stage.style.cssText='position:fixed;left:-20000px;top:0;width:900px;background:#fff;z-index:-1;';
- clone.style.width='900px';
- clone.style.maxWidth='900px';
+ stage.style.cssText='position:absolute;left:0;top:0;width:760px;background:#fff;z-index:-1;pointer-events:none;';
+ clone.style.width='760px';
+ clone.style.maxWidth='760px';
  clone.style.margin='0';
  clone.style.boxSizing='border-box';
+ // Remove viewport-driven sizing and horizontal scroll from the export copy.
+ clone.style.padding='28px';
+ clone.style.margin='0';
+ clone.style.overflow='visible';
+ clone.style.border='0';
+ clone.style.borderRadius='0';
+ for(const table of clone.querySelectorAll('.hostSheetTableWrap')){table.style.overflow='visible';table.style.width='100%'}
+ for(const img of clone.querySelectorAll('img')){
+  try{
+   const url=new URL(img.getAttribute('src'),window.location.origin);
+   if(url.origin===window.location.origin){
+    const response=await fetch(url.href);
+    if(response.ok){
+     const blob=await response.blob();
+     img.src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+    }
+   }
+  }catch(e){console.warn('Handbook logo could not be embedded',e)}
+ }
  stage.appendChild(clone);
  document.body.appendChild(stage);
  try{
@@ -32,9 +51,9 @@ export async function downloadSessionGuide(row,element){
   await engine().set({
    margin:[8,8,8,8],filename,
    image:{type:'jpeg',quality:0.98},
-   html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:950,scrollX:0,scrollY:0},
+   html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:760,scrollX:0,scrollY:0},
    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-   pagebreak:{mode:['css','legacy'],avoid:['tr','.hostSheetBrand','.hostSheetSection']}
+   pagebreak:{mode:['css','legacy'],avoid:['tr','.hostSheetBrand']}
   }).from(clone).save();
  }finally{stage.remove()}
 }
