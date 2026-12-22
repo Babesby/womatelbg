@@ -5283,3 +5283,19 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 .canopyAdmissionChoices button:hover,.canopyAdmissionChoices button:focus-visible{box-shadow:0 8px 26px rgba(13,59,45,.05)}
 .canopyAdmissionStandalone .canopyReviewCard{border-color:#e7ebe7;box-shadow:none}
 @media(max-width:720px){.canopyAdmissionStandalone{padding:28px 20px 54px}.canopyAdmissionInner{gap:22px}.canopyAdmissionIntro{padding:30px 0 6px}.canopyAdmissionIntro h1{font-size:clamp(2rem,8vw,2.9rem)}.canopyAdmissionChoices button{min-height:145px}.canopyAdmissionChoices{gap:12px}}
+
+
+/* Compact icon-led Canopy pathway chooser */
+.canopyAdmissionBrand{display:flex;align-items:center;justify-content:center;width:100%;margin:0 auto}
+.canopyAdmissionBrand img{width:clamp(126px,16vw,174px);margin:0 auto}
+.canopyAdmissionInner{width:min(100%,1020px)}
+.canopyPathwaySection{width:100%;padding:clamp(18px,3vw,35px) clamp(16px,3vw,36px) 25px;border:1px solid #edf1ee;border-radius:26px;background:#fff}
+.canopyAdmissionChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px)}
+.canopyAdmissionChoices button{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:18px 12px 22px;border:1px solid transparent;border-radius:18px;background:transparent;box-shadow:none;transition:background .2s,border-color .2s,transform .2s}
+.canopyAdmissionChoices button:hover,.canopyAdmissionChoices button:focus-visible{background:#f8fbf9;border-color:#e4eee7;transform:translateY(-2px);box-shadow:none}
+.canopyPathwayIcon{width:88px;height:88px;display:grid;place-items:center;border-radius:26px;background:#e9f4ee;color:#145747}
+.canopyAdmissionChoices button:nth-child(2) .canopyPathwayIcon{background:#f0edf8}
+.canopyAdmissionChoices button:nth-child(3) .canopyPathwayIcon{background:#f4f2e9}
+.canopyAdmissionChoices strong{font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:650;line-height:1.3;letter-spacing:-.025em}
+.canopyPathwayHint{font-size:.72rem;font-weight:600;letter-spacing:.16em;color:#8a9c94;text-align:center;margin:20px 0 0}
+@media(max-width:620px){.canopyPathwaySection{padding:18px 8px 20px;border-radius:18px}.canopyAdmissionChoices{gap:3px}.canopyAdmissionChoices button{padding:14px 4px;gap:12px}.canopyPathwayIcon{width:62px;height:62px;border-radius:18px}.canopyPathwayIcon svg{width:25px;height:25px}.canopyAdmissionChoices strong{font-size:clamp(.83rem,3.2vw,1rem)}.canopyPathwayHint{font-size:.65rem;margin-top:14px}}
