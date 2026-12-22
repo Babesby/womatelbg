@@ -45,7 +45,7 @@ export async function downloadSessionGuide(row,element){
  const clone=element.cloneNode(true);
  const stage=document.createElement('div');
  const width=760;
- stage.style.cssText='position:fixed;left:0;top:0;width:760px;z-index:-1;pointer-events:none;background:#fff;';
+ stage.style.cssText='position:absolute;left:0;top:0;width:760px;z-index:2147483647;pointer-events:none;background:#fff;';
  clone.style.cssText+=';box-sizing:border-box;width:760px;max-width:760px;margin:0;padding:30px;border:0;border-radius:0;overflow:visible;';
  for(const table of clone.querySelectorAll('.hostSheetTableWrap')){table.style.overflow='visible';table.style.width='100%'}
  await loadLogo(clone);
@@ -54,19 +54,23 @@ export async function downloadSessionGuide(row,element){
  try{
   await document.fonts?.ready;
   await Promise.all([...clone.querySelectorAll('img')].map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));
-  // html2pdf's html2canvas worker captures this element independently of
-  // document scroll; avoid html2pdf's internal oversized PDF page handling.
-  const worker=html2pdf().set({
-   margin:0,
-   html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:width,scrollX:0,scrollY:0},
-   jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
-  }).from(clone).toCanvas();
-  const canvas=await worker.get('canvas');
+  // Capture the real DOM directly. html2pdf internally clones into a negative
+  // offset container; that is what clipped the left side in previous exports.
+  // Its bundled html2canvas is loaded above, but never call html2pdf().from().
+  const capture=window.html2canvas;
+  if(typeof capture!=='function')throw Error('Handbook capture engine unavailable.');
+  const canvas=await capture(clone,{
+   scale:2,useCORS:true,backgroundColor:'#ffffff',
+   width:width,height:Math.ceil(clone.getBoundingClientRect().height),
+   windowWidth:Math.max(window.innerWidth,width),
+   scrollX:0,scrollY:-window.scrollY,
+   logging:false
+  });
   const jsPDF=await loadJsPdf();
   const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   const pageWidth=210,pageHeight=297,margin=9;
   const contentWidth=pageWidth-2*margin,contentHeight=pageHeight-2*margin;
-  const sliceHeight=Math.floor(canvas.width*contentHeight/contentWidth);
+  const sliceHeight=Math.max(1,Math.floor(canvas.width*contentHeight/contentWidth));
   let page=0;
   for(let y=0;y<canvas.height;y+=sliceHeight){
    const h=Math.min(sliceHeight,canvas.height-y);
