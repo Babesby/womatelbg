@@ -471,7 +471,26 @@ function Auth({mode='login'}){
 }
 function AuthCallback(){const[msg,setMsg]=useState('Confirming your Canopy account…');useEffect(()=>{let live=true;(async()=>{try{const result=await consumeAuthCallback();if(!live)return;if(result?.type==='recovery'){setMsg('Password-reset link accepted. Opening secure password update…');setTimeout(()=>go('/canopy/reset-password'),350)}else{const pending=sessionStorage.getItem('canopy_team_access_code_pending');if(pending){try{const session=getStoredSession();await activateTeamAccess(session,pending);sessionStorage.removeItem('canopy_team_access_code_pending');setMsg('Email confirmed and WOMATE team access activated. Opening your workspace…')}catch(err){setMsg(`Email confirmed. Team access still needs attention: ${err.message}`);return}}else setMsg('Email confirmed successfully. Opening Canopy…');setTimeout(()=>go(pendingAdmissionPath()),450)}}catch(err){if(live)setMsg(err.message||'This confirmation link is invalid or has expired. Return to sign in and request a fresh confirmation email.')}})();return()=>{live=false}},[]);return <div className="canopyLoading"><Leaf/><span>{msg}</span><button className="canopySecondary" onClick={()=>go('/canopy/login')}>Return to sign in</button></div>}
 
-function ResetPassword(){const[p1,setP1]=useState('');const[p2,setP2]=useState('');const[busy,setBusy]=useState(false);const[msg,setMsg]=useState('');const submit=async e=>{e.preventDefault();if(p1!==p2){setMsg('The passwords do not match.');return}setBusy(true);setMsg('');try{await updatePassword(p1);setMsg('Password changed successfully. You can now sign in with your new password.');setTimeout(async()=>{await signOut();go('/canopy/login')},700)}catch(err){setMsg(err.message)}finally{setBusy(false)}};return <div className="canopyAuth"><aside><Brand/><div><span className="canopyEyebrow">ACCOUNT RECOVERY</span><h1>Set a new password.</h1><p>Choose a new password for your WOMATE Canopy account.</p></div><blockquote>SECURE · CONTINUE · LEARN</blockquote></aside><main><button className="canopyBack" onClick={()=>go('/canopy/login')}><ArrowLeft/> Back to sign in</button><form onSubmit={submit}><div className="canopyAuthHead"><span>PASSWORD RESET</span><h2>New password</h2></div><label>New password<input required type="password" minLength="8" autoComplete="new-password" value={p1} onChange={e=>setP1(e.target.value)}/></label><label>Confirm new password<input required type="password" minLength="8" autoComplete="new-password" value={p2} onChange={e=>setP2(e.target.value)}/></label><button className="canopyPrimary full" disabled={busy}>{busy?'Updating…':'Change password'} <ArrowRight size={17}/></button>{msg&&<p className="canopyFormMsg" role="status">{msg}</p>}</form></main></div>}
+function ResetPassword(){
+ const[p1,setP1]=useState('');const[p2,setP2]=useState('');const[busy,setBusy]=useState(false);const[msg,setMsg]=useState('');const[showPassword,setShowPassword]=useState(false);
+ const submit=async e=>{e.preventDefault();if(p1!==p2){setMsg('The passwords do not match.');return}setBusy(true);setMsg('');try{await updatePassword(p1);setMsg('Password changed successfully. You can now sign in with your new password.');setTimeout(async()=>{await signOut();go('/canopy/login')},700)}catch(err){setMsg(err.message)}finally{setBusy(false)}};
+ return <div className="canopyAuth canopyAuthLuxe canopyAuthLogin canopyAuthReset">
+  <Helmet><title>New password | WOMATE Canopy</title></Helmet>
+  <main className="canopyAuthPanelWrap">
+   <button type="button" className="canopyBack" onClick={()=>go('/canopy/login')}><ArrowLeft/> Back to sign in</button>
+   <section className="canopyAuthPanel">
+    <button type="button" className="canopyAuthLogo" onClick={()=>go('/canopy')} aria-label="Canopy home"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></button>
+    <div className="canopyAuthHead"><h2>Set a new password.</h2></div>
+    <form onSubmit={submit}>
+     <label>New password<div className="canopyPasswordField"><input required type={showPassword?'text':'password'} minLength="8" autoComplete="new-password" placeholder="Minimum 8 characters" value={p1} onChange={e=>setP1(e.target.value)}/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide passwords':'Show passwords'}>{showPassword?<EyeOff/>:<Eye/>}</button></div></label>
+     <label>Confirm new password<input required type={showPassword?'text':'password'} minLength="8" autoComplete="new-password" placeholder="Confirm your password" value={p2} onChange={e=>setP2(e.target.value)}/></label>
+     <button className="canopyPrimary full canopyAuthSubmit" disabled={busy}>{busy?'Updating…':'Change password'} <ArrowRight size={17}/></button>
+     {msg&&<p className="canopyFormMsg" role="status" aria-live="polite">{msg}</p>}
+    </form>
+   </section>
+  </main>
+ </div>
+}
 
 function CourseNav({open,setOpen,viewer,adminCohort=null,focusLesson=false,drawerMode=false}){
 const manager=canManageCanopy(viewer);
@@ -1554,7 +1573,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  const selectionLearnerPreview=!tester&&!manager&&!operational&&viewer.selectionPreviewCohort==='she-leads-asia-c1-2027'?{cohort_key:viewer.selectionPreviewCohort,membership_status:'pending'}:null;
  const runtimeCohort=testerRuntimeCohort||learnerRuntimeCohort||selectionLearnerPreview;
  // Never default a new or unassociated learner to the historical workspace.
- const hasHistoricalAssociation=viewer.enrollments?.length>0||viewer.cohorts?.some(c=>Number(c.cohort_year)<2027);
+ const hasHistoricalAssociation=viewer.enrollments?.some(e=>['active','paused','withdrawn'].includes(e.status))||viewer.cohorts?.some(c=>Number(c.cohort_year)<2027&&['active','paused','withdrawn'].includes(c.membership_status));
  const independentRoute=path==='/canopy/onboarding'||path==='/canopy/team-access'||path==='/canopy/profile'||path==='/canopy/notifications'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
  if(!tester&&!manager&&!operational&&!runtimeCohort&&!hasHistoricalAssociation&&!independentRoute){
    return <main className="canopyLockedModule"><Lock/><h1>{viewer.selectionPreviewCohort?'She Leads Asia · Cohort 1, 2027':'Your Canopy enrolment'}</h1><p>{viewer.selectionPreviewCohort?'This is a selection preview. Learning access requires an activated Asia 2027 enrolment.':'No programme enrolment is associated with this account. Historical cohorts are closed to new learners.'}</p><button className="canopyPrimary" onClick={()=>go('/canopy/onboarding')}>Check enrolment</button><button className="canopySecondary" onClick={async()=>{await signOut();go('/canopy/login')}}>Sign out</button></main>;
