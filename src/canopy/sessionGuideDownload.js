@@ -27,8 +27,8 @@ export function downloadSessionGuide(row){
  const module=row.id.slice(-2);
  const role=row.id.startsWith('speaker-')?'GUEST SPEAKER / EXPERT':row.id.startsWith('coordinator-')?'LEARNING EXPERIENCE COORDINATOR':'HOST COORDINATOR';
  const printable=sessionGuideHtml(row)
-  .replace(/<header>[\\s\\S]*?<\\/header>/, '<header class="printBrand"><img src="/assets/img/logo.svg" alt="WOMATE — Women in Climate"><span>DRIVING INCLUSIVE CLIMATE ACTION<br>WITH TECHNOLOGY</span></header><div class="printKicker">SHE LEADS ASIA 2027'+(isSession?' · MODULE '+esc(module)+' · '+esc(role):'')+'</div>')
-  .replace(/<footer>[\\s\\S]*?<\\/footer>/, '<footer>WOMATE — Women in Climate · Knowledge · Technology · Community</footer>')
+  .replace(/<header>[\s\S]*?<\/header>/, '<header class="printBrand"><img src="/assets/img/logo.svg" alt="WOMATE — Women in Climate"><span>DRIVING INCLUSIVE CLIMATE ACTION<br>WITH TECHNOLOGY</span></header><div class="printKicker">SHE LEADS ASIA 2027'+(isSession?' · MODULE '+esc(module)+' · '+esc(role):'')+'</div>')
+  .replace(/<footer>[\s\S]*?<\/footer>/, '<footer>WOMATE — Women in Climate · Knowledge · Technology · Community</footer>')
   .replace('</style>', `</style><style>
   body{background:#fff;color:#26483f;font:15px/1.65 Arial,sans-serif}
   main{max-width:900px;margin:0 auto;padding:48px;border:1px solid #d8e6e0;box-sizing:border-box}
