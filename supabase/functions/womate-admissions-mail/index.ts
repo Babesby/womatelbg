@@ -46,6 +46,7 @@ function legacyEmailHtml(heading,body,ctaLabel,ctaUrl,decisionNote,selectedAsia=
 
 // Shared non-selection email identity. Selection artwork and content are excluded.
 const standardFooterUrl="https://www.womate.org/assets/asia/selection-email-footer.jpg";
+const emailLogo='<img src="https://www.womate.org/assets/img/logo.svg" width="230" alt="WOMATE — Women in Climate" style="display:block;width:230px;max-width:100%;height:auto;margin:0 auto;border:0">';
 function standardHeaderRow(){
   return '<tr><td align="center" style="padding:26px 20px;background:#fff;text-align:center">'+emailLogo+'</td></tr>';
 }
@@ -77,6 +78,18 @@ function mimeSubject(value){
  if(part)words.push("=?UTF-8?B?"+mimeBase64(part)+"?=");
  return words.join(" ");
 }
+async function liveAsiaApplicationCounts(){
+ const count=async filter=>{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/womate_cohort_applications?select=id&cohort_key=eq.she-leads-asia-c1-2027"+filter+"&limit=1",{headers:{apikey:SERVICE_KEY,Authorization:"Bearer "+SERVICE_KEY,Prefer:"count=exact"}});
+  if(!r.ok)throw Error("Cannot verify live Asia application totals");
+  const range=r.headers.get("content-range")||"";
+  const n=Number(range.split("/").pop());
+  if(!range.includes("/")||!Number.isSafeInteger(n))throw Error("Application count unavailable");
+  return n;
+ };
+ return {received:await count(""),selected:await count("&status=eq.selected")};
+}
+function isAsiaPrestigeEligible(row,p,isPreview){return row.cohort_key==="she-leads-asia-c1-2027"&&!isPreview&&p.live_application_count>2000&&p.live_selected_count===1000;}
 function selection2027Email(row,p,deadline,isPreview){
  const safe=s=>esc(s);
  const firstName=String(row.recipient_name||"participant").trim().split(/\s+/)[0];
@@ -88,7 +101,7 @@ function selection2027Email(row,p,deadline,isPreview){
  const youtube="https://www.youtube.com/@womategh",group="https://chat.whatsapp.com/Dc1FruYOtjy3OQaOxJqlic",channel="https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A";
  const header=isAsia?'<img src="https://www.womate.org/assets/asia/selection-email-header.jpg" width="640" alt="WOMATE — You have been selected for She Leads Asia, 2027 Cohort 1" style="display:block;width:100%;max-width:640px;height:auto;border:0"/>':'<div style="background:#073B39;padding:22px;color:#fff">'+emailLogo+'<h1 style="font:700 29px/1.2 Arial,sans-serif;color:#fff;margin:20px 0 0">You have been selected!</h1></div>';
  const footer=isAsia?'<img src="https://www.womate.org/assets/asia/selection-email-footer.jpg" width="640" alt="WOMATE She Leads Asia · Climate Mentorship Programme · 2027 Cohort 1" style="display:block;width:100%;max-width:640px;height:auto;border:0"/>':'';
- const step=(number,title,description,url,label,tag="")=>`<tr><td width="38" valign="top" style="width:38px;padding:17px 7px 17px 0;border-bottom:1px solid #e0eae3;color:#0e4d4a;font-size:14px;font-weight:700;line-height:1.5">${number}</td><td valign="top" style="padding:17px 0;border-bottom:1px solid #e0eae3"><p style="font-size:15px;line-height:1.45;font-weight:700;color:#073b39;margin:0 0 5px">${title}${tag?` <span style="font-size:11px;font-weight:600;color:#5a795e">(${tag})</span>`:""}</p><p style="font-size:14px;line-height:1.55;color:#425d53;margin:0 0 8px">${description}</p>${url?`<a href="${safe(url)}" style="display:inline-block;font-size:14px;line-height:1.5;color:#0e4d4a;font-weight:700;text-decoration:underline;text-underline-offset:3px" target="_blank">${label} &rarr;</a>`:""}</td></tr>`;
+ const step=(number,title,description,url,label,tag="")=>`<tr><td width="38" valign="top" style="width:38px;padding:17px 7px 17px 0;border-bottom:1px solid #e0eae3;color:#0e4d4a;font-size:14px;font-weight:700;line-height:1.5">${number}</td><td valign="top" style="padding:17px 0;border-bottom:1px solid #e0eae3"><p style="font-size:15px;line-height:1.45;font-weight:700;color:#073b39;margin:0 0 5px">${title}${tag?` <span style="font-size:11px;font-weight:600;color:#5a795e">(${tag})</span>`:""}</p><p style="font-size:14px;line-height:1.55;color:#425d53;margin:0 0 8px">${description}</p>${url?`<a href="${safe(url)}" style="display:inline-block;font-size:14px;line-height:1.5;color:#0e4d4a;font-weight:700;text-decoration:none" target="_blank">${label}</a>`:""}</td></tr>`;
  // The approved curriculum and programme schedule are unchanged.
  const modules=isAsia?["Climate risk across Asian communities","Gender-responsive resilience & adaptation","Regional climate solutions & responsible innovation","Governance, finance & public influence","Cross-regional leadership & professional pathways"]:["Climate realities, risk & evidence","Gender, justice & inclusive adaptation","Climate governance, policy & public voice","Community action, innovation & delivery","Leadership, collaboration & professional pathways"];
  const moduleRows=modules.map((title,i)=>`<tr><td width="28" valign="top" style="color:#43715b;font-size:12px;padding:6px 6px 6px 0;font-weight:700">${String(i+1).padStart(2,"0")}</td><td style="font-size:14px;line-height:1.5;color:#173f34;padding:6px 0">${safe(title)}</td></tr>`).join("");
@@ -101,10 +114,10 @@ function selection2027Email(row,p,deadline,isPreview){
  ${isPreview?'<tr><td class="mail-content" style="background:#eef4e5;padding:12px 26px;color:#315d46;font-size:12px;font-weight:700">TEST PREVIEW — NOT AN OFFICIAL ADMISSION OR RESERVED SEAT.</td></tr>':''}
  <tr><td class="mail-content" style="padding:26px 26px 20px;overflow-wrap:break-word">
  <p style="font-size:16px;line-height:1.5;color:#073b39;font-weight:700;margin:0 0 12px">Dear ${safe(firstName)},</p>
- <p style="font-size:15px;line-height:1.7;color:#3a574c;margin:0 0 16px">We are delighted to welcome you as a selected participant in the <strong>She Leads Climate Mentorship Programme — ${region} Cohort ${ordinal}, 2027.</strong></p>
+ <p style="font-size:15px;line-height:1.7;color:#3a574c;margin:0 0 16px">We are delighted to confirm your selection for the <strong>She Leads Climate Mentorship Programme — ${region} Cohort ${ordinal}, 2027.</strong>${prestige?` You are among 1,000 participants selected from ${Number(p.live_application_count).toLocaleString("en-GB")} applications received for this cohort.`:""}</p>
  <p style="font-size:15px;line-height:1.65;color:#3a574c;margin:0 0 20px">${programmeStart?`Programme onboarding begins <strong>${safe(programmeStart)}</strong>. `:""}${firstSession?`Your first live session is scheduled for <strong>${safe(firstSession)}</strong>. `:""}Your five-week learning experience includes expert-led live sessions, Canopy lessons, practical assignments and a community of emerging climate leaders.</p>
  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;background:#eef6e9;border-radius:8px"><tr><td class="mail-deadline" style="padding:16px 18px"><p style="font-size:12px;font-weight:700;color:#42674e;margin:0 0 5px">Accept your offer by</p><p style="font-size:17px;line-height:1.4;font-weight:700;color:#073b39;margin:0">${safe(displayDeadline)}</p><p style="font-size:12px;line-height:1.5;color:#526b5a;margin:6px 0 0">Your offer is valid for seven days.</p></td></tr></table>
- <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;margin:16px 0 0"><tr><td align="center" bgcolor="#0e4d4a" style="background:#0e4d4a;border-radius:8px"><a class="mail-cta" href="${safe(p.scratch_path)}" target="_blank" style="display:block;padding:14px 12px;color:#fff;font-size:15px;line-height:1.4;font-weight:700;text-decoration:none">Reveal my selection code &rarr;</a></td></tr></table>
+ <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;margin:16px 0 0"><tr><td align="center" bgcolor="#0e4d4a" style="background:#0e4d4a;border-radius:8px"><a class="mail-cta" href="${safe(p.scratch_path)}" target="_blank" style="display:block;padding:14px 12px;color:#fff;font-size:15px;line-height:1.4;font-weight:700;text-decoration:none">Reveal my selection code</a></td></tr></table>
  <p style="font-size:12px;line-height:1.5;color:#61776d;margin:9px 0 0">Keep your selection link and personal code private.</p>
  </td></tr>
  <tr><td class="mail-content" style="padding:6px 26px 22px;overflow-wrap:break-word">
@@ -117,7 +130,7 @@ function selection2027Email(row,p,deadline,isPreview){
  ${step("05","Enter Canopy","After accepting, sign in with your application email and complete onboarding.","https://www.womate.org/canopy","Open Canopy","Required")}
  </table>
  <p style="font-size:12px;line-height:1.55;color:#526b5a;margin:13px 0 10px">Complete the required actions before confirming. WOMATE will verify them. Sharing your selection graphic is optional.</p>
- <p style="font-size:13px;line-height:1.5;margin:0"><a href="${channel}" style="color:#0e4d4a;font-weight:700;text-decoration:underline">Follow WOMATE’s WhatsApp channel</a> (optional).</p>
+ <p style="font-size:13px;line-height:1.5;margin:0"><a href="${channel}" style="color:#0e4d4a;font-weight:700;text-decoration:none">Follow WOMATE’s WhatsApp channel</a> (optional).</p>
  </td></tr>
  <tr><td class="mail-content" style="padding:24px 26px;background:#f5f9f4;overflow-wrap:break-word">
  <h2 style="font-size:20px;line-height:1.3;color:#073b39;margin:0 0 10px">Your five learning modules</h2>
@@ -163,7 +176,7 @@ function staffSelectionEmail(p,preview=false){
  const details=isCoordinator?[
  "As a WOMATE 2026 graduate selected for our 2027 internship, you will support learning across She Leads Asia Cohort 1 and Africa Cohort 3, coordinating with participants and the programme delivery team.",
  "Your approved module-specific Coordinator Handbook is attached. Please review it before the module begins.",
- "To access your assigned Canopy staff workspace, sign in using the email address provided in your application and activate your appointment. No further confirmation of interest is required."
+ "Your Canopy workspace is ready."
  ]:isSpeaker?[
  "We are honoured to welcome your expertise and distinguished professional voice to our inaugural Asian cohort. Your interview-style session will take place live on YouTube, with an anticipated audience of over 1,000 learners across Asia. This presents a prestigious international platform to share your expertise, inspire emerging women climate leaders and contribute to meaningful regional climate dialogue.",
  "Your approved Speaker Guide is attached, including session details and preparation instructions.",
@@ -173,10 +186,11 @@ function staffSelectionEmail(p,preview=false){
  "Your approved Host Session Instruction Sheet is attached, including the session structure and moderation guide.",
  "To prepare your official session artwork, kindly reply with a high-resolution portrait photograph, your preferred name and professional title, institutional affiliation (if applicable), and a brief professional biography."
  ];
- const onboarding=(p.role_key==="coordinators"||p.role_key==="hosts")?'<h2 style="font-size:19px;color:#fff;margin:24px 0 12px">Onboarding &amp; communications</h2>'+para("Please join the official She Leads Asia Coordinators WhatsApp group for onboarding, session preparation, technical arrangements and programme communications with the WOMATE team.")+'<p style="margin:18px 0 24px"><a href="https://chat.whatsapp.com/JljwDMAiAG8KbuOgqj73O4" style="background:#C6FF52;color:#073b39;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;border-radius:6px">Join the Coordinators WhatsApp Group</a></p>':"";
- const cta=isCoordinator&&!preview?'<p style="margin:22px 0"><a href="https://www.womate.org/canopy/team-access" style="background:#fff;color:#073b39;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;border-radius:6px">Open Canopy</a></p>':"";
+ const onboarding=(p.role_key==="coordinators"||p.role_key==="hosts")?'<h2 style="font-size:19px;color:#fff;margin:24px 0 12px">Onboarding &amp; communications</h2>'+para("Please join the official She Leads Asia Coordinators WhatsApp group for onboarding, session preparation, technical arrangements and programme communications with the WOMATE team.")+'<p style="margin:18px 0 24px"><a href="https://chat.whatsapp.com/KA96C4lLPUx475nDgQxhp9" style="background:#C6FF52;color:#073b39;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;border-radius:6px">Join the Coordinators WhatsApp Group</a></p>':"";
+ const cta=isCoordinator?'<table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0"><tr><td style="background:#C6FF52;border-radius:9px"><a href="https://www.womate.org/canopy/team-access" style="display:inline-block;padding:15px 25px;color:#073b39;font-size:15px;font-weight:700;text-decoration:none;border-radius:9px">Open your Canopy workspace</a></td></tr></table>':"";
+ const afterCta=isCoordinator?'<p style="font-size:14px;line-height:1.7;color:#fff;margin:12px 0 20px">Before clicking the button above, sign in to Canopy with the email address used for your WOMATE application and stay signed in. If you do not have a Canopy account, create one and verify your email first. Once signed in, return to this email and click Open your Canopy workspace, then select Continue to dashboard.</p>':"";
  const flag=preview?'<p style="font-size:13px;line-height:1.5;padding:12px;background:#164e48;color:#fff;border-left:3px solid #C6FF52">TEST PREVIEW ONLY — no actual selection, appointment or access granted. The attached guide is a sample approved module guide.</p>':"";
- return '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;background:#f2f6f3;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2f6f3"><tr><td align="center" style="padding:24px 10px"><table role="presentation" data-womate-standard="true" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;border-collapse:collapse;background:#073B39">'+standardHeaderRow()+'<tr><td bgcolor="#073B39" style="background:#073B39;padding:32px 26px;color:#fff">'+flag+'<div style="font-size:11px;letter-spacing:1.6px;color:#C6FF52;font-weight:700;margin-bottom:12px">'+(isCoordinator?"WOMATE 2027 INTERNSHIP":"SHE LEADS CLIMATE MENTORSHIP · ASIA 2027")+'</div><h1 style="font:700 31px/1.17 Georgia,serif;color:#fff;margin:0 0 24px">Congratulations on your selection.</h1>'+para("Dear "+name+",")+para(isCoordinator?"Congratulations on your selection for the WOMATE 2027 internship as a Learning Experience Coordinator, supporting She Leads Asia Cohort 1 and Africa Cohort 3.":"On behalf of WOMATE, we are delighted to confirm your selection as "+role+" for the She Leads Climate Mentorship Programme, Asia Cohort 1, 2027. Thank you for confirming your availability and interest during the application process.")+'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#164e48;margin:20px 0 24px;border-left:3px solid #C6FF52">'+info+'</table>'+details.map(para).join("")+onboarding+cta+para("We look forward to working with you to create a meaningful and inspiring learning experience for our participants.")+'<p style="font-size:15px;line-height:1.6;color:#fff;margin:24px 0 0">Warm regards,<br><strong>WOMATE Programme Team</strong><br>Women in Climate</p></td></tr>'+standardFooterRow()+'</table></td></tr></table></body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;background:#f2f6f3;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2f6f3"><tr><td align="center" style="padding:24px 10px"><table role="presentation" data-womate-standard="true" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;border-collapse:collapse;background:#073B39">'+standardHeaderRow()+'<tr><td bgcolor="#073B39" style="background:#073B39;padding:32px 26px;color:#fff">'+flag+'<div style="font-size:11px;letter-spacing:1.6px;color:#C6FF52;font-weight:700;margin-bottom:12px">'+(isCoordinator?"WOMATE 2027 INTERNSHIP":"SHE LEADS CLIMATE MENTORSHIP · ASIA 2027")+'</div><h1 style="font:700 31px/1.17 Georgia,serif;color:#fff;margin:0 0 24px">Congratulations on your selection.</h1>'+para("Dear "+name+",")+para(isCoordinator?"Congratulations on your selection for the WOMATE 2027 internship as a Learning Experience Coordinator, supporting She Leads Asia Cohort 1 and Africa Cohort 3.":"On behalf of WOMATE, we are delighted to confirm your selection as "+role+" for the She Leads Climate Mentorship Programme, Asia Cohort 1, 2027. Thank you for confirming your availability and interest during the application process.")+'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#164e48;margin:20px 0 24px;border-left:3px solid #C6FF52">'+info+'</table>'+details.map(para).join("")+onboarding+cta+afterCta+para("We look forward to working with you to create a meaningful and inspiring learning experience for our participants.")+'<p style="font-size:15px;line-height:1.6;color:#fff;margin:24px 0 0">Warm regards,<br><strong>WOMATE Programme Team</strong><br>Women in Climate</p></td></tr>'+standardFooterRow()+'</table></td></tr></table></body></html>';
 }
 // The approved guide is attached as a readable, printable, script-free HTML document.
 function staffGuideAttachment(p){
@@ -392,6 +406,7 @@ Deno.serve(async function(req){
       const selectedAfrica=row.template_key==="selected"&&row.cohort_key==="she-leads-climate-c3-2027";
       const selected2027=selectedAsia||selectedAfrica;
       const testPreview=selected2027&&p.test_preview===true&&p.participant_view!==true;
+      if(selectedAsia){try{const counts=await liveAsiaApplicationCounts();p.live_application_count=counts.received;p.live_selected_count=counts.selected;}catch(e){console.warn("Prestige copy suppressed: live application totals unavailable");p.live_application_count=0;p.live_selected_count=0;}}
       if(selectedAsia){const cohorts=await rest("canopy_programme_cohorts?cohort_key=eq.she-leads-asia-c1-2027&select=starts_at,delivery_rules");const cohort=cohorts?.[0];if(!cohort?.starts_at||!cohort?.delivery_rules?.live_sessions?.["01"]?.starts_at)throw Error("Asia programme schedule missing; delivery held");p.cohort_starts_at=cohort.starts_at;p.first_session_at=cohort.delivery_rules.live_sessions["01"].starts_at;}
       if(selectedAfrica&&!testPreview)throw Error("Africa 2027 selection delivery held pending programme activation");
       if(selected2027&&!p.scratch_path)throw new Error("Missing secure 2027 selection scratch link; delivery held");
@@ -444,12 +459,12 @@ Deno.serve(async function(req){
     }catch(e){
       if(!claimed)continue;
       const attempts=Number(row.attempts||0)+1;
-      const ambiguousRecruitment=recruitment&&dispatchStarted&&(!e?.gmailStatus||e.gmailStatus>=500);
+      const ambiguousDispatch=dispatchStarted&&(!e?.gmailStatus||e.gmailStatus>=500);
       const mins=Math.min(360,Math.max(5,Math.pow(2,Math.min(attempts,6))*5));
       const err=String(e instanceof Error?e.message:e).slice(0,1000);
       // If Gmail already accepted the message, leave it in 'sending' for
       // administrator reconciliation. Marking failed would resend it twice.
-      try{await rest("womate_admissions_email_queue?id=eq."+row.id,{method:"PATCH",body:JSON.stringify(gmailAccepted||ambiguousRecruitment?
+      try{await rest("womate_admissions_email_queue?id=eq."+row.id,{method:"PATCH",body:JSON.stringify(gmailAccepted||ambiguousDispatch?
         {status:"sending",last_error:"Delivery outcome uncertain or accepted; manual reconciliation required: "+err,updated_at:new Date().toISOString()}:
         {status:recruitment&&attempts>=5?"cancelled":"failed",last_error:err,next_attempt_at:new Date(Date.now()+mins*60000).toISOString(),updated_at:new Date().toISOString()}
       )})}catch{}
