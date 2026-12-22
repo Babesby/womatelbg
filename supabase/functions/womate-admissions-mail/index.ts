@@ -325,6 +325,19 @@ Deno.serve(async function(req){
   }
 
 
+  // Isolated staff selection previews. This queue is separate from applicants and appointments.
+  const staffTest=await rest("rpc/womate_claim_staff_mail_test",{method:"POST",body:"{}"});
+  if(staffTest?.module_id){
+    let messageId=null;
+    try{
+      const token=await gmailAccessToken();
+      const subject="[TEST] WOMATE Asia 2027 "+staffTest.role_label+" Selection · Module "+staffTest.module_id;
+      const result=await sendGmail(token,"phillipaaidoo12345@gmail.com",subject,staffSelectionEmail(staffTest,true),"",false,staffGuideAttachment(staffTest));
+      messageId=result.id||null;
+    }catch(e){console.error("Staff selection test delivery uncertain",String(e?.message||e).slice(0,200))}
+    await rest("rpc/womate_finish_staff_mail_test",{method:"POST",body:JSON.stringify({p_role:staffTest.role_key,p_module:staffTest.module_id,p_message:messageId})});
+    return json({ok:!!messageId,staff_test:true,role:staffTest.role_key,module:staffTest.module_id,gmail_message_id:messageId,applicant_queue_unchanged:true});
+  }
   // Isolated coordinator preview: fixed recipient, no applicant or staff assignment changes.
   const coordinatorTest=await rest("rpc/womate_claim_coordinator_mail_test",{method:"POST",body:"{}"});
   if(coordinatorTest?.module_id){
