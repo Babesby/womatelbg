@@ -39,3 +39,11 @@
 .wsc-declineConfirm button{min-height:46px;border:1px solid #b8c9bf;border-radius:7px;padding:10px 18px;background:white;color:#173c32;cursor:pointer;font-weight:700}
 .wsc-declineConfirm button:last-child{background:#173c32;color:white;border-color:#173c32}
 @media(max-width:540px){.wsc-declineConfirm>div{flex-direction:column}.wsc-declineConfirm button{width:100%}}
+
+/* Declined offer: a single centred action, responsive on all screens. */
+.wsc-declinedOutcome{width:100%;max-width:540px;margin:clamp(20px,5vw,52px) auto;padding:clamp(20px,5vw,44px) clamp(16px,4vw,32px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;box-sizing:border-box}
+.wsc-declinedOutcome h2{margin:0;line-height:1.2;font-size:clamp(1.5rem,4vw,2.2rem)}
+.wsc-declinedOutcome p{margin:0;max-width:46ch;line-height:1.65;overflow-wrap:anywhere}
+.wsc-declinedMark{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e7f2eb;color:#073b39;font-size:30px;font-weight:700}
+.wsc-declinedOutcome .wsc-primary{display:inline-flex;justify-content:center;align-items:center;text-align:center;max-width:100%;min-height:48px;padding:12px 22px;box-sizing:border-box;text-decoration:none}
+@media(max-width:480px){.wsc-declinedOutcome .wsc-primary{width:100%}}
