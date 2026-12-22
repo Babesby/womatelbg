@@ -4,7 +4,6 @@ import {revealSelectionScratch,acceptCohortOffer} from '../canopy/canopyAdmissio
 import './selection-scratch.css';
 const YOUTUBE='https://www.youtube.com/@womategh';
 const GROUP='https://chat.whatsapp.com/Dc1FruYOtjy3OQaOxJqlic';
-const CHANNEL='https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A';
 export default function SelectionScratchCard(){
  const [offer,setOffer]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[revealed,setRevealed]=useState(false),[progress,setProgress]=useState(0),[finished,setFinished]=useState(false),[declined,setDeclined]=useState(false),[opened,setOpened]=useState({youtube:false,group:false}),[requirements,setRequirements]=useState({youtube:false,group:false}),[status,setStatus]=useState(''),[copied,setCopied]=useState(false);
  const canvas=useRef(null),painting=useRef(false),lastPoint=useRef(null),lastSample=useRef(0);
@@ -47,13 +46,13 @@ export default function SelectionScratchCard(){
   if(performance.now()-lastSample.current<75)return;lastSample.current=performance.now();
   const data=ctx.getImageData(0,0,c.width,c.height).data;let empty=0,total=0;
   for(let yy=4;yy<c.height;yy+=12)for(let xx=4;xx<c.width;xx+=12){total++;if(data[(yy*c.width+xx)*4+3]<25)empty++}
-  const percent=Math.round(100*empty/Math.max(1,total));setProgress(Math.min(100,Math.round(percent/0.55)));if(percent>=55)reveal();
+  const percent=Math.round(100*empty/Math.max(1,total));setProgress(Math.min(100,Math.round(percent/0.9)));if(percent>=90)reveal();
  };
  const down=e=>{if(e.button!==0&&e.pointerType==='mouse')return;painting.current=true;lastPoint.current=null;e.currentTarget.setPointerCapture(e.pointerId);scratch(e)};
  const stop=()=>{painting.current=false;lastPoint.current=null};
  const asia=offer?.cohort_key!=='she-leads-climate-c3-2027';
  async function decide(accept){
-  if(!offer||busy||finished||declined||!revealed||(accept&&(!requirements.youtube||(asia&&!requirements.group))))return;setBusy(true);setStatus('');setError('');
+  if(!offer||busy||finished||declined||!revealed||(accept&&(!requirements.youtube||(asia&&!requirements.group))))return;if(!accept&&!offer.preview&&!window.confirm('Declining your offer is final in Canopy. You cannot reverse it yourself. If this is a mistake, WOMATE admissions must review your request. Do you want to decline?'))return;setBusy(true);setStatus('');setError('');
   if(offer.preview){setBusy(false);if(accept){prepareTesterCohort(offer);setFinished(true)}else{setDeclined(true);setStatus('Preview declined. No real admission was affected.')}return;}
   try{const r=await acceptCohortOffer(offer.reference,offer.email,offer.code,accept);
    if(!r?.ok)throw Error(r?.message||'Your response could not be saved');
@@ -77,7 +76,7 @@ export default function SelectionScratchCard(){
    {finished?<div className="wsc-success" role="status"><p>Create or sign in to your Canopy account using the same email address as your application, then complete onboarding.</p>{offer.preview&&<p className="wsc-previewNote">Test acceptance only. Sign in with your existing Canopy tester account to preview the {asia?'Asia':'Africa'} workspace.</p>}<a href="/canopy/login" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a></div>:<p className="wsc-greeting">Congratulations, {offer.name?.split(' ')[0]||'participant'}!</p>}
    <div className={'wsc-card'+(revealed?' is-revealed':'')}><div className="wsc-card-head"><span>Selection code</span><Sparkles size={21}/></div>
     <div className="wsc-reveal"><strong aria-hidden={!revealed} aria-label={revealed?'Your selection code':undefined}>{offer.code}</strong>{!revealed&&<canvas ref={canvas} className="wsc-canvas" aria-label="Scratch to reveal your selection code" onPointerDown={down} onPointerMove={e=>{if(painting.current)scratch(e)}} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}/>}</div>
-    {!revealed?<><div className="wsc-progress" aria-hidden="true"><span style={{width:progress+'%'}}/></div><button type="button" className="wsc-textButton" onClick={reveal}>Reveal without scratching</button></>:<div className="wsc-revealed-actions"><span role="status"><CheckCircle2 size={16}/> Revealed · Keep private</span><button type="button" onClick={copyCode}><Copy size={15}/> {copied?'Copied':'Copy code'}</button></div>}
+    {!revealed?<><div className="wsc-progress" aria-hidden="true"><span style={{width:progress+'%'}}/></div><p className="wsc-scratchHelp">Scratch the surface to reveal your private selection code.</p></>:<div className="wsc-revealed-actions"><span role="status"><CheckCircle2 size={16}/> Revealed · Keep private</span><button type="button" onClick={copyCode}><Copy size={15}/> {copied?'Copied':'Copy code'}</button></div>}
    </div>
    {!finished&&!declined&&<div className="wsc-expiry"><LockKeyhole size={17}/> <span>Accept by <strong>{expiry(offer.expires_at)}</strong></span></div>}
    {revealed&&!declined&&<><a href="/selected" className="wsc-card-link">Create my selection graphic <ArrowRight size={17}/></a>
@@ -85,7 +84,6 @@ export default function SelectionScratchCard(){
     {requirement('youtube',YOUTUBE,'Subscribe on YouTube','I have subscribed.')}
     {asia?requirement('group',GROUP,'Join the Asia WhatsApp group','I have joined.'): <p>WOMATE will share your Africa cohort group invitation separately.</p>}
     <p className="wsc-verify-note">Open each required link, complete the action, then confirm. WOMATE will verify your participation.</p>
-    <a className="wsc-optional" href={CHANNEL} target="_blank" rel="noopener noreferrer">Follow WOMATE’s WhatsApp channel <ExternalLink size={13}/> <span>Optional</span></a>
    </section>
    <div className="wsc-actions"><button type="button" disabled={busy||!requirements.youtube||(asia&&!requirements.group)} onClick={()=>decide(true)} className="wsc-primary">Accept my offer <ArrowRight size={17}/></button><button type="button" disabled={busy} className="wsc-decline" onClick={()=>decide(false)}>Decline offer</button></div></>}
    </>}
