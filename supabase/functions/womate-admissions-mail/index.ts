@@ -401,7 +401,9 @@ Deno.serve(async function(req){
       // Every selected person receives seven full days beginning when Gmail
       // accepts their own email, regardless of their batch position.
       const offerTime=new Date();
-      const expiryTime=new Date(offerTime.getTime()+7*24*60*60*1000);
+      const reopenedOffer=row.template_key==='selected'&&p.reopened_offer===true;
+      const acceptanceDays=reopenedOffer?1:7;
+      const expiryTime=new Date(offerTime.getTime()+acceptanceDays*24*60*60*1000);
       if(row.template_key==="selected")p.offer_deadline=expiryTime.toUTCString();
       const selectedAsia=row.template_key==="selected"&&row.cohort_key==="she-leads-asia-c1-2027";
       const selectedAfrica=row.template_key==="selected"&&row.cohort_key==="she-leads-climate-c3-2027";
@@ -411,7 +413,7 @@ Deno.serve(async function(req){
       if(selectedAsia){const cohorts=await rest("canopy_programme_cohorts?cohort_key=eq.she-leads-asia-c1-2027&select=starts_at,delivery_rules");const cohort=cohorts?.[0];if(!cohort?.starts_at||!cohort?.delivery_rules?.live_sessions?.["01"]?.starts_at)throw Error("Asia programme schedule missing; delivery held");p.cohort_starts_at=cohort.starts_at;p.first_session_at=cohort.delivery_rules.live_sessions["01"].starts_at;}
       if(selectedAfrica&&!testPreview)throw Error("Africa 2027 selection delivery held pending programme activation");
       if(selected2027&&!p.scratch_path)throw new Error("Missing secure 2027 selection scratch link; delivery held");
-      const subject=testPreview?"[TEST PREVIEW — NOT AN ADMISSION] WOMATE selection":selected2027?"Congratulations — Your WOMATE She Leads "+(selectedAsia?"Asia":"Africa")+" selection":apply(tpl.subject_template,p);
+      const subject=testPreview?"[TEST PREVIEW — NOT AN ADMISSION] WOMATE selection":reopenedOffer?"Your WOMATE admission offer has been reopened":selected2027?"Congratulations — Your WOMATE She Leads "+(selectedAsia?"Asia":"Africa")+" selection":apply(tpl.subject_template,p);
       const heading=testPreview?"Your selection experience — preview":selected2027?"Congratulations. You have been selected.":apply(tpl.heading,p);
       const bodyText=selected2027?[
         testPreview?"TEST PREVIEW ONLY — This message demonstrates the selection and scratch-card experience. It is not an admissions decision or a reserved place.":"We are delighted to offer you a place in She Leads Asia · Cohort 1, 2027.",
@@ -454,7 +456,7 @@ Deno.serve(async function(req){
         const saved=await rest("womate_admissions_email_queue?id=eq."+row.id+"&status=eq.sending",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:"sent",sent_at:offerTime.toISOString(),gmail_message_id:msg.id,last_error:null,updated_at:new Date().toISOString(),payload:finalStaffSelection?{role_label:p.role_label,module_id:p.module_id,guide_title:p.guide_title,guide_version:p.guide_version}:{role_label:p.role_label}})});
         if(!Array.isArray(saved)||saved.length!==1)throw new Error("Recruitment mail finalization failed");
       }else await rest("rpc/womate_mail_confirm_offer_delivery",{method:"POST",body:JSON.stringify({
-        p_queue:row.id,p_gmail_message_id:msg.id,p_sent_at:offerTime.toISOString(),p_acceptance_days:7
+        p_queue:row.id,p_gmail_message_id:msg.id,p_sent_at:offerTime.toISOString(),p_acceptance_days:acceptanceDays
       })});
       sent++;
     }catch(e){
