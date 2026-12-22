@@ -85,7 +85,7 @@ function selection2027Email(row,p,deadline,isPreview){
  const formatDate=value=>value&&Number.isFinite(Date.parse(value))?new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(value)):"";
  const programmeStart=isAsia?formatDate(p.cohort_starts_at):"",firstSession=isAsia?formatDate(p.first_session_at):"";
  const displayDeadline=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:"UTC",timeZoneName:"short"}).format(deadline);
- const youtube="https://www.youtube.com/@womategh",group="https://chat.whatsapp.com/Kl9MuJX2TrVEzKoCSx8DOU",channel="https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A";
+ const youtube="https://www.youtube.com/@womategh",group="https://chat.whatsapp.com/Dc1FruYOtjy3OQaOxJqlic",channel="https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A";
  const header=isAsia?'<img src="https://www.womate.org/assets/asia/selection-email-header.jpg" width="640" alt="WOMATE — You have been selected for She Leads Asia, 2027 Cohort 1" style="display:block;width:100%;max-width:640px;height:auto;border:0"/>':'<div style="background:#073B39;padding:22px;color:#fff">'+emailLogo+'<h1 style="font:700 29px/1.2 Arial,sans-serif;color:#fff;margin:20px 0 0">You have been selected!</h1></div>';
  const footer=isAsia?'<img src="https://www.womate.org/assets/asia/selection-email-footer.jpg" width="640" alt="WOMATE She Leads Asia · Climate Mentorship Programme · 2027 Cohort 1" style="display:block;width:100%;max-width:640px;height:auto;border:0"/>':'';
  const step=(number,title,description,url,label,tag="")=>`<tr><td width="38" valign="top" style="width:38px;padding:17px 7px 17px 0;border-bottom:1px solid #e0eae3;color:#0e4d4a;font-size:14px;font-weight:700;line-height:1.5">${number}</td><td valign="top" style="padding:17px 0;border-bottom:1px solid #e0eae3"><p style="font-size:15px;line-height:1.45;font-weight:700;color:#073b39;margin:0 0 5px">${title}${tag?` <span style="font-size:11px;font-weight:600;color:#5a795e">(${tag})</span>`:""}</p><p style="font-size:14px;line-height:1.55;color:#425d53;margin:0 0 8px">${description}</p>${url?`<a href="${safe(url)}" style="display:inline-block;font-size:14px;line-height:1.5;color:#0e4d4a;font-weight:700;text-decoration:underline;text-underline-offset:3px" target="_blank">${label} &rarr;</a>`:""}</td></tr>`;
@@ -405,7 +405,7 @@ Deno.serve(async function(req){
         "",
         "MANDATORY NEXT STEPS",
         "1. Subscribe to the official WOMATE YouTube channel: https://www.youtube.com/@womategh",
-        "2. Join the official Asia Cohort WhatsApp group: https://chat.whatsapp.com/Kl9MuJX2TrVEzKoCSx8DOU",
+        "2. Join the official Asia Cohort WhatsApp group: https://chat.whatsapp.com/Dc1FruYOtjy3OQaOxJqlic",
         "",
         "OPTIONAL",
         "Follow the WOMATE WhatsApp channel: https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A",
