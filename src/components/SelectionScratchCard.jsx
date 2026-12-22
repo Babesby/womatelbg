@@ -15,7 +15,7 @@ export default function SelectionScratchCard(){
   let active=true;
   if(!/^[a-f0-9]{64}$/.test(token)){setError('Open the private selection link from your WOMATE email.');setBusy(false);return}
   if(!revealRequest.current)revealRequest.current=revealSelectionScratch(token);
-  revealRequest.current.then(x=>{if(!active)return;if(x?.ok){setOffer(x);if(x.accepted===true&&!x.preview){if(!x.onboarding_complete)rememberAdmission(x);setRevealed(true);setProgress(100);setFinished(true)}}else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
+  revealRequest.current.then(x=>{if(!active)return;if(x?.ok){setOffer(x);if(x.accepted===true&&!x.preview){if(!x.onboarding_complete)rememberAdmission(x);setFinished(true)}}else setError(x?.message||'We could not verify the selection link.')}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)});
   return()=>{active=false};
  },[]);
  function rememberAdmission(x){try{localStorage.setItem('womate_admission_reference',x.reference);localStorage.setItem('womate_admission_email',x.email)}catch{}}
@@ -70,11 +70,11 @@ export default function SelectionScratchCard(){
  return <main className="wsc-shell"><section className="wsc-panel" aria-labelledby="wsc-title">
   <header className="wsc-header"><a href="/" className="wsc-brand" aria-label="WOMATE home"><img src="/assets/img/womate-email-logo.png" alt="WOMATE"/></a></header>
   <div className="wsc-body">
-  <h1 id="wsc-title">{finished?'Your place is confirmed.':'Your selection card'}</h1>
+  <h1 id="wsc-title">{finished&&revealed?'Your place is confirmed.':'Your selection card'}</h1>
   {busy&&!offer&&<p role="status">Verifying your invitation…</p>}
   {error&&<p className="wsc-error" role="alert">{error}</p>}
   {offer&&<>{offer.preview&&<p className="wsc-previewNote">Test preview · No real admission</p>}
-   {finished?<div className="wsc-success" role="status"><p>{offer.onboarding_complete?'Your onboarding is complete. Sign in with the same email address to open your Canopy workspace.':'Sign in to Canopy using the same email address as your application. If onboarding is still required, complete it there.'}</p>{offer.preview&&<p className="wsc-previewNote">Test acceptance only. Sign in with your existing Canopy tester account to preview the {asia?'Asia':'Africa'} workspace.</p>}<a href="/canopy/login" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a></div>:<p className="wsc-greeting">Congratulations, {offer.name?.split(' ')[0]||'participant'}!</p>}
+   {finished&&revealed?<div className="wsc-success" role="status"><p>{offer.onboarding_complete?'Your onboarding is complete. Sign in with the same email address to open your Canopy workspace.':'Sign in to Canopy using the same email address as your application. If onboarding is still required, complete it there.'}</p>{offer.preview&&<p className="wsc-previewNote">Test acceptance only. Sign in with your existing Canopy tester account to preview the {asia?'Asia':'Africa'} workspace.</p>}<a href="/canopy/login" className="wsc-primary">Continue to Canopy <ArrowRight size={16}/></a></div>:<p className="wsc-greeting">Congratulations, {offer.name?.split(' ')[0]||'participant'}!</p>}
    <div className={'wsc-card'+(revealed?' is-revealed':'')}><div className="wsc-card-head"><span>Selection code</span><Sparkles size={21}/></div>
     <div className="wsc-reveal"><strong aria-hidden={!revealed} aria-label={revealed?'Your selection code':undefined}>{offer.code}</strong>{!revealed&&<canvas ref={canvas} className="wsc-canvas" aria-label="Scratch to reveal your selection code" onPointerDown={down} onPointerMove={e=>{if(painting.current)scratch(e)}} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}/>}</div>
     {!revealed?<><div className="wsc-progress" aria-hidden="true"><span style={{width:progress+'%'}}/></div><p className="wsc-scratchHelp">Scratch the surface to reveal your private selection code.</p></>:<div className="wsc-revealed-actions"><span role="status"><CheckCircle2 size={16}/> Revealed · Keep private</span><button type="button" onClick={copyCode}><Copy size={15}/> {copied?'Copied':'Copy code'}</button></div>}
