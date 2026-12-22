@@ -8,7 +8,6 @@ Last reconciled: 2026-12-22.
 
 | ID | Work item | Required closure evidence |
 | --- | --- | --- |
-| 14.04.16 | Handbook Approval | Verify approval persists on the server and displays as approved after reload. |
 | 14.04.18 | Handbook Downloads | Verify downloaded files are valid PDFs, not HTML. |
 
 ## Closure protocol
@@ -19,4 +18,4 @@ Last reconciled: 2026-12-22.
 4. Do not remove functioning application code, database records, or production assets merely because a work item is closed.
 5. Do not resurrect closed items in subsequent active checklists unless a newly verified regression is explicitly reopened.
 
-This file tracks **work remaining**, not a history of all Batch 14 items. Previous passes are deliberately absent. The two items above are the remaining unresolved issues, not claims of current production failure.
+This file tracks **work remaining**, not a history of all Batch 14 items. Previous passes are deliberately absent. The item above is the remaining unresolved issue, not claims of current production failure.
