@@ -22,174 +22,45 @@ const moduleLabel=id=>MODULES.find(([value])=>value===id)?.[1]||'All modules';
 const expiryDefault=()=>{const d=new Date(Date.now()+14*86400000);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
 const copyText=async text=>{try{await navigator.clipboard.writeText(text)}catch{const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove()}};
 
-export function CanopyTeamActivation({viewer,onActivated,initialMode='appointment'}){
-
- const [mode,setMode]=useState(initialMode);
- const [code,setCode]=useState('');
+export function CanopyTeamActivation({viewer,onActivated}){
  const [busy,setBusy]=useState(false);
  const [msg,setMsg]=useState('');
- const [success,setSuccess]=useState(false);
-
  const email=viewer?.session?.user?.email||'';
-
  const activate=async e=>{
-
   e.preventDefault();
-
   if(busy)return;
-
-  setBusy(true);
-  setMsg('');
-  setSuccess(false);
-
+  setBusy(true);setMsg('');
   try{
-
-   const access=mode==='appointment'
-    ?await claimAsiaStaffAppointment(viewer?.session)
-    :await activateTeamAccess(viewer?.session,code);
-
-   const role=access?.staff_role||access?.role;
-
-   const label=role==='programme_lead'?'PM':role==='programme_operations'?'DPM':role==='programme_coordinator'
-    ?'Learning Experience Coordinator'
-    :teamRoleLabel(role);
-
-   const module=access?.module_id
-    ?' · Module '+String(access.module_id).replace('module-','')
-    :'';
-
-   setSuccess(true);
-
-   setMsg(label+module+' access activated successfully.');
-
-   setCode('');
-
-   window.setTimeout(()=>onActivated?.(access),600);
-
-  }catch(err){
-
-   setMsg(err.message||'Unable to activate staff access.');
-
-  }finally{
-
-   setBusy(false);
-
-  }
+   const access=await claimAsiaStaffAppointment(viewer?.session);
+   onActivated?.(access);
+  }catch(err){setMsg(err?.message||'We could not find an active coordinator assignment for this email. Please contact the programme team.');setBusy(false)}
  };
-
- const selectMode=value=>{
-  setMode(value);
-  setMsg('');
-  setSuccess(false);
- };
-
  return <main className="canopyTeamActivate wa27">
-
  <style>{`
- .wa27{padding:24px 16px;box-sizing:border-box;min-width:0}
- .wa27>section{width:100%;max-width:590px;box-sizing:border-box;margin:auto;padding:clamp(20px,5vw,38px)}
- .wa27 h1{font-size:clamp(23px,4vw,32px);line-height:1.25;margin:10px 0}
- .wa27 .wa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-bottom:1px solid #93aa9d66;margin:22px 0 18px}
- .wa27 .wa-tabs button{min-width:0;white-space:normal;padding:12px 7px;border:0;border-bottom:2px solid transparent;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
- .wa27 .wa-tabs button[aria-pressed=true]{font-weight:750;border-bottom-color:#258664}
- .wa27 .wa-copy{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
- .wa27 .wa-email{padding:14px 0;margin:12px 0;border-top:1px solid #93aa9d66;border-bottom:1px solid #93aa9d66;display:grid;gap:5px}
- .wa27 .wa-email small{font-size:11px}
- .wa27 .wa-email strong{font-size:14px;overflow-wrap:anywhere}
- .wa27 form{display:grid;gap:16px}
- .wa27 form label{min-width:0}
- .wa27 input{width:100%;min-width:0;box-sizing:border-box}
- .wa27 .canopyPrimary{width:fit-content;max-width:100%;justify-content:center;min-height:40px;padding:8px 14px;border-radius:7px}
- .wa27 .wa-support{font-size:12px;line-height:1.6;margin-top:20px}
- .wa27 .wa-note{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:12px;line-height:1.6}
- .wa27 .wa-note svg{flex-shrink:0;width:18px;height:18px}
+ .wa27{padding:clamp(24px,5vw,64px) 18px;min-width:0}
+ .wa27>section{max-width:560px;margin:0 auto}
+ .wa27 .wa-eyebrow{font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#24816b}
+ .wa27 h1{font-size:clamp(30px,5vw,46px);line-height:1.13;letter-spacing:-.04em;margin:12px 0 16px}
+ .wa27 .wa-copy{font-size:16px;line-height:1.7;opacity:.8;margin:0 0 30px}
+ .wa27 .wa-email{padding:16px 0;margin-bottom:24px;border-top:1px solid #93aa9d66;border-bottom:1px solid #93aa9d66;display:grid;gap:6px}
+ .wa27 .wa-email small{font-size:12px;opacity:.7}
+ .wa27 .wa-email strong{font-size:15px;overflow-wrap:anywhere}
+ .wa27 .canopyPrimary{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700}
+ .wa27 .wa-support{font-size:13px;line-height:1.6;margin-top:22px;opacity:.8}
  `}</style>
-
  <section>
-
-  <div className="canopyTeamActivateIcon">
-   <ShieldCheck/>
-  </div>
-
-  <h1>Staff access</h1>
-
-  <nav className="wa-tabs" aria-label="Staff activation method">
-
-   <button type="button"
-    disabled={busy||success}
-    aria-pressed={mode==='appointment'}
-    onClick={()=>selectMode('appointment')}>
-    Asia 2027 appointment
-   </button>
-
-   <button type="button"
-    disabled={busy||success}
-    aria-pressed={mode==='code'}
-    onClick={()=>selectMode('code')}>
-    Staff access code
-   </button>
-
-  </nav>
-
+  <div className="wa-eyebrow">WOMATE · Canopy</div>
+  <h1>Welcome to your workspace.</h1>
+  <p className="wa-copy">Your assigned programme workspace is ready to connect to your account. Continue to your dashboard.</p>
+  {email&&<div className="wa-email"><small>Account</small><strong>{email}</strong></div>}
   <form onSubmit={activate}>
-
-   {mode==='appointment'?<>
-
-    <p className="wa-copy">
-     Confirm your coordinator appointment.
-    </p>
-
-    {email&&<div className="wa-email">
-     <small>Signed in as</small>
-     <strong>{email}</strong>
-    </div>}
-
-    
-
-   </>:<>
-
-    
-
-    <label>Staff access code
-     <input required
-      autoCapitalize="characters"
-      autoComplete="off"
-      value={code}
-      disabled={busy||success}
-      onChange={e=>setCode(e.target.value.toUpperCase())}
-      placeholder="Enter your access code"/>
-    </label>
-
-   </>}
-
-   <button className="canopyPrimary"
-    disabled={busy||success||!viewer?.session?.access_token}>
-
-    {busy?'Activating…':success?'Access activated':
-     mode==='appointment'?'Activate appointment':'Activate staff access'}
-
+   <button className="canopyPrimary" disabled={busy||!viewer?.session?.access_token}>
+    {busy?'Opening your workspace…':'Continue to dashboard'} <ArrowRight size={17}/>
    </button>
-
   </form>
-
-  {msg&&<p role={success?'status':'alert'}
-   className={'canopyFormMsg '+(success?'success':'error')}>
-   {msg}
-  </p>}
-
-  <div className="wa-note">
-   <ShieldCheck/>
-   <span>
-    Access is limited to your assigned role.
-   </span>
-  </div>
-
-  <p className="wa-support">
-   Use your appointed email. <a href="mailto:womatead@gmail.com">Contact support</a>
-  </p>
-
+  {msg&&<p role="alert" className="canopyFormMsg error">{msg}</p>}
+  <p className="wa-support">Need help? <a href="mailto:womatead@gmail.com">Contact the WOMATE team</a>.</p>
  </section>
-
  </main>
 }
 
