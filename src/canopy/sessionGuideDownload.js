@@ -14,6 +14,18 @@ function loadPdfEngine(){
  }).catch(e=>{pdfLoader=null;throw e});
  return pdfLoader;
 }
+async function loadJsPdf(){
+ if(window.jspdf?.jsPDF)return window.jspdf.jsPDF;
+ await new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';
+  script.crossOrigin='anonymous';
+  script.onload=resolve;script.onerror=()=>reject(Error('Unable to load PDF writer'));
+  document.head.appendChild(script);
+ });
+ if(!window.jspdf?.jsPDF)throw Error('PDF writer unavailable');
+ return window.jspdf.jsPDF;
+}
 async function loadLogo(clone){
  for(const img of clone.querySelectorAll('img')){
   try{
@@ -50,8 +62,7 @@ export async function downloadSessionGuide(row,element){
    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
   }).from(clone).toCanvas();
   const canvas=await worker.get('canvas');
-  const jsPDF=window.jspdf?.jsPDF;
-  if(!jsPDF)throw Error('PDF renderer did not initialise.');
+  const jsPDF=await loadJsPdf();
   const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   const pageWidth=210,pageHeight=297,margin=9;
   const contentWidth=pageWidth-2*margin,contentHeight=pageHeight-2*margin;
