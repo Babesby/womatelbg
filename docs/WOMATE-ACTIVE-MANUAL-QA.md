@@ -1,6 +1,10 @@
-# WOMATE & CANOPY — CANONICAL ACTIVE MANUAL QA REGISTER
+# WOMATE & CANOPY — ONE ACTIVE MASTER MANUAL QA CHECKLIST
 
-**Updated:** 22 December 2026. **This is the single active testing file.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
+**Reorganized:** 22 December 2026. **START: 01.001. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
+
+## Read this first
+
+**Do not resume historical Release 07.001.** The old 07–15 development/testing labels were consolidated and renumbered as Releases 01–09, and remaining launch acceptance checks as Release 10. The original source IDs are historical only. Every active item is open until the owner explicitly approves it. Approved 14.01–14.06 and 07.1 remain excluded. Do not confuse this checklist's Release 07 with historical Release 07.
 
 ## Operating rules
 
@@ -12,11 +16,15 @@
 6. Future capability items are **planning/acceptance gates**, not assertions that a feature already exists and not blockers for Asia programme launch unless explicitly approved as such.
 7. Design references: Apple (clarity and restraint), Tesla (technical polish), Airbnb (human-centred journeys), international institutions (authority), luxury editorial design (materiality and typography). Preserve WOMATE's existing brand identity; no imitation or automatic redesign.
 
-## Every active check: where, how, expected result, evidence
+## Execution instructions — complete each checkbox under each numbered checkpoint
 
-## Historical 07 — UI/UX and 2026 design parity
+For every active checkpoint, record: actual URL and role; step-by-step clicks and data entered; positive and negative results; expected vs actual; desktop/mobile evidence; defect reference and retest; explicit owner closure. The seven subchecks beneath each item are a **minimum**, not a substitute for testing every relevant screen or subfeature. Once fully approved, remove only that numbered checkpoint from the active list and record it in the closure ledger.
 
-### 07.001 — Dashboard, sidebar, navigation, welcome and countdown.
+## Active checkpoints: where, how, expected result, evidence
+
+## Release 01 — UI/UX and 2026 design parity
+
+### 01.001 — Dashboard, sidebar, navigation, welcome and countdown.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -27,7 +35,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.002 — Learning journey, course/module/lesson interfaces.
+### 01.002 — Learning journey, course/module/lesson interfaces.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -38,7 +46,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.003 — Quizzes, brain teasers, games and read-aloud.
+### 01.003 — Quizzes, brain teasers, games and read-aloud.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -49,7 +57,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.004 — Assignment drafts, submissions, grading, feedback and revisions.
+### 01.004 — Assignment drafts, submissions, grading, feedback and revisions.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -60,7 +68,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.005 — CanopyCanvas, portfolio and Climate Missions.
+### 01.005 — CanopyCanvas, portfolio and Climate Missions.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -71,7 +79,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.006 — Weekly schedules, live sessions, attendance and resources.
+### 01.006 — Weekly schedules, live sessions, attendance and resources.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -82,7 +90,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.007 — Talent Discovery, opportunities, funding and Ask Canopy.
+### 01.007 — Talent Discovery, opportunities, funding and Ask Canopy.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -93,7 +101,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.008 — Notifications, support, complaints, profile and settings.
+### 01.008 — Notifications, support, complaints, profile and settings.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -104,7 +112,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 07.009 — Mobile, tablet, desktop, accessibility, themes and visual regression.
+### 01.009 — Mobile, tablet, desktop, accessibility, themes and visual regression.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -115,31 +123,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 08 — Academic, creative, recruitment and operational readiness
+## Release 02 — Academic, creative, recruitment and operational readiness
 
-### 08.001 — Participant and facilitator handbooks.
-
-- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
-### 08.002 — Public recruitment landing pages and application experience.
-
-- [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
-### 08.003 — Flagship campaign identity, flyers and digital assets.
+### 02.001 — Participant and facilitator handbooks.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -150,7 +136,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 08.004 — Recruitment communications and campaign calendar.
+### 02.002 — Public recruitment landing pages and application experience.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -161,7 +147,18 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 08.005 — Partnerships, university outreach and country recruitment.
+### 02.003 — Flagship campaign identity, flyers and digital assets.
+
+- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
+- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
+- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
+- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
+- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
+- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
+- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
+- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 02.004 — Recruitment communications and campaign calendar.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -172,7 +169,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 08.006 — Staff appointments, orientation and role preparation.
+### 02.005 — Partnerships, university outreach and country recruitment.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -183,7 +180,18 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 08.007 — Speaker confirmations, live session schedules and materials.
+### 02.006 — Staff appointments, orientation and role preparation.
+
+- [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
+- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
+- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
+- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
+- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
+- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
+- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
+- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 02.007 — Speaker confirmations, live session schedules and materials.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -194,7 +202,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 08.008 — Programme rehearsal and academic/operational acceptance.
+### 02.008 — Programme rehearsal and academic/operational acceptance.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -205,7 +213,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 08.009 — Public host application, partner enquiry and verified-alumni coordinator application tests; final recruitment experience approval.
+### 02.009 — Public host application, partner enquiry and verified-alumni coordinator application tests; final recruitment experience approval.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -216,20 +224,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 09 — Cybersecurity, privacy and intellectual property
+## Release 03 — Cybersecurity, privacy and intellectual property
 
-### 09.001 — Authorised vulnerability and attack-surface assessment.
-
-- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
-### 09.002 — Anti-scraping, automated bots and abuse prevention.
+### 03.001 — Authorised vulnerability and attack-surface assessment.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -240,7 +237,18 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.003 — Protected curriculum and intellectual property.
+### 03.002 — Anti-scraping, automated bots and abuse prevention.
+
+- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
+- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
+- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
+- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
+- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
+- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
+- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
+- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 03.003 — Protected curriculum and intellectual property.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -251,7 +259,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.004 — API authentication, rate limiting and input validation.
+### 03.004 — API authentication, rate limiting and input validation.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -262,7 +270,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.005 — RLS, privileged functions and cohort isolation.
+### 03.005 — RLS, privileged functions and cohort isolation.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -273,7 +281,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.006 — MFA, account takeover prevention and session security.
+### 03.006 — MFA, account takeover prevention and session security.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -284,7 +292,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.007 — Staff/administrator permissions and audit logging.
+### 03.007 — Staff/administrator permissions and audit logging.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -295,7 +303,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.008 — Private storage, uploads and personal information protection.
+### 03.008 — Private storage, uploads and personal information protection.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -306,7 +314,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.009 — Monitoring, backups and incident response.
+### 03.009 — Monitoring, backups and incident response.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -317,7 +325,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 09.010 — Authorised penetration testing, remediation and deployment.
+### 03.010 — Authorised penetration testing, remediation and deployment.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -328,20 +336,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 10 — Production acceptance and launch
+## Release 04 — Production acceptance and launch
 
-### 10.001 — Full participant journey.
-
-- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
-### 10.002 — Admin/staff journey.
+### 04.001 — Full participant journey.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -352,7 +349,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.003 — Assignment submission, grading and revision.
+### 04.002 — Admin/staff journey.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -363,7 +360,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.004 — Graduation, certificates and alumni.
+### 04.003 — Assignment submission, grading and revision.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -374,7 +371,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.005 — Cross-cohort and historical regression.
+### 04.004 — Graduation, certificates and alumni.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -385,7 +382,18 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.006 — Mobile, accessibility and visual acceptance.
+### 04.005 — Cross-cohort and historical regression.
+
+- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
+- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
+- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
+- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
+- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
+- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
+- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
+- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 04.006 — Mobile, accessibility and visual acceptance.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -396,7 +404,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.007 — Performance and infrastructure optimisation.
+### 04.007 — Performance and infrastructure optimisation.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -407,7 +415,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.008 — Backup, recovery and restoration.
+### 04.008 — Backup, recovery and restoration.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -418,7 +426,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.009 — Administrator manuals and operational documentation.
+### 04.009 — Administrator manuals and operational documentation.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -429,7 +437,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 10.010 — Final launch approval and consolidated deployment.
+### 04.010 — Final launch approval and consolidated deployment.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -440,9 +448,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 11 — Global programme expansion and institutional infrastructure (future)
+## Release 05 — Global programme expansion and institutional infrastructure (future)
 
-### 11.001 — Centralised programme/cohort creation engine.
+### 05.001 — Centralised programme/cohort creation engine.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -453,7 +461,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.002 — Regional and country configuration.
+### 05.002 — Regional and country configuration.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -464,7 +472,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.003 — Reusable curriculum management.
+### 05.003 — Reusable curriculum management.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -475,7 +483,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.004 — Multilingual learning and communications.
+### 05.004 — Multilingual learning and communications.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -486,7 +494,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.005 — Regional chapters and country representatives.
+### 05.005 — Regional chapters and country representatives.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -497,7 +505,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.006 — University and institutional partnership portals.
+### 05.006 — University and institutional partnership portals.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -508,7 +516,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.007 — Specialist courses and masterclasses.
+### 05.007 — Specialist courses and masterclasses.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -519,7 +527,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.008 — International faculty and expert directory.
+### 05.008 — International faculty and expert directory.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -530,7 +538,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.009 — Institutional governance and regional reporting.
+### 05.009 — Institutional governance and regional reporting.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -541,7 +549,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 11.010 — Global scalability, security and deployment.
+### 05.010 — Global scalability, security and deployment.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -552,20 +560,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 12 — Careers, partnerships and financial sustainability (future)
+## Release 06 — Careers, partnerships and financial sustainability (future)
 
-### 12.001 — Advanced Talent Discovery.
-
-- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
-### 12.002 — Verified portfolios and skills.
+### 06.001 — Advanced Talent Discovery.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -576,7 +573,18 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.003 — Employer/partner portal.
+### 06.002 — Verified portfolios and skills.
+
+- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
+- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
+- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
+- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
+- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
+- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
+- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
+- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 06.003 — Employer/partner portal.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -587,7 +595,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.004 — Internship, employment and volunteering marketplace.
+### 06.004 — Internship, employment and volunteering marketplace.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -598,7 +606,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.005 — Research collaboration and professional project matching.
+### 06.005 — Research collaboration and professional project matching.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -609,7 +617,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.006 — Advanced mentorship and networking.
+### 06.006 — Advanced mentorship and networking.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -620,7 +628,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.007 — Scholarships, grants and funding.
+### 06.007 — Scholarships, grants and funding.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -631,7 +639,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.008 — Sponsorship, donations and institutional funding management.
+### 06.008 — Sponsorship, donations and institutional funding management.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -642,7 +650,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.009 — Sustainable revenue models and financial reporting.
+### 06.009 — Sustainable revenue models and financial reporting.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -653,7 +661,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 12.010 — Partner verification, privacy, security and deployment.
+### 06.010 — Partner verification, privacy, security and deployment.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -664,9 +672,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 13 — Responsible AI, research and global impact intelligence (future)
+## Release 07 — Responsible AI, research and global impact intelligence (future)
 
-### 13.001 — Advanced Ask Canopy.
+### 07.001 — Advanced Ask Canopy.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -677,7 +685,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.002 — Curriculum-grounded AI knowledge infrastructure.
+### 07.002 — Curriculum-grounded AI knowledge infrastructure.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -688,7 +696,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.003 — Personalised learning recommendations.
+### 07.003 — Personalised learning recommendations.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -699,7 +707,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.004 — AI-supported assessment and feedback assistance.
+### 07.004 — AI-supported assessment and feedback assistance.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -710,7 +718,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.005 — Climate research and knowledge repository.
+### 07.005 — Climate research and knowledge repository.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -721,7 +729,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.006 — Collaborative research and publications.
+### 07.006 — Collaborative research and publications.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -732,7 +740,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.007 — Global women climate leadership observatory.
+### 07.007 — Global women climate leadership observatory.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -743,7 +751,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.008 — Longitudinal graduate impact.
+### 07.008 — Longitudinal graduate impact.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -754,7 +762,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.009 — Institutional impact intelligence and annual reporting.
+### 07.009 — Institutional impact intelligence and annual reporting.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -765,7 +773,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 13.010 — AI governance, responsible technology and security validation.
+### 07.010 — AI governance, responsible technology and security validation.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -776,20 +784,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 14 — Consolidated testing, regression and final acceptance
+## Release 08 — Consolidated testing, regression and final acceptance
 
-### 14.001 — Admissions, recruitment, authentication and onboarding (01–02): applications, duplicate prevention, selection codes, offer acceptance/expiry, email verification, password recovery, Google sign-in, membership activation, role assignment, onboarding and notification delivery. Test valid, invalid, expired and repeated requests.
-
-- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
-### 14.002 — Learning and assessments (03–04): all 20 Asia lessons, five modules, lesson unlocks, progress, direct URLs, quizzes, saved scores, assignments, draft persistence, submission attempts, deadlines, revisions, grading and feedback; Asia curriculum academic accuracy and lesson Key Takeaways approved 17 December 2026; verify functional delivery, Brain Teasers, word searches, concept matching, Myth Busters, Climate Crush, replay, game accessibility and all embedded videos/read-aloud.
+### 08.001 — Admissions, recruitment, authentication and onboarding (01–02): applications, duplicate prevention, selection codes, offer acceptance/expiry, email verification, password recovery, Google sign-in, membership activation, role assignment, onboarding and notification delivery. Test valid, invalid, expired and repeated requests.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -800,7 +797,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.003 — Staff operations and programme delivery (05): authorised real-account testing for administrator, programme manager, coordinator, learning fellow, learner and tester; staff invitations/revocation, permissions, cohort scopes, grading, attendance, scheduling, communications, reports and support.
+### 08.002 — Learning and assessments (03–04): all 20 Asia lessons, five modules, lesson unlocks, progress, direct URLs, quizzes, saved scores, assignments, draft persistence, submission attempts, deadlines, revisions, grading and feedback; Asia curriculum academic accuracy and lesson Key Takeaways approved 17 December 2026; verify functional delivery, Brain Teasers, word searches, concept matching, Myth Busters, Climate Crush, replay, game accessibility and all embedded videos/read-aloud.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -811,7 +808,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.004 — Graduation and alumni (06): genuine eligibility and ineligibility cases, issuance/revocation, print and QR verification, consent-based reflections, alumni access, directory, mentorship, regional opportunities and impact reporting. Validate privacy and historical credential continuity.
+### 08.003 — Staff operations and programme delivery (05): authorised real-account testing for administrator, programme manager, coordinator, learning fellow, learner and tester; staff invitations/revocation, permissions, cohort scopes, grading, attendance, scheduling, communications, reports and support.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -822,7 +819,18 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.005 — UI/UX and programme parity (07): side-by-side Africa Cohort 2 2026 versus Asia 2027 screen comparison; mobile, tablet and desktop; light/dark themes, keyboard, screen reader, contrast, focus, reduced motion, responsive layouts; CanopyCanvas export/drafts, portfolio, Climate Missions, schedules, Talent Discovery, Spotlight (after implementation), opportunity/funding submissions, administrator review, notifications, profile, Ask Canopy and support. Validate actual accounts and error/retry states.
+### 08.004 — Graduation and alumni (06): genuine eligibility and ineligibility cases, issuance/revocation, print and QR verification, consent-based reflections, alumni access, directory, mentorship, regional opportunities and impact reporting. Validate privacy and historical credential continuity.
+
+- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
+- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
+- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
+- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
+- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
+- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
+- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
+- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 08.005 — UI/UX and programme parity (07): side-by-side Africa Cohort 2 2026 versus Asia 2027 screen comparison; mobile, tablet and desktop; light/dark themes, keyboard, screen reader, contrast, focus, reduced motion, responsive layouts; CanopyCanvas export/drafts, portfolio, Climate Missions, schedules, Talent Discovery, Spotlight (after implementation), opportunity/funding submissions, administrator review, notifications, profile, Ask Canopy and support. Validate actual accounts and error/retry states.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -833,7 +841,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.006 — Academic, creative, recruitment and operational acceptance (08): Asia academic lesson review, assessments/games and public website manual review closed 17 December 2026; remaining handbooks, authenticated recruitment workflows, campaign assets, email delivery, staff and speaker rehearsal, operational readiness sign-off.
+### 08.006 — Academic, creative, recruitment and operational acceptance (08): Asia academic lesson review, assessments/games and public website manual review closed 17 December 2026; remaining handbooks, authenticated recruitment workflows, campaign assets, email delivery, staff and speaker rehearsal, operational readiness sign-off.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -844,7 +852,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.007 — Cybersecurity and privacy (09): authorised security regression, authentication/session checks, role and cohort isolation, ownership, database RLS/RPC/storage permissions, anonymous access denial, input validation, privacy/consent, abuse prevention and remediation. Run targeted checks before deployment as well as consolidated acceptance; no destructive production tests.
+### 08.007 — Cybersecurity and privacy (09): authorised security regression, authentication/session checks, role and cohort isolation, ownership, database RLS/RPC/storage permissions, anonymous access denial, input validation, privacy/consent, abuse prevention and remediation. Run targeted checks before deployment as well as consolidated acceptance; no destructive production tests.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -855,7 +863,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.008 — Production launch and historical regression (10): real-account end-to-end testing, 2026 record and credential preservation, cross-cohort negative tests, deployment/build/smoke checks, performance, free-tier resource consumption, backups and recovery, error handling and launch readiness. These are mandatory pre-launch gates, even when tracked here.
+### 08.008 — Production launch and historical regression (10): real-account end-to-end testing, 2026 record and credential preservation, cross-cohort negative tests, deployment/build/smoke checks, performance, free-tier resource consumption, backups and recovery, error handling and launch readiness. These are mandatory pre-launch gates, even when tracked here.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -866,7 +874,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.009 — Future capability acceptance (11–13): regional and global programme configuration, multilingual curriculum, university/partner roles, faculty governance, career and employer workflows, talent portfolios, grants, sponsorship, financial workflows, responsible AI grounding, privacy, assessment assistance, research, reporting and impact intelligence. Test only implemented features; record deferred functionality separately.
+### 08.009 — Future capability acceptance (11–13): regional and global programme configuration, multilingual curriculum, university/partner roles, faculty governance, career and employer workflows, talent portfolios, grants, sponsorship, financial workflows, responsible AI grounding, privacy, assessment assistance, research, reporting and impact intelligence. Test only implemented features; record deferred functionality separately.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -877,7 +885,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.010 — Consolidated final QA and sign-off: maintain a test matrix by release/batch, role, cohort, device and scenario; record expected/actual results, evidence, commit/deployment, defects, severity, owner and retest outcome. Run automated tests where available and authenticated browser/manual acceptance where required. No fabricated passes; unresolved blockers stay open. Consolidate corrections into minimal commits/deployments, preserve 2026, remain within free-tier constraints, and require explicit acceptance before marking Release 14 complete.
+### 08.010 — Consolidated final QA and sign-off: maintain a test matrix by release/batch, role, cohort, device and scenario; record expected/actual results, evidence, commit/deployment, defects, severity, owner and retest outcome. Run automated tests where available and authenticated browser/manual acceptance where required. No fabricated passes; unresolved blockers stay open. Consolidate corrections into minimal commits/deployments, preserve 2026, remain within free-tier constraints, and require explicit acceptance before marking Release 14 complete.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -888,7 +896,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 14.011 — Asia 2027 scheduling, recruitment and communications regression (Release 08 follow-up): verify the five Supabase live-session records (11, 18, 25 March and 1, 8 April 2027, Thursdays 11:00–12:30 UTC, 90 minutes); verify speaker/host module selection, automatic local time, availability reset and confirmation, interview/podcast-style recruitment copy, and Canopy learner/admin schedule and attendance consistency. Test timezone conversions, Google Calendar add-event links, email template rendering and delivery, and automatic calendar invitations once implemented in the original release, including confirmed-recipient scope, duplicate-send prevention, and correct session dates. Review the supplied screen recording and reproduce the Ask Canopy disappearing-launcher issue; verify persistence after session hydration, refresh, navigation and mobile/desktop viewport changes, Asia-specific quick topics, grounded answers and assessment/privacy guardrails. Record authenticated desktop/mobile browser evidence, production deployment smoke checks, defects and retest outcomes. Automatic invitation implementation remains outstanding development work, not a completed test. Preserve Africa and historical attendance records; no new paid services. These checks do not waive mandatory pre-launch acceptance gates.
+### 08.011 — Asia 2027 scheduling, recruitment and communications regression (Release 08 follow-up): verify the five Supabase live-session records (11, 18, 25 March and 1, 8 April 2027, Thursdays 11:00–12:30 UTC, 90 minutes); verify speaker/host module selection, automatic local time, availability reset and confirmation, interview/podcast-style recruitment copy, and Canopy learner/admin schedule and attendance consistency. Test timezone conversions, Google Calendar add-event links, email template rendering and delivery, and automatic calendar invitations once implemented in the original release, including confirmed-recipient scope, duplicate-send prevention, and correct session dates. Review the supplied screen recording and reproduce the Ask Canopy disappearing-launcher issue; verify persistence after session hydration, refresh, navigation and mobile/desktop viewport changes, Asia-specific quick topics, grounded answers and assessment/privacy guardrails. Record authenticated desktop/mobile browser evidence, production deployment smoke checks, defects and retest outcomes. Automatic invitation implementation remains outstanding development work, not a completed test. Preserve Africa and historical attendance records; no new paid services. These checks do not waive mandatory pre-launch acceptance gates.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -899,20 +907,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Historical 15 — WOMATE Courses & Professional Learning
+## Release 09 — WOMATE Courses & Professional Learning
 
-### 15.001 — Confirm titles, academic scope, duration and prerequisites.
-
-- [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
-### 15.002 — Define module and lesson learning outcomes.
+### 09.001 — Confirm titles, academic scope, duration and prerequisites.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -923,7 +920,18 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.003 — Prepare credible references and reading lists.
+### 09.002 — Define module and lesson learning outcomes.
+
+- [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
+- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
+- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
+- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
+- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
+- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
+- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
+- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 09.003 — Prepare credible references and reading lists.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -934,7 +942,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.004 — Define assessment and certification requirements.
+### 09.004 — Define assessment and certification requirements.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -945,7 +953,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.005 — Premium /courses catalogue.
+### 09.005 — Premium /courses catalogue.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -956,7 +964,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.006 — Individual course landing pages.
+### 09.006 — Individual course landing pages.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -967,7 +975,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.007 — Curriculum, outcomes, instructors and FAQs.
+### 09.007 — Curriculum, outcomes, instructors and FAQs.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -978,7 +986,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.008 — Responsive hero artwork and course cards.
+### 09.008 — Responsive hero artwork and course cards.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -989,7 +997,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.009 — Search metadata and social sharing.
+### 09.009 — Search metadata and social sharing.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1000,7 +1008,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.010 — Enrolment CTA controlled by launch readiness.
+### 09.010 — Enrolment CTA controlled by launch readiness.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1011,7 +1019,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.011 — My Courses dashboard and course navigation.
+### 09.011 — My Courses dashboard and course navigation.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1022,7 +1030,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.012 — Module progression and lesson completion.
+### 09.012 — Module progression and lesson completion.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1033,7 +1041,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.013 — Continue learning functionality.
+### 09.013 — Continue learning functionality.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1044,7 +1052,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.014 — Resource library and learner support.
+### 09.014 — Resource library and learner support.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1055,7 +1063,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.015 — Course-specific progress and access isolation.
+### 09.015 — Course-specific progress and access isolation.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1066,7 +1074,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.016 — Author all 16 lessons for Course 01.
+### 09.016 — Author all 16 lessons for Course 01.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1077,7 +1085,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.017 — Author all 16 lessons for Course 02.
+### 09.017 — Author all 16 lessons for Course 02.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1088,7 +1096,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.018 — Produce illustrations and supporting materials.
+### 09.018 — Produce illustrations and supporting materials.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1099,7 +1107,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.019 — Author knowledge checks and learning activities.
+### 09.019 — Author knowledge checks and learning activities.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1110,7 +1118,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.020 — Obtain independent academic approval.
+### 09.020 — Obtain independent academic approval.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1121,7 +1129,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.021 — Module-specific Word Search.
+### 09.021 — Module-specific Word Search.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1132,7 +1140,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.022 — Myth Busters and Connect the Concepts.
+### 09.022 — Myth Busters and Connect the Concepts.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1143,7 +1151,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.023 — Climate Crush learning missions.
+### 09.023 — Climate Crush learning missions.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1154,7 +1162,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.024 — Quizzes and read-aloud.
+### 09.024 — Quizzes and read-aloud.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1165,7 +1173,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.025 — Accessible, low-bandwidth learning controls.
+### 09.025 — Accessible, low-bandwidth learning controls.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1176,7 +1184,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.026 — Eight applied assessments.
+### 09.026 — Eight applied assessments.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1187,7 +1195,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.027 — Eight assessment rubrics and model submissions.
+### 09.027 — Eight assessment rubrics and model submissions.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1198,7 +1206,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.028 — Draft saving and submission.
+### 09.028 — Draft saving and submission.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1209,7 +1217,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.029 — Grading, feedback and resubmission.
+### 09.029 — Grading, feedback and resubmission.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1220,7 +1228,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.030 — Course-specific assessment eligibility.
+### 09.030 — Course-specific assessment eligibility.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1231,7 +1239,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.031 — Verified-email registration.
+### 09.031 — Verified-email registration.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1242,7 +1250,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.032 — Course-specific enrolment and permissions.
+### 09.032 — Course-specific enrolment and permissions.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1253,7 +1261,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.033 — Secure learner progress and enrolment records.
+### 09.033 — Secure learner progress and enrolment records.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1264,7 +1272,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.034 — Prevent unauthorised course access.
+### 09.034 — Prevent unauthorised course access.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1275,7 +1283,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.035 — Approve course pricing and financial terms.
+### 09.035 — Approve course pricing and financial terms.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1286,7 +1294,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.036 — Approve refund and cancellation policy.
+### 09.036 — Approve refund and cancellation policy.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1297,7 +1305,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.037 — Implement approved payment integration.
+### 09.037 — Implement approved payment integration.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1308,7 +1316,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.038 — Server-side transaction verification.
+### 09.038 — Server-side transaction verification.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1319,7 +1327,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.039 — Receipts, reconciliation and revenue reporting.
+### 09.039 — Receipts, reconciliation and revenue reporting.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1330,7 +1338,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.040 — No paid dependency without explicit approval.
+### 09.040 — No paid dependency without explicit approval.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1341,7 +1349,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.041 — Two official course certificate designs.
+### 09.041 — Two official course certificate designs.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1352,7 +1360,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.042 — Completion eligibility and administrative review.
+### 09.042 — Completion eligibility and administrative review.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1363,7 +1371,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.043 — Secure certificate issuance and verification.
+### 09.043 — Secure certificate issuance and verification.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1374,7 +1382,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.044 — Learner certificate download.
+### 09.044 — Learner certificate download.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1385,7 +1393,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.045 — Separate course and She Leads certificates.
+### 09.045 — Separate course and She Leads certificates.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1396,7 +1404,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.046 — Visual course and lesson authoring.
+### 09.046 — Visual course and lesson authoring.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1407,7 +1415,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.047 — Structured text, image and video content.
+### 09.047 — Structured text, image and video content.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1418,7 +1426,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.048 — Preview, reorder, save and resume drafts.
+### 09.048 — Preview, reorder, save and resume drafts.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1429,7 +1437,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.049 — Academic review and publication workflow.
+### 09.049 — Academic review and publication workflow.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1440,7 +1448,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.050 — Version control and instructor ownership.
+### 09.050 — Version control and instructor ownership.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1451,7 +1459,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.051 — Two course visual identities.
+### 09.051 — Two course visual identities.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1462,7 +1470,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.052 — Course hero graphics and thumbnails.
+### 09.052 — Course hero graphics and thumbnails.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1473,7 +1481,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.053 — Promotional and introduction videos.
+### 09.053 — Promotional and introduction videos.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1484,7 +1492,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.054 — Social media campaign.
+### 09.054 — Social media campaign.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1495,7 +1503,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.055 — Learner handbook and course guides.
+### 09.055 — Learner handbook and course guides.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1506,7 +1514,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.056 — Enrolment confirmation.
+### 09.056 — Enrolment confirmation.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1517,7 +1525,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.057 — Course welcome email.
+### 09.057 — Course welcome email.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1528,7 +1536,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.058 — Learning reminders.
+### 09.058 — Learning reminders.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1539,7 +1547,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.059 — Assessment feedback notifications.
+### 09.059 — Assessment feedback notifications.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1550,7 +1558,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.060 — Completion and certificate communications.
+### 09.060 — Completion and certificate communications.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1561,7 +1569,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.061 — Academic specialist sign-off.
+### 09.061 — Academic specialist sign-off.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1572,7 +1580,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.062 — Desktop, mobile and tablet acceptance.
+### 09.062 — Desktop, mobile and tablet acceptance.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1583,7 +1591,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.063 — Accessibility and performance testing.
+### 09.063 — Accessibility and performance testing.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1594,7 +1602,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.064 — Payment and permissions validation.
+### 09.064 — Payment and permissions validation.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1605,7 +1613,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.065 — Historical cohort regression testing.
+### 09.065 — Historical cohort regression testing.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1616,7 +1624,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.066 — Real-account end-to-end testing.
+### 09.066 — Real-account end-to-end testing.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1627,7 +1635,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.067 — Confirm academic and commercial approval.
+### 09.067 — Confirm academic and commercial approval.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1638,7 +1646,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.068 — Consolidate related implementation changes.
+### 09.068 — Consolidate related implementation changes.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1649,7 +1657,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.069 — Validate database migrations.
+### 09.069 — Validate database migrations.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1660,7 +1668,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.070 — Build, commit and deploy.
+### 09.070 — Build, commit and deploy.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1671,7 +1679,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.071 — Verify production acceptance.
+### 09.071 — Verify production acceptance.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1682,7 +1690,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.072 — Open enrolment only after approval.
+### 09.072 — Open enrolment only after approval.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1693,7 +1701,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.073 — Establish operational monitoring.
+### 09.073 — Establish operational monitoring.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1704,7 +1712,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.074 — Inventory every public route and authenticated CANOPY role/page, actual rendered components, existing design tokens, CSS, assets, fonts, responsive states, menus, forms, modals, email and document branding.
+### 09.074 — Inventory every public route and authenticated CANOPY role/page, actual rendered components, existing design tokens, CSS, assets, fonts, responsive states, menus, forms, modals, email and document branding.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1715,7 +1723,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.075 — Capture owner-reviewable desktop/tablet/mobile before screenshots, current performance and Core Web Vitals, accessibility, keyboard behaviour, conversion paths, errors, broken links and layout shifts.
+### 09.075 — Capture owner-reviewable desktop/tablet/mobile before screenshots, current performance and Core Web Vitals, accessibility, keyboard behaviour, conversion paths, errors, broken links and layout shifts.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1726,7 +1734,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.076 — Audit current GitHub architecture and Supabase schemas, RLS and storage dependencies in read-only mode; document reusable components and dependencies. Avoid sensitive data exports.
+### 09.076 — Audit current GitHub architecture and Supabase schemas, RLS and storage dependencies in read-only mode; document reusable components and dependencies. Avoid sensitive data exports.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1737,7 +1745,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.077 — Classify each proposed change as preserve / subtle polish / functional correction / optional new capability; document concrete reason, affected routes, risk and rollback.
+### 09.077 — Classify each proposed change as preserve / subtle polish / functional correction / optional new capability; document concrete reason, affected routes, risk and rollback.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1748,7 +1756,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.078 — Owner approves the inventory and precise scope before design implementation.
+### 09.078 — Owner approves the inventory and precise scope before design implementation.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1759,7 +1767,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.079 — Extract and retain actual production brand tokens and logo assets; consolidate only inconsistent component variants.
+### 09.079 — Extract and retain actual production brand tokens and logo assets; consolidate only inconsistent component variants.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1770,7 +1778,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.080 — Improve spacing, typography hierarchy, alignment, accessible contrast, icon consistency, hover/focus/active states, card rhythm, media cropping and responsive polish within existing identity.
+### 09.080 — Improve spacing, typography hierarchy, alignment, accessible contrast, icon consistency, hover/focus/active states, card rhythm, media cropping and responsive polish within existing identity.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1781,7 +1789,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.081 — Create before/after comparisons and visual-regression snapshots for all changed shared components; retain approved originals as rollback reference.
+### 09.081 — Create before/after comparisons and visual-regression snapshots for all changed shared components; retain approved originals as rollback reference.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1792,7 +1800,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.082 — No gratuitous gradients, metallic gold, 3D effects, autoplay, oversized motion or expensive media.
+### 09.082 — No gratuitous gradients, metallic gold, 3D effects, autoplay, oversized motion or expensive media.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1803,7 +1811,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.083 — Preserve successful existing hero, WOMATE positioning, signature programmes, impact evidence, leader stories and trusted partner presentation.
+### 09.083 — Preserve successful existing hero, WOMATE positioning, signature programmes, impact evidence, leader stories and trusted partner presentation.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1814,7 +1822,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.084 — Audit visual hierarchy, first-screen clarity, hero media, CTAs, mobile crop, section transitions, readability, navigation and footer; refine only verified weaknesses.
+### 09.084 — Audit visual hierarchy, first-screen clarity, hero media, CTAs, mobile crop, section transitions, readability, navigation and footer; refine only verified weaknesses.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1825,7 +1833,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.085 — Keep real people, approved imagery, authentic results and partner claims; no invented metrics or AI-generated people presented as participants.
+### 09.085 — Keep real people, approved imagery, authentic results and partner claims; no invented metrics or AI-generated people presented as participants.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1836,7 +1844,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.086 — Test existing user journeys and conversion baselines against a staging preview; do not replace the live homepage wholesale.
+### 09.086 — Test existing user journeys and conversion baselines against a staging preview; do not replace the live homepage wholesale.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1847,7 +1855,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.087 — Audit About, leadership, She Leads Africa/Asia, Circle, WoK Action, Research, Publications, Climate Honours, Resilient Minds, opportunities, funding, talent, volunteering, merchandise, donation and course pages where implemented.
+### 09.087 — Audit About, leadership, She Leads Africa/Asia, Circle, WoK Action, Research, Publications, Climate Honours, Resilient Minds, opportunities, funding, talent, volunteering, merchandise, donation and course pages where implemented.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1858,7 +1866,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.088 — Preserve each programme's personality while tightening common header/footer, content width, typography, spacing, breadcrumbs, imagery, CTAs, forms, responsive behaviour, metadata and accessibility.
+### 09.088 — Preserve each programme's personality while tightening common header/footer, content width, typography, spacing, breadcrumbs, imagery, CTAs, forms, responsive behaviour, metadata and accessibility.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1869,7 +1877,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.089 — Keep URLs, redirects, SEO metadata, structured data and existing approved content; review any proposed information-architecture changes separately.
+### 09.089 — Keep URLs, redirects, SEO metadata, structured data and existing approved content; review any proposed information-architecture changes separately.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1880,7 +1888,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.090 — Preserve role-scoped dashboards, cohort separation, curriculum, assignments, grades, progress, applications, graduation and certificates.
+### 09.090 — Preserve role-scoped dashboards, cohort separation, curriculum, assignments, grades, progress, applications, graduation and certificates.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1891,7 +1899,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.091 — Improve only evidenced navigation, empty/error/loading states, mobile controls, consistent components, document previews and clear status feedback.
+### 09.091 — Improve only evidenced navigation, empty/error/loading states, mobile controls, consistent components, document previews and clear status feedback.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1902,7 +1910,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.092 — Do not treat styling as a fix for the Release 14 document-version/approval/download defects. Verify correct approved version, PDF MIME/bytes, branded assets, permissions, audit trail and attachments in their dedicated technical acceptance work.
+### 09.092 — Do not treat styling as a fix for the Release 14 document-version/approval/download defects. Verify correct approved version, PDF MIME/bytes, branded assets, permissions, audit trail and attachments in their dedicated technical acceptance work.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1913,7 +1921,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.093 — No new email campaigns, admission decisions, data migrations or access changes from UI refinement.
+### 09.093 — No new email campaigns, admission decisions, data migrations or access changes from UI refinement.
 
 - [ ] **Where:** WOMATE public recruitment pages, CANOPY staff administration, approved test inbox and delivery audit logs.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1924,7 +1932,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.094 — Evaluate unified WOMATE identity, verified credentials, opportunity discovery, global Atlas, opt-in professional directory, responsible AI assistance and evidence-led impact reporting only against existing infrastructure and actual user needs.
+### 09.094 — Evaluate unified WOMATE identity, verified credentials, opportunity discovery, global Atlas, opt-in professional directory, responsible AI assistance and evidence-led impact reporting only against existing infrastructure and actual user needs.
 
 - [ ] **Where:** WOMATE institutional pages, admin configuration and approved future-capability specification; inspect implemented interfaces only.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1935,7 +1943,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.095 — Produce feasibility, privacy, RLS, operating cost, maintenance, accessibility and duplication assessments; implement none automatically.
+### 09.095 — Produce feasibility, privacy, RLS, operating cost, maintenance, accessibility and duplication assessments; implement none automatically.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1946,7 +1954,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.096 — Require separate owner approval and security review for each feature.
+### 09.096 — Require separate owner approval and security review for each feature.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1957,7 +1965,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.097 — Staging branch/preview first; preserve baseline commit and documented rollback.
+### 09.097 — Staging branch/preview first; preserve baseline commit and documented rollback.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1968,7 +1976,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.098 — Run build, lint/type checks, automated visual diffs, responsive and cross-browser checks, WCAG-oriented accessibility tests and performance budgets.
+### 09.098 — Run build, lint/type checks, automated visual diffs, responsive and cross-browser checks, WCAG-oriented accessibility tests and performance budgets.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1979,7 +1987,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.099 — Test authenticated role-by-role CANOPY flows and public forms; verify historical 2026 and Asia 2027 cohort isolation, email and certificate verification, document PDF/download/approval, payments where present, RLS and storage policies.
+### 09.099 — Test authenticated role-by-role CANOPY flows and public forms; verify historical 2026 and Asia 2027 cohort isolation, email and certificate verification, document PDF/download/approval, payments where present, RLS and storage policies.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -1990,7 +1998,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.100 — No destructive schema changes; use additive, reviewed migrations only if separately approved.
+### 09.100 — No destructive schema changes; use additive, reviewed migrations only if separately approved.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -2001,7 +2009,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.101 — Record actual evidence, owner acceptance and failures; any material regression blocks release.
+### 09.101 — Record actual evidence, owner acceptance and failures; any material regression blocks release.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -2012,7 +2020,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.102 — Ship in small reversible batches: shared design tokens/components, homepage, public programme pages, CANOPY polish, then separately approved enhancements.
+### 09.102 — Ship in small reversible batches: shared design tokens/components, homepage, public programme pages, CANOPY polish, then separately approved enhancements.
 
 - [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -2023,7 +2031,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.103 — Compare staging to baseline and obtain owner approval before each production rollout; monitor errors, performance and user journeys after deployment.
+### 09.103 — Compare staging to baseline and obtain owner approval before each production rollout; monitor errors, performance and user journeys after deployment.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -2034,7 +2042,7 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 15.104 — Keep Release 15 Courses 15.1–15.14 acceptance independent, and do not claim either workstream complete until tested.
+### 09.104 — Keep Release 15 Courses 15.1–15.14 acceptance independent, and do not claim either workstream complete until tested.
 
 - [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
@@ -2045,9 +2053,9 @@
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-## Extra pending verification from launch acceptance
+## Release 10 — Final cross-workstream verification and acceptance
 
-### LA.01 — Recruitment: role-specific staff selection letters, approved module guide attachments and live inbox receipt
+### 10.001 — Recruitment: role-specific staff selection letters, approved module guide attachments and live inbox receipt
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2055,7 +2063,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.02 — Admissions: application, decision, offer acceptance/decline and account claim end-to-end
+### 10.002 — Admissions: application, decision, offer acceptance/decline and account claim end-to-end
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2063,7 +2071,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.03 — Learner: five-module journey, drafts, submissions, selective revision and grading
+### 10.003 — Learner: five-module journey, drafts, submissions, selective revision and grading
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2071,7 +2079,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.04 — Documents: real PDF downloads, correct file signatures, permitted module-specific access and 14.04.18 defect retest
+### 10.004 — Documents: real PDF downloads, correct file signatures, permitted module-specific access and 14.04.18 defect retest
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2079,7 +2087,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.05 — Staff: Programme Operations, Expert Studio, Talent Discovery and financial consent/invoice boundaries
+### 10.005 — Staff: Programme Operations, Expert Studio, Talent Discovery and financial consent/invoice boundaries
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2087,7 +2095,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.06 — Schedule: 2027 session times, timezone conversions, meeting links and graduation confirmation
+### 10.006 — Schedule: 2027 session times, timezone conversions, meeting links and graduation confirmation
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2095,7 +2103,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.07 — Security: privileged functions and RLS warning disposition, storage policies and auth settings
+### 10.007 — Security: privileged functions and RLS warning disposition, storage policies and auth settings
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2103,7 +2111,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.08 — Cross-cohort: historical 2026 graduate credentials and 2027 Asia/Africa isolation
+### 10.008 — Cross-cohort: historical 2026 graduate credentials and 2027 Asia/Africa isolation
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2111,7 +2119,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.09 — Deployment: production smoke, error monitoring, backups, accessibility and performance
+### 10.009 — Deployment: production smoke, error monitoring, backups, accessibility and performance
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2119,7 +2127,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.10 — Courses UI: catalogue, course detail, My Courses, instructor authoring, mobile visual polish, preview, approval and learner enrolment
+### 10.010 — Courses UI: catalogue, course detail, My Courses, instructor authoring, mobile visual polish, preview, approval and learner enrolment
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2127,7 +2135,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.11 — Institutional future outlook: regional programmes, faculty, partnerships, research, responsible AI and funding approval gates
+### 10.011 — Institutional future outlook: regional programmes, faculty, partnerships, research, responsible AI and funding approval gates
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
@@ -2135,7 +2143,7 @@
 - [ ] **Review:** Check accuracy, UI, privacy, delivery and persistence.
 - [ ] **Expected and evidence:** Document actual vs expected, screenshot/log, defects and retest. Close only with explicit owner confirmation.
 
-### LA.12 — Premium brand audit: Apple restraint, Tesla precision, Airbnb humanity, institutional authority and luxury editorial quality; preserve approved WOMATE identity
+### 10.012 — Premium brand audit: Apple restraint, Tesla precision, Airbnb humanity, institutional authority and luxury editorial quality; preserve approved WOMATE identity
 - [ ] **Where:** Find the relevant public page, CANOPY role dashboard, Supabase control or approved design baseline.
 - [ ] **Open and inspect:** Record actual URL, role, cohort and device.
 - [ ] **Normal case:** Perform the workflow end-to-end using an authorized test fixture.
