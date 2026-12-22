@@ -5,7 +5,7 @@ import './Canopy2027AdminTables.css';
 import {
  getAdmissionsState,listCohortApplications,reviewCohortApplication,setCohortAdmissions,
  scoreCohortApplication,promoteWaitlistedApplication,expireCohortOffers,
- getAdmissionsAnalytics
+ getAdmissionsAnalytics,reopenDeclinedOffer
 } from './canopyAdmissionsApi';
 
 const labels={submitted:'New',under_review:'Under review',selected:'Selected',waitlisted:'Waitlisted',not_selected:'Not selected',offer_accepted:'Offer accepted',offer_declined:'Offer declined',account_linked:'Account linked',onboarding_complete:'Onboarding complete',withdrawn:'Withdrawn'};
@@ -73,6 +73,7 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
  const save=async x=>{const d=draft(x);setBusy(x.id);setMsg('');try{const r=await reviewCohortApplication(x.id,d.status,d.score,d.private_note,d.public_note,null,viewer.session);setMsg(r?.offer_code?'Selected. Offer code generated and queued for WOMATE Gmail delivery.':'Admissions decision saved.');setDrafts(old=>{const next={...old};delete next[x.id];return next});await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const promote=async x=>{setBusy('promote:'+x.id);setMsg('');try{await promoteWaitlistedApplication(x.id,'A place has become available and WOMATE is pleased to offer you admission.',null,viewer.session);setMsg('Waitlisted applicant promoted. Offer email queued.');setDrafts(old=>{const next={...old};delete next[x.id];return next});await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const toggle=async open=>{setBusy('window');setMsg('');try{await setCohortAdmissions(key,open,windowForm.opens?new Date(windowForm.opens+'Z').toISOString():null,windowForm.closes?new Date(windowForm.closes+'Z').toISOString():null,viewer.session);setMsg(open?'Scheduled admissions enabled.':'Admissions paused.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
+ const reopen=async x=>{if(!window.confirm('Reopen this declined offer? A new secure selection link will be queued with a 24-hour acceptance window.'))return;setBusy('reopen:'+x.id);setMsg('');try{await reopenDeclinedOffer(x.id,viewer.session);setMsg('Reopening requested. Check the official admissions email queue for delivery status.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const expire=async()=>{setBusy('expire');try{const r=await expireCohortOffers(key,viewer.session);setMsg((r?.expired||0)+' expired offer(s) released.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
 
  const editable=x=>['submitted','under_review','selected','waitlisted','not_selected'].includes(x.status);
@@ -109,6 +110,7 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
      {open&&<tr className="c27-expandedRow"><td colSpan={6}><div className="co-appDetail">
       <div className="co-sectionHead"><div><h3>{x.full_name}</h3><p>{x.email} · {x.reference}</p></div><span className={'c27-badge c27-badge-'+statusTone(x)}>{labels[x.status]||x.status}</span></div>
       {editable(x)&&<div className="co-tabs co-detailTabs" role="group" aria-label="Applicant details"><button type="button" aria-pressed={detail==='application'} onClick={()=>setDetail('application')}>Application</button><button type="button" aria-pressed={detail==='review'} onClick={()=>setDetail('review')}>Assessment & decision</button></div>}
+      {x.status==='offer_declined'&&<div className="co-actions"><button type="button" className="co-button co-primary" disabled={Boolean(busy)} onClick={()=>reopen(x)}>{busy==='reopen:'+x.id?'Reopening…':'Reopen offer · 24 hours'}</button></div>}
       {detail==='application'||!editable(x)?<>
        <dl className="co-definition co-applicationProfile">{[['Profile',[x.gender,x.age_range,x.nationality,x.current_status].filter(Boolean).join(' · ')],['Contact',[x.phone_whatsapp,x.city_region,x.country].filter(Boolean).join(' · ')],['Study',[x.university_program,x.year_of_study].filter(Boolean).join(' · ')],['All sessions & assignments',x.committed_all_sessions?'Yes':'No'],['Heard about WOMATE',x.heard_about]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v||'—'}</dd></div>)}</dl>
        <dl className="co-answerList">{[['Motivation',x.motivation],['Hopes to gain',x.hopes_to_gain],['Commitment',x.commitment]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v||'—'}</dd></div>)}</dl>
