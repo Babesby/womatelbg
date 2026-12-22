@@ -4,11 +4,10 @@ This file is the canonical **active-only** Batch 14 worklist for the WOMATE repo
 
 Last reconciled: 2026-12-22.
 
-## Outstanding — verification or correction required
+## Outstanding — none
 
 | ID | Work item | Required closure evidence |
 | --- | --- | --- |
-| 14.04.18 | Handbook Downloads | Verify downloaded files are valid PDFs, not HTML. |
 
 ## Closure protocol
 
@@ -18,4 +17,4 @@ Last reconciled: 2026-12-22.
 4. Do not remove functioning application code, database records, or production assets merely because a work item is closed.
 5. Do not resurrect closed items in subsequent active checklists unless a newly verified regression is explicitly reopened.
 
-This file tracks **work remaining**, not a history of all Batch 14 items. Previous passes are deliberately absent. The item above is the remaining unresolved issue, not claims of current production failure.
+This file tracks **work remaining**, not a history of all Batch 14 items. Previous passes are deliberately absent. All recorded Batch 14 items are closed based on the completed user acceptance checklists. No active Batch 14 items remain. This is not a claim that every possible production regression has been independently tested.
