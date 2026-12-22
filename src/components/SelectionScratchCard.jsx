@@ -3,7 +3,7 @@ import {ArrowRight,CheckCircle2,Copy,ExternalLink,LockKeyhole,Sparkles} from 'lu
 import {revealSelectionScratch,acceptCohortOffer} from '../canopy/canopyAdmissionsApi.js';
 import './selection-scratch.css';
 const YOUTUBE='https://www.youtube.com/@womategh';
-const GROUP='https://chat.whatsapp.com/Kl9MuJX2TrVEzKoCSx8DOU';
+const GROUP='https://chat.whatsapp.com/Dc1FruYOtjy3OQaOxJqlic';
 const CHANNEL='https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A';
 export default function SelectionScratchCard(){
  const [offer,setOffer]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[revealed,setRevealed]=useState(false),[progress,setProgress]=useState(0),[finished,setFinished]=useState(false),[declined,setDeclined]=useState(false),[opened,setOpened]=useState({youtube:false,group:false}),[requirements,setRequirements]=useState({youtube:false,group:false}),[status,setStatus]=useState(''),[copied,setCopied]=useState(false);
