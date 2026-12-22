@@ -4,6 +4,7 @@ import {revealSelectionScratch,acceptCohortOffer} from '../canopy/canopyAdmissio
 import './selection-scratch.css';
 const YOUTUBE='https://www.youtube.com/@womategh';
 const GROUP='https://chat.whatsapp.com/Dc1FruYOtjy3OQaOxJqlic';
+const CHANNEL='https://whatsapp.com/channel/0029Vb8vqDA0rGiKGUnnDA3A';
 export default function SelectionScratchCard(){
  const [confirmDecline,setConfirmDecline]=useState(false);const [offer,setOffer]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[revealed,setRevealed]=useState(false),[progress,setProgress]=useState(0),[finished,setFinished]=useState(false),[declined,setDeclined]=useState(false),[opened,setOpened]=useState({youtube:false,group:false}),[requirements,setRequirements]=useState({youtube:false,group:false}),[status,setStatus]=useState(''),[copied,setCopied]=useState(false);
  const canvas=useRef(null),painting=useRef(false),lastPoint=useRef(null),lastSample=useRef(0);
@@ -84,6 +85,7 @@ export default function SelectionScratchCard(){
     {requirement('youtube',YOUTUBE,'Subscribe on YouTube','I have subscribed.')}
     {asia?requirement('group',GROUP,'Join the Asia WhatsApp group','I have joined.'): <p>WOMATE will share your Africa cohort group invitation separately.</p>}
     <p className="wsc-verify-note">Open each required link, complete the action, then confirm. WOMATE will verify your participation.</p>
+    <a className="wsc-optional" href={CHANNEL} target="_blank" rel="noopener noreferrer">Follow WOMATE’s WhatsApp channel <ExternalLink size={13}/> <span>Optional</span></a>
    </section>
    <div className="wsc-actions"><button type="button" disabled={busy||!requirements.youtube||(asia&&!requirements.group)} onClick={()=>decide(true)} className="wsc-primary">Accept my offer <ArrowRight size={17}/></button><button type="button" disabled={busy} className="wsc-decline" onClick={()=>setConfirmDecline(true)}>Decline offer</button></div></>}
    </>}
