@@ -184,6 +184,8 @@ import CanopyGraduateOpportunities,{GraduateOpportunitiesNotice} from './CanopyG
 import CanopyAdminNavigation from './CanopyAdminNavigation';
 import {CanopyAdminCohortBar,CanopyAdminCohortSafeHold,LEGACY_CANOPY_COHORT} from './CanopyAdminCohortContext';
 import {isPost2026RuntimeCohort} from './canopyCohortRuntime2027';
+import {getCanopy2027Curriculum} from './canopyCurricula2027';
+import {getCohortWorkspace} from './canopyLearningApi';
 import{ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ChevronDown,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
 import'./canopy.css';
 import {LessonHero,LessonStepper,ProgressiveLesson} from './CanopyLessonFocus';
@@ -492,10 +494,33 @@ function ResetPassword(){
  </div>
 }
 
+const CANOPY_COMMUNITY_ROUTES=new Set(['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations']);
+const CANOPY_GRADUATION_ROUTES=new Set(['/canopy/graduation','/canopy/certificate','/canopy/graduate-opportunities','/canopy/alumni-checkin']);
+function useCanopyLearnerModuleGates(viewer,path){
+ const cohortKey=viewer?.runtimeCohort?.cohort_key;
+ const applicable=!isCanopyTester(viewer)&&!isAnyCanopyStaff(viewer)&&isPost2026RuntimeCohort(cohortKey);
+ const [state,setState]=useState({key:'',completed:0});
+ const key=applicable?cohortKey+':'+viewer?.user?.id+':'+viewer?.session?.access_token:'';
+ useEffect(()=>{
+  if(!key){setState({key:'',completed:0});return}
+  let live=true;
+  setState({key:'',completed:0});
+  getCohortWorkspace(cohortKey,viewer.session).then(workspace=>{
+   if(!live)return;
+   const curriculum=getCanopy2027Curriculum(cohortKey);
+   const done=new Set(workspace?.lessons||[]);
+   const completed=(curriculum?.modules||[]).reduce((count,module,index)=>count===index&&module.lessons?.length>0&&module.lessons.every(lesson=>done.has(lesson.id))?count+1:count,0);
+   setState({key,completed});
+  }).catch(()=>{if(live)setState({key,completed:0})});
+  return()=>{live=false};
+ },[key,path]);
+ return {communityLocked:applicable&&(state.key!==key||state.completed<2),graduationLocked:applicable&&(state.key!==key||state.completed<4)};
+}
 function CourseNav({open,setOpen,viewer,adminCohort=null,focusLesson=false,drawerMode=false}){
 const manager=canManageCanopy(viewer);
  const tester=isCanopyTester(viewer);
  const [collabAccess,setCollabAccess]=useState(false);
+ const learnerGates=useCanopyLearnerModuleGates(viewer,route());
  useEffect(()=>{let live=true;setCollabAccess(false);if(!manager&&!tester)getCanopyCollaborationAccess(viewer.session).then(v=>{if(live)setCollabAccess(v===true)}).catch(()=>{});return()=>{live=false}},[viewer?.session?.access_token,viewer?.user?.id,route(),manager,tester]);
  const runtimeCohort=!tester&&isPost2026RuntimeCohort(viewer?.runtimeCohort?.cohort_key)?viewer.runtimeCohort:null;
  const standardLearnerItems=[['/canopy/classroom','Home',BookOpen],['/canopy/course/she-leads','Course',GraduationCap],['/canopy/assignments','Assignments',FileText],['/canopy/progress','Progress',ClipboardCheck],['/canopy/portfolio','Impact profile',BriefcaseBusiness],['/canopy/opportunities','Missions',Globe2],['/canopy/opportunity-board','Opportunities',TrendingUp],['/canopy/funding','Funding & paid work',Award],['/canopy/talent','Talent network',UsersRound],['/canopy/talent/collaborations','Collaboration inbox',MessageSquare],['/canopy/resources','Resources',Sparkles],['/canopy/canvas','CanopyCanvas',PenLine],['/canopy/notifications','Notifications',MessageSquare],['/canopy/help','Help',ShieldAlert],['/canopy/graduation','Graduation',GraduationCap],['/canopy/certificate','Certificates',Award],['/canopy/graduate-opportunities','Graduate opportunities',BriefcaseBusiness],['/canopy/alumni-checkin','Alumni check-in',Heart]];
@@ -563,8 +588,9 @@ const manager=canManageCanopy(viewer);
        ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/feedback','/canopy/test/mission-closed']]
      ].map(([label,Icon,paths])=>{
        const children=items.filter(([p])=>paths.includes(p));
-       return children.length?<details className="canopyNavGroup" key={label} defaultOpen={children.some(([p])=>route()===p)}>
-         <summary><Icon size={18}/><span>{label}</span><ChevronRight className="canopyNavChevron" size={17}/></summary>
+       const locked=(label==='Community & opportunities'&&learnerGates.communityLocked)||(label==='Graduation & alumni'&&learnerGates.graduationLocked);
+       return children.length?<details className="canopyNavGroup" key={label} open={locked?false:undefined} defaultOpen={!locked&&children.some(([p])=>route()===p)} onToggle={locked?e=>{e.currentTarget.open=false}:undefined}>
+         <summary aria-disabled={locked} onClick={locked?e=>e.preventDefault():undefined}><Icon size={18}/><span>{label}</span>{locked?<Lock size={16} aria-label="Locked until required module completion"/>:<ChevronRight className="canopyNavChevron" size={17}/>}</summary>
          <div className="canopyNavGroupItems">{children.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={17}/><span>{n}</span></button>)}</div>
        </details>:null;
      })}
@@ -1504,6 +1530,7 @@ export default function CanopyApp({path:appPath}){
   snapshotRequest.current.set(key,{userId,seq,revision,promise});
   try{return await promise}finally{if(snapshotRequest.current.get(key)?.promise===promise)snapshotRequest.current.delete(key)}
  };
+ const learnerNavigationGates=useCanopyLearnerModuleGates(viewer,path);
  const catalogSequence=useRef(0);
  const loadAdminCohorts=async()=>{if(viewer?.profile?.role!=='admin')return[];const seq=++catalogSequence.current;setCohortCatalogStatus('loading');try{const rows=await getAdminCohortCatalog(viewer.session);const list=Array.isArray(rows)?rows:[];if(seq!==catalogSequence.current)return list;setAdminCohorts(list);setCohortCatalogStatus(list.length?'ready':'error');if(list.length&&!list.some(x=>x.cohort_key===adminCohortKey)){const next=list.find(x=>x.cohort_key===LEGACY_CANOPY_COHORT)||list[0];setAdminCohortKey(next.cohort_key);try{localStorage.setItem('canopy_admin_cohort_key',next.cohort_key)}catch{}}return list}catch(err){if(seq===catalogSequence.current){console.error('Canopy admin cohort catalog failed:',err);setCohortCatalogStatus('error')}return[]}};
  useEffect(()=>{if(viewer?.profile?.role!=='admin'){setAdminCohorts([]);setCohortCatalogStatus('loading');return}loadAdminCohorts();return()=>{catalogSequence.current++}},[viewer?.session?.access_token,viewer?.profile?.role]);
@@ -1561,6 +1588,7 @@ if(__womatePreviewPath||__womateStaffWorkspacePath||__womateLiveProgrammeManager
     onSignOut={async()=>{await signOut();go('/canopy/login')}}
   />;
 }
+if((learnerNavigationGates.communityLocked&&CANOPY_COMMUNITY_ROUTES.has(path))||(learnerNavigationGates.graduationLocked&&CANOPY_GRADUATION_ROUTES.has(path)))return <CanopyRedirect to="/canopy/classroom" replace/>;
 const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(viewer);const staffRole=viewer?.staffAccess?.role;const tester=isCanopyTester(viewer);const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
  if(manager&&!path.startsWith('/canopy/manage')&&!path.startsWith('/canopy/courses/')&&!(viewer?.profile?.role==='admin'&&path==='/canopy/courses')&&!['/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to="/canopy/manage"/>
  if(operational){const home=staffRole==='programme_operations'?'/canopy/operations':staffRole==='module_coordinator'?'/canopy/coordinator':'/canopy/fellow';if(![home,'/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to={home}/>}
