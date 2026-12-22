@@ -89,7 +89,7 @@ async function liveAsiaApplicationCounts(){
  };
  return {received:await count(""),selected:await count("&status=eq.selected")};
 }
-function isAsiaPrestigeEligible(row,p,isPreview){return row.cohort_key==="she-leads-asia-c1-2027"&&!isPreview&&p.live_application_count>2000&&p.live_selected_count===1000;}
+function isAsiaPrestigeEligible(row,p,isPreview){return row.cohort_key==="she-leads-asia-c1-2027"&&!isPreview&&p.live_application_count>2000;}
 function selection2027Email(row,p,deadline,isPreview){
  const safe=s=>esc(s);
  const firstName=String(row.recipient_name||"participant").trim().split(/\s+/)[0];
