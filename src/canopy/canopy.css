@@ -5756,3 +5756,37 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 @media(prefers-reduced-motion:reduce){
  .canopyPublic .canopyHeroHeadline span{opacity:1;animation:none;transform:none}
 }
+
+
+/* Public programme section: return to the original white-to-mint CANOPY canvas.
+   Keep only the fine-line texture; no dark-green or cream background panel. */
+.canopyPublic section.canopyCourseIntro.canopyCourseIntroEditorial,
+.canopyPublic section.canopyModulePreview.canopyProgrammePaths{
+ background:linear-gradient(135deg,#fff 0%,#f5faf5 72%,#edf7e8 100%)!important;
+ color:#103f3c!important;
+}
+.canopyPublic section.canopyCourseIntro.canopyCourseIntroEditorial h2{
+ color:#103f3c!important;-webkit-text-fill-color:#103f3c!important;
+}
+.canopyPublic section.canopyModulePreview.canopyProgrammePaths{
+ position:relative;isolation:isolate;
+}
+.canopyPublic section.canopyCourseIntro.canopyCourseIntroEditorial::before,
+.canopyPublic section.canopyModulePreview.canopyProgrammePaths::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ opacity:.48!important;
+ background-image:repeating-linear-gradient(90deg,rgba(14,77,74,.055) 0,rgba(14,77,74,.055) 1px,transparent 1px,transparent 6px)!important;
+}
+.canopyPublic section.canopyModulePreview.canopyProgrammePaths>a.canopyModuleRow{
+ position:relative;z-index:1;background:transparent!important;
+}
+.canopyPublic .canopyProgrammePaths .canopyModuleRow h3{color:#103f3c!important}
+.canopyPublic .canopyProgrammePaths .canopyModuleRow p{color:#405955!important}
+@media(max-width:768px){
+ .canopyPublic section.canopyModulePreview.canopyProgrammePaths>a.canopyModuleRow{
+  border-bottom:1px solid rgba(14,77,74,.15)!important;
+ }
+ .canopyPublic section.canopyModulePreview.canopyProgrammePaths>a.canopyModuleRow>.canopyModuleNo{
+  color:#0e4d4a!important;border-color:rgba(14,77,74,.24)!important;
+ }
+}
