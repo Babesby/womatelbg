@@ -1346,3 +1346,20 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .c27-quizComplete details p{line-height:1.65}
 .c27-quizTesterNote{font-size:12px;color:#70877d;margin-top:25px}
 @media(max-width:600px){.c27-modernQuiz{padding:20px 18px 60px}.c27-quizHeading{margin-bottom:32px}.c27-quizProgress{margin-bottom:40px}.c27-modernQuiz fieldset.c27-quizQuestion label{min-height:60px!important;padding:14px 15px!important}.c27-modernQuiz fieldset.c27-quizQuestion label.is-selected{padding:13px 14px!important}.c27-quizActions button{padding:13px 18px}.c27-quizNext{flex:1}.c27-quizPrevious{flex:0 0 auto}}
+
+
+/* Quiz viewport fit: no unnecessary page scroll on large screens. */
+.c27-modernQuiz{box-sizing:border-box;min-height:0;height:calc(100dvh - 96px);max-height:calc(100dvh - 96px);overflow:hidden;display:flex;flex-direction:column;padding-top:clamp(12px,2vh,24px);padding-bottom:clamp(12px,2vh,24px)}
+.c27-modernQuiz>.canopyBack{flex:0 0 auto;margin-bottom:clamp(8px,1.5vh,18px)}
+.c27-modernQuiz>.c27-quizStage{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.c27-quizHeading{margin-bottom:clamp(12px,2.4vh,26px)}
+.c27-quizHeading h1{font-size:clamp(25px,3.4vw,40px);margin:8px 0}
+.c27-quizProgress{margin-bottom:clamp(16px,3vh,34px)}
+.c27-modernQuiz fieldset.c27-quizQuestion legend{font-size:clamp(21px,2.5vw,29px);margin-bottom:clamp(12px,2vh,22px)}
+.c27-quizChoices{gap:clamp(7px,1vh,11px)}
+.c27-modernQuiz fieldset.c27-quizQuestion label{min-height:clamp(48px,7vh,62px)!important;padding:clamp(10px,1.5vh,15px) 18px!important}
+.c27-modernQuiz fieldset.c27-quizQuestion label.is-selected{padding:calc(clamp(10px,1.5vh,15px) - 1px) 17px!important}
+.c27-quizActions{margin-top:clamp(16px,3vh,30px)}
+.c27-quizActions button{min-height:46px}
+@media(max-width:600px){.c27-modernQuiz{height:calc(100dvh - 76px);max-height:calc(100dvh - 76px);padding:10px 16px 14px}.c27-quizHeading{margin-bottom:14px}.c27-quizHeading h1{font-size:clamp(22px,6vw,30px)}.c27-quizProgress{margin-bottom:20px}.c27-modernQuiz fieldset.c27-quizQuestion legend{font-size:clamp(20px,5.2vw,25px);margin-bottom:16px}.c27-modernQuiz fieldset.c27-quizQuestion label{min-height:50px!important;padding:11px 13px!important}.c27-modernQuiz fieldset.c27-quizQuestion label.is-selected{padding:10px 12px!important}.c27-quizActions{margin-top:20px}}
+@media(max-height:720px) and (min-width:601px){.c27-modernQuiz{padding-top:8px;padding-bottom:8px}.c27-quizHeading{margin-bottom:10px}.c27-quizHeading h1{font-size:26px}.c27-quizProgress{margin-bottom:14px}.c27-modernQuiz fieldset.c27-quizQuestion legend{font-size:22px;margin-bottom:12px}.c27-modernQuiz fieldset.c27-quizQuestion label{min-height:46px!important;padding:9px 14px!important}.c27-modernQuiz fieldset.c27-quizQuestion label.is-selected{padding:8px 13px!important}.c27-quizActions{margin-top:14px}}
