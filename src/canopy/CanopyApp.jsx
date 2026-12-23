@@ -282,12 +282,14 @@ function CanopyMotionPreview(){
   {failed?
 
    <img
-    src="/assets/canopy/hero-demo/course-lesson.png"
+    src="/assets/canopy/hero-demo/course-lesson-transparent.svg"
     alt="Preview of the Canopy learning platform"
     width="960"
     height="866"/>
 
    :<>
+
+    <img className="canopyMotionMobileIllustration" src="/assets/canopy/hero-demo/course-lesson-transparent.svg" alt="Preview of the Canopy learning platform" width="960" height="866"/>
 
     <video
      ref={videoRef}
@@ -419,7 +421,7 @@ function Landing(){return <div className="canopyPublic"><PublicTop/><main>
 
 </div></section>
 <section className="canopyCourseIntro canopyCourseIntroEditorial" id="canopy-course"><div className="canopyCourseIntroLead"><h2>Programmes &amp; Courses</h2></div></section>
-<section className="canopyModulePreview">{[['She Leads Africa','Climate leadership and mentorship across Africa.','/she-leads'],['She Leads Asia','Climate leadership and mentorship across Asia.','/she-leads/asia'],['WOMATE Courses','Specialist learning and professional development.','/courses']].map(([title,copy,href],i)=><a className="canopyModuleRow" key={href} href={href}><span className="canopyModuleNo">{String(i+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{copy}</p></div></a>)}</section>
+<section className="canopyModulePreview canopyProgrammeCards">{[[Globe2,'She Leads Africa','Climate leadership and mentorship across Africa.','/she-leads'],[Leaf,'She Leads Asia','Climate leadership and mentorship across Asia.','/she-leads/asia'],[BookOpen,'WOMATE Courses','Specialist learning and professional development.','/courses']].map(([Icon,title,copy,href])=><a className="canopyModuleRow" key={href} href={href}><span className="canopyProgrammeIcon" aria-hidden="true"><Icon size={27} strokeWidth={1.65}/></span><div><h3>{title}</h3><p>{copy}</p></div></a>)}</section>
 <section className="canopyHow"><div><h2>How it works.</h2></div><CanopyHowReveal/></section>
 </main></div>}
 function Auth({mode='login'}){
