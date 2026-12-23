@@ -289,7 +289,7 @@ function CanopyMotionPreview(){
 
    :<>
 
-    <img className="canopyMotionMobileIllustration" src="/assets/canopy/hero-demo/course-lesson-transparent.svg" alt="Preview of the Canopy learning platform" width="960" height="866"/>
+    <img className="canopyMotionMobileIllustration" src="/assets/canopy/hero-demo/course-lesson.png" alt="Woman using the Canopy learning platform on a laptop" width="960" height="866"/>
 
     <video
      ref={videoRef}
@@ -344,7 +344,7 @@ function CanopyHowReveal(){
  </div>;
 }
 function Landing(){return <div className="canopyPublic"><PublicTop/><main>
-<section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy</button><a className="canopySecondary" href="/courses">Explore courses</a></div></div><div className="canopyHeroVisual canopyMotionHero">
+<section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy</button></div></div><div className="canopyHeroVisual canopyMotionHero">
 
  <div className="canopyRings" aria-hidden="true">
   <span/>
