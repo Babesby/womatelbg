@@ -1408,3 +1408,11 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .ca-page .ca-result-card{box-shadow:none}
 .ca-page .ca-result-card>.ca-archive-title{margin-bottom:12px}
 @media(max-width:600px){.ca-page .c27-asiaResultDisclosureToggle{padding:15px;flex-wrap:wrap;gap:8px}.ca-page .c27-asiaResultDisclosureHint{font-size:11px}.ca-page .c27-asiaResultDisclosure>.c27-asiaResultMarks,.ca-page .c27-asiaResultDisclosure>.c27-asiaResultFeedback,.ca-page .c27-asiaResultDisclosure>.c27-resultNote,.ca-page .c27-asiaResultDisclosure>.c27-asiaResultMeta{margin-left:15px;margin-right:15px}}
+
+
+/* Revision status sits on the workspace surface, not in a notification card. */
+.ca-page .ca-revisionNotice{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:2px 0;margin:12px 0 16px;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#1c4c40}
+.ca-page .ca-revisionNotice strong{font-size:15px;font-weight:750}
+.ca-page .ca-revisionNotice span{font-size:13px;color:#657b73}
+.ca-page .c27-asiaResultDisclosureToggle{justify-content:space-between;flex-wrap:nowrap}
+.ca-page .c27-asiaResultDisclosureToggle>span{min-width:0}
