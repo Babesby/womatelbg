@@ -243,7 +243,7 @@ const poster=session?.poster
  .wd27 .wd27-row button{font:inherit;font-size:13px;font-weight:700;color:inherit;background:transparent;border:0;cursor:pointer;padding:8px}
  .wd27 .wd27-session{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);margin:26px 0;overflow:hidden;background:#092f26;color:#fff;border-radius:10px;min-width:0}
  .wd27 .wd27-art{position:relative;min-width:0;min-height:220px;background:#123e32}
- .wd27 .wd27-art img{display:block;width:100%;height:100%;object-fit:cover}
+ .wd27 .wd27-art{display:flex;align-items:center;justify-content:center}.wd27 .wd27-art img{display:block;width:100%;height:100%;max-height:540px;object-fit:contain;object-position:center;background:#123e32}
  .wd27 .wd27-art-label{position:absolute;bottom:12px;left:12px;padding:6px 9px;background:#092f26;color:white;font-size:11px;border-radius:4px}
  .wd27 .wd27-sessioncopy{min-width:0;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:center;gap:12px}
  .wd27 .wd27-sessioncopy small{font-size:11px;letter-spacing:.08em;font-weight:750;color:#d3ebbb}
