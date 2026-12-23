@@ -118,8 +118,22 @@ function Journey({modules,done}){
  return <section className="cx-journey is-compact" aria-label="She Leads progress"><div className="cx-journey-track">{modules.map((m,index)=>{const count=m.lessons.filter(l=>done.has(l.id)).length;const complete=count===m.lessons.length;const active=!complete&&count>0;return <div className={'cx-journey-stop '+(complete?'is-complete':active?'is-active':'')} key={m.id}><div className="cx-journey-node">{complete?<Check size={15}/>:String(index+1).padStart(2,'0')}</div><strong>{stageLabels[index]||('Module '+(index+1))}</strong></div>})}</div></section>;
 }
 
-function Waiting({cohort,data}){
- return <main className="canopyDashboard cx-dashboard"><section className="canopyWelcome cx-welcome"><div><span className="canopyEyebrow">MY CANOPY · {cohort.cohortKey==='she-leads-asia-c1-2027'?'ASIA 2027':'AFRICA 2027'}</span><h1>Welcome.</h1><p>Your place in {cohort.name} is confirmed.</p></div><div className="canopyProgressRing" style={{'--p':'0deg'}}><div><strong>0%</strong><span>complete</span></div></div></section><section className="canopyLockedState"><Lock/><div><h2>Awaiting programme opening</h2><p>Learning access opens {fmt(data?.schedule?.programme_open_date)}. Your course will then open week by week with the cohort.</p></div></section></main>;
+function TypedCanopyWelcome({viewer}){
+ const fullName=String(viewer?.profile?.full_name||viewer?.user?.user_metadata?.full_name||viewer?.user?.email?.split('@')[0]||'Learner').trim();
+ const firstName=fullName.split(/\\s+/)[0]||'Learner';
+ const message=`Welcome ${firstName}`;
+ const [visible,setVisible]=useState(message);
+ useEffect(()=>{
+  if(typeof window==='undefined'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){setVisible(message);return;}
+  setVisible('');let n=0;
+  const timer=window.setInterval(()=>{n++;setVisible(message.slice(0,n));if(n>=message.length)window.clearInterval(timer)},65);
+  return()=>window.clearInterval(timer);
+ },[message]);
+ return <h1 className="c27-typedWelcome" aria-label={message}><span aria-hidden="true">{visible}</span><span className="c27-typingCursor" aria-hidden="true">|</span></h1>;
+}
+
+function Waiting({cohort,data,viewer}){
+ return <main className="canopyDashboard cx-dashboard"><section className="canopyWelcome cx-welcome"><div><TypedCanopyWelcome viewer={viewer}/><p>Your place in {cohort.name} is confirmed.</p></div><div className="canopyProgressRing" style={{'--p':'0deg'}}><div><strong>0%</strong><span>complete</span></div></div></section><section className="canopyLockedState"><Lock/><div><h2>Awaiting programme opening</h2><p>Learning access opens {fmt(data?.schedule?.programme_open_date)}. Your course will then open week by week with the cohort.</p></div></section></main>;
 }
 
 function Home({cohort,modules,data,done,tester,viewer,previewCelebration=false}){
@@ -260,7 +274,7 @@ function Home({cohort,modules,data,done,tester,viewer,previewCelebration=false})
  `}</style>
 
  <section className="canopyWelcome cx-welcome">
-  <div><h1>Welcome back.</h1></div>
+  <div><TypedCanopyWelcome viewer={viewer}/></div>
   <div className="canopyProgressRing" style={{'--p':`${pct*3.6}deg`}}>
    <div><strong>{pct}%</strong><span>complete</span></div>
   </div>
@@ -1288,7 +1302,7 @@ export default function Canopy2027Learning({viewer,cohortKey,section='overview',
  if(!cohort)return null;
  if(error&&loadedScope===scope)return <main className="canopyDashboard"><section className="canopyLockedState"><ShieldCheck/><div><h2>Canopy could not load this cohort.</h2><p>{error}</p><button className="canopySecondary" onClick={load}>Retry</button></div></section></main>;
  if(!data||loadedScope!==scope)return <main className="canopyDashboard" role="status"><section className="canopyLockedState"><BookOpen/><div><h2>Loading your cohort workspace…</h2><p>Retrieving your learning records.</p></div></section></main>;
- if(!tester&&data.programme_open===false&&!(cohortKey==='she-leads-asia-c1-2027'&&section==='certificate'))return <Waiting cohort={cohort} data={data}/>;
+ if(!tester&&data.programme_open===false&&!(cohortKey==='she-leads-asia-c1-2027'&&section==='certificate'))return <Waiting cohort={cohort} data={data} viewer={viewer}/>;
  const match=path.match(/^\/canopy\/course\/she-leads\/([^/]+)\/([^/]+)$/);
  if(match){
    const module=modules.find(m=>m.id===match[1]);
