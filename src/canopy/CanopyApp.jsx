@@ -926,9 +926,9 @@ function Profile({viewer,onReload}){
  return <main className="canopyProfile canopyProfileSettings canopyProfileModern">
   <header className="canopyProfilePageHead">
    <div>
-    <span className="canopyEyebrow">PROFILE & SETTINGS</span>
+    <span className="canopyEyebrow"></span>
     <h1>Account settings</h1>
-    <p>Manage your participant details, appearance and programme access.</p>
+    <p></p>
    </div>
    <div className="canopyProfilePageStatus">
     <span className={courseActive?'isActive':'isWaiting'}><span className="canopyStatusDot"/>{courseActive?'Course access active':'Awaiting course access'}</span>
@@ -960,12 +960,12 @@ function Profile({viewer,onReload}){
       <label>Full name
        <input required minLength="2" maxLength="120" value={name} disabled={!participantEditable}
         onChange={e=>setName(e.target.value)} autoComplete="name"/>
-       <small>Certificate names are protected after a certificate has been issued.</small>
+       <small></small>
       </label>
       <label>Country
        <div className="canopyFieldWithIcon"><Globe2 size={17}/><input required minLength="2" maxLength="80" value={country} disabled={!participantEditable}
         onChange={e=>setCountry(e.target.value)} autoComplete="country-name" placeholder="Your country"/></div>
-       <small>Used for programme records and cohort reporting.</small>
+       <small></small>
       </label>
      </div>
      <div className="canopyInlineSetting canopyInlineSettingReadOnly">
@@ -977,15 +977,15 @@ function Profile({viewer,onReload}){
 
     {participantEditable&&<form className="canopyProfileSection canopyPublicProfileSection" onSubmit={savePublicProfile}>
      <div className="canopyProfileSectionHead">
-      <div><h2>Public Profile & Talent Network</h2><p>Control how you appear to other verified She Leads participants. Your email and private contact details are never shown here.</p></div>
+      <div><h2>Public Profile & Talent Network</h2><p>Control how you appear to other verified She Leads participants. </p></div>
      </div>
      <div className="canopyPublicProfilePhotoRow">
       <div className="canopyProfileAvatar canopyProfileAvatarPhoto" aria-hidden="true">{avatarPreview?<img src={avatarPreview} alt=""/>:initials}</div>
-      <div className="canopyPublicProfilePhotoCopy"><b>Profile photo</b><span>Optional. Canopy crops and compresses your image to 400 x 400. If you do not add one, your initials are shown.</span><div className="canopyPublicProfilePhotoButtons"><label className="canopyPhotoButton"><Camera size={15}/><span>{busy==='photo'?'Processing...':avatarPath?'Change photo':'Add profile photo'}</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy==='photo'} onChange={changeProfilePhoto}/></label>{avatarPath&&<button type="button" className="canopyPhotoRemove" disabled={busy==='photo'} onClick={removeProfilePhoto}><Trash2 size={14}/> Remove photo</button>}</div></div>
+      <div className="canopyPublicProfilePhotoCopy"><b>Profile photo</b><span></span><div className="canopyPublicProfilePhotoButtons"><label className="canopyPhotoButton"><Camera size={15}/><span>{busy==='photo'?'Processing...':avatarPath?'Change photo':'Add profile photo'}</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy==='photo'} onChange={changeProfilePhoto}/></label>{avatarPath&&<button type="button" className="canopyPhotoRemove" disabled={busy==='photo'} onClick={removeProfilePhoto}><Trash2 size={14}/> Remove photo</button>}</div></div>
      </div>
      <div className="canopyPublicProfileToggles">
-      <label><input type="checkbox" checked={!!talent.discoverable} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,discoverable:e.target.checked}))}/><span><b>Show me in the participant directory</b><small>Other verified WOMATE Canopy participants can discover your public profile.</small></span></label>
-      <label><input type="checkbox" checked={!!talent.collaboration_open} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,collaboration_open:e.target.checked}))}/><span><b>Open to collaboration</b><small>Lets other participants send you a collaboration request through Canopy.</small></span></label>
+      <label><input type="checkbox" checked={!!talent.discoverable} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,discoverable:e.target.checked}))}/><span><b>Show me in the participant directory</b><small></small></span></label>
+      <label><input type="checkbox" checked={!!talent.collaboration_open} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,collaboration_open:e.target.checked}))}/><span><b>Open to collaboration</b><small></small></span></label>
      </div>
      <div className="canopyProfileFields">
       <label>Professional headline
@@ -1014,7 +1014,7 @@ function Profile({viewer,onReload}){
 
     <section className="canopyProfileSection">
      <div className="canopyProfileSectionHead">
-      <div><h2>Programme access</h2><p>Your current Canopy account and cohort access.</p></div>
+      <div><h2>Programme access</h2><p></p></div>
      </div>
      <div className="canopyProfileAccessRows">
       <div><span>Account type</span><strong>{role==='tester'?'Tester':'Participant'}</strong></div>
@@ -1024,7 +1024,7 @@ function Profile({viewer,onReload}){
 
     {canRequestDeletion&&<section className="canopyProfileSection canopyProfileDangerSection">
      <div className="canopyProfileSectionHead">
-      <div><h2>Delete account</h2><p>Request deletion when you no longer want to use Canopy. WOMATE reviews programme records before permanent deletion.</p></div>
+      <div><h2>Delete account</h2><p></p></div>
      </div>
      {pending
       ? <div className="canopyDeletionPending"><b>Deletion requested</b><span>Your request is awaiting WOMATE review.</span></div>
