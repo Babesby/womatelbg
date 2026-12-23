@@ -269,7 +269,15 @@ function templateFrame(ctx,w,h,u,pad,palette,id){
   }else if(id==='voices'){
     ctx.globalAlpha=.13;ctx.beginPath();ctx.moveTo(0,h*.46);ctx.bezierCurveTo(w*.36,h*.36,w*.67,h*.61,w,h*.40);ctx.lineTo(w,h*.79);ctx.lineTo(0,h*.79);ctx.closePath();ctx.fill();
     ctx.globalAlpha=.75;ctx.fillRect(pad,h*.075,u*.12,u*.008);rule(pad,h*.79,w-pad,h*.79);
-  }else if(id==='coastal'){
+  }else if(id==='atelier'){ctx.globalAlpha=.65;rule(pad,h*.08,w-pad,h*.08);rule(pad,h*.76,w-pad,h*.76);ctx.globalAlpha=.13;ctx.fillRect(w*.57,h*.1,w*.36,h*.64)}
+  else if(id==='archive'){ctx.globalAlpha=.75;ctx.strokeRect(pad*.65,pad*.65,w-pad*1.3,h-pad*1.3);ctx.globalAlpha=.12;ctx.fillRect(w*.09,h*.63,w*.82,h*.11)}
+  else if(id==='riso'){ctx.globalAlpha=.18;ctx.beginPath();ctx.arc(w*.76,h*.48,u*.37,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.7;ctx.fillRect(pad,h*.08,u*.17,u*.014)}
+  else if(id==='gallery'){ctx.globalAlpha=.75;rule(pad,h*.1,w-pad,h*.1);rule(pad,h*.78,w-pad,h*.78);ctx.globalAlpha=.12;ctx.strokeRect(w*.38,h*.3,w*.53,h*.4)}
+  else if(id==='blueprint'){ctx.globalAlpha=.65;ctx.strokeRect(w*.53,h*.2,w*.38,h*.51);ctx.globalAlpha=.8;rule(pad,h*.1,w-pad,h*.1)}
+  else if(id==='field'){ctx.globalAlpha=.8;ctx.fillRect(pad,h*.08,u*.11,u*.01);ctx.globalAlpha=.16;ctx.fillRect(w*.04,h*.72,w*.92,h*.04)}
+  else if(id==='terra'){ctx.globalAlpha=.14;for(let i=0;i<6;i++){ctx.beginPath();ctx.ellipse(w*.72,h*.54,w*(.1+i*.06),h*(.09+i*.04),-.2,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=.7;rule(pad,h*.78,w-pad,h*.78)}
+  else if(id==='marble'){ctx.globalAlpha=.65;rule(pad,h*.08,w-pad,h*.08);ctx.globalAlpha=.13;ctx.beginPath();ctx.ellipse(w*.65,h*.5,w*.32,h*.26,.35,0,Math.PI*2);ctx.fill()}
+  else if(id==='coastal'){
     ctx.globalAlpha=.16;ctx.beginPath();ctx.ellipse(w*.58,h*.58,w*.40,h*.22,-.12,0,Math.PI*2);ctx.fill();
     ctx.globalAlpha=.65;rule(pad,h*.075,w-pad,h*.075);
   }
