@@ -5848,3 +5848,9 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 .ct-directoryFilters .ct-filterSelect{color:#284e47!important;font-size:12px!important}
 .ct-directoryFilters select option{color:#153e39;background:#fff}
 }
+
+/* Asia course progress replaces the removed arrows on desktop; remains below title on narrow screens. */
+.canopyCoursePage .canopyCurriculum .canopyModuleRow .canopyModuleArrow{display:flex!important;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;min-width:0;margin-left:auto;text-align:right}
+.canopyCoursePage .canopyCurriculum .canopyModuleProgressDesktop{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+.canopyCoursePage .canopyCurriculum .canopyModuleProgressMobile{display:none}
+@media(max-width:700px){.canopyCoursePage .canopyCurriculum .canopyModuleProgressDesktop{display:none!important}.canopyCoursePage .canopyCurriculum .canopyModuleProgressMobile{display:block!important;font-size:12px}.canopyCoursePage .canopyCurriculum .canopyModuleRow .canopyModuleArrow{max-width:40%;margin-left:auto}.canopyCoursePage .canopyCurriculum .canopyModuleOpenDate{white-space:normal;overflow-wrap:anywhere;font-size:11px}}
