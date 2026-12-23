@@ -304,8 +304,6 @@ function CanopyMotionPreview(){
      onError={()=>setFailed(true)}
     />
 
-    <img className="canopyMotionMobilePoster" src="/assets/canopy/hero-demo/course-lesson.png" alt="Canopy learning platform preview" loading="eager"/>
-
     <button
      type="button"
      className="canopyMotionToggle"
@@ -324,6 +322,25 @@ function CanopyMotionPreview(){
 
 }
 
+function CanopyHowReveal(){
+ const rootRef=React.useRef(null);
+ React.useEffect(()=>{
+  const node=rootRef.current;
+  if(!node)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){node.classList.add('is-visible');return;}
+  if(!('IntersectionObserver' in window)){node.classList.add('is-visible');return;}
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){
+    node.classList.add('is-visible');observer.disconnect();
+   }
+  },{threshold:0.12});
+  observer.observe(node);
+  return()=>observer.disconnect();
+ },[]);
+ return <div ref={rootRef} className="canopyHowReveal">
+  <div className="canopyHowIcons canopyHowAnimated">{[[BookMarked,'Learn','Explore your lessons and resources.'],[UsersRound,'Connect','Engage with peers and experts.'],[PenLine,'Apply','Put knowledge into practice.'],[TrendingUp,'Advance','Track progress in your programme.']].map(([Icon,title,copy],index)=><article key={title} style={{'--step':index}}><div className="canopyHowIcon"><Icon/></div><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
+ </div>;
+}
 function Landing(){return <div className="canopyPublic"><PublicTop/><main>
 <section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy</button><a className="canopySecondary" href="/courses">Explore courses</a></div></div><div className="canopyHeroVisual canopyMotionHero">
 
@@ -403,7 +420,7 @@ function Landing(){return <div className="canopyPublic"><PublicTop/><main>
 </div></section>
 <section className="canopyCourseIntro canopyCourseIntroEditorial" id="canopy-course"><div className="canopyCourseIntroLead"><h2>Programmes &amp; Courses</h2></div></section>
 <section className="canopyModulePreview">{[['She Leads Africa','Climate leadership and mentorship across Africa.','/she-leads'],['She Leads Asia','Climate leadership and mentorship across Asia.','/she-leads/asia'],['WOMATE Courses','Specialist learning and professional development.','/courses']].map(([title,copy,href],i)=><a className="canopyModuleRow" key={href} href={href}><span className="canopyModuleNo">{String(i+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{copy}</p></div></a>)}</section>
-<section className="canopyHow"><div><h2>How it works.</h2></div><div className="canopyHowIcons canopyHowAnimated">{[[BookMarked,'Learn','Explore your lessons and resources.'],[UsersRound,'Connect','Engage with peers and experts.'],[PenLine,'Apply','Put knowledge into practice.'],[TrendingUp,'Advance','Track progress in your programme.']].map(([Icon,title,copy])=><article key={title} style={{'--step':[['Learn','Connect','Apply','Advance'].indexOf(title)]}}><div className="canopyHowIcon"><Icon/></div><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
+<section className="canopyHow"><div><h2>How it works.</h2></div><CanopyHowReveal/></section>
 </main></div>}
 function Auth({mode='login'}){
  useEffect(()=>{try{if(new URLSearchParams(window.location.search).get('next')==='courses')sessionStorage.setItem('womate_courses_signin_return','1')}catch{}},[]);
