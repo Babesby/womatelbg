@@ -351,7 +351,7 @@ async function renderCampaign(form,scale=1){
     if(template.id==='framed'){ctx.globalAlpha=.65;ctx.strokeStyle=palette.accent;ctx.lineWidth=u*.003;ctx.strokeRect(u*.036,u*.036,w-u*.072,h-u*.072)}
     ctx.restore();
     templateFrame(ctx,w,h,u,pad,palette,template.id);
-    if(art){
+    if(art&&!form.hidden?.image){
       ctx.save();const imagePosition=pos('image',.5,.5);ctx.translate((imagePosition.x-.5)*w,(imagePosition.y-.5)*h);
       const native=layout===template.graphicLayout;
       if(native&&template.id==='energy')drawGraphicContain(ctx,art,w*.53,h*.15,w*.45,h*.66,1);
@@ -375,28 +375,28 @@ async function renderCampaign(form,scale=1){
     const textW=split?w*.43-pad*.35:template.id==='justice'&&watermark?w*.68:w-pad*2;
     const bodyFont=Math.min(u*(['nature','water','justice'].includes(template.id)?.086:.076),textW*.16);
     ctx.textBaseline='top';ctx.textAlign='left';
-    ctx.fillStyle=palette.accent;ctx.font='700 '+Math.round(u*.023)+'px Arial';wrap(ctx,form.cause.toUpperCase(),pos('cause',pad/w,.09).x*w,pos('cause',pad/w,.09).y*h,textW,u*.032,2);
+    ctx.fillStyle=palette.accent;ctx.font='700 '+Math.round(u*.023)+'px Arial';if(!form.hidden?.cause)wrap(ctx,form.cause.toUpperCase(),pos('cause',pad/w,.09).x*w,pos('cause',pad/w,.09).y*h,textW,u*.032,2);
     ctx.fillStyle=palette.text;
     const maxMsgHeight=split?h*.39:h*.23;
     let fs=Math.round(bodyFont);const words=msg.split(/\s+/);let lines=[];
     function lineFit(){ctx.font=(font.style?font.style+' ':'')+font.weight+' '+fs+'px '+font.family;let line='';const res=[];for(const word of words){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>textW){res.push(line);line=word}else line=next}if(line)res.push(line);return res}
     do{lines=lineFit();if(lines.length*fs*1.12<=maxMsgHeight&&lines.every(line=>ctx.measureText(line).width<=textW))break;fs-=2}while(fs>u*.028);
-    lines=lineFit();ctx.textAlign=centered?'center':'left';lines.forEach((line,i)=>ctx.fillText(line,pos('message',centered?.5:pad/w,.16).x*w,pos('message',centered?.5:pad/w,.16).y*h+i*fs*1.12,textW));ctx.textAlign='left';
+    lines=lineFit();ctx.textAlign=centered?'center':'left';if(!form.hidden?.message)lines.forEach((line,i)=>ctx.fillText(line,pos('message',centered?.5:pad/w,.16).x*w,pos('message',centered?.5:pad/w,.16).y*h+i*fs*1.12,textW));ctx.textAlign='left';
     const footerY=split?h*.65:h*.82;
-    ctx.fillStyle=palette.text;ctx.globalAlpha=.86;ctx.font='500 '+Math.round(u*.024)+'px Arial';wrap(ctx,'For '+form.audience,pos('audience',pad/w,footerY/h).x*w,pos('audience',pad/w,footerY/h).y*h,textW,u*.032,2);ctx.globalAlpha=1;
+    ctx.fillStyle=palette.text;ctx.globalAlpha=.86;ctx.font='500 '+Math.round(u*.024)+'px Arial';if(!form.hidden?.audience)wrap(ctx,'For '+form.audience,pos('audience',pad/w,footerY/h).x*w,pos('audience',pad/w,footerY/h).y*h,textW,u*.032,2);ctx.globalAlpha=1;
     const btnText=form.actionTarget;let btnFont=Math.round(u*.022);ctx.font='700 '+btnFont+'px Arial';const maxBtnW=split?textW:w-pad*2;
     while(ctx.measureText(btnText).width+u*.06>maxBtnW&&btnFont>u*.013){btnFont--;ctx.font='700 '+btnFont+'px Arial'}
     const btnW=Math.min(maxBtnW,ctx.measureText(btnText).width+u*.06),btnH=u*.055,btnY=Math.min(h*.89,footerY+u*.079);
-    ctx.fillStyle=palette.accent;roundRectPath(ctx,pos('action',pad/w,btnY/h).x*w,pos('action',pad/w,btnY/h).y*h,btnW,btnH,form.buttonShape==='Pill'?btnH/2:u*.008);ctx.fill();ctx.fillStyle=['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)?'#FFFFFF':'#162C26';ctx.textBaseline='middle';ctx.fillText(btnText,pos('action',pad/w,btnY/h).x*w+u*.03,pos('action',pad/w,btnY/h).y*h+btnH/2,btnW-u*.06);
+    if(!form.hidden?.action){ctx.fillStyle=palette.accent;roundRectPath(ctx,pos('action',pad/w,btnY/h).x*w,pos('action',pad/w,btnY/h).y*h,btnW,btnH,form.buttonShape==='Pill'?btnH/2:u*.008);ctx.fill();ctx.fillStyle=['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)?'#FFFFFF':'#162C26';ctx.textBaseline='middle';ctx.fillText(btnText,pos('action',pad/w,btnY/h).x*w+u*.03,pos('action',pad/w,btnY/h).y*h+btnH/2,btnW-u*.06)}
     const logo=await loadImage('/assets/canopy/auth/canopy-logo-white.png');ctx.globalAlpha=.83;
-    const logoW=Math.min(w*.15,u*.15);if(logo&&!['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)){const lh=logoW*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,pos('logo',(w-pad-logoW)/w,(h-u*.034-lh)/h).x*w,pos('logo',(w-pad-logoW)/w,(h-u*.034-lh)/h).y*h,logoW,lh)}else{ctx.fillStyle=palette.text;ctx.font='700 '+Math.round(u*.014)+'px Arial';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('CANOPY / WOMATE',pos('logo',(w-pad)/w,(h-u*.035)/h).x*w,pos('logo',(w-pad)/w,(h-u*.035)/h).y*h,u*.25)}ctx.globalAlpha=1;
+    const logoW=Math.min(w*.15,u*.15);if(logo&&!['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)){const lh=logoW*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,w-pad-logoW,h-u*.034-lh,logoW,lh)}else{ctx.fillStyle=palette.text;ctx.font='700 '+Math.round(u*.014)+'px Arial';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('CANOPY / WOMATE',w-pad,h-u*.035,u*.25)}ctx.globalAlpha=1;
     return c;
 }
 
 export default function CanopyCanvas({viewer,cohortKey,tester=false}){
-  const initial={template:'blank',typeface:'Modern sans',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'paper',texture:'none',buttonShape:'Pill',graphic:'none',graphicLayout:'Smart fit',element:'none',elements:[],positions:{},message:''};
+  const initial={template:'blank',typeface:'Modern sans',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'paper',texture:'none',buttonShape:'Pill',graphic:'none',graphicLayout:'Smart fit',element:'none',elements:[],positions:{},hidden:{},message:''};
   const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
-  const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,k==='elements'?(Array.isArray(saved[k])?saved[k].filter(item=>item&&typeof item.type==='string'&&Number.isFinite(item.x)&&Number.isFinite(item.y)).slice(0,30):v):k==='positions'?(saved[k]&&typeof saved[k]==='object'?saved[k]:v):typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
+  const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,k==='elements'?(Array.isArray(saved[k])?saved[k].filter(item=>item&&typeof item.type==='string'&&Number.isFinite(item.x)&&Number.isFinite(item.y)).slice(0,30):v):(k==='positions'||k==='hidden')?(saved[k]&&typeof saved[k]==='object'?saved[k]:v):typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
   useEffect(()=>{if(draftKey)try{localStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
   const [history,setHistory]=useState({past:[],future:[]});
   const current=useRef(form);current.current=form;
@@ -422,15 +422,17 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
     return()=>{observer.disconnect();window.removeEventListener('resize',resize)};
   },[dims]);
   const addElement=id=>{if(id==='none'){setForm(f=>({...f,elements:[],element:'none'}));return}setForm(f=>({...f,elements:[...(f.elements||[]).slice(-29),{id:Date.now()+Math.random(),type:id,x:.76,y:.69}],element:id}))};
+  const [selection,setSelection]=useState(null);
+  const removeSelected=()=>{if(!selection)return;setForm(f=>selection.kind==='element'?({...f,elements:(f.elements||[]).filter(item=>item.id!==selection.id)}):selection.id==='image'?({...f,graphic:'none',hidden:{...f.hidden,image:true}}):({...f,hidden:{...f.hidden,[selection.id]:true}}));setSelection(null)};
   const canvasPoint=e=>{const canvas=previewRef.current;if(!canvas)return null;const rect=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height))}};
   const startDrag=e=>{const point=canvasPoint(e);if(!point)return;const items=form.elements||[];let index=-1;for(let i=items.length-1;i>=0;i--)if(Math.hypot((items[i].x-point.x)*dims[0],(items[i].y-point.y)*dims[1])<Math.min(...dims)*.19){index=i;break}
     const layout=form.graphicLayout;const split=layout==='Right scene';const footerY=split?.65:.82;
-    const anchors=[['logo',.83,.94,.2,.12],['action',.075,Math.min(.89,footerY+.079),.45,.09],['audience',.075,footerY,.7,.06],['message',split?.075:.075,.16,split?.45:.85,.32],['cause',.075,.09,.65,.07],['image',.5,.5,.85,.7]];
-    const selected=index>=0?{kind:'element',id:items[index].id,x:items[index].x,y:items[index].y}:anchors.map(([id,x,y,w,h])=>{const p=form.positions?.[id]||{x,y};return {kind:'position',id,x:p.x,y:p.y,w,h}}).find(a=>{if(a.id==='image'&&form.graphic==='none')return false;if(form.template==='blank'&&!form.message&&['logo','action','audience','message','cause'].includes(a.id))return false;return a.id==='image'?(Math.abs(point.x-a.x)<a.w*.5&&Math.abs(point.y-a.y)<a.h*.5):(point.x>=a.x-.04&&point.x<=a.x+a.w&&point.y>=a.y-.04&&point.y<=a.y+a.h)});
-    if(!selected)return;dragRef.current={...selected,dx:selected.x-point.x,dy:selected.y-point.y,before:current.current};e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
+    const anchors=[['action',.075,Math.min(.89,footerY+.079),.45,.09],['audience',.075,footerY,.7,.06],['message',split?.075:.075,.16,split?.45:.85,.32],['cause',.075,.09,.65,.07],['image',.5,.5,.85,.7]];
+    const selected=index>=0?{kind:'element',id:items[index].id,x:items[index].x,y:items[index].y}:anchors.map(([id,x,y,w,h])=>{const p=form.positions?.[id]||{x,y};return {kind:'position',id,x:p.x,y:p.y,w,h}}).find(a=>{if(a.id==='image'&&(form.graphic==='none'||form.hidden?.image))return false;if(form.hidden?.[a.id])return false;if(form.template==='blank'&&!form.message&&['logo','action','audience','message','cause'].includes(a.id))return false;return a.id==='image'?(Math.abs(point.x-a.x)<a.w*.5&&Math.abs(point.y-a.y)<a.h*.5):(point.x>=a.x-.04&&point.x<=a.x+a.w&&point.y>=a.y-.04&&point.y<=a.y+a.h)});
+    if(!selected)return;setSelection({kind:selected.kind,id:selected.id,x:selected.x,y:selected.y});dragRef.current={...selected,dx:selected.x-point.x,dy:selected.y-point.y,before:current.current};e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
   const moveDrag=e=>{if(!dragRef.current)return;const point=canvasPoint(e);if(!point)return;const {id,dx,dy,kind}=dragRef.current;const x=Math.max(.02,Math.min(.98,point.x+dx)),y=Math.max(.02,Math.min(.98,point.y+dy));setRawForm(f=>{const next=kind==='element'?{...f,elements:(f.elements||[]).map(item=>item.id===id?{...item,x,y}:item)}:{...f,positions:{...(f.positions||{}),[id]:{x,y}}};current.current=next;return next})};
   const stopDrag=()=>{const drag=dragRef.current;dragRef.current=null;if(drag&&JSON.stringify(drag.before)!==JSON.stringify(current.current))setHistory(h=>({past:[...h.past.slice(-49),drag.before],future:[]}))};
-  const applyTemplate=t=>setForm(f=>({...f,template:t.id,palette:t.palette,texture:t.texture,graphic:t.graphic,graphicLayout:t.graphicLayout,typeface:t.typeface,positions:{}}));
+  const applyTemplate=t=>setForm(f=>({...f,template:t.id,palette:t.palette,texture:t.texture,graphic:t.graphic,graphicLayout:t.graphicLayout,typeface:t.typeface,positions:{},hidden:{}}));
   useEffect(()=>{const seq=++renderSequence.current;renderCampaign(form).then(c=>{if(seq!==renderSequence.current||!previewRef.current)return;const dest=previewRef.current;dest.width=c.width;dest.height=c.height;dest.getContext('2d').drawImage(c,0,0)}).catch(()=>{if(seq===renderSequence.current)setNote('Preview could not be rendered.')});return()=>{renderSequence.current++}},[form]);
   const makeBlob=async()=>{const c=await renderCampaign(form);return new Promise(resolve=>c.toBlob(resolve,exportType==='jpeg'?'image/jpeg':'image/png',.94))};
   async function download(){
