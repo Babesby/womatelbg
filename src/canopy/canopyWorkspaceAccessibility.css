@@ -226,3 +226,23 @@ html[data-canopy-theme="dark"] .cgrad-2027 :focus-visible{
  .canopyApp.canopySidebarCollapsed>.canopySidebar{display:none!important}
  .canopyApp.canopySidebarCollapsed>.canopyMain{width:100%!important;max-width:100%!important;margin-left:0!important;flex:1 1 auto!important}
 }
+
+
+/* Corrected Chat-style collapse: shrink LEFT navigation, never the main workspace. */
+@media(min-width:901px){
+ .canopyApp.canopySidebarCollapsed:not(.canopyOpsShell):not(.clf-focus-shell){display:grid!important;grid-template-columns:64px minmax(0,1fr)!important}
+ .canopyApp.canopySidebarCollapsed>.canopySidebar{display:flex!important;position:sticky!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important;left:auto!important;width:64px!important;min-width:64px!important;max-width:64px!important;flex-basis:auto!important;height:100vh!important;padding:16px 8px!important;border-right:1px solid var(--canopy-line)!important;overflow:hidden!important}
+ .canopyApp.canopySidebarCollapsed>.canopyMain{display:block!important;min-width:0!important;width:100%!important;max-width:100%!important;grid-column:2!important;margin:0!important}
+ .canopySidebarInsideToggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;background:transparent;border:0;border-radius:8px;color:#28564d;cursor:pointer}
+ .canopySidebarInsideToggle:hover{background:#eaf3ee}
+ .canopySidebarInsideToggle:focus-visible{outline:2px solid #147965;outline-offset:2px}
+ .canopyApp.canopySidebarCollapsed .canopySideTop{justify-content:center}
+ .canopyApp.canopySidebarCollapsed .canopySideTop>*:not(.canopySidebarInsideToggle){display:none!important}
+ .canopyApp.canopySidebarCollapsed .canopySidebar>nav:not(.canopyCollapsedRail),.canopyApp.canopySidebarCollapsed .canopySideBottom,.canopyApp.canopySidebarCollapsed .canopyTesterCohortContext{display:none!important}
+ .canopyApp .canopyCollapsedRail{display:none!important}
+ .canopyApp.canopySidebarCollapsed .canopyCollapsedRail{display:flex!important;flex-direction:column;align-items:center;gap:10px;margin-top:30px;width:100%;overflow:visible}
+ .canopyApp.canopySidebarCollapsed .canopyCollapsedRail button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:10px;background:transparent;color:#24574c;cursor:pointer}
+ .canopyApp.canopySidebarCollapsed .canopyCollapsedRail button:hover{background:#eaf3ee}
+ .canopyApp.canopySidebarCollapsed .canopyCollapsedRail button:focus-visible{outline:2px solid #147965}
+}
+@media(max-width:900px){.canopySidebarInsideToggle,.canopyCollapsedRail{display:none!important}}
