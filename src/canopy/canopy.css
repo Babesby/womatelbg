@@ -5477,3 +5477,21 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
  .canopyMain :is(.co-filters,.cf-types,.ct-chatInbox){overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
  .canopyMain :is(.co-filters,.cf-types,.ct-chatInbox)::-webkit-scrollbar{display:none}
 }
+
+
+/* Public CANOPY landing: mobile-first editorial polish */
+.canopyPublicLogin{width:44px;height:44px;justify-content:center;flex:none;border-radius:50%;border:1px solid rgba(14,77,74,.15);background:#f6faf7}
+.canopyPublicLogin:hover,.canopyPublicLogin:focus-visible{background:#edf5ef}
+.canopyMotionMobilePoster{display:none!important}
+.canopyHowAnimated article{animation:canopyHowEnter .75s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--step,0)*110ms)}
+@keyframes canopyHowEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+ .canopyPublicTop{gap:16px}
+ .canopyPublicLogin{width:42px;height:42px;padding:0}
+ .canopyMotionFrame{background:#fff;overflow:hidden;border-radius:16px}
+ .canopyMotionFrame video{display:none!important}
+ .canopyMotionFrame .canopyMotionMobilePoster{display:block!important;width:100%;height:100%;object-fit:contain;background:#fff}
+ .canopyMotionFrame .canopyMotionToggle{display:none}
+ .canopyHowAnimated article{animation-duration:.65s}
+}
+@media(prefers-reduced-motion:reduce){.canopyHowAnimated article{animation:none!important}}
