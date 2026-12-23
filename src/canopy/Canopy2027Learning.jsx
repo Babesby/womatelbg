@@ -120,7 +120,7 @@ function Journey({modules,done}){
 
 function TypedCanopyWelcome({viewer}){
  const fullName=String(viewer?.profile?.full_name||viewer?.user?.user_metadata?.full_name||viewer?.user?.email?.split('@')[0]||'Learner').trim();
- const firstName=fullName.split(/\\s+/)[0]||'Learner';
+ const firstName=fullName.split(/\s+/)[0]||'Learner';
  const message=`Welcome ${firstName}`;
  const [visible,setVisible]=useState(message);
  useEffect(()=>{
