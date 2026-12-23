@@ -31,7 +31,7 @@ export function GraduateOpportunitiesNotice({viewer,onOpen=()=>go('/canopy/gradu
    <h2 id="cgo-modal-title">Graduate opportunities</h2>
    <p>Remote internships, volunteering and project work, subject to host availability.</p>
    <div className="cgo-actions"><button type="button" className="cgo-primary" onClick={()=>{close();onOpen()}}>Explore graduate opportunities <ArrowRight size={17}/></button><button type="button" onClick={close}>Maybe later</button></div>
-   <small>No application fee. Offers are not guaranteed.</small>
+   <small></small>
   </section>
  </div>;
 }
@@ -79,7 +79,7 @@ export default function CanopyGraduateOpportunities({viewer,tester=false}){
     <label className="cgo-checkbox"><input type="checkbox" required checked={form.consent_share} onChange={e=>update('consent_share',e.target.checked)}/> I consent to WOMATE reviewing my information and, after curation, sharing relevant application details with prospective host organisations for placement consideration. I understand that participation is voluntary and no placement is guaranteed.</label>
     {error&&<p className="cgo-error" role="alert">{error}</p>}
     {tester?<button className="cgo-primary" type="button" disabled>Tester preview · submission disabled</button>:<button className="cgo-primary" type="submit" disabled={busy||form.placement_types.length===0||form.work_areas.length===0||!form.consent_share}>{busy?'Submitting…':'Submit expression of interest'} <ArrowRight size={17}/></button>}
-    <p className="cgo-privacy"><ShieldCheck size={17}/><span>Only authorised WOMATE administrators can access your full application. WOMATE will not automatically email your details to a partner.</span></p>
+    <p className="cgo-privacy"><ShieldCheck size={17}/><span></span></p>
    </div></section>
   </form>}
  </main>;
