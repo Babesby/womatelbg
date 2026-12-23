@@ -5557,3 +5557,36 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
  .canopyProgrammePaths .canopyModuleRow h3{margin:4px 0;font-size:23px}
  .canopyProgrammePaths .canopyModuleRow p{margin:0 0 9px}
 }
+
+
+/* Desktop-only public pathway presentation, matching the original pathway selector.
+   No mobile styles or mobile layout changes in this revision. */
+@media(min-width:769px){
+ .canopyPublic .canopyProgrammePaths{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,76px);
+  align-items:start;width:100%;max-width:1240px;margin-inline:auto;
+ }
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:0;min-width:0;padding:8px 0 18px;text-align:center;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  text-decoration:none;transform:none;
+ }
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow:nth-child(1){order:2}
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow:nth-child(2){order:1}
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow:nth-child(3){order:3}
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow .canopyModuleNo{display:none}
+ .canopyPublic .canopyProgrammePaths .canopyPathIcon{
+  display:grid;place-items:center;width:116px;height:116px;flex:none;
+  margin:0 0 24px;border-radius:30px;background:#eaf6ef;color:#07592e;
+ }
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow:nth-child(1) .canopyPathIcon{background:#f1eef9}
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow:nth-child(3) .canopyPathIcon{background:#480858;color:#fff}
+ .canopyPublic .canopyProgrammePaths .canopyPathIcon img{width:82px;height:82px;object-fit:contain}
+ .canopyPublic .canopyProgrammePaths .canopyPathIcon svg{width:55px;height:55px;stroke-width:2;fill:currentColor;stroke:#fff}
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow h3{
+  margin:0;color:#0e4d4a;font-size:clamp(22px,2vw,30px);line-height:1.2;font-weight:800
+ }
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow p{display:none}
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow:hover .canopyPathIcon{transform:translateY(-4px);transition:transform .22s ease}
+}
