@@ -60,6 +60,20 @@ function drawDesignElement(ctx,element,w,h,palette,position){
  if(element==='speech'){ctx.beginPath();ctx.moveTo(x-r,y-r*.65);ctx.lineTo(x+r,y-r*.65);ctx.lineTo(x+r,y+r*.45);ctx.lineTo(x-r*.1,y+r*.45);ctx.lineTo(x-r*.55,y+r);ctx.lineTo(x-r*.55,y+r*.45);ctx.lineTo(x-r,y+r*.45);ctx.closePath();ctx.stroke()}
  if(element==='bars'){for(let i=0;i<5;i++)ctx.fillRect(x-r+i*r*.43,y+r*(.75-i*.34),r*.24,r*(.25+i*.34))}
  if(element.startsWith('doodle-')||element.startsWith('character-')){
+  if(element==='character-explorer'||element==='character-artist'||element==='character-gardener'||element==='character-scientist'){
+    const explorer=element==='character-explorer',artist=element==='character-artist',gardener=element==='character-gardener',scientist=element==='character-scientist';
+    ctx.globalAlpha=.95;ctx.lineWidth=r*.07;
+    ctx.beginPath();ctx.arc(x,y-r*.47,r*.43,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(x-r*.15,y-r*.5,r*.035,0,Math.PI*2);ctx.arc(x+r*.15,y-r*.5,r*.035,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x,y-r*.39,r*.17,.1,Math.PI-.1);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-r*.34,y+r*.12);ctx.lineTo(x+r*.34,y+r*.12);ctx.lineTo(x+r*.48,y+r*1.02);ctx.lineTo(x-r*.48,y+r*1.02);ctx.closePath();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-r*.3,y+r*.25);ctx.lineTo(x-r*.72,y+r*.7);ctx.moveTo(x+r*.3,y+r*.25);ctx.lineTo(x+r*.72,y+r*.7);ctx.moveTo(x-r*.23,y+r*1.02);ctx.lineTo(x-r*.33,y+r*1.43);ctx.moveTo(x+r*.23,y+r*1.02);ctx.lineTo(x+r*.33,y+r*1.43);ctx.stroke();
+    if(explorer){ctx.beginPath();ctx.moveTo(x-r*.58,y-r*.86);ctx.lineTo(x+r*.58,y-r*.86);ctx.moveTo(x-r*.36,y-r*.86);ctx.quadraticCurveTo(x,y-r*1.37,x+r*.36,y-r*.86);ctx.stroke()}
+    if(artist){ctx.beginPath();ctx.ellipse(x+r*.78,y+r*.5,r*.3,r*.22,-.35,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(x+r*.67,y+r*.46);ctx.lineTo(x+r*1.1,y+r*.13);ctx.stroke()}
+    if(gardener){ctx.beginPath();ctx.moveTo(x+r*.78,y+r*.85);ctx.lineTo(x+r*.78,y+r*.1);ctx.moveTo(x+r*.78,y+r*.5);ctx.quadraticCurveTo(x+r*.25,y+r*.25,x+r*.35,y+r*.08);ctx.moveTo(x+r*.78,y+r*.35);ctx.quadraticCurveTo(x+r*1.23,y+r*.15,x+r*1.1,y-r*.02);ctx.stroke()}
+    if(scientist){ctx.beginPath();ctx.rect(x-r*.4,y-r*.61,r*.32,r*.23);ctx.rect(x+r*.08,y-r*.61,r*.32,r*.23);ctx.moveTo(x-r*.08,y-r*.48);ctx.lineTo(x+r*.08,y-r*.48);ctx.moveTo(x,y+r*.12);ctx.lineTo(x,y+r*1.02);ctx.stroke()}
+    ctx.restore();return;
+  }
   ctx.globalAlpha=.96;ctx.lineWidth=r*.065;const woman=element==='doodle-woman'||element==='character-artist',man=element==='doodle-man'||element==='character-explorer',plant=element==='doodle-plant',smile=element==='doodle-smile';
   if(plant){ctx.beginPath();ctx.moveTo(x,y+r*.85);ctx.quadraticCurveTo(x-r*.2,y,x,y-r*.7);ctx.stroke();for(const side of [-1,1]){ctx.beginPath();ctx.ellipse(x+side*r*.33,y-r*.14,r*.38,r*.19,side*.6,0,Math.PI*2);ctx.stroke()}ctx.beginPath();ctx.moveTo(x-r*.45,y+r*.85);ctx.lineTo(x+r*.45,y+r*.85);ctx.lineTo(x+r*.3,y+r*1.15);ctx.lineTo(x-r*.3,y+r*1.15);ctx.closePath();ctx.stroke()}
   else {ctx.beginPath();ctx.arc(x,y-r*.4,r*.45,0,Math.PI*2);ctx.stroke();for(const dx of [-r*.16,r*.16]){ctx.beginPath();ctx.arc(x+dx,y-r*.44,r*.035,0,Math.PI*2);ctx.fill()}ctx.beginPath();ctx.arc(x,y-r*.35,r*.2,.15,Math.PI-.15);ctx.stroke();
@@ -285,7 +299,7 @@ function templateFrame(ctx,w,h,u,pad,palette,id){
   }
   ctx.restore();
 }
-function CharacterIcon({kind}){return <svg width="44" height="48" viewBox="0 0 44 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind==='doodle-plant'?<><path d="M22 40V14M22 28Q5 25 8 13Q20 14 22 28M22 23Q39 20 36 9Q24 10 22 23M13 41H31L29 46H15Z"/></>:<><circle cx="22" cy="14" r="9"/><path d="M19 13h.1M25 13h.1M19 17q3 4 6 0"/>{kind!=='doodle-smile'&&<><path d="M22 23v13M22 27L9 34M22 27l13 7M22 36l-9 10M22 36l9 10"/>{(kind==='doodle-woman'||kind==='character-artist')?<path d="M13 12Q22 -4 31 12M17 35l-4 8h18l-4-8"/>:(kind==='doodle-man'||kind==='character-explorer')?<path d="M14 10l5-6 5 4 6-5"/>:null}</>}</>}</svg>}
+function CharacterIcon({kind}){return <svg width="44" height="48" viewBox="0 0 44 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind.startsWith('character-')?<><circle cx="22" cy="13" r="8"/><path d="M19 12h.1M25 12h.1M19 17q3 3 6 0M16 24h12l3 15H13zM16 39l-2 7M28 39l2 7M16 27L8 36M28 27l8 9"/>{kind==='character-explorer'?<path d="M11 7h22M15 7Q22 -2 29 7"/>:kind==='character-artist'?<path d="M34 31q8 0 5 8M35 28l6-8"/>:kind==='character-gardener'?<path d="M37 40V18M37 29q-12-10-12-15M37 24q9-12 8-16"/>:<path d="M13 11h7v5h-7zM24 11h7v5h-7zM20 13h4M22 24v14"/>}</>:kind==='doodle-plant'?<><path d="M22 40V14M22 28Q5 25 8 13Q20 14 22 28M22 23Q39 20 36 9Q24 10 22 23M13 41H31L29 46H15Z"/></>:<><circle cx="22" cy="14" r="9"/><path d="M19 13h.1M25 13h.1M19 17q3 4 6 0"/>{kind!=='doodle-smile'&&<><path d="M22 23v13M22 27L9 34M22 27l13 7M22 36l-9 10M22 36l9 10"/>{(kind==='doodle-woman'||kind==='character-artist')?<path d="M13 12Q22 -4 31 12M17 35l-4 8h18l-4-8"/>:(kind==='doodle-man'||kind==='character-explorer')?<path d="M14 10l5-6 5 4 6-5"/>:null}</>}</>}</svg>}
 function TemplateThumbnail({template,sample}){
   const ref=useRef(null);
   useEffect(()=>{
