@@ -732,3 +732,12 @@ html[data-canopy-theme="dark"] .cf-icon{border-color:#3b5b50}
 
 /* Funding filters: compact horizontal swipe on narrow screens. */
 @media(max-width:700px){.cf-page{padding:20px 14px 64px;min-width:0}.cf-hero{flex-wrap:wrap;gap:14px}.cf-hero h1{font-size:clamp(30px,9vw,46px)}.cf-types{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;padding:4px 0 12px}.cf-types::-webkit-scrollbar{display:none}.cf-types>*{flex:0 0 auto!important;max-width:220px;scroll-snap-align:start;white-space:nowrap}.cf-types button,.cf-types select{min-height:42px}.cf-page :is(article,section){min-width:0}}
+
+
+/* QA 01.009: constrain grid intrinsic widths, allow only filter rail to scroll. */
+.cf-page{width:100%;max-width:1160px;min-width:0;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+.cf-page>*{min-width:0;max-width:100%}
+.cf-types{width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden}
+.cf-list,.cf-list>article,.cf-call-head,.cf-call-head>*,.cf-page .cf-toolbar{min-width:0;max-width:100%}
+.cf-page :is(h1,h2,h3,p,a,small,strong){overflow-wrap:anywhere}
+@media(max-width:700px){.cf-page{padding-inline:16px!important;overflow-x:clip}.cf-types{width:100%;max-width:100%;min-width:0}.cf-call-head{grid-template-columns:minmax(0,1fr)!important;gap:12px}.cf-list>article{width:100%;box-sizing:border-box;overflow:hidden}.cf-page .cf-hero-stat{max-width:100%}}
