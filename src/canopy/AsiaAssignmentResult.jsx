@@ -76,7 +76,7 @@ export default function AsiaAssignmentResult({
   }
 
   <details className="c27-asiaResultDisclosure" open={!passed}>
-   <summary className="c27-asiaResultDisclosureToggle"><span>{passed?"Assessment breakdown":"Assessment details"}</span><span className="c27-asiaResultDisclosureHint">View marks & feedback</span></summary>
+   <summary className="c27-asiaResultDisclosureToggle"><span>{passed?"Assessment breakdown":"Assessment details"}</span></summary>
    <p className="c27-asiaResultMeta">Attempt {submission.attempt||1} of 3{preview?" · Tester preview":""} · Pass mark: 80/100{!passed?` · Score: ${score}/100`:""}</p>
 
 
