@@ -470,7 +470,7 @@ function Auth({mode='login'}){
  return <div className={"canopyAuth canopyAuthLuxe "+(mode==='login'?'canopyAuthLogin':'canopyAuthSignup')}>
   <Helmet><title>{mode==='login'?'Sign in':'Create account'} | WOMATE Canopy</title></Helmet>
   <main className="canopyAuthPanelWrap">
-   <button className="canopyBack" onClick={()=>go('/canopy')}><ArrowLeft/> Back to Canopy</button>
+   <button type="button" className="canopyBack canopyBackIcon" aria-label="Back to Canopy" title="Back to Canopy" onClick={()=>go('/canopy')}><ArrowLeft size={21} strokeWidth={1.8}/></button>
    <section className="canopyAuthPanel">
     <button type="button" className="canopyAuthLogo" onClick={()=>go('/canopy')} aria-label="Canopy home"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></button>
     <div className="canopyAuthHead">
