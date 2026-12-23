@@ -5511,3 +5511,27 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 @media(prefers-reduced-motion:reduce){
  .canopyHowReveal .canopyHowAnimated article{opacity:1;transform:none;animation:none!important}
 }
+
+
+/* Public landing: three compact programme choices on desktop. */
+.canopyProgrammeCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.canopyProgrammeCards .canopyModuleRow{display:flex;align-items:flex-start;gap:18px;min-width:0;padding:26px 22px;border:1px solid rgba(14,77,74,.12);border-radius:20px;background:#fff;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.canopyProgrammeCards .canopyModuleRow:hover{transform:translateY(-3px);border-color:rgba(14,77,74,.3);box-shadow:0 12px 28px rgba(14,77,74,.07)}
+.canopyProgrammeCards .canopyModuleRow h3{margin:0 0 8px;font-size:clamp(18px,1.7vw,23px);line-height:1.2;color:#0e4d4a}
+.canopyProgrammeCards .canopyModuleRow p{margin:0;font-size:13px;line-height:1.55}
+.canopyProgrammeIcon{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#eef8e7;color:#0e4d4a}
+.canopyMotionMobileIllustration{display:none!important}
+@media(max-width:768px){
+ .canopyProgrammeCards{grid-template-columns:1fr;gap:12px}
+ .canopyProgrammeCards .canopyModuleRow{padding:18px;align-items:center}
+ .canopyProgrammeIcon{width:46px;height:46px}
+ .canopyMotionFrame{background:transparent!important;overflow:visible!important}
+ .canopyMotionFrame video{display:none!important}
+ .canopyMotionFrame .canopyMotionMobileIllustration{display:block!important;width:100%;height:100%;object-fit:contain;background:transparent!important}
+ .canopyMotionFrame .canopyMotionToggle{display:none!important}
+}
+@media(min-width:769px) and (max-width:1050px){
+ .canopyProgrammeCards{gap:12px}
+ .canopyProgrammeCards .canopyModuleRow{padding:18px 14px;gap:12px}
+ .canopyProgrammeIcon{width:44px;height:44px}
+}
