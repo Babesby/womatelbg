@@ -601,6 +601,7 @@ const manager=canManageCanopy(viewer);
 }
 function LearnerShell({viewer,progress,children,onReload,adminCohort=null,workspaceSwitcher=null}){
  const[open,setOpen]=useState(false);
+ const[sidebarCollapsed,setSidebarCollapsed]=useState(false);
  const[unread,setUnread]=useState(0);
 
  const manager=canManageCanopy(viewer);
@@ -652,14 +653,14 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
    focusLesson
   });
 
- return <div className={"canopyApp"+(staff?" canopyOpsShell":"")+(focusLesson?" clf-focus-shell":"")}><CourseNav
+ return <div className={"canopyApp"+(staff?" canopyOpsShell":"")+(focusLesson?" clf-focus-shell":"")+(sidebarCollapsed&&!staff?" canopySidebarCollapsed":"")}><CourseNav
  open={open}
  setOpen={setOpen}
  viewer={viewer}
  adminCohort={adminCohort}
  focusLesson={focusLesson}
  drawerMode={drawerMode}
-/>{modalOpen&&
+/>{!staff&&!focusLesson&&<button type="button" className="canopySidebarToggle" aria-label={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} title={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} aria-pressed={sidebarCollapsed} onClick={()=>setSidebarCollapsed(v=>!v)}>{sidebarCollapsed?<ChevronRight size={19}/>:<ChevronLeft size={19}/>}</button>}{modalOpen&&
 
  <div
   className="canopyAccessibleDrawerBackdrop"
