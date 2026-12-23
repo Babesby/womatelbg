@@ -110,3 +110,15 @@ html[data-canopy-theme="dark"] .cc-page .cc-artboard{background:#142723}
 .cc-page .cc-elementGrid{display:grid;grid-auto-flow:column;grid-auto-columns:78px;grid-template-columns:none;grid-template-rows:auto;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;padding:3px 3px 10px;max-width:100%}
 .cc-page .cc-elementGrid button{scroll-snap-align:start;min-height:80px}
 @container canvas-studio (max-width:440px){.cc-page .cc-elementGrid{grid-auto-flow:column;grid-auto-columns:78px;grid-template-columns:none}}
+
+/* Tactile studio swatches and direct-manipulation canvas. */
+.cc-page .cc-artboard canvas{touch-action:none;cursor:grab}
+.cc-page .cc-artboard canvas:active{cursor:grabbing}
+.cc-page .texture-risograph{background:radial-gradient(circle,#a67a6c 1px,transparent 2px) 0 0/6px 7px,#f0d7c5}
+.cc-page .texture-washi{background:repeating-linear-gradient(17deg,#b3a78c33 0 1px,transparent 1px 6px),#eae2d2}
+.cc-page .texture-marble{background:repeating-radial-gradient(ellipse at 80% 15%,#9baaa3 0 1px,transparent 2px 13px),#eeeae4}
+.cc-page .texture-foil{background:radial-gradient(circle at 22% 25%,#c9ac70 0 2px,transparent 3px),radial-gradient(circle at 74% 70%,#c9ac70 0 1px,transparent 2px),#283d36}
+.cc-page .texture-topography{background:repeating-radial-gradient(ellipse at 70% 60%,transparent 0 6px,#9eb7a4 7px 8px,transparent 9px 13px),#e5eae1}
+.cc-page .texture-letterpress{background:repeating-linear-gradient(0deg,transparent 0 7px,#b5aaa033 8px 9px),#f3ece0}
+.cc-page .texture-fiber{background:repeating-linear-gradient(33deg,transparent 0 5px,#a9a28e44 6px 7px),#e8e1cf}
+.cc-page .texture-blueprint{background:linear-gradient(#ffffff20 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff20 1px,transparent 1px) 0 0/10px 10px,#284d5b}
