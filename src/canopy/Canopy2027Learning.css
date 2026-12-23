@@ -1455,3 +1455,24 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .ca-pageEditorial .ca-stack>.ca-card:not(:last-child),.ca-pageEditorial .ca-stack>.c27-asiaPassed:not(:last-child),.ca-pageEditorial .ca-stack>.ca-result-card:not(:last-child){border-bottom:1px solid var(--ca-rule)!important}
 .ca-pageEditorial .ca-threefold>div{padding:4px 0!important}
 .ca-pageEditorial .ca-threefold>div+div{padding-left:0!important}
+
+
+/* Final assessment: aligned three-part row, shared by learner and tester. */
+.ca-pageEditorial .ca-finalBelowPass{display:block!important}
+.ca-pageEditorial .ca-finalResultLayout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(125px,.52fr) minmax(270px,1.1fr);gap:clamp(18px,3vw,42px);align-items:start;width:100%}
+.ca-pageEditorial .ca-finalResultIdentity{min-width:0;padding-top:7px}
+.ca-pageEditorial .ca-finalResultIdentity small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#60796f}
+.ca-pageEditorial .ca-finalResultIdentity h2{font-size:clamp(20px,2.2vw,29px);line-height:1.24;letter-spacing:-.035em;margin:12px 0 15px;color:#193f34}
+.ca-pageEditorial .ca-finalBelowPassStatus{display:inline-flex;align-items:center;gap:7px;margin:0;padding:6px 11px;border-radius:999px;background:#f7e9e5;color:#9b4b3d;font-size:12px;font-weight:700}
+.ca-pageEditorial .ca-finalBelowPassScore{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:2px}
+.ca-pageEditorial .ca-finalBelowPassScore strong{white-space:nowrap;font-size:clamp(35px,4vw,53px);font-weight:760;line-height:1.05;letter-spacing:-.055em;color:#1b463a}
+.ca-pageEditorial .ca-finalBelowPassScore strong span{font-size:.48em;letter-spacing:-.025em;font-weight:600;color:#688177}
+.ca-pageEditorial .ca-finalBelowPassScore small{font-size:12px;color:#6d8278}
+.ca-pageEditorial .ca-finalResultReview{min-width:0;width:100%}
+.ca-pageEditorial .ca-finalResultReview .c27-asiaResult{display:block;padding:0}
+.ca-pageEditorial .ca-finalResultReview .c27-asiaResultDisclosure{width:100%;min-width:0;margin:0;border:1px solid #dce9e2;border-radius:13px;background:rgba(255,255,255,.75);box-shadow:0 4px 22px rgba(17,60,45,.035)}
+.ca-pageEditorial .ca-finalResultReview .c27-asiaResultDisclosureToggle{font-size:15px;padding:17px 19px}
+.ca-pageEditorial .ca-finalResultReview .c27-asiaResultMeta{border:0;padding-top:4px;font-size:11px}
+.ca-pageEditorial .ca-finalResultReview .c27-asiaResultFeedback{border-top:0}
+@media(max-width:900px){.ca-pageEditorial .ca-finalResultLayout{grid-template-columns:minmax(0,1fr) auto;gap:18px 24px}.ca-pageEditorial .ca-finalResultReview{grid-column:1/-1}}
+@media(max-width:520px){.ca-pageEditorial .ca-finalResultLayout{grid-template-columns:minmax(0,1fr) auto;gap:16px}.ca-pageEditorial .ca-finalResultIdentity h2{font-size:20px}.ca-pageEditorial .ca-finalBelowPassScore strong{font-size:32px}.ca-pageEditorial .ca-finalResultReview{grid-column:1/-1}}
