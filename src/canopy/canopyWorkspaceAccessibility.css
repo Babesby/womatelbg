@@ -246,3 +246,9 @@ html[data-canopy-theme="dark"] .cgrad-2027 :focus-visible{
  .canopyApp.canopySidebarCollapsed .canopyCollapsedRail button:focus-visible{outline:2px solid #147965}
 }
 @media(max-width:900px){.canopySidebarInsideToggle,.canopyCollapsedRail{display:none!important}}
+
+/* Swipe rails throughout CANOPY: retain touch scrolling without visible bars. */
+@media(hover:none),(max-width:720px){
+ .co-filters,.cf-types,.ct-chatInbox,.ct-directoryToggle,.cc-characterGrid,.cc-elementGrid,[class*="carousel"],[class*="Carousel"],[class*="scrollRail"],[class*="tabRail"]{scrollbar-width:none;-ms-overflow-style:none}
+ .co-filters::-webkit-scrollbar,.cf-types::-webkit-scrollbar,.ct-chatInbox::-webkit-scrollbar,.ct-directoryToggle::-webkit-scrollbar,.cc-characterGrid::-webkit-scrollbar,.cc-elementGrid::-webkit-scrollbar,[class*="carousel"]::-webkit-scrollbar,[class*="Carousel"]::-webkit-scrollbar,[class*="scrollRail"]::-webkit-scrollbar,[class*="tabRail"]::-webkit-scrollbar{display:none}
+}
