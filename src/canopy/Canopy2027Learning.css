@@ -1416,3 +1416,12 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .ca-page .ca-revisionNotice span{font-size:13px;color:#657b73}
 .ca-page .c27-asiaResultDisclosureToggle{justify-content:space-between;flex-wrap:nowrap}
 .ca-page .c27-asiaResultDisclosureToggle>span{min-width:0}
+
+
+/* Finalised below-pass module result: calm, clear, no celebratory media. */
+.ca-page .ca-finalBelowPass{display:grid;gap:16px;background:transparent;box-shadow:none;border:0;padding:0}
+.ca-page .ca-finalBelowPassStatus{display:block;margin-top:10px;color:#8c463d;font-size:14px;font-weight:700}
+.ca-page .ca-finalBelowPassScore{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;padding:0}
+.ca-page .ca-finalBelowPassScore strong{font-size:clamp(30px,5vw,46px);line-height:1.1;color:#273d37;font-weight:800;letter-spacing:-.04em}
+.ca-page .ca-finalBelowPassScore span{font-size:13px;color:#64776e}
+.ca-page .ca-finalBelowPass .c27-asiaResult{padding:0}
