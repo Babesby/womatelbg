@@ -5711,3 +5711,48 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
   color:#0e4d4a!important;
  }
 }
+
+
+/* Public landing palette: white/mint hero and deep-green programmes only. */
+.canopyPublic{background:#fff!important}
+.canopyPublic section.canopyLandingHero{
+ background:linear-gradient(135deg,#fff 0%,#f5faf5 72%,#edf7e8 100%)!important
+}
+.canopyPublic section.canopyCourseIntro.canopyCourseIntroEditorial,
+.canopyPublic section.canopyModulePreview.canopyProgrammePaths{
+ background:#0e4d4a!important;color:#fff!important;
+}
+.canopyPublic section.canopyCourseIntro.canopyCourseIntroEditorial{
+ padding-bottom:clamp(28px,4vw,52px)!important
+}
+.canopyPublic section.canopyCourseIntro.canopyCourseIntroEditorial h2{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.canopyPublic section.canopyModulePreview.canopyProgrammePaths{
+ padding-top:clamp(28px,4vw,52px)!important;
+ padding-bottom:clamp(70px,8vw,110px)!important;
+}
+.canopyPublic .canopyProgrammePaths .canopyModuleRow h3{color:#fff!important}
+.canopyPublic .canopyProgrammePaths .canopyModuleRow p{color:#c4d9d5!important}
+@media(min-width:769px){
+ .canopyPublic .canopyProgrammePaths .canopyModuleRow{background:transparent!important}
+}
+@media(max-width:768px){
+ .canopyPublic section.canopyModulePreview.canopyProgrammePaths>a.canopyModuleRow{
+  border-bottom:1px solid rgba(255,255,255,.2)!important
+ }
+ .canopyPublic .canopyProgrammePaths .canopyModuleNo{
+  color:#fff!important;border-color:rgba(255,255,255,.48)!important
+ }
+ .canopyPublic section.canopyModulePreview.canopyProgrammePaths>a.canopyModuleRow>.canopyModuleNo{
+  color:#fff!important;border-color:rgba(255,255,255,.48)!important
+ }
+}
+.canopyPublic .canopyHeroHeadline{display:flex;flex-wrap:wrap;gap:.18em;align-items:baseline}
+.canopyPublic .canopyHeroHeadline span{display:inline-block;opacity:0;animation:canopyHeadlineIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+.canopyPublic .canopyHeroHeadline span:nth-child(2){color:#198b6c;animation-delay:.18s}
+.canopyPublic .canopyHeroHeadline span:nth-child(3){color:#0e4d4a;animation-delay:.36s}
+@keyframes canopyHeadlineIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .canopyPublic .canopyHeroHeadline span{opacity:1;animation:none;transform:none}
+}
