@@ -214,3 +214,15 @@ html[data-canopy-theme="dark"] .cgrad-2027 :focus-visible{
 }
 @media(max-width:900px){.canopySidebarToggle{display:none!important}}
 @media(prefers-reduced-motion:reduce){.canopyApp>.canopySidebar{transition:none!important}}
+
+
+/* Chat-style desktop sidebar control: located in the top toolbar, not floating. */
+.canopySidebarToggle{display:none!important}
+.canopySidebarHeaderToggle{display:none}
+@media(min-width:901px){
+ .canopyApp:not(.canopyOpsShell):not(.clf-focus-shell) .canopySidebarHeaderToggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:0;border-radius:9px;background:transparent;color:#28564d;cursor:pointer}
+ .canopySidebarHeaderToggle:hover{background:#e8f1ed}
+ .canopySidebarHeaderToggle:focus-visible{outline:2px solid #167965;outline-offset:2px}
+ .canopyApp.canopySidebarCollapsed>.canopySidebar{display:none!important}
+ .canopyApp.canopySidebarCollapsed>.canopyMain{width:100%!important;max-width:100%!important;margin-left:0!important;flex:1 1 auto!important}
+}
