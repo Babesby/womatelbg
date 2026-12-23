@@ -87,3 +87,20 @@ html[data-canopy-theme="dark"] .cc-page .cc-artboard{background:#142723}
 .cc-page .cc-styleRail button i{display:block;width:100%;height:43px;border-radius:4px;border:1px solid #a0b6aa55;box-sizing:border-box}
 .cc-page .cc-styleRail button b{font-size:11px;line-height:1.25;min-height:28px;white-space:normal;overflow-wrap:anywhere}
 @container canvas-studio (max-width:440px){.cc-page .cc-styleRail{grid-auto-columns:104px}.cc-page .cc-styleCarouselNav button{width:44px;height:44px}}
+
+/* Compact vertical design rail on desktop; retain the existing horizontal mobile rail. */
+@container canvas-studio (min-width:781px){
+ .cc-page .cc-templateGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:9px;max-height:318px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;overscroll-behavior-y:contain;scrollbar-width:thin;padding:3px 8px 9px 3px}
+ .cc-page .cc-templateGrid button{scroll-snap-align:start}
+ .cc-page .cc-templateThumb{aspect-ratio:1.35}
+}
+.cc-page .cc-elementHint{font-size:12px;color:var(--canopy-muted);margin:0 0 9px}
+.cc-page .cc-elementGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;min-width:0}
+.cc-page .cc-elementGrid button{display:grid;justify-items:center;align-content:start;gap:5px;min-width:0;padding:9px 3px 7px;background:var(--canopy-surface,#fff);color:var(--canopy-ink);border:1px solid var(--canopy-line);border-radius:8px;cursor:pointer}
+.cc-page .cc-elementGrid button[aria-pressed=true]{border-color:#16856b;box-shadow:0 0 0 1px #16856b}
+.cc-page .cc-elementIcon{display:grid;place-items:center;width:36px;height:36px;font-family:Georgia,serif;font-size:27px;line-height:1;color:var(--canopy-ink)}
+.cc-page .cc-elementGrid b{font-size:10px;line-height:1.2;font-weight:600;text-align:center;overflow-wrap:anywhere}
+@container canvas-studio (max-width:440px){
+ .cc-page .cc-elementGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cc-page .cc-elementGrid button{min-height:68px}
+}
