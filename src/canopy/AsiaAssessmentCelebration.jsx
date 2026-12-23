@@ -98,17 +98,7 @@ export default function AsiaAssessmentCelebration({
 
    </strong>
 
-   {allModules&&
 
-    <p className="c27-celebrationDisclaimer">
-
-     Your programme completion, graduation and
-     certificate remain subject to WOMATE's
-     full eligibility review.
-
-    </p>
-
-   }
 
    {preview&&
 
