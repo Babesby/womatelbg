@@ -5495,3 +5495,19 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
  .canopyHowAnimated article{animation-duration:.65s}
 }
 @media(prefers-reduced-motion:reduce){.canopyHowAnimated article{animation:none!important}}
+
+
+/* Restore animated landing artwork on mobile; no opaque white poster. */
+.canopyHowReveal .canopyHowAnimated article{opacity:0;transform:translateY(30px);animation:none}
+.canopyHowReveal.is-visible .canopyHowAnimated article{animation:canopyHowEnter .8s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--step,0)*140ms)}
+@media(max-width:768px){
+ .canopyMotionFrame{background:transparent!important;overflow:visible;border-radius:0}
+ .canopyMotionFrame video{display:block!important;background:transparent!important}
+ .canopyMotionFrame .canopyMotionToggle{display:block}
+ /* Safari can composite VP9 alpha as opaque black. Screen blending
+    removes the black matte while retaining the animated source. */
+ .canopyMotionFrame video{mix-blend-mode:screen}
+}
+@media(prefers-reduced-motion:reduce){
+ .canopyHowReveal .canopyHowAnimated article{opacity:1;transform:none;animation:none!important}
+}
