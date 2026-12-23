@@ -81,3 +81,7 @@
 .cgo-modal{padding:25px;border-radius:12px}
 .cgo-modal h2{font-family:inherit;font-size:25px;line-height:1.2;margin:6px 26px 10px 0}
 .cgo-modal .cgo-actions{margin-top:14px;gap:8px}
+
+
+@media(max-width:720px){.cgo-page{padding:18px 14px 64px;min-width:0}.cgo-page :is(section,article,form){min-width:0;max-width:100%}.cgo-page :is(input,select,textarea){max-width:100%;box-sizing:border-box}}
+html[data-canopy-theme="dark"] .cgo-page{color:#eaf6ef}
