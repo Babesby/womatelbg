@@ -72,7 +72,7 @@ export function CanopySupportWorkspace({viewer,cohortKey='',tester=false,loadCas
     <header className="canopySupportHeader">
       <div>
         <h1>Help &amp; support</h1>
-        <p>Raise a concern with WOMATE and follow its status and response.</p>
+        <p></p>
       </div>
       <button ref={toggleRef} type="button" className={'canopySupportAction'+(composing?' is-secondary':'')} aria-expanded={composing} aria-controls="canopy-support-composer" disabled={busy||tester} onClick={()=>{setComposing(v=>!v);setFeedback(null)}}>
         {composing?<X size={18}/>:<Plus size={18}/>} {composing?'Close form':'New concern'}
@@ -89,7 +89,7 @@ export function CanopySupportWorkspace({viewer,cohortKey='',tester=false,loadCas
         <input ref={subjectRef} id="canopy-support-subject" required minLength={minSubject} maxLength={maxSubject} value={form.subject} onChange={e=>setForm(x=>({...x,subject:e.target.value}))} placeholder="What is this about?"/>
         <div className="canopySupportFieldLabel"><label htmlFor="canopy-support-details">Details</label><small>{form.message.length}/{maxDetails}</small></div>
         <textarea id="canopy-support-details" required minLength={minDetails} maxLength={maxDetails} rows={5} value={form.message} onChange={e=>setForm(x=>({...x,message:e.target.value}))} placeholder="Tell us what happened and what support you need."/>
-        <p className="canopySupportPrivacy">Only authorised WOMATE staff can review your concern.</p>
+        <p className="canopySupportPrivacy"></p>
         {feedback?.kind==='error'&&<p className="canopySupportError" role="alert">{feedback.text}</p>}
         <div className="canopySupportFormActions">
           <button type="button" className="canopySupportCancel" disabled={busy} onClick={()=>{setComposing(false);setFeedback(null);toggleRef.current?.focus()}}>Cancel</button>
