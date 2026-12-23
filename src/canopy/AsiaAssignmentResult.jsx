@@ -75,41 +75,9 @@ export default function AsiaAssignmentResult({
 
   }
 
-  <div className="c27-asiaResultHeading">
+  <details className="c27-asiaResultDisclosure" open={!passed}>
+   <summary className="c27-asiaResultDisclosureToggle"><span>{passed?"Assessment breakdown":"Assessment details"}</span><span className="c27-asiaResultDisclosureHint">View marks & feedback</span></summary>
 
-   <div>
-
-    <h3>
-
-     {passed
-      ?'Assessment breakdown'
-      :revision
-       ?'Revision requested'
-       :rejected
-        ?'Assignment not approved'
-        :'Assessment result'}
-
-    </h3>
-
-    <small>
-
-     Attempt {submission.attempt||1} of 3
-
-     {preview?' | Tester preview':''}
-
-    </small>
-
-   </div>
-
-   <div className="c27-asiaResultScore">
-
-    {!passed&&<strong>{score}/100</strong>}
-
-    <small>Pass mark: 80</small>
-
-   </div>
-
-  </div>
 
   {hasMarks?
 
@@ -189,16 +157,9 @@ export default function AsiaAssignmentResult({
 
   }
 
-  {passed&&
 
-   <small className="c27-resultNote">
 
-    Module assessment passed. Programme graduation
-    remains subject to WOMATE's full eligibility review.
-
-   </small>
-
-  }
+  </details>
 
  </section>;
 
