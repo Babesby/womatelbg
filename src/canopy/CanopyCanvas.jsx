@@ -32,10 +32,10 @@ const fontStyles={
 const typefaces=Object.keys(fontStyles);
 const buttonShapes=['Pill','Rectangle'];
 const MESSAGE_LIMIT=60;
-const designElements=[['none','None','×'],['sun','Sunburst','☼'],['orbit','Orbit rings','◎'],['leaf','Botanical leaf','❧'],['spark','Sparkle','✦'],['waves','Flowing waves','≋'],['ribbon','Editorial ribbon','▰'],['frame','Fine frame','□'],['dots','Dot cluster','⠿'],['arrows','Movement arrows','➜'],['circle','Outline circle','◯'],['arch','Architectural arch','⌒'],['star','Four-point star','✧'],['brackets','Editorial corners','⌜'],['cross','Plus motif','＋'],['mountains','Mountain lines','△'],['sunrise','Rising sun','◒'],['underline','Accent stroke','━'],['checkers','Checker pattern','▦'],['flower','Petal bloom','✿'],['speech','Speech bubble','▢'],['bars','Graphic bars','▥']];
-function drawDesignElement(ctx,element,w,h,palette){
+const designElements=[['none','None','×'],['sun','Sunburst','☼'],['orbit','Orbit rings','◎'],['leaf','Botanical leaf','❧'],['spark','Sparkle','✦'],['waves','Flowing waves','≋'],['ribbon','Editorial ribbon','▰'],['frame','Fine frame','□'],['dots','Dot cluster','⠿'],['arrows','Movement arrows','➜'],['circle','Outline circle','◯'],['arch','Architectural arch','⌒'],['star','Four-point star','✧'],['brackets','Editorial corners','⌜'],['cross','Plus motif','＋'],['mountains','Mountain lines','△'],['sunrise','Rising sun','◒'],['underline','Accent stroke','━'],['checkers','Checker pattern','▦'],['flower','Petal bloom','✿'],['speech','Speech bubble','▢'],['bars','Graphic bars','▥'],['doodle-woman','Doodle woman','♀'],['doodle-man','Doodle man','♂'],['doodle-smile','Happy doodle','☺'],['doodle-plant','Plant friend','♧']];
+function drawDesignElement(ctx,element,w,h,palette,position){
  if(!element||element==='none')return;
- const x=w*.76,y=h*.69,r=Math.min(w,h)*.13;
+ const x=(position?.x??.76)*w,y=(position?.y??.69)*h,r=Math.min(w,h)*.13;
  ctx.save();ctx.strokeStyle=palette.accent;ctx.fillStyle=palette.accent;ctx.lineWidth=Math.max(3,r*.045);ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=.8;
  if(element==='sun'){for(let i=0;i<16;i++){const a=i*Math.PI/8;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.72,y+Math.sin(a)*r*.72);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}ctx.beginPath();ctx.arc(x,y,r*.48,0,Math.PI*2);ctx.stroke()}
  if(element==='orbit'){for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(x,y,r*(.55+i*.25),r*(.22+i*.16),-.6,0,Math.PI*2);ctx.stroke()}}
@@ -58,6 +58,15 @@ function drawDesignElement(ctx,element,w,h,palette){
  if(element==='flower'){for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*r*.44,y+Math.sin(a)*r*.44,r*.45,r*.2,a,0,Math.PI*2);ctx.stroke()}ctx.beginPath();ctx.arc(x,y,r*.14,0,Math.PI*2);ctx.fill()}
  if(element==='speech'){ctx.beginPath();ctx.moveTo(x-r,y-r*.65);ctx.lineTo(x+r,y-r*.65);ctx.lineTo(x+r,y+r*.45);ctx.lineTo(x-r*.1,y+r*.45);ctx.lineTo(x-r*.55,y+r);ctx.lineTo(x-r*.55,y+r*.45);ctx.lineTo(x-r,y+r*.45);ctx.closePath();ctx.stroke()}
  if(element==='bars'){for(let i=0;i<5;i++)ctx.fillRect(x-r+i*r*.43,y+r*(.75-i*.34),r*.24,r*(.25+i*.34))}
+ if(element.startsWith('doodle-')){
+  ctx.globalAlpha=.96;ctx.lineWidth=r*.065;const woman=element==='doodle-woman',man=element==='doodle-man',plant=element==='doodle-plant',smile=element==='doodle-smile';
+  if(plant){ctx.beginPath();ctx.moveTo(x,y+r*.85);ctx.quadraticCurveTo(x-r*.2,y,x,y-r*.7);ctx.stroke();for(const side of [-1,1]){ctx.beginPath();ctx.ellipse(x+side*r*.33,y-r*.14,r*.38,r*.19,side*.6,0,Math.PI*2);ctx.stroke()}ctx.beginPath();ctx.moveTo(x-r*.45,y+r*.85);ctx.lineTo(x+r*.45,y+r*.85);ctx.lineTo(x+r*.3,y+r*1.15);ctx.lineTo(x-r*.3,y+r*1.15);ctx.closePath();ctx.stroke()}
+  else {ctx.beginPath();ctx.arc(x,y-r*.4,r*.45,0,Math.PI*2);ctx.stroke();for(const dx of [-r*.16,r*.16]){ctx.beginPath();ctx.arc(x+dx,y-r*.44,r*.035,0,Math.PI*2);ctx.fill()}ctx.beginPath();ctx.arc(x,y-r*.35,r*.2,.15,Math.PI-.15);ctx.stroke();
+   if(!smile){ctx.beginPath();ctx.moveTo(x,y+r*.07);ctx.lineTo(x,y+r*.95);ctx.moveTo(x,y+r*.24);ctx.lineTo(x-r*.58,y+r*.53);ctx.moveTo(x,y+r*.24);ctx.lineTo(x+r*.58,y+r*.53);ctx.moveTo(x,y+r*.95);ctx.lineTo(x-r*.43,y+r*1.4);ctx.moveTo(x,y+r*.95);ctx.lineTo(x+r*.43,y+r*1.4);ctx.stroke();
+   if(woman){ctx.beginPath();ctx.moveTo(x-r*.5,y-r*.6);ctx.quadraticCurveTo(x,y-r*1.5,x+r*.5,y-r*.6);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r*.38,y+r*.75);ctx.lineTo(x+r*.38,y+r*.75);ctx.lineTo(x+r*.55,y+r*1.12);ctx.lineTo(x-r*.55,y+r*1.12);ctx.closePath();ctx.stroke()}
+   if(man){ctx.beginPath();ctx.moveTo(x-r*.45,y-r*.75);ctx.lineTo(x-r*.15,y-r*1.02);ctx.lineTo(x+r*.08,y-r*.78);ctx.lineTo(x+r*.38,y-r*1.02);ctx.stroke()}}
+  }
+ }
  ctx.restore();
 }
 
@@ -92,7 +101,15 @@ const textures=[
   {id:'ripple',label:'Water ripples'},
   {id:'etched',label:'Etched arcs'},
   {id:'halftone',label:'Print halftone'},
-  {id:'speckle',label:'Stone flecks'}
+  {id:'speckle',label:'Stone flecks'},
+  {id:'risograph',label:'Risograph ink'},
+  {id:'washi',label:'Washi paper'},
+  {id:'marble',label:'Marble veins'},
+  {id:'foil',label:'Foil flecks'},
+  {id:'topography',label:'Topographic relief'},
+  {id:'letterpress',label:'Letterpress'},
+  {id:'fiber',label:'Cotton fibre'},
+  {id:'blueprint',label:'Blueprint lines'}
 ];
 const canvasGraphics=[
   {id:'none',label:'No graphic',src:''},
@@ -149,7 +166,15 @@ const templates=[
  {id:'justice',label:'Climate justice',palette:'copper',texture:'halftone',graphic:'inclusive-climate-planning',graphicLayout:'Watermark',typeface:'Bold sans'},
  {id:'cities',label:'Future cities',palette:'mineral',texture:'grid',graphic:'green-city-mobility',graphicLayout:'Right scene',typeface:'Mono editorial'},
  {id:'nature',label:'Nature journal',palette:'porcelain',texture:'linen',graphic:'mangrove-biodiversity',graphicLayout:'Hero scene',typeface:'Classic book'},
- {id:'voices',label:'Community voices',palette:'sandstone',texture:'speckle',graphic:'community-adaptation-learning',graphicLayout:'Bottom scene',typeface:'Humanist'}
+ {id:'voices',label:'Community voices',palette:'sandstone',texture:'speckle',graphic:'community-adaptation-learning',graphicLayout:'Bottom scene',typeface:'Humanist'},
+ {id:'atelier',label:'Atelier',palette:'porcelain',texture:'letterpress',graphic:'inclusive-climate-planning',graphicLayout:'Right scene',typeface:'Fashion italic'},
+ {id:'archive',label:'Climate archive',palette:'linen',texture:'washi',graphic:'watershed-field-research',graphicLayout:'Watermark',typeface:'Classic book'},
+ {id:'riso',label:'Riso collective',palette:'clay',texture:'risograph',graphic:'youth-climate-action',graphicLayout:'Bottom scene',typeface:'Bold sans'},
+ {id:'gallery',label:'Gallery edition',palette:'obsidian',texture:'foil',graphic:'mangrove-biodiversity',graphicLayout:'Hero scene',typeface:'Editorial serif'},
+ {id:'blueprint',label:'Tomorrow lab',palette:'midnight',texture:'blueprint',graphic:'solar-engineer',graphicLayout:'Right scene',typeface:'Mono editorial'},
+ {id:'field',label:'Field journal',palette:'sandstone',texture:'fiber',graphic:'community-climate-planning',graphicLayout:'Bottom scene',typeface:'Humanist'},
+ {id:'terra',label:'Terra forms',palette:'copper',texture:'topography',graphic:'coastal-mangrove-resilience',graphicLayout:'Hero scene',typeface:'Architectural'},
+ {id:'marble',label:'Mineral editorial',palette:'paper',texture:'marble',graphic:'rainwater-terraces',graphicLayout:'Watermark',typeface:'Editorial serif'}
 ];
 
 function drawGraphicContain(ctx,img,x,y,w,h,alpha=1){
@@ -206,6 +231,13 @@ function drawTexture(ctx,w,h,type,color){
   if(type==='etched'){for(let i=0;i<14;i++){ctx.beginPath();ctx.arc(w*.91,h*.32,Math.min(w,h)*(.08+i*.04),Math.PI*.45,Math.PI*1.65);ctx.stroke()}}
   if(type==='halftone'){for(let y=0;y<h;y+=h/46)for(let x=0;x<w;x+=w/46){ctx.beginPath();ctx.arc(x,y,Math.max(.6,Math.min(w,h)*.0022*(.25+x/w)),0,Math.PI*2);ctx.fill()}}
   if(type==='speckle'){let seed=19;for(let i=0;i<4200;i++){seed=(seed*16807)%2147483647;const x=seed/2147483647*w;seed=(seed*16807)%2147483647;const y=seed/2147483647*h;ctx.globalAlpha=.03+(i%5)*.016;ctx.fillRect(x,y,1+(i%3),1+(i%2))}}
+  if(type==='risograph'){for(let y=0;y<h;y+=h/65)for(let x=0;x<w;x+=w/65){const d=(Math.sin(x*.021+y*.017)+1)*.5;ctx.globalAlpha=.045+d*.13;ctx.beginPath();ctx.arc(x,y,Math.max(1,w*.0018)*(1+d),0,Math.PI*2);ctx.fill()}}
+  if(type==='washi'||type==='fiber'){let seed=73;for(let i=0;i<1900;i++){seed=seed*16807%2147483647;const x=seed/2147483647*w;seed=seed*16807%2147483647;const y=seed/2147483647*h;ctx.globalAlpha=type==='washi'?.07:.045;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(i%3+1)*w*.003,y+(i%5-2)*h*.0015);ctx.stroke()}}
+  if(type==='marble'){ctx.globalAlpha=.13;for(let i=0;i<15;i++){ctx.beginPath();for(let j=0;j<=60;j++){const y=j*h/60,x=w*(i/16)+Math.sin(j*.24+i)*w*.045+Math.sin(j*.07+i*2)*w*.03;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}}
+  if(type==='foil'){let seed=41;for(let i=0;i<600;i++){seed=seed*16807%2147483647;const x=seed/2147483647*w;seed=seed*16807%2147483647;const y=seed/2147483647*h;ctx.globalAlpha=.09+(i%4)*.035;ctx.fillRect(x,y,1+i%4,1+i%3)}}
+  if(type==='topography'){ctx.globalAlpha=.16;for(let i=0;i<22;i++){ctx.beginPath();ctx.ellipse(w*.7,h*.52,w*(.06+i*.025),h*(.045+i*.021),-.2,0,Math.PI*2);ctx.stroke()}}
+  if(type==='letterpress'){ctx.globalAlpha=.11;for(let i=0;i<9;i++)ctx.strokeRect(w*.035+i*w*.002,h*.035+i*h*.002,w*.93-i*w*.004,h*.93-i*h*.004)}
+  if(type==='blueprint'){ctx.globalAlpha=.1;for(let x=0;x<w;x+=w/30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=h/30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}}
   ctx.restore();
 }
 const imageCache=new Map();
@@ -319,7 +351,8 @@ async function renderCampaign(form,scale=1){
       else if(bottom)drawGraphicContain(ctx,art,pad,h*.40,w-pad*2,h*.38,1);
       else drawResponsiveGraphic(ctx,art,w,h,form.format,layout);
     }
-    drawDesignElement(ctx,form.element,w,h,palette);
+    if(Array.isArray(form.elements))form.elements.forEach(item=>drawDesignElement(ctx,item.type,w,h,palette,item));
+    else drawDesignElement(ctx,form.element,w,h,palette);
     const font=fontStyles[form.typeface]||fontStyles['Modern sans'],msg=(form.message||suggestion).slice(0,MESSAGE_LIMIT);
     const centered=!split&&['water','nature'].includes(template.id);
     const textW=split?w*.43-pad*.35:template.id==='justice'&&watermark?w*.68:w-pad*2;
@@ -344,9 +377,9 @@ async function renderCampaign(form,scale=1){
 }
 
 export default function CanopyCanvas({viewer,cohortKey,tester=false}){
-  const initial={template:'editorial',typeface:'Editorial serif',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'community-climate-circle',graphicLayout:'Bottom scene',element:'none',message:''};
+  const initial={template:'editorial',typeface:'Editorial serif',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'community-climate-circle',graphicLayout:'Bottom scene',element:'none',elements:[],message:''};
   const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
-  const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
+  const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,k==='elements'?(Array.isArray(saved[k])?saved[k].filter(item=>item&&typeof item.type==='string'&&Number.isFinite(item.x)&&Number.isFinite(item.y)).slice(0,30):v):typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
   useEffect(()=>{if(draftKey)try{localStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
   const [history,setHistory]=useState({past:[],future:[]});
   const current=useRef(form);current.current=form;
@@ -361,7 +394,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
   const choose=(k,v)=>setForm(f=>{const next={...f,[k]:v};const nextSuggestion=(toneTemplates[next.tone]||toneTemplates[tones[0]])();if(!f.message||f.message===lastSuggested.current){next.message=nextSuggestion;lastSuggested.current=nextSuggestion}return next});
   const useSuggestion=()=>{lastSuggested.current=suggestion;update('message',suggestion)};
 
-  const previewRef=useRef(null),renderSequence=useRef(0);const [graphicQuery,setGraphicQuery]=useState('');
+  const previewRef=useRef(null),renderSequence=useRef(0),dragRef=useRef(null);const [graphicQuery,setGraphicQuery]=useState('');
   const sample=useMemo(()=>({cause:'Climate resilience',audience:'Community leaders',actionTarget:'Take one climate action today.',tone:tones[0],message:'A better climate future starts here.',buttonShape:'Pill'}),[]);
   const boardRef=useRef(null);
   const [fitWidth,setFitWidth]=useState(320);
@@ -371,6 +404,11 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
     resize();const observer=new ResizeObserver(resize);observer.observe(board);window.addEventListener('resize',resize);
     return()=>{observer.disconnect();window.removeEventListener('resize',resize)};
   },[dims]);
+  const addElement=id=>{if(id==='none'){setForm(f=>({...f,elements:[],element:'none'}));return}setForm(f=>({...f,elements:[...(f.elements||[]).slice(-29),{id:Date.now()+Math.random(),type:id,x:.76,y:.69}],element:id}))};
+  const canvasPoint=e=>{const canvas=previewRef.current;if(!canvas)return null;const rect=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height))}};
+  const startDrag=e=>{const point=canvasPoint(e);if(!point)return;const items=form.elements||[];let index=-1;for(let i=items.length-1;i>=0;i--)if(Math.hypot((items[i].x-point.x)*dims[0],(items[i].y-point.y)*dims[1])<Math.min(...dims)*.2){index=i;break}if(index<0)return;dragRef.current={id:items[index].id,dx:items[index].x-point.x,dy:items[index].y-point.y};e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
+  const moveDrag=e=>{if(!dragRef.current)return;const point=canvasPoint(e);if(!point)return;const {id,dx,dy}=dragRef.current;setForm(f=>({...f,elements:(f.elements||[]).map(item=>item.id===id?{...item,x:Math.max(.04,Math.min(.96,point.x+dx)),y:Math.max(.04,Math.min(.96,point.y+dy))}:item)}))};
+  const stopDrag=()=>{dragRef.current=null};
   const applyTemplate=t=>setForm(f=>({...f,template:t.id,palette:t.palette,texture:t.texture,graphic:t.graphic,graphicLayout:t.graphicLayout,typeface:t.typeface}));
   useEffect(()=>{const seq=++renderSequence.current;renderCampaign(form).then(c=>{if(seq!==renderSequence.current||!previewRef.current)return;const dest=previewRef.current;dest.width=c.width;dest.height=c.height;dest.getContext('2d').drawImage(c,0,0)}).catch(()=>{if(seq===renderSequence.current)setNote('Preview could not be rendered.')});return()=>{renderSequence.current++}},[form]);
   const makeBlob=async()=>{const c=await renderCampaign(form);return new Promise(resolve=>c.toBlob(resolve,exportType==='jpeg'?'image/jpeg':'image/png',.94))};
@@ -379,7 +417,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
   }
 
   return <section className="cc-page"><div className="cc-head"><h1>Canvas</h1><button type="button" className="cc-download cc-topDownload" disabled={exporting} onClick={download}><Download size={16}/>{exporting?"Preparing...":"Download "+exportType.toUpperCase()}</button></div>
-    <div className="cc-studioToolbar"><div className="cc-studioSettings"><label>Export format<select value={exportType} onChange={e=>setExportType(e.target.value)}><option value="png">PNG — high quality</option><option value="jpeg">JPEG — smaller file</option></select></label><label>Preview zoom<select value={zoom} onChange={e=>setZoom(Number(e.target.value))}>{[50,75,100,125,150].map(n=><option key={n} value={n}>{n}%</option>)}</select></label></div><div className="cc-canvas-actions"><button className="cc-reset" disabled={!history.past.length} onClick={undo}>Undo</button><button className="cc-reset" disabled={!history.future.length} onClick={redo}>Redo</button><span>{draftKey?'Draft saved on this device':'Session preview'}</span></div></div><div className="cc-grid cc-grid-upgraded"><div className="cc-form">
+    <div className="cc-studioToolbar"><div className="cc-studioSettings"><label>Export format<select value={exportType} onChange={e=>setExportType(e.target.value)}><option value="png">PNG</option><option value="jpeg">JPG</option></select></label><label>Preview zoom<select value={zoom} onChange={e=>setZoom(Number(e.target.value))}>{[50,75,100,125,150].map(n=><option key={n} value={n}>{n}%</option>)}</select></label></div><div className="cc-canvas-actions"><button className="cc-reset" disabled={!history.past.length} onClick={undo}>Undo</button><button className="cc-reset" disabled={!history.future.length} onClick={redo}>Redo</button><span>{draftKey?'Draft saved on this device':'Session preview'}</span></div></div><div className="cc-grid cc-grid-upgraded"><div className="cc-form">
       <div className="cc-templatePicker"><h2>Design</h2><div className="cc-templateGrid">{templates.map(t=><button key={t.id} type="button" aria-pressed={form.template===t.id} onClick={()=>applyTemplate(t)}><span className="cc-templateThumb"><TemplateThumbnail template={t} sample={sample}/></span><b>{t.label}</b></button>)}</div></div><div className="cc-core-fields">
         <label>Cause<select value={form.cause} onChange={e=>choose('cause',e.target.value)}>{causes.map(x=><option key={x}>{x}</option>)}</select></label>
         <div className="cc-two"><label>Audience<select value={form.audience} onChange={e=>choose('audience',e.target.value)}>{audiences.map(x=><option key={x}>{x}</option>)}</select></label><label>Action<select value={form.actionTarget} onChange={e=>choose('actionTarget',e.target.value)}>{actions.map(x=><option key={x}>{x}</option>)}</select></label></div>
@@ -391,14 +429,14 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
         <StyleCarousel label="Background" items={palettes} selected={form.palette} onChoose={id=>update('palette',id)} kind="palette"/>
         <StyleCarousel label="Texture" items={textures} selected={form.texture} onChoose={id=>update('texture',id)} kind="texture"/>
       </div></details>
-      <details className="cc-options cc-elements-choice" open><summary>Elements</summary><div className="cc-options-body"><p className="cc-elementHint">Tap an element to add it to your design.</p><div className="cc-elementGrid" role="group" aria-label="Design elements">{designElements.map(([id,label,symbol])=><button key={id} type="button" aria-pressed={form.element===id} onClick={()=>update('element',id)}><span className="cc-elementIcon" aria-hidden="true">{symbol}</span><b>{label}</b></button>)}</div></div></details>
+      <details className="cc-options cc-elements-choice" open><summary>Elements</summary><div className="cc-options-body"><p className="cc-elementHint">Tap to add. Drag on the preview to move. Tap again to add another.</p><div className="cc-elementGrid" role="group" aria-label="Design elements">{designElements.map(([id,label,symbol])=><button key={id} type="button" aria-pressed={form.element===id} onClick={()=>addElement(id)}><span className="cc-elementIcon" aria-hidden="true">{symbol}</span><b>{label}</b></button>)}</div></div></details>
       <details className="cc-options cc-graphic-choice" open><summary>Campaign graphic </summary><div className="cc-options-body">
         <input className="cc-artSearch" type="search" aria-label="Search campaign graphics" placeholder="Search artwork" value={graphicQuery} onChange={e=>setGraphicQuery(e.target.value)}/><ArtworkCarousel query={graphicQuery} selected={form.graphic} onChoose={id=>update('graphic',id)}/>
         {form.graphic!=='none'&&<label className="cc-graphic-layout">Placement<select value={form.graphicLayout} onChange={e=>update('graphicLayout',e.target.value)}>{graphicLayouts.map(x=><option key={x}>{x}</option>)}</select></label>}
       </div></details>
       <div className="cc-canvas-actions"><button type="button" className="cc-reset" onClick={()=>{setForm({...initial});setNote('');lastSuggested.current=''}}><RefreshCw size={15}/> Reset design</button>{note&&<p className="cc-note" role="status">{note}</p>}</div>
     </div>
-      <div className="cc-livePreview"><div className="cc-previewToolbar"><span>Preview</span><span>{dims[0]} x {dims[1]} px</span></div><div className="cc-artboard" ref={boardRef} tabIndex={0} aria-label="Scrollable artwork preview"><div className="cc-artboard-space" style={{width:fitWidth*zoom/100}}><canvas ref={previewRef} width={dims[0]} height={dims[1]} role="img" aria-label="Campaign graphic preview" style={{aspectRatio:dims[0]+' / '+dims[1]}}/></div></div></div>
+      <div className="cc-livePreview"><div className="cc-previewToolbar"><span>Preview</span><span>{dims[0]} x {dims[1]} px</span></div><div className="cc-artboard" ref={boardRef} tabIndex={0} aria-label="Scrollable artwork preview"><div className="cc-artboard-space" style={{width:fitWidth*zoom/100}}><canvas ref={previewRef} width={dims[0]} height={dims[1]} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag} onPointerCancel={stopDrag} role="img" aria-label="Campaign graphic preview; drag elements to reposition" style={{aspectRatio:dims[0]+' / '+dims[1]}}/></div></div></div>
     </div>
   </section>
 }
