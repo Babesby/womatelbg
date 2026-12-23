@@ -200,3 +200,17 @@ html[data-canopy-theme="dark"] .cgrad-2027 :focus-visible{
  }
 
 }
+
+
+/* Desktop learner workspace: optional full-width canvas with reversible sidebar. */
+@media(min-width:901px){
+ .canopyApp:not(.canopyOpsShell):not(.clf-focus-shell){position:relative}
+ .canopyApp:not(.canopyOpsShell):not(.clf-focus-shell)>.canopySidebar{transition:width .22s ease,min-width .22s ease,flex-basis .22s ease,opacity .16s ease}
+ .canopyApp.canopySidebarCollapsed>.canopySidebar{width:0!important;min-width:0!important;max-width:0!important;flex-basis:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0;pointer-events:none;visibility:hidden}
+ .canopyApp.canopySidebarCollapsed>.canopyMain{min-width:0!important;width:100%!important;max-width:none!important;margin-left:0!important;flex:1 1 auto!important}
+ .canopySidebarToggle{position:fixed;top:50%;left:clamp(220px,15vw,292px);transform:translate(-50%,-50%);z-index:80;width:30px;height:58px;display:flex;align-items:center;justify-content:center;border:1px solid #cbdcd5;border-radius:0 12px 12px 0;background:#fff;color:#125b4c;box-shadow:0 2px 12px #0b35251c;cursor:pointer}
+ .canopySidebarCollapsed .canopySidebarToggle{left:0;transform:translateY(-50%);border-radius:0 12px 12px 0}
+ .canopySidebarToggle:hover,.canopySidebarToggle:focus-visible{background:#e9f5ef;outline-offset:2px}
+}
+@media(max-width:900px){.canopySidebarToggle{display:none!important}}
+@media(prefers-reduced-motion:reduce){.canopyApp>.canopySidebar{transition:none!important}}
