@@ -81,23 +81,16 @@ export default function AsiaAssessmentCelebration({
 
   <div className="c27-celebrationCopy">
 
-   <small>SHE LEADS ASIA 2027</small>
 
    <h3>
-
-    {allModules
-     ?'Five modules. One remarkable journey.'
-     :'Every step counts.'}
-
-   </h3>
-
-   <p>
 
     {allModules
      ?'Congratulations on passing all five module assessments.'
      :'Congratulations on passing your module assessment.'}
 
-   </p>
+   </h3>
+
+
 
    <strong className="c27-celebrationScore">
 
