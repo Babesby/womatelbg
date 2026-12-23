@@ -1120,15 +1120,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
      preview={preview}
     />
 
-    <details>
 
-     <summary>View assignment brief</summary>
-
-     <p>{m.assignment.prompt}</p>
-
-     <p>{m.assignment.practical}</p>
-
-    </details>
 
    </article>;
 
@@ -1144,10 +1136,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
 
   <strong>Revision requested</strong>
 
-  <p>
-   Revise only the requested components: {requestedParts(m.id).join(', ')}. Accepted work and marks are retained.
-   Save your progress without using another attempt.
-  </p>
+
 
   <small>
    {Math.max(0,3-Number(sub?.attempt||0))}
@@ -1209,7 +1198,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
      hour:'2-digit',
      minute:'2-digit'
     })
-   :'Save your progress at any time without using an attempt.'}
+   :''}
 
 </div>
 <div className="ca-assignment-form-actions">
