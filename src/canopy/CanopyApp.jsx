@@ -516,7 +516,7 @@ function useCanopyLearnerModuleGates(viewer,path){
  },[key,path]);
  return {communityLocked:applicable&&(state.key!==key||state.completed<2),graduationLocked:applicable&&(state.key!==key||state.completed<4)};
 }
-function CourseNav({open,setOpen,viewer,adminCohort=null,focusLesson=false,drawerMode=false}){
+function CourseNav({open,setOpen,viewer,adminCohort=null,focusLesson=false,drawerMode=false,sidebarCollapsed=false,setSidebarCollapsed=()=>{}}){
 const manager=canManageCanopy(viewer);
  const tester=isCanopyTester(viewer);
  const [collabAccess,setCollabAccess]=useState(false);
@@ -561,7 +561,8 @@ const manager=canManageCanopy(viewer);
  inert={drawerMode&&!open?true:undefined}
  tabIndex={-1}
 >
-  <div className="canopySideTop"><Brand compact/><button className="canopySideClose" aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></button></div>
+  <div className="canopySideTop"><Brand compact/>{!focusLesson&&<button type="button" className="canopySidebarInsideToggle" onClick={()=>setSidebarCollapsed(v=>!v)} aria-label={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} title={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} aria-expanded={!sidebarCollapsed}><Menu size={20}/></button>}<button className="canopySideClose" aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></button></div>
+  {sidebarCollapsed&&!drawerMode&&<nav className="canopyCollapsedRail" aria-label="Quick navigation"><button type="button" aria-label="Home" title="Home" onClick={()=>go("/canopy/classroom")}><BookOpen size={20}/></button><button type="button" aria-label="Learning" title="Learning" onClick={()=>go("/canopy/course/she-leads")}><GraduationCap size={20}/></button><button type="button" aria-label="Assignments" title="Assignments" onClick={()=>go("/canopy/assignments")}><FileText size={20}/></button><button type="button" aria-label="CanopyCanvas" title="CanopyCanvas" onClick={()=>go("/canopy/canvas")}><PenLine size={20}/></button><button type="button" aria-label="Notifications" title="Notifications" onClick={()=>go("/canopy/notifications")}><Bell size={20}/></button></nav>}
   {!tester&&!manager&&!isAnyCanopyStaff(viewer)&&viewer?.cohorts?.filter(c=>Number(c.cohort_year)>=2027&&['active','pending'].includes(c.membership_status)).length>1&&
     <div className="canopyTesterCohortContext">
       <label htmlFor="canopyLearnerCohortSelect">My cohort</label>
@@ -660,6 +661,8 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
  adminCohort={adminCohort}
  focusLesson={focusLesson}
  drawerMode={drawerMode}
+ sidebarCollapsed={sidebarCollapsed}
+ setSidebarCollapsed={setSidebarCollapsed}
 />{modalOpen&&
 
  <div
@@ -698,7 +701,7 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
 
  </a>
 
- <header className={"canopyAppTop"+(workspaceSwitcher?" canopyAppTopWithScope":"")}>{!staff&&!focusLesson&&<button type="button" className="canopySidebarHeaderToggle" aria-label={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} title={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} aria-expanded={!sidebarCollapsed} aria-controls="canopy-navigation-drawer" onClick={()=>setSidebarCollapsed(v=>!v)}>{sidebarCollapsed?<ChevronRight size={21}/>:<ChevronLeft size={21}/>}</button>}<button
+ <header className={"canopyAppTop"+(workspaceSwitcher?" canopyAppTopWithScope":"")}><button
  type="button"
  className="canopyMenu"
  onClick={()=>setOpen(true)}
