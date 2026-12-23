@@ -5833,3 +5833,18 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
  text-decoration:none!important;white-space:normal!important;
 }
 .ca-practical-brief>a.ca-canvas-open-link:hover{background:rgba(14,77,74,.055)!important}
+
+/* Compact assignment action, including Asia 2027. */
+.ca-threefold .ca-practical-brief>a.ca-canvas-open-link,.ca-practical-brief>a.ca-canvas-open-link,.canopyDashboard .canopyCompactCanvasAction{display:inline-flex!important;flex:0 0 auto!important;align-self:flex-start!important;width:max-content!important;max-width:100%!important;min-height:0!important;height:auto!important;padding:6px 11px!important;margin:9px 0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border:1px solid rgba(14,77,74,.28)!important;border-radius:7px!important;font-size:12px!important;line-height:1.3!important}
+.canopyCoursePage .canopyCurriculum .canopyModuleArrow:empty{display:none!important}
+@media(max-width:700px){
+.co-page .co-filters,.cf-page .cf-types,.oc27 .oc27-typebar{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:thin;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding-bottom:8px!important}
+.co-page .co-filters>button,.co-page .co-filters>select,.cf-page .cf-types>button,.cf-page .cf-types>select,.oc27 .oc27-typebar>button{flex:0 0 auto!important;width:auto!important;max-width:75vw!important;white-space:nowrap!important;scroll-snap-align:start}
+.ct-directoryExplorer .ct-directoryToggle{width:auto!important;max-width:100%!important}
+.ct-directoryExplorer .ct-directoryHeader{padding:12px!important;gap:8px!important}
+.ct-directoryContent{padding:12px!important}
+.ct-directoryFilters{gap:8px!important}
+.ct-directoryFilters .ct-searchWide input,.ct-directoryFilters .ct-filterSelect select{min-height:38px!important;padding:7px 10px!important;font-size:13px!important;background:#fff!important;color:#153e39!important;-webkit-text-fill-color:#153e39!important;border:1px solid #c8d9d2!important;border-radius:8px!important;box-shadow:none!important}
+.ct-directoryFilters .ct-filterSelect{color:#284e47!important;font-size:12px!important}
+.ct-directoryFilters select option{color:#153e39;background:#fff}
+}

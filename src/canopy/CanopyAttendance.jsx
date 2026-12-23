@@ -34,7 +34,7 @@ export default function CanopyAttendance({viewer,preview=false,cohortKey=LEGACY,
  return <section className={'co-workspace co-attendance '+(!embedded?'canopyManager':'')}>
  {!embedded&&<header className="co-head"><h1>Attendance</h1><button className="co-button" aria-label="Refresh attendance" type="button" onClick={()=>load()} disabled={loading||Boolean(busy)}><RefreshCw size={16}/></button></header>}
  {msg&&<p className="co-feedback" role="status">{msg}</p>}
- {preview&&<p className="co-help">Read-only preview.</p>}
+ 
  <div className="co-metrics"><div><strong>{total}</strong><span>Learners</span></div><div><strong>{recorded}</strong><span>Recorded</span></div><div><strong>{total-recorded}</strong><span>No record yet</span></div><div><strong>{distribution[modules.length]||0}</strong><span>Full attendance</span></div></div>
  <section className="c27-list">
  <nav className="co-countTabs" aria-label="Filter by total attendance">{[['all','All learners',total],...distribution.map((n,i)=>[String(i),i+'/'+modules.length,n])].map(([id,label,n])=><button type="button" key={id} aria-pressed={countFilter===id} onClick={()=>change(setCountFilter,id)}>{label}<b>{n}</b></button>)}</nav>
