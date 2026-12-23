@@ -122,3 +122,12 @@ html[data-canopy-theme="dark"] .cc-page .cc-artboard{background:#142723}
 .cc-page .texture-letterpress{background:repeating-linear-gradient(0deg,transparent 0 7px,#b5aaa033 8px 9px),#f3ece0}
 .cc-page .texture-fiber{background:repeating-linear-gradient(33deg,transparent 0 5px,#a9a28e44 6px 7px),#e8e1cf}
 .cc-page .texture-blueprint{background:linear-gradient(#ffffff20 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff20 1px,transparent 1px) 0 0/10px 10px,#284d5b}
+
+/* Direct-manipulation selection: small dismiss control, never exported. */
+.cc-page .cc-artboard-space{position:relative}
+.cc-page .cc-layerRemove{position:absolute;z-index:4;transform:translate(-50%,-125%);width:27px;height:27px;min-width:27px;min-height:27px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:#173f39;color:#fff;font:600 21px/1 Arial,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px #0003}
+.cc-page .cc-layerRemove:hover,.cc-page .cc-layerRemove:focus-visible{background:#0a2725;outline:2px solid #c6ff52;outline-offset:2px}
+.cc-page .cc-characterGrid{grid-auto-columns:76px}
+.cc-page .cc-characterGrid button{min-height:76px;padding:7px;display:flex;align-items:center;justify-content:center}
+.cc-page .cc-characterGrid .cc-elementIcon{display:flex;align-items:center;justify-content:center}
+.cc-page .cc-characterGrid svg{width:45px;height:49px}
