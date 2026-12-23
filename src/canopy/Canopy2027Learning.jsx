@@ -1065,7 +1065,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
   }
 
  };
- return <section className="ca-page">
+ return <section className={"ca-page"+(cohort.cohortKey==='she-leads-asia-c1-2027'?" ca-pageEditorial":"")}>
   <div className="ca-head"><h1>Assignments</h1>{cohort.cohortKey==='she-leads-asia-c1-2027'?<div className="c27-marking-summary"><span>Paragraph <strong>25</strong></span><span>Practical <strong>25</strong></span><span>Speaker challenge <strong>50</strong></span><span>Pass mark <strong>80/100</strong></span></div>:<p>Complete your paragraph response, practical evidence and speaker challenge.</p>}</div>
   {preview&&<div className="ca-feedback" style={{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}><label>Asia tester scenario <select value={scenario} onChange={e=>{dirty.current.clear();setUnsavedModules([]);setSavedModules({});setDrafts({});setSample({});setScenario(e.target.value);setMessage('')}}>{scenarios.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><small>Actual assignment interface · local preview only</small></div>}
   {cohort.cohortKey==='she-leads-asia-c1-2027'
