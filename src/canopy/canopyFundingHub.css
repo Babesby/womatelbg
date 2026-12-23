@@ -728,3 +728,7 @@ html[data-canopy-theme="dark"] .cf-icon{border-color:#3b5b50}
 .cf-page .cf-apply .cf-consent{display:flex;align-items:flex-start;gap:8px;font-size:12px}
 .cf-page .cf-apply .cf-consent input{width:16px;height:16px;flex:none;margin:3px 0;padding:0}
 @media(max-width:660px){.cf-page .cf-call-head{grid-template-columns:36px minmax(0,1fr)}.cf-page .cf-amount{grid-column:2;justify-self:start;max-width:100%}.cf-page .cf-apply{margin-left:0}.cf-page .cf-toolbar .co-iconSearch.is-expanded{flex-basis:100%}}
+
+
+/* Funding filters: compact horizontal swipe on narrow screens. */
+@media(max-width:700px){.cf-page{padding:20px 14px 64px;min-width:0}.cf-hero{flex-wrap:wrap;gap:14px}.cf-hero h1{font-size:clamp(30px,9vw,46px)}.cf-types{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;padding:4px 0 12px}.cf-types::-webkit-scrollbar{display:none}.cf-types>*{flex:0 0 auto!important;max-width:220px;scroll-snap-align:start;white-space:nowrap}.cf-types button,.cf-types select{min-height:42px}.cf-page :is(article,section){min-width:0}}
