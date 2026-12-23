@@ -204,7 +204,8 @@ function Home({cohort,modules,data,done,tester,viewer,previewCelebration=false})
  // Tester preview is explicit and local; live membership and programme access stay enforced above.
  if(asia&&(tester&&previewCelebration||!tester&&isGraduationWeek(graduationDate,clock)))return <CanopyCelebration key={cohort.cohortKey+':celebration'} viewer={viewer} tester={tester} onNavigate={go} asia={{modules,done,submissions:data.submissions||[],graduationDate}}/>;
 
- const poster=session?.poster
+ const speakerImageSource=value=>{if(!value)return '';try{const u=new URL(value,window.location.origin);if(!['drive.google.com','docs.google.com'].includes(u.hostname))return value;const parts=u.pathname.split('/');const idx=parts.indexOf('d');const id=idx>0&&parts[idx-1]==='file'?parts[idx+1]:u.searchParams.get('id');return id&&/^[a-zA-Z0-9_-]{10,}$/.test(id)?'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1600':value}catch{return value}};
+const poster=session?.poster
   ||(asia&&current?'/assets/canopy/asia/module-'+current.id+'.webp':null);
 
  const broadcast=/^https:\/\//i.test(session?.url||'')
@@ -310,7 +311,7 @@ function Home({cohort,modules,data,done,tester,viewer,previewCelebration=false})
 
   {session&&<section className="wd27-session" aria-label="Weekly live session">
    <div className="wd27-art">
-    {poster&&<img src={poster} alt={current.title} loading="lazy"/>}
+    {poster&&<img src={speakerImageSource(poster)} alt={current.title} loading="lazy" onError={e=>{const el=e.currentTarget;if(el.dataset.fallback==='1')return;el.dataset.fallback='1';if(session?.poster&&poster!==('/assets/canopy/asia/module-'+current.id+'.webp'))el.src='/assets/canopy/asia/module-'+current.id+'.webp';else el.style.display='none'}}/>}
     {!session.poster&&poster&&<span className="wd27-art-label">Module artwork</span>}
    </div>
 
