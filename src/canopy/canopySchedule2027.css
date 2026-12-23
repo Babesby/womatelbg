@@ -63,3 +63,8 @@ html[data-canopy-theme="dark"] .sc27-enhanced .sc27-calendar-grid button[aria-pr
 .co-speakerPreview>strong{display:block;font-size:14px}
 .co-speakerPreview>small{display:block;max-width:55ch;color:#51685d;font-size:12px;line-height:1.5}
 @media(max-width:520px){.sc27-speakerImage{width:min(100%,180px)}.sc27-speakerImagePreview{width:min(100%,150px)}}
+
+/* Speaker artwork is a complete poster, not a cropped headshot. */
+.sc27-speakerImage,.sc27-speakerImagePreview{width:min(100%,440px);height:auto;aspect-ratio:auto;min-height:180px;overflow:visible;background:#f1f5f0}
+.sc27-speakerImage img,.sc27-speakerImagePreview img{width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;display:block;border-radius:12px}
+@media(max-width:520px){.sc27-speakerImage,.sc27-speakerImagePreview{width:100%;max-width:440px}}
