@@ -509,7 +509,7 @@ function Quiz({module,cohortKey,viewer,tester,saved,onSaved}){
  return <main className="canopyQuiz c27-modernQuiz">
   <button type="button" className="canopyBack" onClick={()=>go(`/canopy/course/she-leads/${module.id}/${module.lessons.at(-1).id}`)}><ArrowLeft/> Back to module</button>
   <section className="c27-quizStage">
-   <header className="c27-quizHeading"><span className="canopyEyebrow">SHE LEADS · MODULE {module.id}</span><h1>{module.title}</h1><p>Knowledge check</p></header>
+   <header className="c27-quizHeading"><h1>{module.title}</h1></header>
    {!result?<form onSubmit={submit} noValidate>
     <div className="c27-quizProgress"><div className="c27-quizProgressMeta"><span>QUESTION {step+1} OF {questions.length}</span><span>{Math.round((step+1)/questions.length*100)}%</span></div><div className="c27-quizTrack" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={step+1} aria-label="Quiz progress"><span style={{width:`${(step+1)/questions.length*100}%`}}/></div></div>
     {questions.map((q,i)=>i!==step?null:<fieldset key={i} className="c27-quizQuestion"><legend>{q.question}</legend><div className="c27-quizChoices">{q.options.map((o,j)=><label key={j} className={String(answers[i])===String(j)?'is-selected':''}><input type="radio" name={`q${i}`} value={j} checked={String(answers[i])===String(j)} onChange={e=>{setAnswers(prev=>({...prev,[i]:e.target.value}));setMissing([]);setError('')}}/><span>{o}</span></label>)}</div>{missing.includes(i)&&<p className="c27-quizWarning" role="alert">Please answer this question before submitting.</p>}</fieldset>)}
