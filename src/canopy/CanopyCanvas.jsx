@@ -337,8 +337,7 @@ async function renderCampaign(form,scale=1){
     const pos=(key,x,y)=>({x:form.positions?.[key]?.x??x,y:form.positions?.[key]?.y??y});
     const suggestion=(toneTemplates[form.tone]||toneTemplates[tones[0]])();
     fillBackground(ctx,w,h,palette);drawTexture(ctx,w,h,form.texture,palette.text);
-    if(template.id==='blank'&&!form.message&&!form.graphic&&!form.elements?.length)return c;
-    if(template.id==='blank'&&!form.message&&form.graphic==='none'&&!form.elements?.length)return c;
+
     const art=selectedGraphic?.src?await loadImage(selectedGraphic.src):null;
     const layout=form.graphicLayout==='Smart fit'?(template.graphicLayout):form.graphicLayout;
     const right=layout==='Right scene',hero=layout==='Hero scene',bottom=layout==='Bottom scene',watermark=layout==='Watermark',split=right&&!!art;
@@ -369,13 +368,13 @@ async function renderCampaign(form,scale=1){
     }
     if(Array.isArray(form.elements))form.elements.forEach(item=>drawDesignElement(ctx,item.type,w,h,palette,item));
     else drawDesignElement(ctx,form.element,w,h,palette);
-    if(template.id==='blank'&&!form.message)return c;
+
     const font=fontStyles[form.typeface]||fontStyles['Modern sans'],msg=(form.message||(template.id==='blank'?'':suggestion)).slice(0,MESSAGE_LIMIT);
     const centered=!split&&['water','nature'].includes(template.id);
     const textW=split?w*.43-pad*.35:template.id==='justice'&&watermark?w*.68:w-pad*2;
     const bodyFont=Math.min(u*(['nature','water','justice'].includes(template.id)?.086:.076),textW*.16);
     ctx.textBaseline='top';ctx.textAlign='left';
-    ctx.fillStyle=palette.accent;ctx.font='700 '+Math.round(u*.023)+'px Arial';if(!form.hidden?.cause)wrap(ctx,form.cause.toUpperCase(),pos('cause',pad/w,.09).x*w,pos('cause',pad/w,.09).y*h,textW,u*.032,2);
+    ctx.fillStyle=palette.accent;ctx.font='700 '+Math.round(u*.023)+'px Arial';if(!form.hidden?.cause&&form.message)wrap(ctx,form.cause.toUpperCase(),pos('cause',pad/w,.09).x*w,pos('cause',pad/w,.09).y*h,textW,u*.032,2);
     ctx.fillStyle=palette.text;
     const maxMsgHeight=split?h*.39:h*.23;
     let fs=Math.round(bodyFont);const words=msg.split(/\s+/);let lines=[];
@@ -383,11 +382,11 @@ async function renderCampaign(form,scale=1){
     do{lines=lineFit();if(lines.length*fs*1.12<=maxMsgHeight&&lines.every(line=>ctx.measureText(line).width<=textW))break;fs-=2}while(fs>u*.028);
     lines=lineFit();ctx.textAlign=centered?'center':'left';if(!form.hidden?.message)lines.forEach((line,i)=>ctx.fillText(line,pos('message',centered?.5:pad/w,.16).x*w,pos('message',centered?.5:pad/w,.16).y*h+i*fs*1.12,textW));ctx.textAlign='left';
     const footerY=split?h*.65:h*.82;
-    ctx.fillStyle=palette.text;ctx.globalAlpha=.86;ctx.font='500 '+Math.round(u*.024)+'px Arial';if(!form.hidden?.audience)wrap(ctx,'For '+form.audience,pos('audience',pad/w,footerY/h).x*w,pos('audience',pad/w,footerY/h).y*h,textW,u*.032,2);ctx.globalAlpha=1;
+    ctx.fillStyle=palette.text;ctx.globalAlpha=.86;ctx.font='500 '+Math.round(u*.024)+'px Arial';if(!form.hidden?.audience&&form.message)wrap(ctx,'For '+form.audience,pos('audience',pad/w,footerY/h).x*w,pos('audience',pad/w,footerY/h).y*h,textW,u*.032,2);ctx.globalAlpha=1;
     const btnText=form.actionTarget;let btnFont=Math.round(u*.022);ctx.font='700 '+btnFont+'px Arial';const maxBtnW=split?textW:w-pad*2;
     while(ctx.measureText(btnText).width+u*.06>maxBtnW&&btnFont>u*.013){btnFont--;ctx.font='700 '+btnFont+'px Arial'}
     const btnW=Math.min(maxBtnW,ctx.measureText(btnText).width+u*.06),btnH=u*.055,btnY=Math.min(h*.89,footerY+u*.079);
-    if(!form.hidden?.action){ctx.fillStyle=palette.accent;roundRectPath(ctx,pos('action',pad/w,btnY/h).x*w,pos('action',pad/w,btnY/h).y*h,btnW,btnH,form.buttonShape==='Pill'?btnH/2:u*.008);ctx.fill();ctx.fillStyle=['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)?'#FFFFFF':'#162C26';ctx.textBaseline='middle';ctx.fillText(btnText,pos('action',pad/w,btnY/h).x*w+u*.03,pos('action',pad/w,btnY/h).y*h+btnH/2,btnW-u*.06)}
+    if(!form.hidden?.action&&form.message){ctx.fillStyle=palette.accent;roundRectPath(ctx,pos('action',pad/w,btnY/h).x*w,pos('action',pad/w,btnY/h).y*h,btnW,btnH,form.buttonShape==='Pill'?btnH/2:u*.008);ctx.fill();ctx.fillStyle=['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)?'#FFFFFF':'#162C26';ctx.textBaseline='middle';ctx.fillText(btnText,pos('action',pad/w,btnY/h).x*w+u*.03,pos('action',pad/w,btnY/h).y*h+btnH/2,btnW-u*.06)}
     const logo=await loadImage('/assets/canopy/auth/canopy-logo-white.png');ctx.globalAlpha=.83;
     const logoW=Math.min(w*.15,u*.15);if(logo&&!['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)){const lh=logoW*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,w-pad-logoW,h-u*.034-lh,logoW,lh)}else{ctx.fillStyle=palette.text;ctx.font='700 '+Math.round(u*.014)+'px Arial';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('CANOPY / WOMATE',w-pad,h-u*.035,u*.25)}ctx.globalAlpha=1;
     return c;
@@ -429,9 +428,9 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
     const layout=form.graphicLayout;const split=layout==='Right scene';const footerY=split?.65:.82;
     const anchors=[['action',.075,Math.min(.89,footerY+.079),.45,.09],['audience',.075,footerY,.7,.06],['message',split?.075:.075,.16,split?.45:.85,.32],['cause',.075,.09,.65,.07],['image',.5,.5,.85,.7]];
     const selected=index>=0?{kind:'element',id:items[index].id,x:items[index].x,y:items[index].y}:anchors.map(([id,x,y,w,h])=>{const p=form.positions?.[id]||{x,y};return {kind:'position',id,x:p.x,y:p.y,w,h}}).find(a=>{if(a.id==='image'&&(form.graphic==='none'||form.hidden?.image))return false;if(form.hidden?.[a.id])return false;if(form.template==='blank'&&!form.message&&['logo','action','audience','message','cause'].includes(a.id))return false;return a.id==='image'?(Math.abs(point.x-a.x)<a.w*.5&&Math.abs(point.y-a.y)<a.h*.5):(point.x>=a.x-.04&&point.x<=a.x+a.w&&point.y>=a.y-.04&&point.y<=a.y+a.h)});
-    if(!selected)return;setSelection({kind:selected.kind,id:selected.id,x:selected.x,y:selected.y});dragRef.current={...selected,dx:selected.x-point.x,dy:selected.y-point.y,before:current.current};e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
+    if(!selected){setSelection(null);return}setSelection({kind:selected.kind,id:selected.id,x:selected.x,y:selected.y});dragRef.current={...selected,dx:selected.x-point.x,dy:selected.y-point.y,before:current.current};e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
   const moveDrag=e=>{if(!dragRef.current)return;const point=canvasPoint(e);if(!point)return;const {id,dx,dy,kind}=dragRef.current;const x=Math.max(.02,Math.min(.98,point.x+dx)),y=Math.max(.02,Math.min(.98,point.y+dy));setRawForm(f=>{const next=kind==='element'?{...f,elements:(f.elements||[]).map(item=>item.id===id?{...item,x,y}:item)}:{...f,positions:{...(f.positions||{}),[id]:{x,y}}};current.current=next;return next})};
-  const stopDrag=()=>{const drag=dragRef.current;dragRef.current=null;if(drag&&JSON.stringify(drag.before)!==JSON.stringify(current.current))setHistory(h=>({past:[...h.past.slice(-49),drag.before],future:[]}))};
+  const stopDrag=()=>{const drag=dragRef.current;dragRef.current=null;if(drag)setSelection(sel=>sel&&sel.id===drag.id?{...sel,x:drag.kind==='element'?(current.current.elements||[]).find(e=>e.id===drag.id)?.x??sel.x:current.current.positions?.[drag.id]?.x??sel.x,y:drag.kind==='element'?(current.current.elements||[]).find(e=>e.id===drag.id)?.y??sel.y:current.current.positions?.[drag.id]?.y??sel.y}:sel);if(drag&&JSON.stringify(drag.before)!==JSON.stringify(current.current))setHistory(h=>({past:[...h.past.slice(-49),drag.before],future:[]}))};
   const applyTemplate=t=>setForm(f=>({...f,template:t.id,palette:t.palette,texture:t.texture,graphic:t.graphic,graphicLayout:t.graphicLayout,typeface:t.typeface,positions:{},hidden:{}}));
   useEffect(()=>{const seq=++renderSequence.current;renderCampaign(form).then(c=>{if(seq!==renderSequence.current||!previewRef.current)return;const dest=previewRef.current;dest.width=c.width;dest.height=c.height;dest.getContext('2d').drawImage(c,0,0)}).catch(()=>{if(seq===renderSequence.current)setNote('Preview could not be rendered.')});return()=>{renderSequence.current++}},[form]);
   const makeBlob=async()=>{const c=await renderCampaign(form);return new Promise(resolve=>c.toBlob(resolve,exportType==='jpeg'?'image/jpeg':'image/png',.94))};
@@ -461,7 +460,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
       </div></details>
       <div className="cc-canvas-actions"><button type="button" className="cc-reset" onClick={()=>{setForm({...initial});setNote('');lastSuggested.current=''}}><RefreshCw size={15}/> Reset design</button>{note&&<p className="cc-note" role="status">{note}</p>}</div>
     </div>
-      <div className="cc-livePreview"><div className="cc-previewToolbar"><span>Preview</span><span>{dims[0]} x {dims[1]} px</span></div><div className="cc-artboard" ref={boardRef} tabIndex={0} aria-label="Scrollable artwork preview"><div className="cc-artboard-space" style={{width:fitWidth*zoom/100}}><canvas ref={previewRef} width={dims[0]} height={dims[1]} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag} onPointerCancel={stopDrag} role="img" aria-label="Campaign graphic preview; drag elements to reposition" style={{aspectRatio:dims[0]+' / '+dims[1]}}/></div></div></div>
+      <div className="cc-livePreview"><div className="cc-previewToolbar"><span>Preview</span><span>{dims[0]} x {dims[1]} px</span></div><div className="cc-artboard" ref={boardRef} tabIndex={0} aria-label="Scrollable artwork preview"><div className="cc-artboard-space" style={{width:fitWidth*zoom/100}}><canvas ref={previewRef} width={dims[0]} height={dims[1]} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag} onPointerCancel={stopDrag} role="img" aria-label="Campaign graphic preview; drag elements to reposition" style={{aspectRatio:dims[0]+' / '+dims[1]}}/>{selection&&<button type="button" className="cc-layerRemove" style={{left:(selection.x*100)+'%',top:(selection.y*100)+'%'}} aria-label="Remove selected item" title="Remove selected item" onClick={removeSelected}>×</button>}</div></div></div>
     </div>
   </section>
 }
