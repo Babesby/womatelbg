@@ -32,7 +32,7 @@ const fontStyles={
 const typefaces=Object.keys(fontStyles);
 const buttonShapes=['Pill','Rectangle'];
 const MESSAGE_LIMIT=60;
-const designElements=[['none','None','×'],['sun','Sunburst','☼'],['orbit','Orbit rings','◎'],['leaf','Botanical leaf','❧'],['spark','Sparkle','✦'],['waves','Flowing waves','≋'],['ribbon','Editorial ribbon','▰'],['frame','Fine frame','□'],['dots','Dot cluster','⠿'],['arrows','Movement arrows','➜']];
+const designElements=[['none','None','×'],['sun','Sunburst','☼'],['orbit','Orbit rings','◎'],['leaf','Botanical leaf','❧'],['spark','Sparkle','✦'],['waves','Flowing waves','≋'],['ribbon','Editorial ribbon','▰'],['frame','Fine frame','□'],['dots','Dot cluster','⠿'],['arrows','Movement arrows','➜'],['circle','Outline circle','◯'],['arch','Architectural arch','⌒'],['star','Four-point star','✧'],['brackets','Editorial corners','⌜'],['cross','Plus motif','＋'],['mountains','Mountain lines','△'],['sunrise','Rising sun','◒'],['underline','Accent stroke','━'],['checkers','Checker pattern','▦'],['flower','Petal bloom','✿'],['speech','Speech bubble','▢'],['bars','Graphic bars','▥']];
 function drawDesignElement(ctx,element,w,h,palette){
  if(!element||element==='none')return;
  const x=w*.76,y=h*.69,r=Math.min(w,h)*.13;
@@ -46,6 +46,18 @@ function drawDesignElement(ctx,element,w,h,palette){
  if(element==='frame')ctx.strokeRect(w*.035,h*.035,w*.93,h*.93);
  if(element==='dots'){for(let row=0;row<6;row++)for(let col=0;col<6;col++){ctx.beginPath();ctx.arc(x-r+col*r*.38,y-r+row*r*.38,r*.045,0,Math.PI*2);ctx.fill()}}
  if(element==='arrows'){for(let i=0;i<3;i++){const yy=y+(i-1)*r*.5;ctx.beginPath();ctx.moveTo(x-r,yy);ctx.lineTo(x+r*.7,yy);ctx.moveTo(x+r*.25,yy-r*.3);ctx.lineTo(x+r*.7,yy);ctx.lineTo(x+r*.25,yy+r*.3);ctx.stroke()}}
+ if(element==='circle'){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.64,0,Math.PI*2);ctx.stroke()}
+ if(element==='arch'){ctx.beginPath();ctx.moveTo(x-r,y+r);ctx.lineTo(x-r,y);ctx.arc(x,y,r,Math.PI,0);ctx.lineTo(x+r,y+r);ctx.stroke()}
+ if(element==='star'){for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?r*.24:r;const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;if(i===0)ctx.beginPath(),ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.closePath();ctx.stroke()}
+ if(element==='brackets'){const d=r*.45;for(const sx of [-1,1])for(const sy of [-1,1]){ctx.beginPath();ctx.moveTo(x+sx*r,y+sy*(r-d));ctx.lineTo(x+sx*r,y+sy*r);ctx.lineTo(x+sx*(r-d),y+sy*r);ctx.stroke()}}
+ if(element==='cross'){for(const [dx,dy] of [[0,0],[-r*.7,-r*.6],[r*.8,r*.7]]){ctx.beginPath();ctx.moveTo(x+dx-r*.22,y+dy);ctx.lineTo(x+dx+r*.22,y+dy);ctx.moveTo(x+dx,y+dy-r*.22);ctx.lineTo(x+dx,y+dy+r*.22);ctx.stroke()}}
+ if(element==='mountains'){ctx.beginPath();ctx.moveTo(x-r*1.2,y+r*.7);ctx.lineTo(x-r*.25,y-r*.8);ctx.lineTo(x+r*.2,y-r*.15);ctx.lineTo(x+r*.55,y-r*.65);ctx.lineTo(x+r*1.2,y+r*.7);ctx.stroke()}
+ if(element==='sunrise'){ctx.beginPath();ctx.arc(x,y+r*.3,r*.65,Math.PI,0);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r*1.2,y+r*.3);ctx.lineTo(x+r*1.2,y+r*.3);ctx.stroke();for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.85,y+r*.3+Math.sin(a)*r*.85);ctx.lineTo(x+Math.cos(a)*r*1.1,y+r*.3+Math.sin(a)*r*1.1);ctx.stroke()}}
+ if(element==='underline'){ctx.lineWidth=r*.13;ctx.beginPath();ctx.moveTo(x-r*1.2,y+r*.4);ctx.quadraticCurveTo(x,y+r*.15,x+r*1.2,y+r*.35);ctx.stroke()}
+ if(element==='checkers'){for(let row=0;row<5;row++)for(let col=0;col<5;col++)if((row+col)%2===0)ctx.fillRect(x-r+col*r*.4,y-r+row*r*.4,r*.4,r*.4)}
+ if(element==='flower'){for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*r*.44,y+Math.sin(a)*r*.44,r*.45,r*.2,a,0,Math.PI*2);ctx.stroke()}ctx.beginPath();ctx.arc(x,y,r*.14,0,Math.PI*2);ctx.fill()}
+ if(element==='speech'){ctx.beginPath();ctx.moveTo(x-r,y-r*.65);ctx.lineTo(x+r,y-r*.65);ctx.lineTo(x+r,y+r*.45);ctx.lineTo(x-r*.1,y+r*.45);ctx.lineTo(x-r*.55,y+r);ctx.lineTo(x-r*.55,y+r*.45);ctx.lineTo(x-r,y+r*.45);ctx.closePath();ctx.stroke()}
+ if(element==='bars'){for(let i=0;i<5;i++)ctx.fillRect(x-r+i*r*.43,y+r*(.75-i*.34),r*.24,r*(.25+i*.34))}
  ctx.restore();
 }
 
