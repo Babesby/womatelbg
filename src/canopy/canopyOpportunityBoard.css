@@ -100,3 +100,12 @@ html[data-canopy-theme="dark"] .co-mark{border-color:#3b5b50}
 
 /* Mobile filter rail: swipeable, no visible scrollbar. */
 @media(max-width:700px){.co-page{padding:20px 14px 64px;min-width:0}.co-hero{gap:14px;flex-wrap:wrap}.co-hero h1{font-size:clamp(30px,9vw,46px)}.co-filters{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;padding:4px 0 12px;max-width:100%}.co-filters::-webkit-scrollbar{display:none}.co-filters>*{flex:0 0 auto!important;width:auto!important;max-width:220px;scroll-snap-align:start;white-space:nowrap}.co-filters button{min-height:42px}.co-page :is(.co-card,.co-results,.co-list){min-width:0}}
+
+
+/* QA 01.009: cards cannot expand viewport beyond mobile width. */
+.co-page{width:100%;max-width:1180px;min-width:0;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+.co-page>*{min-width:0;max-width:100%}
+.co-filters{width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden}
+.co-list,.co-list article,.co-copy,.co-page .co-tools{min-width:0;max-width:100%}
+.co-page :is(h1,h2,h3,p,a,small,strong){overflow-wrap:anywhere}
+@media(max-width:700px){.co-page{padding-inline:16px!important;overflow-x:clip}.co-list article{grid-template-columns:minmax(0,1fr)!important;gap:12px;width:100%;box-sizing:border-box;overflow:hidden}.co-filters{max-width:100%}}
