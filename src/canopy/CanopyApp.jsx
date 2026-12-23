@@ -304,6 +304,8 @@ function CanopyMotionPreview(){
      onError={()=>setFailed(true)}
     />
 
+    <img className="canopyMotionMobilePoster" src="/assets/canopy/hero-demo/course-lesson.png" alt="Canopy learning platform preview" loading="eager"/>
+
     <button
      type="button"
      className="canopyMotionToggle"
