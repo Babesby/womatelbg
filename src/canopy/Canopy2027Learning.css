@@ -1386,3 +1386,10 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
  .c27-modernQuiz .c27-quizActions button{min-height:44px;padding:10px 14px;font-size:14px}
 }
 @media(max-width:380px){.c27-modernQuiz{padding-left:12px;padding-right:12px}.c27-modernQuiz .c27-quizHeading h1{font-size:21px}.c27-modernQuiz fieldset.c27-quizQuestion legend{font-size:19px}}
+
+
+/* Personalised greeting: unobtrusive typing cursor. */
+.c27-typedWelcome{min-height:1.2em;overflow-wrap:anywhere}
+.c27-typingCursor{display:inline-block;margin-left:2px;font-weight:300;animation:c27CursorBlink .85s step-end infinite}
+@keyframes c27CursorBlink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.c27-typingCursor{animation:none;opacity:0}}
