@@ -660,7 +660,7 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
  adminCohort={adminCohort}
  focusLesson={focusLesson}
  drawerMode={drawerMode}
-/>{!staff&&!focusLesson&&<button type="button" className="canopySidebarToggle" aria-label={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} title={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} aria-pressed={sidebarCollapsed} onClick={()=>setSidebarCollapsed(v=>!v)}>{sidebarCollapsed?<ChevronRight size={19}/>:<ChevronLeft size={19}/>}</button>}{modalOpen&&
+/>{modalOpen&&
 
  <div
   className="canopyAccessibleDrawerBackdrop"
@@ -698,7 +698,7 @@ function LearnerShell({viewer,progress,children,onReload,adminCohort=null,worksp
 
  </a>
 
- <header className={"canopyAppTop"+(workspaceSwitcher?" canopyAppTopWithScope":"")}><button
+ <header className={"canopyAppTop"+(workspaceSwitcher?" canopyAppTopWithScope":"")}>{!staff&&!focusLesson&&<button type="button" className="canopySidebarHeaderToggle" aria-label={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} title={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} aria-expanded={!sidebarCollapsed} aria-controls="canopy-navigation-drawer" onClick={()=>setSidebarCollapsed(v=>!v)}><PanelLeft size={21}/></button>}<button
  type="button"
  className="canopyMenu"
  onClick={()=>setOpen(true)}
