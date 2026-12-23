@@ -96,3 +96,7 @@ html[data-canopy-theme="dark"] .co-mark{border-color:#3b5b50}
 .co-page .co-empty{padding:22px 0}
 .co-page .co-empty h2{font-size:16px}
 @media(max-width:660px){.co-page .co-list article{grid-template-columns:36px minmax(0,1fr)}.co-page .co-actions{grid-column:2;justify-content:flex-start}.co-page .co-actions a{flex:none}.co-page .co-tools .co-iconSearch.is-expanded{flex-basis:100%}}
+
+
+/* Mobile filter rail: swipeable, no visible scrollbar. */
+@media(max-width:700px){.co-page{padding:20px 14px 64px;min-width:0}.co-hero{gap:14px;flex-wrap:wrap}.co-hero h1{font-size:clamp(30px,9vw,46px)}.co-filters{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;padding:4px 0 12px;max-width:100%}.co-filters::-webkit-scrollbar{display:none}.co-filters>*{flex:0 0 auto!important;width:auto!important;max-width:220px;scroll-snap-align:start;white-space:nowrap}.co-filters button{min-height:42px}.co-page :is(.co-card,.co-results,.co-list){min-width:0}}
