@@ -5535,3 +5535,25 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
  .canopyProgrammeCards .canopyModuleRow{padding:18px 14px;gap:12px}
  .canopyProgrammeIcon{width:44px;height:44px}
 }
+
+
+/* Public programme paths: no cards. Mobile retains original numbered rows. */
+.canopyProgrammePaths .canopyPathIcon{display:none}
+@media(min-width:769px){
+ .canopyProgrammePaths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);align-items:start}
+ .canopyProgrammePaths .canopyModuleRow{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding:16px 0 22px;border:0;border-radius:0;background:transparent;box-shadow:none;text-decoration:none;transition:transform .25s ease}
+ .canopyProgrammePaths .canopyModuleRow:hover{transform:translateY(-5px);background:transparent;box-shadow:none}
+ .canopyProgrammePaths .canopyModuleNo{display:none}
+ .canopyProgrammePaths .canopyPathIcon{display:grid;place-items:center;width:86px;height:86px;border:0;border-radius:0;background:transparent;color:#0e4d4a}
+ .canopyProgrammePaths .canopyPathIcon img{display:block;width:86px;height:86px;object-fit:contain}
+ .canopyProgrammePaths .canopyModuleRow h3{margin:0 0 7px;font-size:clamp(19px,2vw,25px);color:#0e4d4a}
+ .canopyProgrammePaths .canopyModuleRow p{margin:0;max-width:32ch}
+}
+@media(max-width:768px){
+ .canopyProgrammePaths{display:block}
+ .canopyProgrammePaths .canopyModuleRow{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;align-items:center;padding:25px 0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none}
+ .canopyProgrammePaths .canopyPathIcon{display:none!important}
+ .canopyProgrammePaths .canopyModuleNo{display:block}
+ .canopyProgrammePaths .canopyModuleRow h3{margin:4px 0;font-size:23px}
+ .canopyProgrammePaths .canopyModuleRow p{margin:0 0 9px}
+}
