@@ -1393,3 +1393,18 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .c27-typingCursor{display:inline-block;margin-left:2px;font-weight:300;animation:c27CursorBlink .85s step-end infinite}
 @keyframes c27CursorBlink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.c27-typingCursor{animation:none;opacity:0}}
+
+
+/* Assignment results: quiet, compact disclosure instead of stacked result cards. */
+.ca-page .c27-asiaResultDisclosure{border:1px solid #d9e6df;border-radius:14px;background:#fff;overflow:hidden;margin:0;min-width:0}
+.ca-page .c27-asiaResultDisclosureToggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;cursor:pointer;list-style:none;font-weight:750;color:#164e41}
+.ca-page .c27-asiaResultDisclosureToggle::-webkit-details-marker{display:none}
+.ca-page .c27-asiaResultDisclosureToggle::after{content:"+";font-size:23px;font-weight:400;line-height:1;color:#327766}
+.ca-page .c27-asiaResultDisclosure[open]>.c27-asiaResultDisclosureToggle::after{content:"−"}
+.ca-page .c27-asiaResultDisclosureHint{margin-left:auto;font-size:12px;font-weight:500;color:#6b8179}
+.ca-page .c27-asiaResultDisclosure>.c27-asiaResultMarks,.ca-page .c27-asiaResultDisclosure>.c27-asiaResultFeedback,.ca-page .c27-asiaResultDisclosure>.c27-resultNote,.ca-page .c27-asiaResultDisclosure>.c27-asiaResultMeta{margin-left:20px;margin-right:20px}
+.ca-page .c27-asiaResultMeta{font-size:12px;color:#6b8179;margin-top:0;padding-top:13px;border-top:1px solid #e5eee9}
+.ca-page .c27-asiaResultFeedback{margin-bottom:18px}
+.ca-page .ca-result-card{box-shadow:none}
+.ca-page .ca-result-card>.ca-archive-title{margin-bottom:12px}
+@media(max-width:600px){.ca-page .c27-asiaResultDisclosureToggle{padding:15px;flex-wrap:wrap;gap:8px}.ca-page .c27-asiaResultDisclosureHint{font-size:11px}.ca-page .c27-asiaResultDisclosure>.c27-asiaResultMarks,.ca-page .c27-asiaResultDisclosure>.c27-asiaResultFeedback,.ca-page .c27-asiaResultDisclosure>.c27-resultNote,.ca-page .c27-asiaResultDisclosure>.c27-asiaResultMeta{margin-left:15px;margin-right:15px}}
