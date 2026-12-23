@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {Sparkles,Download,RefreshCw,ChevronLeft,ChevronRight,ImageOff} from 'lucide-react';
+import {Sparkles,Download,RefreshCw,ImageOff} from 'lucide-react';
 import './canopyCanvasStudio.css';
 
 const causes=[
@@ -32,7 +32,7 @@ const fontStyles={
 const typefaces=Object.keys(fontStyles);
 const buttonShapes=['Pill','Rectangle'];
 const MESSAGE_LIMIT=60;
-const designElements=[['none','None','×'],['sun','Sunburst','☼'],['orbit','Orbit rings','◎'],['leaf','Botanical leaf','❧'],['spark','Sparkle','✦'],['waves','Flowing waves','≋'],['ribbon','Editorial ribbon','▰'],['frame','Fine frame','□'],['dots','Dot cluster','⠿'],['arrows','Movement arrows','➜'],['circle','Outline circle','◯'],['arch','Architectural arch','⌒'],['star','Four-point star','✧'],['brackets','Editorial corners','⌜'],['cross','Plus motif','＋'],['mountains','Mountain lines','△'],['sunrise','Rising sun','◒'],['underline','Accent stroke','━'],['checkers','Checker pattern','▦'],['flower','Petal bloom','✿'],['speech','Speech bubble','▢'],['bars','Graphic bars','▥'],['doodle-woman','Doodle woman','♀'],['doodle-man','Doodle man','♂'],['doodle-smile','Happy doodle','☺'],['doodle-plant','Plant friend','♧']];
+const designElements=[['none','None','×'],['doodle-woman','Doodle woman','♀'],['doodle-man','Doodle man','♂'],['doodle-smile','Happy doodle','☺'],['doodle-plant','Plant friend','♧'],['sun','Sunburst','☼'],['orbit','Orbit rings','◎'],['leaf','Botanical leaf','❧'],['spark','Sparkle','✦'],['waves','Flowing waves','≋'],['ribbon','Editorial ribbon','▰'],['frame','Fine frame','□'],['dots','Dot cluster','⠿'],['arrows','Movement arrows','➜'],['circle','Outline circle','◯'],['arch','Architectural arch','⌒'],['star','Four-point star','✧'],['brackets','Editorial corners','⌜'],['cross','Plus motif','＋'],['mountains','Mountain lines','△'],['sunrise','Rising sun','◒'],['underline','Accent stroke','━'],['checkers','Checker pattern','▦'],['flower','Petal bloom','✿'],['speech','Speech bubble','▢'],['bars','Graphic bars','▥']];
 function drawDesignElement(ctx,element,w,h,palette,position){
  if(!element||element==='none')return;
  const x=(position?.x??.76)*w,y=(position?.y??.69)*h,r=Math.min(w,h)*.13;
@@ -156,25 +156,25 @@ const canvasGraphics=[
 const graphicLayouts=['Smart fit','Watermark','Right scene','Bottom scene','Hero scene'];
 const templates=[
  {id:'blank',label:'Blank canvas',palette:'paper',texture:'none',graphic:'none',graphicLayout:'Smart fit',typeface:'Modern sans'},
- {id:'editorial',label:'Editorial',palette:'paper',texture:'none',graphic:'community-climate-circle',graphicLayout:'Bottom scene',typeface:'Editorial serif'},
+ {id:'editorial',label:'Editorial',palette:'canopy',texture:'none',graphic:'community-climate-circle',graphicLayout:'Bottom scene',typeface:'Editorial serif'},
  {id:'split',label:'Split scene',palette:'paper',texture:'none',graphic:'solar-engineer',graphicLayout:'Right scene',typeface:'Bold sans'},
- {id:'spotlight',label:'Spotlight',palette:'ocean',texture:'grid',graphic:'coastal-mangrove-planting',graphicLayout:'Hero scene',typeface:'Modern sans'},
- {id:'statement',label:'Statement',palette:'gold',texture:'dots',graphic:'youth-climate-action',graphicLayout:'Watermark',typeface:'Bold sans'},
- {id:'framed',label:'Field notes',palette:'linen',texture:'grain',graphic:'watershed-field-research',graphicLayout:'Bottom scene',typeface:'Editorial serif'},
+ {id:'spotlight',label:'Spotlight',palette:'canopyGlow',texture:'grid',graphic:'coastal-mangrove-planting',graphicLayout:'Hero scene',typeface:'Modern sans'},
+ {id:'statement',label:'Statement',palette:'lime',texture:'dots',graphic:'youth-climate-action',graphicLayout:'Watermark',typeface:'Bold sans'},
+ {id:'framed',label:'Field notes',palette:'paper',texture:'grain',graphic:'watershed-field-research',graphicLayout:'Bottom scene',typeface:'Editorial serif'},
  {id:'coastal',label:'Coastal futures',palette:'canopyGlow',texture:'contour',graphic:'coastal-mangrove-resilience',graphicLayout:'Hero scene',typeface:'Editorial serif'},
- {id:'energy',label:'Energy transition',palette:'obsidian',texture:'etched',graphic:'renewable-energy-landscape',graphicLayout:'Right scene',typeface:'Architectural'},
- {id:'water',label:'Water stories',palette:'midnight',texture:'ripple',graphic:'rainwater-terraces',graphicLayout:'Bottom scene',typeface:'Fashion italic'},
- {id:'justice',label:'Climate justice',palette:'copper',texture:'halftone',graphic:'inclusive-climate-planning',graphicLayout:'Watermark',typeface:'Bold sans'},
- {id:'cities',label:'Future cities',palette:'mineral',texture:'grid',graphic:'green-city-mobility',graphicLayout:'Right scene',typeface:'Mono editorial'},
- {id:'nature',label:'Nature journal',palette:'porcelain',texture:'linen',graphic:'mangrove-biodiversity',graphicLayout:'Hero scene',typeface:'Classic book'},
- {id:'voices',label:'Community voices',palette:'sandstone',texture:'speckle',graphic:'community-adaptation-learning',graphicLayout:'Bottom scene',typeface:'Humanist'},
- {id:'atelier',label:'Atelier',palette:'porcelain',texture:'letterpress',graphic:'inclusive-climate-planning',graphicLayout:'Right scene',typeface:'Fashion italic'},
- {id:'archive',label:'Climate archive',palette:'linen',texture:'washi',graphic:'watershed-field-research',graphicLayout:'Watermark',typeface:'Classic book'},
- {id:'riso',label:'Riso collective',palette:'clay',texture:'risograph',graphic:'youth-climate-action',graphicLayout:'Bottom scene',typeface:'Bold sans'},
- {id:'gallery',label:'Gallery edition',palette:'obsidian',texture:'foil',graphic:'mangrove-biodiversity',graphicLayout:'Hero scene',typeface:'Editorial serif'},
- {id:'blueprint',label:'Tomorrow lab',palette:'midnight',texture:'blueprint',graphic:'solar-engineer',graphicLayout:'Right scene',typeface:'Mono editorial'},
- {id:'field',label:'Field journal',palette:'sandstone',texture:'fiber',graphic:'community-climate-planning',graphicLayout:'Bottom scene',typeface:'Humanist'},
- {id:'terra',label:'Terra forms',palette:'copper',texture:'topography',graphic:'coastal-mangrove-resilience',graphicLayout:'Hero scene',typeface:'Architectural'},
+ {id:'energy',label:'Energy transition',palette:'night',texture:'etched',graphic:'renewable-energy-landscape',graphicLayout:'Right scene',typeface:'Architectural'},
+ {id:'water',label:'Water stories',palette:'canopy',texture:'ripple',graphic:'rainwater-terraces',graphicLayout:'Bottom scene',typeface:'Fashion italic'},
+ {id:'justice',label:'Climate justice',palette:'forest',texture:'halftone',graphic:'inclusive-climate-planning',graphicLayout:'Watermark',typeface:'Bold sans'},
+ {id:'cities',label:'Future cities',palette:'canopy',texture:'grid',graphic:'green-city-mobility',graphicLayout:'Right scene',typeface:'Mono editorial'},
+ {id:'nature',label:'Nature journal',palette:'paper',texture:'linen',graphic:'mangrove-biodiversity',graphicLayout:'Hero scene',typeface:'Classic book'},
+ {id:'voices',label:'Community voices',palette:'canopyGlow',texture:'speckle',graphic:'community-adaptation-learning',graphicLayout:'Bottom scene',typeface:'Humanist'},
+ {id:'atelier',label:'Atelier',palette:'paper',texture:'letterpress',graphic:'inclusive-climate-planning',graphicLayout:'Right scene',typeface:'Fashion italic'},
+ {id:'archive',label:'Climate archive',palette:'paper',texture:'washi',graphic:'watershed-field-research',graphicLayout:'Watermark',typeface:'Classic book'},
+ {id:'riso',label:'Riso collective',palette:'lime',texture:'risograph',graphic:'youth-climate-action',graphicLayout:'Bottom scene',typeface:'Bold sans'},
+ {id:'gallery',label:'Gallery edition',palette:'night',texture:'foil',graphic:'mangrove-biodiversity',graphicLayout:'Hero scene',typeface:'Editorial serif'},
+ {id:'blueprint',label:'Tomorrow lab',palette:'night',texture:'blueprint',graphic:'solar-engineer',graphicLayout:'Right scene',typeface:'Mono editorial'},
+ {id:'field',label:'Field journal',palette:'paper',texture:'fiber',graphic:'community-climate-planning',graphicLayout:'Bottom scene',typeface:'Humanist'},
+ {id:'terra',label:'Terra forms',palette:'canopy',texture:'topography',graphic:'coastal-mangrove-resilience',graphicLayout:'Hero scene',typeface:'Architectural'},
  {id:'marble',label:'Mineral editorial',palette:'paper',texture:'marble',graphic:'rainwater-terraces',graphicLayout:'Watermark',typeface:'Editorial serif'}
 ];
 
@@ -309,7 +309,7 @@ function StyleCarousel({label,items,selected,onChoose,kind}){
   useEffect(()=>{const el=track.current;if(!el)return;const ro=new ResizeObserver(()=>{reveal();sync()});ro.observe(el);reveal();sync();return()=>ro.disconnect()},[]);
   useEffect(()=>{reveal();sync()},[selected]);
   const scroll=direction=>{const el=track.current;if(!el)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollBy({left:direction*Math.max(96,el.clientWidth*.8),behavior:reduced?'auto':'smooth'})};
-  return <div className="cc-choice-block cc-styleCarousel"><div className="cc-styleCarouselHead"><span>{label}</span><div className="cc-styleCarouselNav"><button type="button" aria-label={'Previous '+label.toLowerCase()+' options'} disabled={edges.start} onClick={()=>scroll(-1)}><ChevronLeft size={17}/></button><button type="button" aria-label={'Next '+label.toLowerCase()+' options'} disabled={edges.end} onClick={()=>scroll(1)}><ChevronRight size={17}/></button></div></div>
+  return <div className="cc-choice-block cc-styleCarousel"><div className="cc-styleCarouselHead"><span>{label}</span></div>
     <div className={'cc-styleRail cc-'+kind+'-grid'} ref={track} role="group" aria-label={label+' carousel'} tabIndex={0} onScroll={sync}>
       {items.map(item=><button type="button" key={item.id} className={selected===item.id?'active':''} aria-pressed={selected===item.id} onClick={()=>onChoose(item.id)}>{kind==='palette'?<i style={{background:item.css}} aria-hidden="true"/>:<i className={'cc-texture-swatch texture-'+item.id} aria-hidden="true"/>}<b>{item.label}</b></button>)}
     </div>
@@ -321,7 +321,7 @@ function ArtworkCarousel({query,selected,onChoose}){
   const list=canvasGraphics.filter(g=>g.label.toLowerCase().includes(query.trim().toLowerCase()));
   const scroll=direction=>track.current?.scrollBy({left:direction*Math.max(130,track.current.clientWidth*.82),behavior:'smooth'});
   useEffect(()=>{if(track.current)track.current.scrollLeft=0},[query]);
-  return <><div className="cc-artNav"><span>{list.length} available</span><div><button type="button" aria-label="Previous artwork" onClick={()=>scroll(-1)}><ChevronLeft size={18}/></button><button type="button" aria-label="Next artwork" onClick={()=>scroll(1)}><ChevronRight size={18}/></button></div></div>
+  return <><div className="cc-artNav"><span>{list.length} available</span></div>
     <div className="cc-graphic-grid" ref={track} aria-label="Campaign artwork carousel" tabIndex={0}>{list.map(g=><button type="button" key={g.id} className={selected===g.id?'active':''} aria-pressed={selected===g.id} onClick={()=>onChoose(g.id)}>{g.src?<img src={g.src} alt="" loading="lazy"/>:<span className="cc-no-graphic"><ImageOff size={28}/></span>}<b>{g.label}</b></button>)}</div>
     {!list.length&&<p role="status">No matching artwork.</p>}</>;
 }
@@ -393,7 +393,7 @@ async function renderCampaign(form,scale=1){
 }
 
 export default function CanopyCanvas({viewer,cohortKey,tester=false}){
-  const initial={template:'blank',typeface:'Modern sans',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'none',graphicLayout:'Smart fit',element:'none',elements:[],positions:{},message:''};
+  const initial={template:'blank',typeface:'Modern sans',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'paper',texture:'none',buttonShape:'Pill',graphic:'none',graphicLayout:'Smart fit',element:'none',elements:[],positions:{},message:''};
   const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
   const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,k==='elements'?(Array.isArray(saved[k])?saved[k].filter(item=>item&&typeof item.type==='string'&&Number.isFinite(item.x)&&Number.isFinite(item.y)).slice(0,30):v):k==='positions'?(saved[k]&&typeof saved[k]==='object'?saved[k]:v):typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
   useEffect(()=>{if(draftKey)try{localStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
@@ -450,7 +450,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
         <StyleCarousel label="Background" items={palettes} selected={form.palette} onChoose={id=>update('palette',id)} kind="palette"/>
         <StyleCarousel label="Texture" items={textures} selected={form.texture} onChoose={id=>update('texture',id)} kind="texture"/>
       </div></details>
-      <details className="cc-options cc-elements-choice"><summary>Elements &amp; characters</summary><div className="cc-options-body"><p className="cc-elementHint">Tap to add. Drag on the preview to move. Tap again to add another.</p><div className="cc-elementGrid" role="group" aria-label="Design elements">{designElements.map(([id,label,symbol])=><button key={id} type="button" aria-pressed={form.element===id} onClick={()=>addElement(id)}><span className="cc-elementIcon" aria-hidden="true">{id.startsWith("doodle-")?<CharacterIcon kind={id}/>:symbol}</span><b>{label}</b></button>)}</div></div></details>
+      <details className="cc-options cc-elements-choice" open><summary>Characters &amp; elements</summary><div className="cc-options-body"><p className="cc-elementHint">Choose a character or element, then drag it anywhere on the canvas.</p><div className="cc-elementGrid" role="group" aria-label="Design elements">{designElements.map(([id,label,symbol])=><button key={id} type="button" aria-pressed={form.element===id} onClick={()=>addElement(id)}><span className="cc-elementIcon" aria-hidden="true">{id.startsWith("doodle-")?<CharacterIcon kind={id}/>:symbol}</span><b>{label}</b></button>)}</div></div></details>
       <details className="cc-options cc-graphic-choice"><summary>Artwork</summary><div className="cc-options-body">
         <input className="cc-artSearch" type="search" aria-label="Search campaign graphics" placeholder="Search artwork" value={graphicQuery} onChange={e=>setGraphicQuery(e.target.value)}/><ArtworkCarousel query={graphicQuery} selected={form.graphic} onChoose={id=>update('graphic',id)}/>
         {form.graphic!=='none'&&<label className="cc-graphic-layout">Placement<select value={form.graphicLayout} onChange={e=>update('graphicLayout',e.target.value)}>{graphicLayouts.map(x=><option key={x}>{x}</option>)}</select></label>}
