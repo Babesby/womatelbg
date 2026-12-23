@@ -186,7 +186,7 @@ import {CanopyAdminCohortBar,CanopyAdminCohortSafeHold,LEGACY_CANOPY_COHORT} fro
 import {isPost2026RuntimeCohort} from './canopyCohortRuntime2027';
 import {getCanopy2027Curriculum} from './canopyCurricula2027';
 import {getCohortWorkspace} from './canopyLearningApi';
-import{ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ChevronLeft,ChevronDown,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
+import{LogIn,ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ChevronLeft,ChevronDown,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
 import'./canopy.css';
 import {LessonHero,LessonStepper,ProgressiveLesson} from './CanopyLessonFocus';
 import{CANOPY_BRAND,modules,resources}from'./canopyData';
@@ -233,7 +233,7 @@ const totalLessons=modules.reduce((n,m)=>n+m.lessons.length,0);
 const canopyDisplayWeek=w=>String(w).replace(/Weeks?\s*1(?:–|–|-)2/i,'Week 1 & 2').replace(/Weeks?\s*5(?:–|–|-)6/i,'Week 5 & 6').replace(/Weeks?\s*7(?:–|–|-)8/i,'Week 7 & 8');
 
 function Brand({compact=false}){return <button className={'canopyBrand '+(compact?'compact':'')} onClick={()=>go('/canopy')} aria-label="WOMATE Canopy home"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></button>}
-function PublicTop(){return <header className="canopyPublicTop"><Brand/><button className="canopyTextBtn" onClick={()=>go('/canopy/login')}>Participant sign in <ArrowRight size={16}/></button></header>}
+function PublicTop(){return <header className="canopyPublicTop"><Brand/><button className="canopyTextBtn canopyPublicLogin" aria-label="Participant sign in" title="Participant sign in" onClick={()=>go('/canopy/login')}><LogIn size={21} strokeWidth={1.8}/></button></header>}
 function Meta(){return <div className="canopyMeta"><span>{CANOPY_BRAND.duration}</span><span>{CANOPY_BRAND.level}</span><span>{CANOPY_BRAND.cost}</span><span>Cohort-paced + guided</span></div>}
 function CanopyMotionPreview(){
 
@@ -323,7 +323,7 @@ function CanopyMotionPreview(){
 }
 
 function Landing(){return <div className="canopyPublic"><PublicTop/><main>
-<section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy <ArrowRight size={17}/></button><a className="canopySecondary" href="/courses">Explore courses</a></div></div><div className="canopyHeroVisual canopyMotionHero">
+<section className="canopyLandingHero"><div className="canopyHeroCopy"><h1>Learn. Apply. Lead.</h1><p>WOMATE’s learning platform for climate education, professional development and leadership.</p><div className="canopyActions"><button className="canopyPrimary" onClick={()=>go('/canopy/login')}>Enter Canopy</button><a className="canopySecondary" href="/courses">Explore courses</a></div></div><div className="canopyHeroVisual canopyMotionHero">
 
  <div className="canopyRings" aria-hidden="true">
   <span/>
@@ -400,9 +400,9 @@ function Landing(){return <div className="canopyPublic"><PublicTop/><main>
 
 </div></section>
 <section className="canopyCourseIntro canopyCourseIntroEditorial" id="canopy-course"><div className="canopyCourseIntroLead"><h2>Programmes &amp; Courses</h2></div></section>
-<section className="canopyModulePreview">{[['She Leads Africa','Climate leadership and mentorship across Africa.','/she-leads'],['She Leads Asia','Climate leadership and mentorship across Asia.','/she-leads/asia'],['WOMATE Courses','Specialist learning and professional development.','/courses']].map(([title,copy,href],i)=><a className="canopyModuleRow" key={href} href={href}><span className="canopyModuleNo">{String(i+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{copy}</p></div><ArrowRight/></a>)}</section>
-<section className="canopyHow"><div><h2>How it works.</h2></div><div className="canopyHowIcons">{[[BookMarked,'Learn','Explore your lessons and resources.'],[UsersRound,'Connect','Engage with peers and experts.'],[PenLine,'Apply','Put knowledge into practice.'],[TrendingUp,'Advance','Track progress in your programme.']].map(([Icon,title,copy])=><article key={title}><div className="canopyHowIcon"><Icon/></div><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
-</main><footer className="canopyPublicFooter"><div className="canopyFooterBrand"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></div><div className="canopyFooterMeta"><span>WOMATE learning platform</span></div></footer></div>}
+<section className="canopyModulePreview">{[['She Leads Africa','Climate leadership and mentorship across Africa.','/she-leads'],['She Leads Asia','Climate leadership and mentorship across Asia.','/she-leads/asia'],['WOMATE Courses','Specialist learning and professional development.','/courses']].map(([title,copy,href],i)=><a className="canopyModuleRow" key={href} href={href}><span className="canopyModuleNo">{String(i+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{copy}</p></div></a>)}</section>
+<section className="canopyHow"><div><h2>How it works.</h2></div><div className="canopyHowIcons canopyHowAnimated">{[[BookMarked,'Learn','Explore your lessons and resources.'],[UsersRound,'Connect','Engage with peers and experts.'],[PenLine,'Apply','Put knowledge into practice.'],[TrendingUp,'Advance','Track progress in your programme.']].map(([Icon,title,copy])=><article key={title} style={{'--step':[['Learn','Connect','Apply','Advance'].indexOf(title)]}}><div className="canopyHowIcon"><Icon/></div><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
+</main></div>}
 function Auth({mode='login'}){
  useEffect(()=>{try{if(new URLSearchParams(window.location.search).get('next')==='courses')sessionStorage.setItem('womate_courses_signin_return','1')}catch{}},[]);
  const[form,setForm]=useState({full_name:'',country:'',email:'',password:'',team_code:''});
