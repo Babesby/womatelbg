@@ -20,3 +20,11 @@
 .cm-closed-loading{padding:65px 25px;text-align:center;color:#476c5d}
 @media(max-width:570px){.cm-closed-page{padding:18px 12px 65px}.cm-closed-hero{padding:30px 23px;border-radius:20px}.cm-closed-pill{margin-top:24px}.cm-closed-actions{flex-direction:column}.cm-closed-actions a{width:100%}.cm-closed-record{padding:23px 20px}}
 @media print{.cm-closed-page{max-width:100%;padding:0}.cm-closed-hero,.cm-closed-record{print-color-adjust:exact;-webkit-print-color-adjust:exact}.cm-closed-actions{display:none}}
+
+/* 2027 Asia Mission closeout shares the verified Cohort 2 visual language. */
+.md27 .md27-closeout{margin:18px 0 26px;padding:clamp(24px,5vw,58px);min-width:0}
+.md27 .md27-closeout h2{font-size:clamp(30px,4vw,52px);line-height:1.1;letter-spacing:-.045em;color:#fff;margin:12px 0}
+.md27 .md27-closeout p{color:#e3f2ea;font-size:14px;max-width:620px}
+.md27 .md27-closeout .cm-closed-pill{color:#c6ff52}
+.md27 .md27-closeout .cm-closed-actions a{color:#073b39}
+.md27 .md27-closeout>small{color:#d5f1d9;margin-top:18px}

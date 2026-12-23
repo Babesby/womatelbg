@@ -782,3 +782,13 @@ html[data-canopy-theme="dark"] .ct-chatIntroMessage{
 .ct-directoryFilters select,.ct-directoryFilters input{width:100%;max-width:100%;box-sizing:border-box}
 .ct-directoryResultHead{align-items:flex-start}
 }
+
+/* Talent discovery: bounded country selector and uncluttered search. */
+.ct-directoryFilters{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto!important;align-items:end!important}
+.ct-directoryFilters>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.ct-directoryFilters .ct-filterSelect{min-width:0!important;max-width:100%!important;overflow:hidden}
+.ct-directoryFilters .ct-filterSelect select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;text-overflow:ellipsis!important;overflow:hidden!important;white-space:nowrap!important;box-sizing:border-box!important}
+.ct-directoryFilters .ct-searchWide{display:block!important;min-width:0!important}
+.ct-directoryFilters .ct-searchWide input{width:100%!important;max-width:100%!important;padding-inline:12px!important;box-sizing:border-box!important}
+@media(max-width:900px){.ct-directoryFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ct-directoryFilters .ct-searchWide{grid-column:1/-1!important}.ct-directoryFilters .td28-check{grid-column:1/-1!important}}
+@media(max-width:700px){.ct-directoryFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.ct-directoryFilters>*{grid-column:auto!important;width:100%!important}.ct-directoryFilters .ct-searchWide,.ct-directoryFilters .td28-check{grid-column:1/-1!important}.ct-directoryFilters .ct-filterSelect select{font-size:12px!important;padding:8px 26px 8px 9px!important}}

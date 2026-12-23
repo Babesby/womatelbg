@@ -23,3 +23,7 @@ dialog.cfb-dialog{position:fixed!important;inset:12px!important;margin:auto!impo
 .cfb-ratingScale{gap:4px}
 .cfb-form .cfb-submit{justify-self:start;min-height:40px;width:auto;max-width:100%;padding:8px 14px;font-weight:700;font-size:14px;line-height:1.4;border-radius:7px}
 @media(max-width:500px){dialog.cfb-dialog{inset:8px!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}.cfb-dialogBody{padding:16px}.cfb-identity,.cfb-ratings{grid-template-columns:minmax(0,1fr)}.cfb-intro{font-size:12px}.cfb-rating{gap:5px}}
+
+/* Evaluation: spacious desktop dialog with columns that cannot overflow. */
+@media(min-width:801px){dialog.cfb-dialog{width:min(920px,calc(100vw - 64px))!important;max-width:calc(100vw - 64px)!important;max-height:calc(100dvh - 48px)!important;inset:24px!important}.cfb-dialogBody{padding:clamp(24px,3vw,40px)!important}.cfb-identity,.cfb-ratings{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cfb-form .cfb-radioRow{max-width:100%;flex-wrap:wrap}}
+.cfb-dialogBody,.cfb-dialogBody *{min-width:0;max-width:100%;box-sizing:border-box}.cfb-form .cfb-rating{grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
