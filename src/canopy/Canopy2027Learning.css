@@ -1306,3 +1306,43 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library{--lib-ink:#e9f9ef;--
 .c27-cert .c27-cert-graduation{padding:14px 16px}
 .c27-cert .c27-cert-graduation h2{font-size:19px}
 .c27-cert .c27-cert-issued{padding:14px 0}
+
+
+/* 2027 knowledge check — focused editorial quiz, not stacked cards. */
+.c27-modernQuiz{background:#f7faf8;min-height:calc(100vh - 90px);padding:clamp(18px,3vw,44px) clamp(16px,4vw,56px) 70px;color:#103b34}
+.c27-modernQuiz>.canopyBack{margin:0 0 24px;background:transparent;border:0;box-shadow:none}
+.c27-modernQuiz>.c27-quizStage{width:min(100%,780px);max-width:780px;margin:0 auto;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.c27-quizHeading{margin-bottom:clamp(30px,5vw,54px)}
+.c27-quizHeading .canopyEyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;color:#14735e}
+.c27-quizHeading h1{font-size:clamp(29px,4.2vw,49px);line-height:1.08;letter-spacing:-.045em;max-width:760px;margin:12px 0}
+.c27-quizHeading p{font-size:15px;color:#61756f;margin:0}
+.c27-quizProgress{margin-bottom:clamp(34px,6vw,64px)}
+.c27-quizProgressMeta{display:flex;justify-content:space-between;gap:12px;color:#5c746e;font-size:11px;letter-spacing:.12em;font-weight:750;margin-bottom:12px}
+.c27-quizTrack{height:5px;background:#dce8e3;border-radius:999px;overflow:hidden}
+.c27-quizTrack>span{display:block;height:100%;background:#167965;border-radius:999px;transition:width .25s ease}
+.c27-modernQuiz fieldset.c27-quizQuestion{border:0!important;padding:0!important;margin:0!important;min-width:0}
+.c27-modernQuiz fieldset.c27-quizQuestion legend{font-size:clamp(23px,3.2vw,34px);font-weight:730;line-height:1.28;letter-spacing:-.025em;margin:0 0 26px;padding:0;max-width:100%;color:#123a33}
+.c27-quizChoices{display:grid;gap:11px}
+.c27-modernQuiz fieldset.c27-quizQuestion label{display:flex!important;align-items:center!important;gap:16px!important;min-height:66px!important;padding:18px 20px!important;background:#fff!important;border:1px solid #dce8e3!important;border-radius:14px!important;box-shadow:none!important;transition:border-color .15s,background .15s;cursor:pointer}
+.c27-modernQuiz fieldset.c27-quizQuestion label:hover{border-color:#84b6a7!important;background:#f9fcfa!important}
+.c27-modernQuiz fieldset.c27-quizQuestion label.is-selected{border:2px solid #157a65!important;background:#edf7f3!important;padding:17px 19px!important}
+.c27-modernQuiz fieldset.c27-quizQuestion label>input[type=radio]{accent-color:#147965!important;margin:0!important;flex:0 0 20px!important}
+.c27-modernQuiz fieldset.c27-quizQuestion label>span{font-size:clamp(15px,1.8vw,17px);line-height:1.45;font-weight:500;color:#153d35}
+.c27-quizWarning{color:#dc2626;font-size:14px;font-weight:650;margin:16px 0}
+.c27-quizActions{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(30px,5vw,52px)}
+.c27-quizActions button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 24px;border-radius:999px;font-weight:700;cursor:pointer}
+.c27-quizPrevious{background:transparent;border:1px solid #c5d8d1;color:#20584b}
+.c27-quizPrevious:disabled{opacity:.4;cursor:default}
+.c27-quizNext{background:#105e4f;color:white;border:1px solid #105e4f}
+.c27-quizNext:hover{background:#08483c}
+.c27-quizComplete{padding:16px 0 0}
+.c27-quizResultEyebrow{font-size:11px;letter-spacing:.14em;font-weight:800;color:#167965}
+.c27-quizScore{font-size:clamp(70px,12vw,116px);font-weight:760;letter-spacing:-.07em;line-height:1.1;margin:20px 0}
+.c27-quizScore span{font-size:.4em;color:#759087;letter-spacing:-.04em}
+.c27-quizComplete h2{font-size:clamp(26px,3.5vw,38px);letter-spacing:-.035em;margin:0 0 12px}
+.c27-quizComplete>p{color:#63776f;font-size:17px}
+.c27-quizComplete details{border-top:1px solid #d5e3dd;border-bottom:1px solid #d5e3dd;padding:18px 0;margin-top:32px}
+.c27-quizComplete summary{cursor:pointer;font-weight:700}
+.c27-quizComplete details p{line-height:1.65}
+.c27-quizTesterNote{font-size:12px;color:#70877d;margin-top:25px}
+@media(max-width:600px){.c27-modernQuiz{padding:20px 18px 60px}.c27-quizHeading{margin-bottom:32px}.c27-quizProgress{margin-bottom:40px}.c27-modernQuiz fieldset.c27-quizQuestion label{min-height:60px!important;padding:14px 15px!important}.c27-modernQuiz fieldset.c27-quizQuestion label.is-selected{padding:13px 14px!important}.c27-quizActions button{padding:13px 18px}.c27-quizNext{flex:1}.c27-quizPrevious{flex:0 0 auto}}
