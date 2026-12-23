@@ -926,7 +926,7 @@ function Profile({viewer,onReload}){
  return <main className="canopyProfile canopyProfileSettings canopyProfileModern">
   <header className="canopyProfilePageHead">
    <div>
-    <span className="canopyEyebrow"></span>
+    
     <h1>Account settings</h1>
     <p></p>
    </div>
@@ -948,24 +948,24 @@ function Profile({viewer,onReload}){
      <div><small>ACCOUNT</small><strong><ShieldCheck size={15}/>{role==='tester'?'Tester':'Participant'}</strong></div>
      <div><small>COUNTRY</small><strong><Globe2 size={15}/>{country||'Not set'}</strong></div>
     </div>
-    <p className="canopyProfileRailNote">Your profile is used across Canopy and your WOMATE learning record.</p>
+    
    </aside>
 
    <div className="canopyProfileMain">
     <form className="canopyProfileSection" onSubmit={saveProfile}>
      <div className="canopyProfileSectionHead">
-      <div><h2>Personal information</h2><p>Keep your learner record accurate and up to date.</p></div>
+      <div><h2>Personal information</h2></div>
      </div>
      <div className="canopyProfileFields">
       <label>Full name
        <input required minLength="2" maxLength="120" value={name} disabled={!participantEditable}
         onChange={e=>setName(e.target.value)} autoComplete="name"/>
-       <small></small>
+       
       </label>
       <label>Country
        <div className="canopyFieldWithIcon"><Globe2 size={17}/><input required minLength="2" maxLength="80" value={country} disabled={!participantEditable}
         onChange={e=>setCountry(e.target.value)} autoComplete="country-name" placeholder="Your country"/></div>
-       <small></small>
+       
       </label>
      </div>
      <div className="canopyInlineSetting canopyInlineSettingReadOnly">
@@ -984,8 +984,8 @@ function Profile({viewer,onReload}){
       <div className="canopyPublicProfilePhotoCopy"><b>Profile photo</b><span></span><div className="canopyPublicProfilePhotoButtons"><label className="canopyPhotoButton"><Camera size={15}/><span>{busy==='photo'?'Processing...':avatarPath?'Change photo':'Add profile photo'}</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy==='photo'} onChange={changeProfilePhoto}/></label>{avatarPath&&<button type="button" className="canopyPhotoRemove" disabled={busy==='photo'} onClick={removeProfilePhoto}><Trash2 size={14}/> Remove photo</button>}</div></div>
      </div>
      <div className="canopyPublicProfileToggles">
-      <label><input type="checkbox" checked={!!talent.discoverable} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,discoverable:e.target.checked}))}/><span><b>Show me in the participant directory</b><small></small></span></label>
-      <label><input type="checkbox" checked={!!talent.collaboration_open} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,collaboration_open:e.target.checked}))}/><span><b>Open to collaboration</b><small></small></span></label>
+      <label><input type="checkbox" checked={!!talent.discoverable} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,discoverable:e.target.checked}))}/><span><b>Show me in the participant directory</b></span></label>
+      <label><input type="checkbox" checked={!!talent.collaboration_open} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,collaboration_open:e.target.checked}))}/><span><b>Open to collaboration</b></span></label>
      </div>
      <div className="canopyProfileFields">
       <label>Professional headline
