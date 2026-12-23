@@ -549,7 +549,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
  const preview=tester&&cohort.cohortKey==='she-leads-asia-c1-2027';
  const [scenario,setScenario]=useState('open'),[sample,setSample]=useState({}),[clock,setClock]=useState(Date.now());
  useEffect(()=>{const t=setInterval(()=>setClock(Date.now()),15000);return()=>clearInterval(t)},[]);
- const scenarios=[['open','Actual assignments · open'],['graded','Deadline passed · marks allocated'],['passed','All modules passed'],['missing','Nothing submitted · deadline passed'],['grace','Grace period open'],['revision','Revision required'],['closed','Closed · approaching graduation']];
+ const scenarios=[['open','Actual assignments · open'],['graded','Deadline passed · marks allocated'],['passed','All modules passed'],['missing','Nothing submitted · deadline passed'],['grace','Grace period open'],['revision','Revision required'],['revision-failed','Revision still below 80 · attempt 2'],['revision-final-failed','Below 80 after final attempt'],['closed','Closed · approaching graduation']];
  const dirty=useRef(new Set());const [drafts,setDrafts]=useState({}),[busy,setBusy]=useState(''),[message,setMessage]=useState('');
  const recoveryKey=id=>
   'womate:assignment-recovery:v1:'+
@@ -771,7 +771,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
   data.drafts,
   data.submissions
  ]);
- const latest=id=>{if(!preview)return (data.submissions||[]).filter(s=>s.module_id===id).sort((a,b)=>b.attempt-a.attempt)[0];if(sample[id])return sample[id];const i=Number(id)-1,marks=[88,92,85,96,90],breakdowns=[[23,21,44],[24,23,45],[21,22,42],[24,24,48],[23,22,45]];if(scenario==='passed'||(scenario==='graded'&&i<2)||(scenario==='closed'&&i<3))return {status:'approved',score:marks[i],paragraph_mark:breakdowns[i][0],practical_mark:breakdowns[i][1],speaker_mark:breakdowns[i][2],attempt:1,feedback:'Strong application of the module concepts with clear practical evidence.'};if(scenario==='graded'&&i===2)return {status:'submitted',attempt:1};if(scenario==='revision'&&i===0)return {status:'revision_required',attempt:1,score:65,paragraph_mark:17,practical_mark:18,speaker_mark:30,revision_parts:['paragraph'],evidence_url:'https://example.com/preview/practical',speaker_url:'https://example.com/preview/speaker',feedback:'Strengthen your analysis with a specific community example and explain how your response addresses the identified climate risk.',paragraph_response:'My initial response identifies the climate risk and proposes a local adaptation response.'};return null};
+ const latest=id=>{if(!preview)return (data.submissions||[]).filter(s=>s.module_id===id).sort((a,b)=>b.attempt-a.attempt)[0];if(sample[id])return sample[id];const i=Number(id)-1,marks=[88,92,85,96,90],breakdowns=[[23,21,44],[24,23,45],[21,22,42],[24,24,48],[23,22,45]];if(scenario==='passed'||(scenario==='graded'&&i<2)||(scenario==='closed'&&i<3))return {status:'approved',score:marks[i],paragraph_mark:breakdowns[i][0],practical_mark:breakdowns[i][1],speaker_mark:breakdowns[i][2],attempt:1,feedback:'Strong application of the module concepts with clear practical evidence.'};if(scenario==='graded'&&i===2)return {status:'submitted',attempt:1};if((scenario==='revision-failed'||scenario==='revision-final-failed')&&i===0)return {status:scenario==='revision-failed'?'revision_required':'rejected',attempt:scenario==='revision-failed'?2:3,score:scenario==='revision-failed'?72:68,paragraph_mark:scenario==='revision-failed'?20:18,practical_mark:18,speaker_mark:scenario==='revision-failed'?34:32,revision_parts:['paragraph'],evidence_url:'https://example.com/preview/practical',speaker_url:'https://example.com/preview/speaker',feedback:scenario==='revision-failed'?'The revised response has improved, but the overall mark remains below the 80/100 pass mark. Please strengthen the paragraph response before the final attempt.':'The final assessment remains below the 80/100 pass mark. No standard submission attempts remain.',paragraph_response:'A revised response with additional community context.'};if(scenario==='revision'&&i===0)return {status:'revision_required',attempt:1,score:65,paragraph_mark:17,practical_mark:18,speaker_mark:30,revision_parts:['paragraph'],evidence_url:'https://example.com/preview/practical',speaker_url:'https://example.com/preview/speaker',feedback:'Strengthen your analysis with a specific community example and explain how your response addresses the identified climate risk.',paragraph_response:'My initial response identifies the climate risk and proposes a local adaptation response.'};return null};
  const revisionFields={paragraph:'paragraph_response',practical:'evidence_url',speaker:'speaker_url'};
  const requestedParts=id=>{const sub=latest(id);return cohort.cohortKey==='she-leads-asia-c1-2027'&&['needs_revision','revision_required'].includes(sub?.status)&&Array.isArray(sub.revision_parts)&&sub.revision_parts.length?sub.revision_parts:Object.keys(revisionFields)};
  const draftOf=id=>{const sub=latest(id);const prior={paragraph_response:sub?.paragraph_response||sub?.response||'',evidence_url:sub?.evidence_url||'',speaker_url:sub?.speaker_url||''};const revision=['needs_revision','revision_required'].includes(sub?.status);const draft={...(revision?prior:{paragraph_response:'',evidence_url:'',speaker_url:''}),...drafts[id]};if(revision)for(const [part,field] of Object.entries(revisionFields))if(!requestedParts(id).includes(part))draft[field]=prior[field];return draft;};
@@ -1131,19 +1131,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
     {grace&&<div className="ca-feedback ca-revision"><span style={{display:"block",marginBottom:6}}>Grace period open</span><strong style={{display:"block"}}>Submit before the published grace deadline: {deadline?new Date(deadline).toLocaleString('en-GB',{timeZone:'UTC'})+' GMT':'Not published'}. {preview?'Simulated lifecycle state.':''}</strong></div>}
     {blocked&&<div className="ca-feedback" role="status"><strong>Submission temporarily closed</strong><p>{windowState.next?'Next grace period: '+new Date(windowState.next.start).toLocaleString('en-GB',{timeZone:'UTC'})+' – '+new Date(windowState.next.end).toLocaleString('en-GB',{timeZone:'UTC'})+' UTC. You may save your draft until submissions reopen.':'Check your published schedule.'}</p></div>}
     {revision&&
- <div className="ca-feedback ca-revision"
-  role="status">
-
-  <strong>Revision requested</strong>
-
-
-
-  <small>
-   {Math.max(0,3-Number(sub?.attempt||0))}
-   {' submission attempts remaining'}
-  </small>
-
- </div>
+ <div className="ca-revisionNotice" role="status"><strong>Revision requested</strong><span>{Math.max(0,3-Number(sub?.attempt||0))} submission attempts remaining</span></div>
 }
 <div className="ca-threefold">
      <div><b>01</b><h3>Paragraph response</h3><p>{m.assignment.prompt}</p></div>
