@@ -753,3 +753,32 @@ html[data-canopy-theme="dark"] .ct-chatIntroMessage{
 /* Directory density and conversation viewport refinements. */
 .ct-directoryFilters{gap:10px!important;align-items:end}.ct-directoryFilters .ct-filterSelect{min-width:0}.ct-directoryFilters select{max-width:100%;min-width:0}.ct-directoryHeader h2{font-size:clamp(21px,2.4vw,30px)}.ct-directoryResultHead{gap:10px;flex-wrap:wrap}
 @media(max-width:720px){.ct-page{padding:16px 12px 56px;min-width:0}.ct-directoryExplorer,.ct-directoryContent,.ct-chatWorkspace,.ct-chatLayout,.ct-chatConversation,.ct-chatComposerBar{min-width:0;max-width:100%;box-sizing:border-box}.ct-directoryFilters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}.ct-directoryFilters>label:first-child{grid-column:1/-1}.ct-directoryFilters .ct-filterSelect{width:100%;min-width:0}.ct-directoryFilters select{width:100%;max-width:100%}.ct-chatLayout{overflow:visible}.ct-chatConversation{height:auto!important;min-height:420px;max-height:none}.ct-chatMessageScroll{min-height:220px;max-height:min(55dvh,480px);overflow-y:auto}.ct-chatComposerBar{position:relative;bottom:auto;flex-wrap:nowrap}.ct-chatComposerBar textarea{min-width:0;flex:1 1 auto}.ct-chatWorkspace{padding-bottom:max(28px,env(safe-area-inset-bottom))}.ct-chatInbox{scrollbar-width:none;-ms-overflow-style:none}.ct-chatInbox::-webkit-scrollbar{display:none}}
+
+
+/* QA 01.009: mobile collaboration inbox and directory must not clip controls. */
+.ct-page,.ct-chatWorkspace{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.ct-page>*,.ct-chatWorkspace>*,.ct-directoryExplorer,.ct-directoryContent,.ct-chatLayout,.ct-chatConversation{min-width:0;max-width:100%;box-sizing:border-box}
+.ct-directoryFilters>*{min-width:0}
+.ct-chatWorkspace :is(h1,h2,h3,p,strong,small){overflow-wrap:anywhere}
+@media(max-width:720px){
+.ct-page,.ct-chatWorkspace{padding-inline:14px!important;overflow-x:clip}
+.ct-chatWorkspaceTop{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.ct-chatWorkspaceTop>div{min-width:0}
+.ct-chatRefresh{width:100%;min-height:46px}
+.ct-chatLayout{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+.ct-chatInbox{display:flex!important;flex-direction:column!important;overflow:visible!important;max-height:none!important;min-height:0!important;width:100%!important;border-right:0!important;border-bottom:1px solid #e0e9e1}
+.ct-chatInboxHead{padding:14px!important;min-height:0}
+.ct-chatInbox :is(input,button){max-width:100%;box-sizing:border-box}
+.ct-chatInboxItem{flex:0 0 auto!important;width:100%!important}
+.ct-chatConversation{display:flex;flex-direction:column;min-height:400px!important;height:auto!important;overflow:visible!important}
+.ct-chatMessageScroll{max-height:52dvh!important;min-height:240px!important;overflow-y:auto!important}
+.ct-chatComposerBar{position:static!important;min-width:0!important;width:100%;box-sizing:border-box}
+.ct-chatComposerBar textarea{min-width:0!important;max-width:100%}
+.ct-directoryExplorer .ct-directoryHeader{padding:16px!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.ct-directoryToggle{width:100%;min-width:0}
+.ct-directoryContent{padding:16px!important}
+.ct-directoryFilters{grid-template-columns:minmax(0,1fr)!important}
+.ct-directoryFilters>*{grid-column:1/-1!important;width:100%;min-width:0}
+.ct-directoryFilters select,.ct-directoryFilters input{width:100%;max-width:100%;box-sizing:border-box}
+.ct-directoryResultHead{align-items:flex-start}
+}
