@@ -155,7 +155,8 @@ const canvasGraphics=[
 ];
 const graphicLayouts=['Smart fit','Watermark','Right scene','Bottom scene','Hero scene'];
 const templates=[
- {id:'editorial',label:'Editorial',palette:'forest',texture:'contour',graphic:'community-climate-circle',graphicLayout:'Bottom scene',typeface:'Editorial serif'},
+ {id:'blank',label:'Blank canvas',palette:'paper',texture:'none',graphic:'none',graphicLayout:'Smart fit',typeface:'Modern sans'},
+ {id:'editorial',label:'Editorial',palette:'paper',texture:'none',graphic:'community-climate-circle',graphicLayout:'Bottom scene',typeface:'Editorial serif'},
  {id:'split',label:'Split scene',palette:'paper',texture:'none',graphic:'solar-engineer',graphicLayout:'Right scene',typeface:'Bold sans'},
  {id:'spotlight',label:'Spotlight',palette:'ocean',texture:'grid',graphic:'coastal-mangrove-planting',graphicLayout:'Hero scene',typeface:'Modern sans'},
  {id:'statement',label:'Statement',palette:'gold',texture:'dots',graphic:'youth-climate-action',graphicLayout:'Watermark',typeface:'Bold sans'},
@@ -331,8 +332,11 @@ async function renderCampaign(form,scale=1){
     const palette=palettes.find(p=>p.id===form.palette)||palettes[0];
     const selectedGraphic=canvasGraphics.find(g=>g.id===form.graphic)||canvasGraphics[0];
     const template=templates.find(t=>t.id===form.template)||templates[0];
+    const pos=(key,x,y)=>({x:form.positions?.[key]?.x??x,y:form.positions?.[key]?.y??y});
     const suggestion=(toneTemplates[form.tone]||toneTemplates[tones[0]])();
     fillBackground(ctx,w,h,palette);drawTexture(ctx,w,h,form.texture,palette.text);
+    if(template.id==='blank'&&!form.message&&!form.graphic&&!form.elements?.length)return c;
+    if(template.id==='blank'&&!form.message&&form.graphic==='none'&&!form.elements?.length)return c;
     const art=selectedGraphic?.src?await loadImage(selectedGraphic.src):null;
     const layout=form.graphicLayout==='Smart fit'?(template.graphicLayout):form.graphicLayout;
     const right=layout==='Right scene',hero=layout==='Hero scene',bottom=layout==='Bottom scene',watermark=layout==='Watermark',split=right&&!!art;
@@ -346,6 +350,7 @@ async function renderCampaign(form,scale=1){
     ctx.restore();
     templateFrame(ctx,w,h,u,pad,palette,template.id);
     if(art){
+      ctx.save();const imagePosition=pos('image',.5,.5);ctx.translate((imagePosition.x-.5)*w,(imagePosition.y-.5)*h);
       const native=layout===template.graphicLayout;
       if(native&&template.id==='energy')drawGraphicContain(ctx,art,w*.53,h*.15,w*.45,h*.66,1);
       else if(native&&template.id==='water')drawGraphicContain(ctx,art,w*.04,h*.40,w*.92,h*.37,1);
@@ -358,36 +363,38 @@ async function renderCampaign(form,scale=1){
       else if(hero)drawGraphicContain(ctx,art,pad,h*.40,w-pad*2,h*.38,.98);
       else if(bottom)drawGraphicContain(ctx,art,pad,h*.40,w-pad*2,h*.38,1);
       else drawResponsiveGraphic(ctx,art,w,h,form.format,layout);
+      ctx.restore();
     }
     if(Array.isArray(form.elements))form.elements.forEach(item=>drawDesignElement(ctx,item.type,w,h,palette,item));
     else drawDesignElement(ctx,form.element,w,h,palette);
-    const font=fontStyles[form.typeface]||fontStyles['Modern sans'],msg=(form.message||suggestion).slice(0,MESSAGE_LIMIT);
+    if(template.id==='blank'&&!form.message)return c;
+    const font=fontStyles[form.typeface]||fontStyles['Modern sans'],msg=(form.message||(template.id==='blank'?'':suggestion)).slice(0,MESSAGE_LIMIT);
     const centered=!split&&['water','nature'].includes(template.id);
     const textW=split?w*.43-pad*.35:template.id==='justice'&&watermark?w*.68:w-pad*2;
     const bodyFont=Math.min(u*(['nature','water','justice'].includes(template.id)?.086:.076),textW*.16);
     ctx.textBaseline='top';ctx.textAlign='left';
-    ctx.fillStyle=palette.accent;ctx.font='700 '+Math.round(u*.023)+'px Arial';wrap(ctx,form.cause.toUpperCase(),pad,h*.09,textW,u*.032,2);
+    ctx.fillStyle=palette.accent;ctx.font='700 '+Math.round(u*.023)+'px Arial';wrap(ctx,form.cause.toUpperCase(),pos('cause',pad/w,.09).x*w,pos('cause',pad/w,.09).y*h,textW,u*.032,2);
     ctx.fillStyle=palette.text;
     const maxMsgHeight=split?h*.39:h*.23;
     let fs=Math.round(bodyFont);const words=msg.split(/\s+/);let lines=[];
     function lineFit(){ctx.font=(font.style?font.style+' ':'')+font.weight+' '+fs+'px '+font.family;let line='';const res=[];for(const word of words){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>textW){res.push(line);line=word}else line=next}if(line)res.push(line);return res}
     do{lines=lineFit();if(lines.length*fs*1.12<=maxMsgHeight&&lines.every(line=>ctx.measureText(line).width<=textW))break;fs-=2}while(fs>u*.028);
-    lines=lineFit();ctx.textAlign=centered?'center':'left';lines.forEach((line,i)=>ctx.fillText(line,centered?w/2:pad,h*.16+i*fs*1.12,textW));ctx.textAlign='left';
+    lines=lineFit();ctx.textAlign=centered?'center':'left';lines.forEach((line,i)=>ctx.fillText(line,pos('message',centered?.5:pad/w,.16).x*w,pos('message',centered?.5:pad/w,.16).y*h+i*fs*1.12,textW));ctx.textAlign='left';
     const footerY=split?h*.65:h*.82;
-    ctx.fillStyle=palette.text;ctx.globalAlpha=.86;ctx.font='500 '+Math.round(u*.024)+'px Arial';wrap(ctx,'For '+form.audience,pad,footerY,textW,u*.032,2);ctx.globalAlpha=1;
+    ctx.fillStyle=palette.text;ctx.globalAlpha=.86;ctx.font='500 '+Math.round(u*.024)+'px Arial';wrap(ctx,'For '+form.audience,pos('audience',pad/w,footerY/h).x*w,pos('audience',pad/w,footerY/h).y*h,textW,u*.032,2);ctx.globalAlpha=1;
     const btnText=form.actionTarget;let btnFont=Math.round(u*.022);ctx.font='700 '+btnFont+'px Arial';const maxBtnW=split?textW:w-pad*2;
     while(ctx.measureText(btnText).width+u*.06>maxBtnW&&btnFont>u*.013){btnFont--;ctx.font='700 '+btnFont+'px Arial'}
     const btnW=Math.min(maxBtnW,ctx.measureText(btnText).width+u*.06),btnH=u*.055,btnY=Math.min(h*.89,footerY+u*.079);
-    ctx.fillStyle=palette.accent;roundRectPath(ctx,pad,btnY,btnW,btnH,form.buttonShape==='Pill'?btnH/2:u*.008);ctx.fill();ctx.fillStyle=['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)?'#FFFFFF':'#162C26';ctx.textBaseline='middle';ctx.fillText(btnText,pad+u*.03,btnY+btnH/2,btnW-u*.06);
+    ctx.fillStyle=palette.accent;roundRectPath(ctx,pos('action',pad/w,btnY/h).x*w,pos('action',pad/w,btnY/h).y*h,btnW,btnH,form.buttonShape==='Pill'?btnH/2:u*.008);ctx.fill();ctx.fillStyle=['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)?'#FFFFFF':'#162C26';ctx.textBaseline='middle';ctx.fillText(btnText,pos('action',pad/w,btnY/h).x*w+u*.03,pos('action',pad/w,btnY/h).y*h+btnH/2,btnW-u*.06);
     const logo=await loadImage('/assets/canopy/auth/canopy-logo-white.png');ctx.globalAlpha=.83;
-    const logoW=Math.min(w*.15,u*.15);if(logo&&!['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)){const lh=logoW*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,w-pad-logoW,h-u*.034-lh,logoW,lh)}else{ctx.fillStyle=palette.text;ctx.font='700 '+Math.round(u*.014)+'px Arial';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('CANOPY / WOMATE',w-pad,h-u*.035,u*.25)}ctx.globalAlpha=1;
+    const logoW=Math.min(w*.15,u*.15);if(logo&&!['lime','paper','gold','linen','porcelain','sandstone'].includes(palette.id)){const lh=logoW*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,pos('logo',(w-pad-logoW)/w,(h-u*.034-lh)/h).x*w,pos('logo',(w-pad-logoW)/w,(h-u*.034-lh)/h).y*h,logoW,lh)}else{ctx.fillStyle=palette.text;ctx.font='700 '+Math.round(u*.014)+'px Arial';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('CANOPY / WOMATE',pos('logo',(w-pad)/w,(h-u*.035)/h).x*w,pos('logo',(w-pad)/w,(h-u*.035)/h).y*h,u*.25)}ctx.globalAlpha=1;
     return c;
 }
 
 export default function CanopyCanvas({viewer,cohortKey,tester=false}){
-  const initial={template:'editorial',typeface:'Editorial serif',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'community-climate-circle',graphicLayout:'Bottom scene',element:'none',elements:[],message:''};
+  const initial={template:'blank',typeface:'Modern sans',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'none',graphicLayout:'Smart fit',element:'none',elements:[],positions:{},message:''};
   const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
-  const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,k==='elements'?(Array.isArray(saved[k])?saved[k].filter(item=>item&&typeof item.type==='string'&&Number.isFinite(item.x)&&Number.isFinite(item.y)).slice(0,30):v):typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
+  const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,k==='elements'?(Array.isArray(saved[k])?saved[k].filter(item=>item&&typeof item.type==='string'&&Number.isFinite(item.x)&&Number.isFinite(item.y)).slice(0,30):v):k==='positions'?(saved[k]&&typeof saved[k]==='object'?saved[k]:v):typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
   useEffect(()=>{if(draftKey)try{localStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
   const [history,setHistory]=useState({past:[],future:[]});
   const current=useRef(form);current.current=form;
@@ -425,7 +432,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
   }
 
   return <section className="cc-page"><div className="cc-head"><h1>Canvas</h1><button type="button" className="cc-download cc-topDownload" disabled={exporting} onClick={download}><Download size={16}/>{exporting?"Preparing...":"Download "+exportType.toUpperCase()}</button></div>
-    <div className="cc-studioToolbar"><div className="cc-studioSettings"><label>Export format<select value={exportType} onChange={e=>setExportType(e.target.value)}><option value="png">PNG</option><option value="jpeg">JPG</option></select></label><label>Preview zoom<select value={zoom} onChange={e=>setZoom(Number(e.target.value))}>{[50,75,100,125,150].map(n=><option key={n} value={n}>{n}%</option>)}</select></label></div><div className="cc-canvas-actions"><button className="cc-reset" disabled={!history.past.length} onClick={undo}>Undo</button><button className="cc-reset" disabled={!history.future.length} onClick={redo}>Redo</button><span>{draftKey?'Draft saved on this device':'Session preview'}</span></div></div><div className="cc-grid cc-grid-upgraded"><div className="cc-form">
+    <div className="cc-studioToolbar"><div className="cc-studioSettings"><label>Export format<select value={exportType} onChange={e=>setExportType(e.target.value)}><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label><label>Preview zoom<select value={zoom} onChange={e=>setZoom(Number(e.target.value))}>{[50,75,100,125,150].map(n=><option key={n} value={n}>{n}%</option>)}</select></label></div><div className="cc-canvas-actions"><button className="cc-reset" disabled={!history.past.length} onClick={undo}>Undo</button><button className="cc-reset" disabled={!history.future.length} onClick={redo}>Redo</button><span>{draftKey?'Draft saved on this device':'Session preview'}</span></div></div><div className="cc-grid cc-grid-upgraded"><div className="cc-form">
       <div className="cc-templatePicker"><h2>Design</h2><div className="cc-templateGrid">{templates.map(t=><button key={t.id} type="button" aria-pressed={form.template===t.id} onClick={()=>applyTemplate(t)}><span className="cc-templateThumb"><TemplateThumbnail template={t} sample={sample}/></span><b>{t.label}</b></button>)}</div></div><div className="cc-core-fields">
         <label>Cause<select value={form.cause} onChange={e=>choose('cause',e.target.value)}>{causes.map(x=><option key={x}>{x}</option>)}</select></label>
         <div className="cc-two"><label>Audience<select value={form.audience} onChange={e=>choose('audience',e.target.value)}>{audiences.map(x=><option key={x}>{x}</option>)}</select></label><label>Action<select value={form.actionTarget} onChange={e=>choose('actionTarget',e.target.value)}>{actions.map(x=><option key={x}>{x}</option>)}</select></label></div>
