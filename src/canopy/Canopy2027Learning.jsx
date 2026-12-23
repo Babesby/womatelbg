@@ -1065,7 +1065,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
   }
 
  };
- return <section className={"ca-page"+(cohort.cohortKey==='she-leads-asia-c1-2027'?" ca-pageEditorial":"")}>
+ return <section className="ca-page ca-pageEditorial">
   <div className="ca-head"><h1>Assignments</h1>{cohort.cohortKey==='she-leads-asia-c1-2027'?<div className="c27-marking-summary"><span>Paragraph <strong>25</strong></span><span>Practical <strong>25</strong></span><span>Speaker challenge <strong>50</strong></span><span>Pass mark <strong>80/100</strong></span></div>:<p>Complete your paragraph response, practical evidence and speaker challenge.</p>}</div>
   {preview&&<div className="ca-feedback" style={{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}><label>Asia tester scenario <select value={scenario} onChange={e=>{dirty.current.clear();setUnsavedModules([]);setSavedModules({});setDrafts({});setSample({});setScenario(e.target.value);setMessage('')}}>{scenarios.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><small>Actual assignment interface · local preview only</small></div>}
   {cohort.cohortKey==='she-leads-asia-c1-2027'
@@ -1125,10 +1125,20 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
    </article>;
 
    if(approved&&sub.score!=null)return <article className="ca-card ca-archive-row ca-result-card" key={m.id}><div className="ca-archive-title ca-result-title"><small>MODULE {m.id}</small><h2>{m.title}</h2><span className="ca-result-ready">Your result is ready · Passed</span></div><div className="ca-archive-score ca-result-score"><span>FINAL SCORE</span><strong>{sub.score}/100</strong></div><div className="ca-archive-remark ca-result-remark"><span>REMARKS</span><p>{sub.feedback||'Reviewed and approved by WOMATE.'}</p></div><div className="ca-archive-celebration ca-result-gif"><iframe loading="lazy" title={'Celebrating your Module '+m.id+' result'} src={cohortResultCelebrationGif(m.id)} allow="fullscreen"/></div></article>;
-   if(cohort.cohortKey==='she-leads-asia-c1-2027'&&expired&&sub&&sub.score!=null&&Number(sub.score)<80&&!revision)return <article className="ca-card ca-result-card ca-finalBelowPass" key={m.id}>
-    <header className="ca-result-title"><small>MODULE {m.id}</small><h2>{m.title}</h2><span className="ca-finalBelowPassStatus">Final assessment result · Not passed</span></header>
-    <div className="ca-finalBelowPassScore"><strong>{sub.score}/100</strong><span>Pass mark: 80/100</span></div>
-    <AsiaAssignmentResult submission={sub} preview={preview}/>
+   if(expired&&sub&&sub.score!=null&&Number(sub.score)<80&&!revision)return <article className="ca-card ca-result-card ca-finalBelowPass" key={m.id}>
+    <div className="ca-finalResultLayout">
+     <header className="ca-finalResultIdentity">
+      <small>MODULE {m.id}</small>
+      <h2>{m.title}</h2>
+      <span className="ca-finalBelowPassStatus">Not passed</span>
+     </header>
+     <div className="ca-finalBelowPassScore"><strong>{sub.score}<span>/100</span></strong><small>Pass mark 80</small></div>
+     <div className="ca-finalResultReview">
+      {cohort.cohortKey==='she-leads-asia-c1-2027'
+       ?<AsiaAssignmentResult submission={sub} preview={preview}/>
+       :<details className="c27-asiaResultDisclosure"><summary className="c27-asiaResultDisclosureToggle">Assessment details</summary><div className="c27-asiaResultFeedback"><h4>Reviewer feedback</h4><p>{sub.feedback||'No reviewer comments recorded.'}</p></div></details>}
+     </div>
+    </div>
    </article>;
    if(expired&&!sub)return <article className="ca-card ca-result-card ca-missed-result-card" key={m.id}><div className="ca-result-title"><small>MODULE {m.id}</small><h2>{m.title}</h2><span className="ca-result-ready">Submission window closed</span></div><div className="ca-result-score"><span>FINAL SCORE</span><strong>0/100</strong></div><div className="ca-missed-result-note"><strong>No submission received</strong><p>The submission deadline and any applicable grace period have passed. Keep going — submit your next module assignment on time so WOMATE can review and count your work.</p></div></article>;
    return <article className="ca-card" key={m.id}>
