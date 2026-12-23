@@ -5459,3 +5459,21 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
     padding:10px 24px;
   }
 }
+
+
+/* CANOPY mobile viewport containment — QA 01.009.
+   Fix root grid/flex intrinsic widths instead of allowing a wide child
+   to enlarge the document. Independent filter rails keep touch scrolling. */
+.canopyApp{width:100%;max-width:100%;min-width:0;grid-template-columns:254px minmax(0,1fr)}
+.canopyApp>.canopyMain{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.canopyMain>*,.canopyMain>main,.canopyMain>section{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:900px){
+ .canopyApp{display:block!important;width:100%;max-width:100%;min-width:0;overflow-x:clip}
+ .canopyApp>.canopyMain{display:block;min-width:0;width:100%;max-width:100%;overflow-x:clip}
+ .canopyAppTop{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+ .canopyMain :is(.canopyDashboard,.canopyCoursePage,.canopyLesson,.canopyQuiz,.canopyAssignments,.canopyProgressPage,.canopyResources,.canopyProfile,.canopyManager){min-width:0;max-width:100%;box-sizing:border-box}
+ .canopyMain :is(img,video,canvas,svg){max-width:100%}
+ .canopyMain :is(input,textarea,select){max-width:100%;box-sizing:border-box}
+ .canopyMain :is(.co-filters,.cf-types,.ct-chatInbox){overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ .canopyMain :is(.co-filters,.cf-types,.ct-chatInbox)::-webkit-scrollbar{display:none}
+}
