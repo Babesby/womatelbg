@@ -32,6 +32,22 @@ const fontStyles={
 const typefaces=Object.keys(fontStyles);
 const buttonShapes=['Pill','Rectangle'];
 const MESSAGE_LIMIT=60;
+const designElements=[['none','None','×'],['sun','Sunburst','☼'],['orbit','Orbit rings','◎'],['leaf','Botanical leaf','❧'],['spark','Sparkle','✦'],['waves','Flowing waves','≋'],['ribbon','Editorial ribbon','▰'],['frame','Fine frame','□'],['dots','Dot cluster','⠿'],['arrows','Movement arrows','➜']];
+function drawDesignElement(ctx,element,w,h,palette){
+ if(!element||element==='none')return;
+ const x=w*.76,y=h*.69,r=Math.min(w,h)*.13;
+ ctx.save();ctx.strokeStyle=palette.accent;ctx.fillStyle=palette.accent;ctx.lineWidth=Math.max(3,r*.045);ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=.8;
+ if(element==='sun'){for(let i=0;i<16;i++){const a=i*Math.PI/8;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.72,y+Math.sin(a)*r*.72);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}ctx.beginPath();ctx.arc(x,y,r*.48,0,Math.PI*2);ctx.stroke()}
+ if(element==='orbit'){for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(x,y,r*(.55+i*.25),r*(.22+i*.16),-.6,0,Math.PI*2);ctx.stroke()}}
+ if(element==='leaf'){ctx.beginPath();ctx.moveTo(x-r*.7,y+r*.8);ctx.bezierCurveTo(x-r*1.1,y-r*.7,x+r*.2,y-r*1.2,x+r*.8,y-r*.8);ctx.bezierCurveTo(x+r*1.1,y+r*.2,x-r*.2,y+r*.9,x-r*.7,y+r*.8);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r*.7,y+r*.8);ctx.lineTo(x+r*.55,y-r*.6);ctx.stroke()}
+ if(element==='spark'){for(const [dx,dy,k] of [[0,0,1],[-r*.85,r*.6,.4],[r*.8,-r*.5,.35]]){const cx=x+dx,cy=y+dy,q=r*k;ctx.beginPath();ctx.moveTo(cx,cy-q);ctx.quadraticCurveTo(cx+q*.12,cy-q*.12,cx+q,cy);ctx.quadraticCurveTo(cx+q*.12,cy+q*.12,cx,cy+q);ctx.quadraticCurveTo(cx-q*.12,cy+q*.12,cx-q,cy);ctx.quadraticCurveTo(cx-q*.12,cy-q*.12,cx,cy-q);ctx.fill()}}
+ if(element==='waves'){for(let i=0;i<4;i++){const yy=y-r*.7+i*r*.45;ctx.beginPath();ctx.moveTo(x-r*1.2,yy);ctx.bezierCurveTo(x-r*.5,yy-r*.4,x+r*.2,yy+r*.4,x+r*1.2,yy);ctx.stroke()}}
+ if(element==='ribbon'){ctx.translate(x,y);ctx.rotate(-.28);ctx.globalAlpha=.25;ctx.fillRect(-r*1.5,-r*.28,r*3,r*.56);ctx.globalAlpha=.85;ctx.strokeRect(-r*1.5,-r*.28,r*3,r*.56)}
+ if(element==='frame')ctx.strokeRect(w*.035,h*.035,w*.93,h*.93);
+ if(element==='dots'){for(let row=0;row<6;row++)for(let col=0;col<6;col++){ctx.beginPath();ctx.arc(x-r+col*r*.38,y-r+row*r*.38,r*.045,0,Math.PI*2);ctx.fill()}}
+ if(element==='arrows'){for(let i=0;i<3;i++){const yy=y+(i-1)*r*.5;ctx.beginPath();ctx.moveTo(x-r,yy);ctx.lineTo(x+r*.7,yy);ctx.moveTo(x+r*.25,yy-r*.3);ctx.lineTo(x+r*.7,yy);ctx.lineTo(x+r*.25,yy+r*.3);ctx.stroke()}}
+ ctx.restore();
+}
 
 const palettes=[
   {id:'canopy',label:'Canopy green',css:'#0E4D4A',type:'solid',colors:['#0E4D4A'],text:'#FFFFFF',accent:'#C6FF52'},
@@ -291,6 +307,7 @@ async function renderCampaign(form,scale=1){
       else if(bottom)drawGraphicContain(ctx,art,pad,h*.40,w-pad*2,h*.38,1);
       else drawResponsiveGraphic(ctx,art,w,h,form.format,layout);
     }
+    drawDesignElement(ctx,form.element,w,h,palette);
     const font=fontStyles[form.typeface]||fontStyles['Modern sans'],msg=(form.message||suggestion).slice(0,MESSAGE_LIMIT);
     const centered=!split&&['water','nature'].includes(template.id);
     const textW=split?w*.43-pad*.35:template.id==='justice'&&watermark?w*.68:w-pad*2;
@@ -315,7 +332,7 @@ async function renderCampaign(form,scale=1){
 }
 
 export default function CanopyCanvas({viewer,cohortKey,tester=false}){
-  const initial={template:'editorial',typeface:'Editorial serif',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'community-climate-circle',graphicLayout:'Bottom scene',message:''};
+  const initial={template:'editorial',typeface:'Editorial serif',cause:causes[0],audience:audiences[0],actionTarget:actions[0],tone:tones[0],format:formats[0],palette:'forest',texture:'contour',buttonShape:'Pill',graphic:'community-climate-circle',graphicLayout:'Bottom scene',element:'none',message:''};
   const draftKey=cohortKey&&viewer?.user?.id&&!tester?'womate:canvas:'+viewer.user.id+':'+cohortKey:null;
   const[form,setRawForm]=useState(()=>{if(!draftKey)return initial;try{const saved=JSON.parse(localStorage.getItem(draftKey)||sessionStorage.getItem(draftKey)||'null');if(!saved)return initial;return Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,typeof saved[k]==='string'?saved[k]:v]))}catch{return initial}});
   useEffect(()=>{if(draftKey)try{localStorage.setItem(draftKey,JSON.stringify(form))}catch{}},[draftKey,form]);const[note,setNote]=useState('');const [exporting,setExporting]=useState(false);const lastSuggested=useRef('');
@@ -362,6 +379,7 @@ export default function CanopyCanvas({viewer,cohortKey,tester=false}){
         <StyleCarousel label="Background" items={palettes} selected={form.palette} onChoose={id=>update('palette',id)} kind="palette"/>
         <StyleCarousel label="Texture" items={textures} selected={form.texture} onChoose={id=>update('texture',id)} kind="texture"/>
       </div></details>
+      <details className="cc-options cc-elements-choice" open><summary>Elements</summary><div className="cc-options-body"><p className="cc-elementHint">Tap an element to add it to your design.</p><div className="cc-elementGrid" role="group" aria-label="Design elements">{designElements.map(([id,label,symbol])=><button key={id} type="button" aria-pressed={form.element===id} onClick={()=>update('element',id)}><span className="cc-elementIcon" aria-hidden="true">{symbol}</span><b>{label}</b></button>)}</div></div></details>
       <details className="cc-options cc-graphic-choice" open><summary>Campaign graphic </summary><div className="cc-options-body">
         <input className="cc-artSearch" type="search" aria-label="Search campaign graphics" placeholder="Search artwork" value={graphicQuery} onChange={e=>setGraphicQuery(e.target.value)}/><ArtworkCarousel query={graphicQuery} selected={form.graphic} onChoose={id=>update('graphic',id)}/>
         {form.graphic!=='none'&&<label className="cc-graphic-layout">Placement<select value={form.graphicLayout} onChange={e=>update('graphicLayout',e.target.value)}>{graphicLayouts.map(x=><option key={x}>{x}</option>)}</select></label>}
