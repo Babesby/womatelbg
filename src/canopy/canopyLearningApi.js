@@ -1,11 +1,23 @@
 import {getStoredSession,refreshSession} from './canopyApi';
+import {canopyReadCache,sessionScope} from './canopyReadCache.mjs';
 
 const URL=(import.meta.env.VITE_CANOPY_SUPABASE_URL||'').replace(/\/$/,'');
 const KEY=import.meta.env.VITE_CANOPY_SUPABASE_ANON_KEY||'';
+// Only these stable/read-only RPCs are coalesced. Admin data is never retained.
+const readTtl=new Map([
+ ['canopy_27_my_workspace',15000],
+ ['canopy_27_get_assignment_drafts',15000],
+ ['canopy_27_my_practice_quizzes',15000],
+ ['canopy_27_module_schedule',0],
+ ['canopy_27_admin_workspace_scope',0],
+ ['canopy_27_admin_workspace',0]
+]);
 async function rpc(method,body={},session=null){
   if(!URL||!KEY)throw new Error('Canopy is not configured');
   const s=await refreshSession(session||getStoredSession());
   if(!s?.access_token)throw new Error('Sign in to Canopy to continue');
+  const scope=sessionScope(s);
+  const request=async()=>{
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
   try{
     const response=await fetch(`${URL}/rest/v1/rpc/${method}`,{method:'POST',signal:controller.signal,headers:{apikey:KEY,Authorization:`Bearer ${s.access_token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -14,6 +26,14 @@ async function rpc(method,body={},session=null){
     return data;
   }catch(e){if(controller.signal.aborted)throw new Error('Canopy request timed out. Refresh before retrying an action.');throw e}
   finally{clearTimeout(timeout)}
+  };
+  if(readTtl.has(method))return canopyReadCache.read(scope,method,body,request,{ttl:readTtl.get(method)});
+  // Unknown or mutating RPCs retain their original network semantics. Invalidate
+  // first and again on completion (including ambiguous timeout outcomes).
+  const write=new Set(['canopy_27_complete_lesson','canopy_27_submit_assignment','canopy_27_submit_assignment_v2','canopy_27_save_assignment_draft','canopy_27_save_practice_quiz','canopy_27_admin_review_assignment','canopy_27_review_asia_assignment','canopy_27_admin_approve_certificate','canopy_27_admin_issue_certificate','canopy_admin_set_cohort_attendance','canopy_27_admin_publish_module_schedule','canopy_27_bulk_approve_eligibility','canopy_27_bulk_staff_attendance','canopy_27_bulk_staff_message','canopy_27_admin_send_action','canopy_27_admin_reply_complaint']).has(method);
+  if(!write)return request();
+  canopyReadCache.invalidate(scope);
+  try{return await request()}finally{canopyReadCache.invalidate(scope)}
 }
 export const getCourseWorkspace=(s)=>rpc('womate_course_catalog_workspace',{},s);
 export const readCourse=(slug,s)=>rpc('womate_course_read',{p_slug:slug},s);

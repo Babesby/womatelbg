@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,Bell,CheckCheck,RefreshCw,Trash2,Play,AlertTriangle,Clock3,Sparkles,Info,Check,Star} from 'lucide-react';
 import './CanopyInbox.css';
-import {getCanopyNotifications,markNotificationRead,markAllNotificationsRead,clearNotification,clearAllNotifications,refreshLearningAutomation} from './canopyApi';
+import {getCanopyNotificationPage,getUnreadNotificationCount,markNotificationRead,markAllNotificationsRead,clearNotification,clearAllNotifications,refreshLearningAutomation} from './canopyApi';
 
 // Use the existing notification type and explicit title cues; no database changes or guessed urgency from body text.
 const urgentTypes=new Set(['warning','assignment_grace','assignment_grace_window','revision_resubmission_fix','graduation_final_action','graduation_attendance_makeup','mission_name_required','mission_team_action','mission_invite_expired','certificate_correction']);
@@ -18,16 +18,16 @@ function shortMessage(body){const full=String(body||'').trim();const compact=ful
 
 export default function CanopyNotifications({viewer}){
   const[items,setItems]=useState([]);const [loading,setLoading]=useState(true);const seq=useRef(0);
-  const[busy,setBusy]=useState(false);
+  const[busy,setBusy]=useState(false);const[next,setNext]=useState(null);const[totalUnread,setTotalUnread]=useState(null);
   const[msg,setMsg]=useState('');const[loadFailed,setLoadFailed]=useState(false);
-  async function load(refresh=false){const id=++seq.current;try{if(refresh&&!viewer?.runtimeCohort?.cohort_key){try{await refreshLearningAutomation(viewer.session)}catch{}}const rows=await getCanopyNotifications(viewer.session);if(id===seq.current){setItems(Array.isArray(rows)?rows:[]);setLoadFailed(false);setMsg('')}}catch(e){if(id===seq.current){setLoadFailed(true);setMsg(e?.message||'Unable to load notifications.')}}finally{if(id===seq.current)setLoading(false)}}
-  useEffect(()=>{setItems([]);setExpanded({});setFullMessages({});setFilter('all');setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,viewer?.runtimeCohort?.cohort_key,viewer?.session?.access_token]);
-  async function markRead(n){if(n.read_at)return;await markNotificationRead(viewer.session,n.id);setItems(v=>v.map(x=>x.id===n.id?{...x,read_at:new Date().toISOString()}:x))}
+  async function load(refresh=false,append=false){const id=++seq.current;try{if(refresh&&!viewer?.runtimeCohort?.cohort_key){try{await refreshLearningAutomation(viewer.session)}catch{}}const page=await getCanopyNotificationPage(viewer.session,append?next:null);if(id===seq.current){setItems(previous=>append?[...previous,...page.items.filter(row=>!previous.some(x=>x.id===row.id))]:page.items);setNext(page.next);setLoadFailed(false);setMsg('')}if(!append)try{const count=await getUnreadNotificationCount(viewer.session);if(id===seq.current)setTotalUnread(count)}catch{if(id===seq.current)setTotalUnread(null)}}catch(e){if(id===seq.current){setLoadFailed(true);setMsg(e?.message||'Unable to load notifications.')}}finally{if(id===seq.current)setLoading(false)}}
+  useEffect(()=>{setItems([]);setNext(null);setTotalUnread(null);setExpanded({});setFullMessages({});setFilter('all');setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,viewer?.runtimeCohort?.cohort_key,viewer?.session?.access_token]);
+  async function markRead(n){if(n.read_at)return;await markNotificationRead(viewer.session,n.id,{minimal:true});setItems(v=>v.map(x=>x.id===n.id?{...x,read_at:new Date().toISOString()}:x));setTotalUnread(v=>v===null?null:Math.max(0,v-1))}
   async function markOne(n){setBusy(true);setMsg('');try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}finally{setBusy(false)}}
   async function open(n){try{await markRead(n);if(n.link&&String(n.link).startsWith('/canopy/')){window.history.pushState({},'',n.link);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:n.link}}));window.scrollTo({top:0,behavior:'smooth'})}else if(n.link){const u=new URL(n.link,window.location.origin);if(u.protocol!=='https:')throw Error('This notification link is not supported.');window.location.assign(u.href)}else await load()}catch(e){setMsg(e?.message||'Unable to update this notification.')}}
-  async function markAll(){setBusy(true);setMsg('');try{await markAllNotificationsRead(viewer.session);const readAt=new Date().toISOString();setItems(v=>v.map(n=>n.read_at?n:{...n,read_at:readAt}));await load();setMsg('All notifications marked as read.')}catch(e){setMsg(e?.message||'Unable to mark notifications as read.')}finally{setBusy(false)}}
-  async function clearOne(e,n){e.stopPropagation();if(!window.confirm('Clear this notification from your list?'))return;setBusy(true);setMsg('');try{await clearNotification(viewer.session,n.id);setItems(v=>v.filter(x=>x.id!==n.id));setMsg('Notification cleared.')}catch(err){setMsg(err?.message||'Unable to clear this notification.')}finally{setBusy(false)}}
-  async function clearAll(){if(!items.length)return;if(!window.confirm('Clear all notifications from your list?'))return;setBusy(true);setMsg('');try{await clearAllNotifications(viewer.session);setItems([]);setMsg('All notifications cleared.')}catch(err){setMsg(err?.message||'Unable to clear notifications.')}finally{setBusy(false)}}
+  async function markAll(){setBusy(true);setMsg('');try{await markAllNotificationsRead(viewer.session,{minimal:true});const readAt=new Date().toISOString();setItems(v=>v.map(n=>n.read_at?n:{...n,read_at:readAt}));setTotalUnread(0);setMsg('All notifications marked as read.')}catch(e){setMsg(e?.message||'Unable to mark notifications as read.')}finally{setBusy(false)}}
+  async function clearOne(e,n){e.stopPropagation();if(!window.confirm('Clear this notification from your list?'))return;setBusy(true);setMsg('');try{await clearNotification(viewer.session,n.id,{minimal:true});setItems(v=>v.filter(x=>x.id!==n.id));if(!n.read_at)setTotalUnread(v=>v===null?null:Math.max(0,v-1));setMsg('Notification cleared.')}catch(err){setMsg(err?.message||'Unable to clear this notification.')}finally{setBusy(false)}}
+  async function clearAll(){if(!items.length)return;if(!window.confirm('Clear all notifications from your list?'))return;setBusy(true);setMsg('');try{await clearAllNotifications(viewer.session,{minimal:true});setItems([]);setNext(null);setTotalUnread(0);setMsg('All notifications cleared.')}catch(err){setMsg(err?.message||'Unable to clear notifications.')}finally{setBusy(false)}}
   const [filter,setFilter]=useState('all'),[expanded,setExpanded]=useState({}),[fullMessages,setFullMessages]=useState({});
   const unread=items.filter(n=>!n.read_at).length;
   const important=items.filter(n=>notificationTone(n).important).length;
@@ -40,18 +40,18 @@ export default function CanopyNotifications({viewer}){
   const formatTime=value=>{const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):''};
   return <main className="canopyInbox" aria-label="Notifications">
    <header className="canopyInboxHead">
-    <div><h1>Notifications</h1><p>{loading?'Checking for updates…':loadFailed?'Unable to refresh notifications.':unread?unread+' unread notification'+(unread===1?'':'s'):'You’re all caught up.'}</p></div>
+    <div><h1>Notifications</h1><p>{loading?'Checking for updates…':loadFailed?'Unable to refresh notifications.':(totalUnread??unread)?(totalUnread??unread)+' unread notification'+((totalUnread??unread)===1?'':'s'):(next?'No unread notifications in loaded results.':'You’re all caught up.')}</p></div>
     <button type="button" className="canopyInboxRefresh" disabled={loading||busy} onClick={()=>{setLoading(true);load()}}><RefreshCw size={16}/> Refresh</button>
    </header>
    <div className="canopyInboxToolbar">
-    <div className="canopyInboxFilters" aria-label="Filter notifications">{filters.map(([id,label,count])=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{id==='important'&&<Star size={14}/>} {label} <span>{count}</span></button>)}</div>
+    <div className="canopyInboxFilters" aria-label="Filter notifications">{filters.map(([id,label,count])=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{id==='important'&&<Star size={14}/>} {label} <span>{count}{next?' loaded':''}</span></button>)}</div>
     <div className="canopyInboxActions">
-     {unread>0&&<button type="button" disabled={busy||loading} onClick={markAll}><CheckCheck size={16}/> Mark all as read</button>}
+     {(totalUnread??unread)>0&&<button type="button" disabled={busy||loading} onClick={markAll}><CheckCheck size={16}/> Mark all as read</button>}
      {items.length>0&&<button type="button" className="canopyInboxDanger" disabled={busy||loading} onClick={clearAll}><Trash2 size={15}/> Clear all</button>}
     </div>
    </div>
    {msg&&<p className="canopyInboxMessage" role="status">{msg}</p>}
-   {loading?<div className="canopyInboxEmpty" role="status">Loading notifications…</div>:!visible.length&&loadFailed?<div className="canopyInboxEmpty"><p>Notifications could not be loaded. Use Refresh to try again.</p></div>:!visible.length?<div className="canopyInboxEmpty"><Bell size={25}/><h2>{filter==='unread'?'No unread notifications':filter==='read'?'No read notifications':filter==='important'?'No important notifications':items.length===0?'No notifications yet':'No notifications to show'}</h2><p>{filter==='unread'?'You’re up to date.':filter==='important'?'Priority alerts and significant programme updates will appear here.':'Updates from WOMATE will appear here.'}</p></div>:
+   {loading?<div className="canopyInboxEmpty" role="status">Loading notifications…</div>:!visible.length&&loadFailed?<div className="canopyInboxEmpty"><p>Notifications could not be loaded. Use Refresh to try again.</p></div>:!visible.length?<div className="canopyInboxEmpty"><Bell size={25}/><h2>{next?'No matching notifications in loaded results':filter==='unread'?'No unread notifications':filter==='read'?'No read notifications':filter==='important'?'No important notifications':items.length===0?'No notifications yet':'No notifications to show'}</h2><p>{filter==='unread'?'You’re up to date.':filter==='important'?'Priority alerts and significant programme updates will appear here.':'Updates from WOMATE will appear here.'}</p></div>:
     buckets.filter(bucket=>bucket.rows.length>0).map(bucket=><section className="canopyInboxGroup" key={bucket.label} aria-label={bucket.label}>
      <h2>{bucket.label}</h2>
      <div className="canopyInboxGrid">{bucket.rows.map(n=>{
@@ -72,5 +72,6 @@ export default function CanopyNotifications({viewer}){
       </article>
      })}</div>
     </section>)}
+   {next&&<button type="button" className="canopyInboxRefresh" disabled={loading||busy} onClick={()=>{setLoading(true);load(false,true)}}>Load older notifications</button>}
   </main>
 }
