@@ -1625,3 +1625,49 @@ html[data-canopy-theme="dark"] .c27-asiaResultDisclosure .c27-resultNote{color:#
     padding-inline:16px!important;
   }
 }
+
+/* Correct the legacy .canopyResources a three-column grid and dark row surface. */
+html[data-canopy-theme="dark"] .canopyResources.c27-library .c27-resource-directory,
+html[data-canopy-theme="dark"] .canopyResources.c27-library .c27-resource-entry,
+.canopyResources.c27-library .c27-resource-directory,
+.canopyResources.c27-library .c27-resource-entry{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+.canopyResources.c27-library .c27-resource-entry>a,
+html[data-canopy-theme="dark"] .canopyResources.c27-library .c27-resource-entry>a{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-width:0!important;
+  grid-template-columns:none!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:16px clamp(20px,3vw,36px)!important;
+}
+.canopyResources.c27-library .c27-resource-entry>a>span:first-child{
+  display:block!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.canopyResources.c27-library .c27-resource-entry>a>svg{
+  flex:0 0 18px!important;
+  margin-left:auto!important;
+  color:var(--lib-muted)!important;
+}
+@media(max-width:600px){
+ .canopyResources.c27-library .c27-resource-entry>a,
+ html[data-canopy-theme="dark"] .canopyResources.c27-library .c27-resource-entry>a{
+   padding:14px 16px!important;
+ }
+}
