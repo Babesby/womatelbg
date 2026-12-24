@@ -1534,3 +1534,12 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
   .hero-home .hv-home .communityOverlay { bottom: 0; }
 }
 .hero-home .hv-home .heroCharacter { animation: none !important; -webkit-animation: none !important; transform: none !important; }
+
+/* She Leads cohort navigation: prevent merged labels and viewport clipping. */
+.sia-tabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;box-sizing:border-box;width:100%;max-width:1320px;margin-inline:auto;padding:18px clamp(16px,4vw,64px)}
+.sia-tabs>a{display:flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:10px;row-gap:3px;box-sizing:border-box;min-height:48px;padding:11px 18px;border:1px solid #bfd3c9;border-radius:999px;text-decoration:none;line-height:1.35;white-space:normal}
+.sia-tabs>a .sia-tabLabel{display:inline;color:inherit;font-size:13px;font-weight:750;letter-spacing:0;text-transform:none;white-space:normal}
+.sia-tabs>a .sia-tabMeta{display:inline;color:#52756b;font-size:10px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;white-space:normal}
+.sia-tabs>a.active .sia-tabMeta{color:#c6ff52}
+@media(max-width:620px){.sia-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 16px}.sia-tabs>a{width:100%;flex-direction:column;gap:3px;padding:10px 8px;text-align:center;border-radius:18px}.sia-tabs>a .sia-tabLabel{font-size:clamp(11px,3.2vw,13px)}.sia-tabs>a .sia-tabMeta{font-size:10px}}
+@media(max-width:350px){.sia-tabs{grid-template-columns:1fr}.sia-tabs>a{min-height:44px}}
