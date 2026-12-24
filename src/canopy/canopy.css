@@ -6144,3 +6144,19 @@ html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a :is(h2,h3,st
 .canopyMfaGateFooter>button{width:auto!important;min-width:0;white-space:nowrap}
 @media(max-width:480px){.canopyMfaGateCard{width:100%;padding:24px 18px}.canopyMfaGateCard .canopyMfaGateContent>form>button[type="submit"]{min-width:0;width:100%!important;max-width:320px}}
 @media(prefers-reduced-motion:reduce){.canopyMfaGateCard::before{animation:none;background:#527c65}}
+
+
+/* MFA surfaces stay transparent: keep the page surface visible behind the content. */
+.canopyMfaGateCard,
+.canopyMfaSetup,
+.canopyMfaSection .canopyMfaStatus{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+.canopyMfaGateCard::after{background:transparent!important}
+html[data-canopy-theme="light"] .canopyMfaGateCard,
+html[data-canopy-theme="light"] .canopyMfaGateCard::after{
+  background:transparent!important;
+  background-color:transparent!important;
+}
