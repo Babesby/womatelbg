@@ -38,3 +38,14 @@
 .canopyApp .cm27-editorial :is(a,button,input,select,textarea):focus-visible{outline:3px solid #b88a22;outline-offset:3px}
 html[data-canopy-theme="dark"] .canopyApp .cm27-editorial{--cm-ink:#e9f9ef;--cm-muted:#b7d2c6;--cm-line:#385a50;--cm-surface:#102c28;--cm-accent:#c6ff52}
 @media(max-width:680px){.canopyApp .cm27-page.cm27-editorial{padding:16px 12px 32px}.canopyApp .cm27-editorial .cm27-overview{grid-template-columns:minmax(0,1fr);gap:18px}.canopyApp .cm27-editorial .cm27-overview-status{border-left:0;border-top:1px solid var(--cm-line);padding:16px 0 0}.canopyApp .cm27-editorial .cm27-team-list article{grid-template-columns:minmax(0,1fr);gap:4px}.canopyApp .cm27-editorial .cm27-section{padding:18px 0}}
+
+/* Mission stages: preserve a consistent reading gutter, including narrow screens. */
+.cm27-page .md27-stages{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:10px}
+.cm27-page .md27-stages>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;padding:20px clamp(16px,2.5vw,26px);background:var(--cm-surface,#fff);border:1px solid var(--cm-line,#d6e4dc);border-radius:12px;min-width:0}
+.cm27-page .md27-stages>li>b{color:var(--cm-accent,#0e4d4a);font-size:16px;line-height:1.5}
+.cm27-page .md27-stages>li>span{min-width:0;display:grid;gap:8px}
+.cm27-page .md27-stages>li strong{color:var(--cm-ink,#073b39);font-size:16px;line-height:1.4}
+.cm27-page .md27-stages>li small{display:block;color:var(--cm-muted,#526e65);font-size:14px;line-height:1.7;overflow-wrap:break-word}
+.cm27-page .md27-grid{gap:clamp(18px,3vw,32px)}
+.cm27-page .md27-section{min-width:0}
+@media(max-width:600px){.cm27-page .md27-stages>li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 14px}.cm27-page .md27-stages>li small{font-size:13px}}
