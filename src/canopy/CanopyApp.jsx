@@ -1,5 +1,7 @@
 const CanopyStaffHandbooks=canopyDeferred(()=>import('./CanopyStaffHandbooks'));
 import './canopyWorkspaceAccessibility.css';
+import {CanopyMfaSettings,CanopyMfaChallenge} from './CanopyMfa';
+import {getCanopyMfaStatus} from './canopyMfaApi';
 import './canopyOperationsResponsive.css';
 import useCanopyNavigationAccessibility from './useCanopyNavigationAccessibility';
 import './canopyDeferredRoutes.css';
@@ -973,6 +975,8 @@ function Profile({viewer,onReload}){
    </aside>
 
    <div className="canopyProfileMain">
+    <nav className="canopyProfileSectionNav" aria-label="Account settings sections"><a href="#canopy-account">Account &amp; Preferences</a><a href="#canopy-security">Sign-in &amp; Security</a><a href="#canopy-talent">Talent Visibility</a><a href="#canopy-accessibility">Accessibility</a></nav>
+    <h2 id="canopy-account" className="canopyProfileGroupHeading">Account & Preferences</h2>
     <form className="canopyProfileSection" onSubmit={saveProfile}>
      <div className="canopyProfileSectionHead">
       <div><h2>Personal information</h2></div>
@@ -995,43 +999,6 @@ function Profile({viewer,onReload}){
      </div>
      {participantEditable?<div className="canopySettingsActions"><button className="canopyPrimary" disabled={busy==='profile'||!name.trim()||!country.trim()}>{busy==='profile'?'Saving changes…':'Save changes'}</button></div>:<p className="canopySettingsNote">Profile detail editing is reserved for participant accounts. Contact WOMATE Support if this operational account needs a correction.</p>}
     </form>
-
-    {participantEditable&&<form className="canopyProfileSection canopyPublicProfileSection" onSubmit={savePublicProfile}>
-     <div className="canopyProfileSectionHead">
-      <div><h2>Public Profile & Talent Network</h2><p>Control how you appear to other verified She Leads participants. </p></div>
-     </div>
-     <div className="canopyPublicProfilePhotoRow">
-      <div className="canopyProfileAvatar canopyProfileAvatarPhoto" aria-hidden="true">{avatarPreview?<img src={avatarPreview} alt=""/>:initials}</div>
-      <div className="canopyPublicProfilePhotoCopy"><b>Profile photo</b><span></span><div className="canopyPublicProfilePhotoButtons"><label className="canopyPhotoButton"><Camera size={15}/><span>{busy==='photo'?'Processing...':avatarPath?'Change photo':'Add profile photo'}</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy==='photo'} onChange={changeProfilePhoto}/></label>{avatarPath&&<button type="button" className="canopyPhotoRemove" disabled={busy==='photo'} onClick={removeProfilePhoto}><Trash2 size={14}/> Remove photo</button>}</div></div>
-     </div>
-     <div className="canopyPublicProfileToggles">
-      <label><input type="checkbox" checked={!!talent.discoverable} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,discoverable:e.target.checked}))}/><span><b>Show me in the participant directory</b></span></label>
-      <label><input type="checkbox" checked={!!talent.collaboration_open} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,collaboration_open:e.target.checked}))}/><span><b>Open to collaboration</b></span></label>
-     </div>
-     <div className="canopyProfileFields">
-      <label>Professional headline
-       <input maxLength="120" value={talent.headline||''} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,headline:e.target.value}))} placeholder="Climate advocate, researcher, circular economy builder..."/>
-       <small>This is the short description shown below your name in the participant directory.</small>
-      </label>
-      <label>Climate interests
-       <input value={(talent.climate_interests||[]).join(', ')} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,climate_interests:e.target.value.split(',').map(v=>v.trim())}))} placeholder="Adaptation, climate justice, waste, policy"/>
-       <small>Separate interests with commas. Up to 8 interests are saved as directory tags.</small>
-      </label>
-     </div>
-     <div className="canopyPublicProfilePreview"><small>DIRECTORY PREVIEW</small><div><div className="canopyProfileAvatar canopyProfileAvatarPhoto">{avatarPreview?<img src={avatarPreview} alt=""/>:initials}</div><div><b>{name||'Your name'}</b><span>{country||'Country not set'}</span><p>{talent.headline||'Verified WOMATE Canopy participant'}</p></div></div>{(talent.climate_interests||[]).filter(Boolean).length>0&&<div className="canopyPublicProfileTags">{(talent.climate_interests||[]).filter(Boolean).slice(0,5).map((x,i)=><span key={`${x}-${i}`}>{x}</span>)}</div>}</div>
-     <div className="canopySettingsActions"><button className="canopyPrimary" disabled={!talentLoaded||busy==='talent'}>{busy==='talent'?'Saving public profile...':'Save public profile'}</button><button type="button" className="canopySecondary" onClick={()=>go('/canopy/talent')}>View Talent Network</button></div>
-    </form>}
-
-    <section className="canopyProfileSection canopyProfileSectionRow">
-     <div className="canopyProfileSectionHead">
-      <div><h2>Appearance</h2><p>Choose how Canopy looks on this device.</p></div>
-     </div>
-     <button type="button" className="canopyThemeSwitch canopyThemeSwitchModern" role="switch" aria-checked={theme==='dark'} onClick={changeTheme}>
-      <span className="canopyThemeModeIcon">{theme==='dark'?<Moon size={17}/>:<Sun size={17}/>}</span>
-      <span className="canopyThemeModeCopy"><b>{theme==='dark'?'Dark':'Light'}</b><small>mode</small></span>
-      <span className="canopyThemeSwitchTrack"><span/></span>
-     </button>
-    </section>
 
     <section className="canopyProfileSection">
      <div className="canopyProfileSectionHead">
@@ -1058,7 +1025,49 @@ function Profile({viewer,onReload}){
         </button>
        </div>
      }
-    </section>}
+    </section>}    <h2 id="canopy-security" className="canopyProfileGroupHeading">Sign-in & Security</h2>
+    <section className="canopyProfileSection"><div className="canopyProfileSectionHead"><div><h2>Sign-in details</h2><p>Your sign-in email is ${viewer.user?.email}</p></div></div><button type="button" className="canopySecondary" onClick={()=>go('/canopy/reset-password')}>Password recovery</button></section>
+    <CanopyMfaSettings/>
+    <h2 id="canopy-talent" className="canopyProfileGroupHeading">Talent Visibility</h2>
+    {participantEditable&&<form className="canopyProfileSection canopyPublicProfileSection" onSubmit={savePublicProfile}>
+     <div className="canopyProfileSectionHead">
+      <div><h2>Public Profile & Talent Network</h2><p>Control how you appear to other verified She Leads participants. </p></div>
+     </div>
+     <div className="canopyPublicProfilePhotoRow">
+      <div className="canopyProfileAvatar canopyProfileAvatarPhoto" aria-hidden="true">{avatarPreview?<img src={avatarPreview} alt=""/>:initials}</div>
+      <div className="canopyPublicProfilePhotoCopy"><b>Profile photo</b><span></span><div className="canopyPublicProfilePhotoButtons"><label className="canopyPhotoButton"><Camera size={15}/><span>{busy==='photo'?'Processing...':avatarPath?'Change photo':'Add profile photo'}</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy==='photo'} onChange={changeProfilePhoto}/></label>{avatarPath&&<button type="button" className="canopyPhotoRemove" disabled={busy==='photo'} onClick={removeProfilePhoto}><Trash2 size={14}/> Remove photo</button>}</div></div>
+     </div>
+     <div className="canopyPublicProfileToggles">
+      <label><input type="checkbox" checked={!!talent.discoverable} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,discoverable:e.target.checked}))}/><span><b>Show me in the participant directory</b></span></label>
+      <label><input type="checkbox" checked={!!talent.collaboration_open} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,collaboration_open:e.target.checked}))}/><span><b>Open to collaboration</b></span></label>
+     </div>
+     <div className="canopyProfileFields">
+      <label>Professional headline
+       <input maxLength="120" value={talent.headline||''} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,headline:e.target.value}))} placeholder="Climate advocate, researcher, circular economy builder..."/>
+       <small>This is the short description shown below your name in the participant directory.</small>
+      </label>
+      <label>Climate interests
+       <input value={(talent.climate_interests||[]).join(', ')} disabled={!talentLoaded||busy==='talent'} onChange={e=>setTalent(t=>({...t,climate_interests:e.target.value.split(',').map(v=>v.trim())}))} placeholder="Adaptation, climate justice, waste, policy"/>
+       <small>Separate interests with commas. Up to 8 interests are saved as directory tags.</small>
+      </label>
+     </div>
+     <div className="canopyPublicProfilePreview"><small>DIRECTORY PREVIEW</small><div><div className="canopyProfileAvatar canopyProfileAvatarPhoto">{avatarPreview?<img src={avatarPreview} alt=""/>:initials}</div><div><b>{name||'Your name'}</b><span>{country||'Country not set'}</span><p>{talent.headline||'Verified WOMATE Canopy participant'}</p></div></div>{(talent.climate_interests||[]).filter(Boolean).length>0&&<div className="canopyPublicProfileTags">{(talent.climate_interests||[]).filter(Boolean).slice(0,5).map((x,i)=><span key={`${x}-${i}`}>{x}</span>)}</div>}</div>
+     <div className="canopySettingsActions"><button className="canopyPrimary" disabled={!talentLoaded||busy==='talent'}>{busy==='talent'?'Saving public profile...':'Save public profile'}</button><button type="button" className="canopySecondary" onClick={()=>go('/canopy/talent')}>View Talent Network</button></div>
+    </form>}
+
+    <h2 id="canopy-accessibility" className="canopyProfileGroupHeading">Accessibility</h2>
+    <section className="canopyProfileSection canopyProfileSectionRow">
+     <div className="canopyProfileSectionHead">
+      <div><h2>Appearance</h2><p>Choose how Canopy looks on this device.</p></div>
+     </div>
+     <button type="button" className="canopyThemeSwitch canopyThemeSwitchModern" role="switch" aria-checked={theme==='dark'} onClick={changeTheme}>
+      <span className="canopyThemeModeIcon">{theme==='dark'?<Moon size={17}/>:<Sun size={17}/>}</span>
+      <span className="canopyThemeModeCopy"><b>{theme==='dark'?'Dark':'Light'}</b><small>mode</small></span>
+      <span className="canopyThemeSwitchTrack"><span/></span>
+     </button>
+    </section>
+
+
    </div>
   </div>
 
@@ -1524,9 +1533,10 @@ function CanopyLearningGuide({path,viewer}){
 }
 
 export default function CanopyApp({path:appPath}){
- const hasBooted=useRef(false);const snapshotRequest=useRef(new Map());const snapshotRevision=useRef(0);const loadSeq=useRef(0);const lastHiddenAt=useRef(0);const path=appPath||route();const[loading,setLoading]=useState(true);const[bootstrapError,setBootstrapError]=useState('');const[viewer,setViewer]=useState(null);const[progress,setProgress]=useState([]);const[submissions,setSubmissions]=useState([]);const[snapshot,setSnapshot]=useState(null);const[staffDashboard,setStaffDashboard]=useState(null);const[adminCohorts,setAdminCohorts]=useState([]);const[cohortCatalogStatus,setCohortCatalogStatus]=useState('loading');const[testerSelection,setTesterSelection]=useState(getCanopyTesterCohort);const[adminCohortKey,setAdminCohortKey]=useState(()=>{try{return localStorage.getItem('canopy_admin_cohort_key')||LEGACY_CANOPY_COHORT}catch{return LEGACY_CANOPY_COHORT}});
+ const hasBooted=useRef(false);const snapshotRequest=useRef(new Map());const snapshotRevision=useRef(0);const loadSeq=useRef(0);const lastHiddenAt=useRef(0);const path=appPath||route();const[loading,setLoading]=useState(true);const[mfaRequired,setMfaRequired]=useState(false);const[bootstrapError,setBootstrapError]=useState('');const[viewer,setViewer]=useState(null);const[progress,setProgress]=useState([]);const[submissions,setSubmissions]=useState([]);const[snapshot,setSnapshot]=useState(null);const[staffDashboard,setStaffDashboard]=useState(null);const[adminCohorts,setAdminCohorts]=useState([]);const[cohortCatalogStatus,setCohortCatalogStatus]=useState('loading');const[testerSelection,setTesterSelection]=useState(getCanopyTesterCohort);const[adminCohortKey,setAdminCohortKey]=useState(()=>{try{return localStorage.getItem('canopy_admin_cohort_key')||LEGACY_CANOPY_COHORT}catch{return LEGACY_CANOPY_COHORT}});
  useEffect(()=>{applyCanopyTheme(getCanopyTheme(),{persist:false});try{sessionStorage.removeItem('womate_canopy_tester_cohort')}catch{}},[]);
- const load=async()=>{setBootstrapError('');const seq=++loadSeq.current;const isCurrent=()=>seq===loadSeq.current;const session=getStoredSession();if(!session){if(!isCurrent())return;setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);setLoading(false);return}try{
+ const load=async()=>{setBootstrapError('');const seq=++loadSeq.current;const isCurrent=()=>seq===loadSeq.current;const session=getStoredSession();if(!session){if(!isCurrent())return;setMfaRequired(false);setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);setLoading(false);return}try{
+   const mfa=await getCanopyMfaStatus();if(!isCurrent())return;setMfaRequired(mfa.required);if(mfa.required){setViewer(null);return}
    const pending=sessionStorage.getItem('canopy_team_access_code_pending');
    if(pending){try{await activateTeamAccess(session,pending);sessionStorage.removeItem('canopy_team_access_code_pending')}catch(err){console.warn('Pending Canopy team access activation failed:',err)}}
    const staffRoute=/^\/canopy\/(manage|operations|cohort-staff|coordinator|fellow|team-access)(?:\/|$)/.test(path);
@@ -1608,6 +1618,7 @@ export default function CanopyApp({path:appPath}){
  if(publicRoute)return <><Helmet><title>WOMATE Canopy | Climate Learning</title><meta name="description" content="WOMATE Canopy is the learning environment for structured climate education and She Leads Climate Mentorship."/></Helmet><Landing/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(authRoute)return <><Auth mode={path.endsWith('signup')?'signup':'login'}/><CanopyLearningGuide path={path} viewer={viewer}/></>;
  if(loading)return <div className="canopyLoading"><Leaf/><span>Opening Canopy…</span></div>;
+ if(mfaRequired)return <CanopyMfaChallenge onVerified={()=>{setLoading(true);load()}}/>;
  if(!viewer&&bootstrapError&&getStoredSession())return <div className="canopyLoading co-loadErrorPage" role="alert"><ShieldAlert/><span>{bootstrapError}</span><button type="button" className="canopySecondary" onClick={()=>{setLoading(true);load()}}>Retry</button><button type="button" className="canopySecondary" onClick={async()=>{await signOut();go('/canopy/login')}}>Sign out</button></div>;
  if(!viewer){if(path==='/canopy/team-access')try{sessionStorage.setItem('womate_canopy_staff_return','/canopy/team-access')}catch{}return <CanopyRedirect to="/canopy/login"/>}
  if(path==='/canopy/team-access'&&viewer.cohortStaff?.some(a=>a.status==='active'))return <CanopyRedirect to="/canopy/operations" replace/>;
