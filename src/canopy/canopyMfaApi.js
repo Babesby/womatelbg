@@ -22,6 +22,6 @@ export async function verifyCanopyMfa(factorId,code){
  if(!/^\d{6}$/.test(code))throw new Error('Enter the six-digit code from your authenticator app.');
  const challenge=await request('factors/'+encodeURIComponent(factorId)+'/challenge',{method:'POST'});
  const result=await request('factors/'+encodeURIComponent(factorId)+'/verify',{method:'POST',body:{challenge_id:challenge.id,code}});
- if(result.access_token){const previous=getStoredSession();storeSession({...previous,...result,user:result.user||previous?.user})}
+ if(result.access_token){const previous=getStoredSession();storeSession({...previous,...result,expires_at:result.expires_in?Math.floor(Date.now()/1000)+Number(result.expires_in):previous?.expires_at,user:result.user||previous?.user})}
  return result;
 }
