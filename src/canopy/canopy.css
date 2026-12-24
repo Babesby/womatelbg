@@ -6218,3 +6218,14 @@ html[data-canopy-theme="light"] .canopyConfirmDialog p{color:#d3e7dc}
  html[data-canopy-theme="dark"] body .canopyApp .canopyAppTop > .canopyTopNotification:focus-visible,
  html body .canopyApp.clf-focus-shell .canopyAppTop > .canopyTopNotification:focus-visible{outline-color:#fff}
 }
+
+/* Open, collapse and close navigation controls: contrast against each actual surface. */
+.canopyApp .canopySidebar :is(.canopySidebarInsideToggle,.canopySideClose),
+.canopyApp .canopyAppTop > .canopyMenu{
+ color:#073b39!important;background:transparent;border:0;box-shadow:none
+}
+.canopyApp .canopySidebar :is(.canopySidebarInsideToggle,.canopySideClose)>svg,
+.canopyApp .canopyAppTop > .canopyMenu>svg{stroke:currentColor!important;opacity:1}
+html[data-canopy-theme="dark"] .canopyApp .canopySidebar :is(.canopySidebarInsideToggle,.canopySideClose),
+html[data-canopy-theme="dark"] .canopyApp .canopyAppTop > .canopyMenu,
+.canopyApp.clf-focus-shell .canopyAppTop > .canopyMenu{color:#fff!important}

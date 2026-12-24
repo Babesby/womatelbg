@@ -29,11 +29,11 @@ test('errors never cache; admin in-flight only; invalidated response cannot refi
  assert.equal(calls,4);
  c.clear();assert.equal(await c.read('a','admin',{},()=>++calls,{ttl:100}),5);
 });
-test('real API functions use offline mocks, preserve writes and page boundaries',async()=>{
+test('real APIs preserve writes, page boundaries and safe expired-session handling',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'canopy-egress-'));
  const oldFetch=globalThis.fetch,oldStorage=globalThis.localStorage,oldWindow=globalThis.window;
  try{
-  for(const file of ['canopyApi.js','canopyLearningApi.js','canopyReadCache.mjs']){
+  for(const file of ['canopyApi.js','canopyLearningApi.js','canopyMfaApi.js','canopyReadCache.mjs']){
    let source=await readFile(new URL('../src/canopy/'+file,import.meta.url),'utf8');
    source=source.replaceAll('import.meta.env', '({VITE_CANOPY_SUPABASE_URL:"https://mock.invalid",VITE_CANOPY_SUPABASE_ANON_KEY:"mock"})').replace("from './canopyApi'","from './canopyApi.mjs'");
    await writeFile(join(dir,file.replace(/\.js$/,'.mjs')),source);
@@ -75,6 +75,32 @@ test('real API functions use offline mocks, preserve writes and page boundaries'
   assert.equal(calls.at(-1).options.headers.Prefer,'count=exact');
   await api.markAllNotificationsRead(session,{minimal:true});assert.equal(calls.at(-1).options.headers.Prefer,'return=minimal');
   await api.markNotificationRead(session,'76');assert.equal(calls.at(-1).options.headers.Prefer,'return=representation');
+  const mfa=await import(pathToFileURL(join(dir,'canopyMfaApi.mjs')));
+  let expiredEvents=0;window.addEventListener('canopy-session-expired',()=>expiredEvents++);
+  const revoked={code:'session_not_found',msg:'Session from session_id claim in JWT does not exist'};
+  globalThis.fetch=async()=>Response.json(revoked,{status:403});
+  await assert.rejects(mfa.getCanopyMfaStatus(),{code:'CANOPY_SESSION_ENDED'});
+  assert.equal(api.getStoredSession(),null);assert.equal(expiredEvents,1);
+  assert.equal(await api.refreshSession(session),null);
+  api.storeSession(other);
+  assert.equal(api.canopyApiError(revoked,403,session.access_token).code,'CANOPY_SESSION_ENDED');
+  assert.equal(api.getStoredSession().access_token,other.access_token);assert.equal(expiredEvents,1);
+  assert.equal(await api.refreshSession(session),null);
+  const quota=api.canopyApiError({message:'Quota exceeded'},402,other.access_token);
+  assert.equal(quota.message,'Quota exceeded');assert.equal(api.getStoredSession().access_token,other.access_token);
+  const permission=api.canopyApiError({message:'Permission denied',code:'42501'},403,other.access_token);
+  assert.equal(permission.code,'42501');assert.equal(api.getStoredSession().access_token,other.access_token);
+  globalThis.fetch=async()=>Response.json(revoked,{status:401});
+  await assert.rejects(learning.getCohortWorkspace('revoked-cohort',other),{code:'CANOPY_SESSION_ENDED'});
+  assert.equal(api.getStoredSession(),null);assert.equal(expiredEvents,2);
+  api.storeSession({...session,refresh_token:'refresh-a',expires_at:1});
+  globalThis.fetch=async()=>Response.json({error_code:'refresh_token_not_found',msg:'Invalid Refresh Token: Refresh Token Not Found'},{status:400});
+  await assert.rejects(api.refreshSession(api.getStoredSession()),{code:'CANOPY_SESSION_ENDED'});
+  assert.equal(api.getStoredSession(),null);assert.equal(expiredEvents,3);
+  api.storeSession(session);
+  let logoutUrl;globalThis.fetch=async(url)=>{logoutUrl=new URL(url);return new Response(null,{status:204})};
+  await api.signOut();assert.equal(logoutUrl.searchParams.get('scope'),'local');assert.equal(api.getStoredSession(),null);
+
  }finally{globalThis.fetch=oldFetch;globalThis.localStorage=oldStorage;globalThis.window=oldWindow;await rm(dir,{recursive:true,force:true})}
 });
 

@@ -234,7 +234,7 @@ function CanopyRedirect({to,replace=false}){useEffect(()=>{if(replace)window.his
 const totalLessons=modules.reduce((n,m)=>n+m.lessons.length,0);
 const canopyDisplayWeek=w=>String(w).replace(/Weeks?\s*1(?:–|–|-)2/i,'Week 1 & 2').replace(/Weeks?\s*5(?:–|–|-)6/i,'Week 5 & 6').replace(/Weeks?\s*7(?:–|–|-)8/i,'Week 7 & 8');
 
-function Brand({compact=false}){return <button className={'canopyBrand '+(compact?'compact':'')} onClick={()=>go('/canopy')} aria-label="WOMATE Canopy home"><img src="/assets/canopy/canopy-logo-primary.png" alt="Canopy — Climate Learning by WOMATE"/></button>}
+function Brand({compact=false,inverse=false}){return <button className={'canopyBrand '+(compact?'compact':'')} onClick={()=>go('/canopy')} aria-label="WOMATE Canopy home"><img src={inverse?"/assets/canopy/auth/canopy-logo-white.png":"/assets/canopy/canopy-logo-primary.png"} alt="Canopy — Climate Learning by WOMATE"/></button>}
 function PublicTop(){return <header className="canopyPublicTop"><Brand/><button className="canopyTextBtn canopyPublicLogin" aria-label="Participant sign in" title="Participant sign in" onClick={()=>go('/canopy/login')}><LogIn size={21} strokeWidth={1.8}/></button></header>}
 function Meta(){return <div className="canopyMeta"><span>{CANOPY_BRAND.duration}</span><span>{CANOPY_BRAND.level}</span><span>{CANOPY_BRAND.cost}</span><span>Cohort-paced + guided</span></div>}
 function CanopyMotionPreview(){
@@ -430,11 +430,11 @@ function Auth({mode='login'}){
  useEffect(()=>{try{if(new URLSearchParams(window.location.search).get('next')==='courses')sessionStorage.setItem('womate_courses_signin_return','1')}catch{}},[]);
  const[form,setForm]=useState({full_name:'',country:'',email:'',password:'',team_code:''});
  const[busy,setBusy]=useState(false);
- const[withdrawnNotice]=useState(()=>sessionStorage.getItem('canopy_withdrawn_notice')||'');
+ const[withdrawnNotice]=useState(()=>sessionStorage.getItem('canopy_withdrawn_notice')||sessionStorage.getItem('canopy_session_notice')||'');
  const[msg,setMsg]=useState(()=>withdrawnNotice);
  const[msgType,setMsgType]=useState(()=>withdrawnNotice?'error':'info');
  const[showPassword,setShowPassword]=useState(false);
- useEffect(()=>{if(withdrawnNotice)sessionStorage.removeItem('canopy_withdrawn_notice')},[withdrawnNotice]);
+ useEffect(()=>{if(withdrawnNotice){sessionStorage.removeItem('canopy_withdrawn_notice');sessionStorage.removeItem('canopy_session_notice')}},[withdrawnNotice]);
  const[showTeamAccess,setShowTeamAccess]=useState(false);
  const feedback=(text,type='info')=>{setMsg(text);setMsgType(type)};
  const submit=async e=>{e.preventDefault();setBusy(true);feedback('');try{
@@ -733,7 +733,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
  aria-expanded={drawerMode?open:undefined}
  aria-controls="canopy-navigation-drawer"
  aria-label="Open navigation"
-><Menu/></button>{focusLesson&&<div className="clf-top-brand"><Brand compact/><span>She Leads Climate Mentorship</span></div>}{!staff&&<button type="button" className="canopyMobileProfileAvatar" onClick={()=>go('/canopy/profile')} aria-label="Open profile and settings" title="Profile & settings">{initials}</button>}{workspaceSwitcher}<div className={staff?'canopyTopIdentity':'canopyTopIdentity canopyLearnerIdentity'}>{staff&&<span>{courseAdmin?'WOMATE · COURSES':'WOMATE · CANOPY OPERATIONS'}</span>}{staff?<><b>{name}</b>{viewer?.staffAccess?.role&&<small className="canopyTopRole">{teamRoleLabel(viewer.staffAccess.role)}</small>}</>:<button type="button" className="canopyProfileTrigger" onClick={()=>go('/canopy/profile')} title="Open profile settings"><UserRound size={18}/><span><small>PROFILE</small><b>{name}</b></span></button>}</div><button className="canopyTopNotification" aria-label={unread?`${unread} unread notification${unread===1?'':'s'}`:'Notifications'} onClick={()=>go('/canopy/notifications')}><Bell size={18}/>{unread>0&&<span className="canopyNotificationBadge">{unread>99?'99+':unread}</span>}</button><button className="canopySignout" onClick={async()=>{await signOut();go('/canopy/login')}}><LogOut size={17}/><span>Sign out</span></button></header>
+><Menu/></button>{focusLesson&&<div className="clf-top-brand"><Brand compact inverse/><span>She Leads Climate Mentorship</span></div>}{!staff&&<button type="button" className="canopyMobileProfileAvatar" onClick={()=>go('/canopy/profile')} aria-label="Open profile and settings" title="Profile & settings">{initials}</button>}{workspaceSwitcher}<div className={staff?'canopyTopIdentity':'canopyTopIdentity canopyLearnerIdentity'}>{staff&&<span>{courseAdmin?'WOMATE · COURSES':'WOMATE · CANOPY OPERATIONS'}</span>}{staff?<><b>{name}</b>{viewer?.staffAccess?.role&&<small className="canopyTopRole">{teamRoleLabel(viewer.staffAccess.role)}</small>}</>:<button type="button" className="canopyProfileTrigger" onClick={()=>go('/canopy/profile')} title="Open profile settings"><UserRound size={18}/><span><small>PROFILE</small><b>{name}</b></span></button>}</div><button className="canopyTopNotification" aria-label={unread?`${unread} unread notification${unread===1?'':'s'}`:'Notifications'} onClick={()=>go('/canopy/notifications')}><Bell size={18}/>{unread>0&&<span className="canopyNotificationBadge">{unread>99?'99+':unread}</span>}</button><button className="canopySignout" onClick={async()=>{await signOut();go('/canopy/login')}}><LogOut size={17}/><span>Sign out</span></button></header>
 
 <div
  id="canopy-workspace-content"
@@ -1608,9 +1608,11 @@ export default function CanopyApp({path:appPath}){
   };
   const onVisibility=()=>{if(document.visibilityState==='hidden')lastHiddenAt.current=Date.now();else revalidate()};
   const onPageShow=e=>{if(e.persisted&&getStoredSession()){load()}};
+  const onSessionExpired=()=>{if(getStoredSession())return;loadSeq.current++;snapshotRevision.current++;setViewer(null);setMfaRequired(false);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);setAdminCohorts([]);setBootstrapError('');setLoading(false)};
   document.addEventListener('visibilitychange',onVisibility);
   window.addEventListener('pageshow',onPageShow);
-  return()=>{document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pageshow',onPageShow)};
+  window.addEventListener('canopy-session-expired',onSessionExpired);
+  return()=>{document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pageshow',onPageShow);window.removeEventListener('canopy-session-expired',onSessionExpired)};
  },[]);
  if(/^\/canopy\/test\/(admin-workspace|graduate-opportunities|cohort-preview|celebration-2026)\/?$/.test(path))return <CanopyRedirect to="/canopy/classroom" replace/>;
  if(path==='/canopy/manage/cohorts-2027'&&viewer?.profile?.role==='admin')return <CanopyRedirect to="/canopy/manage"/>
