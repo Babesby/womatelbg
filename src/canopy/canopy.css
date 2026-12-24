@@ -5904,3 +5904,16 @@ html[data-canopy-theme="dark"] .canopyLandingHero .canopyPrimary{color:#08231a!i
 .canopyAccessibilityToggle span{display:grid;gap:4px}
 .canopyAccessibilityToggle small{font-size:12px;line-height:1.45;color:var(--canopy-muted,#60756c)}
 html[data-canopy-reduced-motion="true"] .canopyPublic *,html[data-canopy-reduced-motion="true"] .canopyProfile *,html[data-canopy-reduced-motion="true"] .canopyWorkspace *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+/* 24 Dec 2026: screenshot-confirmed dark-theme contrast regression fixes. */
+html[data-canopy-theme="dark"] .ca-threefold>div{background:#102e29!important;border-color:#3a5c50!important;color:#f5fff9!important}
+html[data-canopy-theme="dark"] .ca-threefold h3{color:#f5fff9!important}
+html[data-canopy-theme="dark"] .ca-threefold p,html[data-canopy-theme="dark"] .ca-threefold small{color:#cde2d7!important}
+html[data-canopy-theme="dark"] .ca-threefold b{color:#c6ff52!important}
+html[data-canopy-theme="dark"] .ca-threefold a,html[data-canopy-theme="dark"] .ca-threefold button.canopyCompactCanvasAction{color:#c6ff52!important;border-color:#719481!important;background:transparent!important}
+html[data-canopy-theme="dark"] .ca-threefold a:focus-visible,html[data-canopy-theme="dark"] .ca-threefold button:focus-visible{outline:3px solid #c6ff52;outline-offset:3px}
+html[data-canopy-theme="dark"] .canopyProgressModules article,html[data-canopy-theme="dark"] .canopyProgressModules>div{border-color:#416458!important}
+html[data-canopy-theme="dark"] .canopyProgressModules article>span,html[data-canopy-theme="dark"] .canopyProgressModules article>b{color:#c6ff52!important}
+html[data-canopy-theme="dark"] .canopyProgressModules article :is(h2,h3,strong){color:#f5fff9!important}
+html[data-canopy-theme="dark"] .canopyProgressModules article :is(p,small){color:#cde2d7!important}
+html[data-canopy-theme="dark"] .canopyResourceList a,html[data-canopy-theme="dark"] .canopyResourceList button{color:#f5fff9!important}
