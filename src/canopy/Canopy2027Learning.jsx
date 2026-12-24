@@ -423,7 +423,7 @@ function ModuleVideo({video,moduleId}){
 function ModuleIntroduction({cohort,module}){
  const src=moduleIntroVideos[cohort.cohortKey]?.[module.id];
  let video=null;try{const u=new URL(src);if(u.protocol==='https:'&&u.hostname==='share.synthesia.io'&&u.pathname.startsWith('/embeds/videos/'))video=u.href}catch{}
- return <section className="c27-intro"><div><span className="c27-editorial-label">YOUR MODULE BRIEFING</span><h2>{module.title}</h2></div>{video&&<ModuleVideo key={video} video={video} moduleId={module.id}/>}</section>;
+ return <section className="c27-intro"><div><h2>{module.title}</h2></div>{video&&<ModuleVideo key={video} video={video} moduleId={module.id}/>}</section>;
 }
 const visualStages=[
  {title:'Understand climate risk',nodes:['Hazard','Exposure','Vulnerability'],caption:'Connect the climate hazard to the people, livelihoods and systems exposed to it.'},
