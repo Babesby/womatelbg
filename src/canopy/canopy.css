@@ -1316,9 +1316,12 @@
 .canopyProfileDangerSection{background:#fffdfc}
 .canopyProfileDangerSection .canopyProfileSectionHead h2{color:#8f3932}
 .canopyProfileDangerSection .canopyProfileSectionHead p{max-width:720px}
-.canopyDeleteControlsModern{display:grid;grid-template-columns:minmax(220px,320px) auto;gap:12px;align-items:end}
-.canopyDeleteControlsModern label{display:grid;gap:7px;font-size:11px;color:var(--canopy-ink);font-weight:750}
-.canopyDeleteControlsModern input{height:44px;border:1px solid #d7c5c2;border-radius:11px;padding:0 12px;background:#fff;color:var(--canopy-ink);outline:none}
+.canopyDeleteControlsModern{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;min-width:0}
+.canopyDeleteControlsModern label{display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:min(100%,360px);min-width:0;font-size:13px;line-height:1.5;color:var(--canopy-ink);font-weight:700}
+.canopyDeleteControlsModern label b{display:inline;font-weight:800}
+.canopyDeleteControlsModern input{box-sizing:border-box;display:block;width:100%;min-width:0;height:44px;border:1px solid #d7c5c2;border-radius:11px;padding:0 12px;background:#fff;color:var(--canopy-ink);outline:none}
+.canopyDeleteControlsModern>.canopyDangerButton{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;max-width:100%;min-width:0;min-height:44px;padding:10px 18px;white-space:nowrap;line-height:1.3}
+.canopyDeleteControlsModern>.canopyDangerButton:disabled{opacity:1;color:#b7a3a3!important;border-color:#735657!important;background:#322524!important;cursor:not-allowed}
 .canopyDeleteControlsModern input:focus{border-color:#a95f56;box-shadow:0 0 0 4px rgba(169,95,86,.08)}
 .canopyDeletionPending{display:inline-grid;gap:3px;padding:12px 14px;border:1px solid #e7d8a8;border-radius:12px;background:#fff9e8}
 .canopyDeletionPending b{font-size:12px;color:#7f5712}.canopyDeletionPending span{font-size:11px;color:#7c6a3b}
