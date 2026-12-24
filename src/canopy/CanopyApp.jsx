@@ -1020,7 +1020,7 @@ function Profile({viewer,onReload}){
      {pending
       ? <div className="canopyDeletionPending"><b>Deletion requested</b><span>Your request is awaiting WOMATE review.</span></div>
       : <div className="canopyDeleteControls canopyDeleteControlsModern">
-        <label>Type <b>DELETE</b> to confirm
+        <label><span className="canopyDeleteInstruction">Type <b>DELETE</b> to confirm</span>
          <input value={confirmDelete} onChange={e=>setConfirmDelete(e.target.value)} placeholder="DELETE" autoComplete="off"/>
         </label>
         <button type="button" className="canopyDangerButton" disabled={busy==='delete'||confirmDelete!=='DELETE'} onClick={requestDeletion}>
