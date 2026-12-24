@@ -20,7 +20,7 @@ revoke all on private.canopy_mfa_recovery_codes,private.canopy_mfa_recovery_limi
 create or replace function public.canopy_recovery_replace(p_user_id uuid,p_hashes text[])
 returns void language plpgsql security definer set search_path='' as $$
 begin
- if auth.role() is distinct from 'service_role' then raise exception 'Not authorized'; end if;
+ if current_setting('request.jwt.claim.role',true) is distinct from 'service_role' then raise exception 'Not authorized'; end if;
  if p_user_id is null or cardinality(p_hashes) <> 8 or
     (select count(distinct h) from unnest(p_hashes) as h) <> 8 or
     exists(select 1 from unnest(p_hashes) as h where h !~ '^[0-9a-f]{64}$')
@@ -36,17 +36,17 @@ end; $$;
 
 create or replace function public.canopy_recovery_consume(p_user_id uuid,p_hash text)
 returns boolean language plpgsql security definer set search_path='' as $$
-declare v_limit private.canopy_mfa_recovery_limits%rowtype; v_found boolean;
+declare v_limit private.canopy_mfa_recovery_limits%rowtype; v_deleted integer;
 begin
- if auth.role() is distinct from 'service_role' then raise exception 'Not authorized'; end if;
+ if current_setting('request.jwt.claim.role',true) is distinct from 'service_role' then raise exception 'Not authorized'; end if;
  if p_user_id is null or p_hash !~ '^[0-9a-f]{64}$' then return false; end if;
  perform pg_advisory_xact_lock(hashtextextended(p_user_id::text,0));
  insert into private.canopy_mfa_recovery_limits(user_id) values(p_user_id) on conflict do nothing;
  select * into v_limit from private.canopy_mfa_recovery_limits where user_id=p_user_id for update;
  if v_limit.locked_until > now() then return false; end if;
  delete from private.canopy_mfa_recovery_codes where user_id=p_user_id and code_hash=p_hash;
- get diagnostics v_found = row_count;
- if v_found then
+ get diagnostics v_deleted = row_count;
+ if v_deleted > 0 then
    update private.canopy_mfa_recovery_limits set failures=0,locked_until=null,updated_at=now() where user_id=p_user_id;
    return true;
  end if;
