@@ -103,3 +103,15 @@ html[data-canopy-theme="dark"] .cgo-section-heading{color:#f3fff8!important}
 .cgo-chips label{min-width:0;display:flex;align-items:flex-start;gap:10px;overflow-wrap:anywhere}
 .cgo-chips input{flex-shrink:0;margin:2px 0 0}
 @media(max-width:680px){.cgo-chips{grid-template-columns:minmax(0,1fr)}.cgo-form{padding:20px 16px}}
+
+/* Form: aligned content and quiet surfaces in dark mode. */
+.cgo-page .cgo-form{max-width:100%;padding:clamp(18px,3vw,36px)!important;gap:0!important}
+.cgo-page .cgo-form-section{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:24px 0!important}
+.cgo-page .cgo-section-heading,.cgo-page .cgo-section-body{min-width:0!important;padding:0!important}
+.cgo-page .cgo-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.cgo-page .cgo-checkbox{padding:12px!important;border:0!important;border-bottom:1px solid #52766a!important;border-radius:0!important;background:transparent!important}
+html[data-canopy-theme="dark"] .cgo-page .cgo-form{background:transparent!important;border:0!important;box-shadow:none!important;color:#f5fff9!important}
+html[data-canopy-theme="dark"] .cgo-page .cgo-form :is(h2,h3,label,legend){color:#f5fff9!important}
+html[data-canopy-theme="dark"] .cgo-page .cgo-form :is(p,small){color:#cce5d8!important}
+html[data-canopy-theme="dark"] .cgo-page .cgo-form input:not([type=checkbox]),html[data-canopy-theme="dark"] .cgo-page .cgo-form textarea{background:#09261d!important;color:#f5fff9!important;border-color:#63877a!important}
+@media(max-width:680px){.cgo-page .cgo-fields{grid-template-columns:minmax(0,1fr)!important}}
