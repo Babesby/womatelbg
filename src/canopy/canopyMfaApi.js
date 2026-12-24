@@ -7,13 +7,13 @@ async function request(path,{method='GET',body}={}){
  session=await refreshSession(session);
  const r=await fetch(URL+'/auth/v1/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{}
- if(!r.ok)throw new Error(data.msg||data.message||data.error_description||data.error||'Security request failed.');
+ if(!r.ok)throw new Error(data.msg||data.message||data.error_description||data.error||('Security request failed ('+r.status+').'));
  return data;
 }
 function assurance(token){try{return JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).aal||'aal1'}catch{return 'aal1'}}
 export async function getCanopyMfaStatus(){
- const factors=await request('factors');
- const verified=(Array.isArray(factors)?factors:factors?.factors||[]).filter(f=>f.factor_type==='totp'&&f.status==='verified');
+ const user=await request('user');
+ const verified=(user?.factors||[]).filter(f=>f.factor_type==='totp'&&f.status==='verified');
  return {verified,required:verified.length>0&&assurance(getStoredSession()?.access_token||'')!=='aal2'};
 }
 export async function beginCanopyMfa(){return request('factors',{method:'POST',body:{factor_type:'totp',friendly_name:'WOMATE Canopy'}})}
