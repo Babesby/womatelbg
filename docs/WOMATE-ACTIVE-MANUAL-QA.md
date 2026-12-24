@@ -1,6 +1,6 @@
 # WOMATE & CANOPY — ONE ACTIVE MASTER MANUAL QA CHECKLIST
 
-**Reorganized:** 22 December 2026. **START: 01.006. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
+**Reorganized:** 22 December 2026. **START: 01.007. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
 
 ## Read this first
 
@@ -23,17 +23,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 ## Active checkpoints: where, how, expected result, evidence
 
 ## Release 01 — UI/UX and 2026 design parity
-
-### 01.006 — Weekly schedules, live sessions, attendance and resources.
-
-- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
 ### 01.007 — Talent Discovery, opportunities, funding and Ask Canopy.
 
@@ -2109,6 +2098,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 | 01.003 | 23 Dec 2026 | Owner-reported quiz Tests 01–03, 05 and 06 PASS; Test 04 initially FAIL, quiz validation/results/retry fix committed and owner confirmed retry PASS; screenshots of quiz and results supplied; Test 07 persistence code review PASS, no live learner database retest; tester practice intentionally unsaved | Closed on explicit owner instruction to accept technical persistence review and move on. Learner implementation saves via canopy_27_save_practice_quiz and reloads via canopy_27_my_practice_quizzes; this is code-level evidence, not independently verified live persistence. UI redesigned with compact viewport-fit styling; final cross-device visual acceptance not separately confirmed. Brain teasers, games, read-aloud and other catalogue/Expert Studio paths were not individually evidenced in this session; no independent PASS claimed for those subfeatures. |\n\n| 01.004 | 23 Dec 2026 | Owner-reported PASS for seven manual checks: assignment workspace, draft saving, submission, grading and feedback, revision and resubmission, final below-pass result, and persistence after refresh. Asia 2027 tester and learner-facing UI refinements discussed; no independent end-to-end authenticated verification claimed. | Closed on explicit owner approval. Tester scenario results are simulated; actual learner records and server-side finalisation have not been independently verified. Source review found module-release checks in frontend and assignment submission RPC, but live schedule/permissions remain unverified. |
 
-| 01.005 | 23 Dec 2026 | Owner-reported PASS for seven manual checks: CanopyCanvas page opening, project creation/save, portfolio visibility, Climate Missions controls, incomplete-form validation, refresh persistence and mobile layout. Screenshots supplied of Mission UI, but no dated end-to-end test recording, exact route, role, cohort, environment or independent authenticated verification. | Closed on explicit owner approval. GitHub Mission UI responsive CSS fix committed as 20e1850; deployment and cross-device retest not independently verified. Screenshots raised a possible mismatch between mission-submitted and individual-evidence statuses; unresolved observation, not a confirmed defect. No independent role/cohort isolation, audit or persistence verification claimed. |\n\n## Safe test-account cleanup — pending identification
+| 01.005 | 23 Dec 2026 | Owner-reported PASS for seven manual checks: CanopyCanvas page opening, project creation/save, portfolio visibility, Climate Missions controls, incomplete-form validation, refresh persistence and mobile layout. Screenshots supplied of Mission UI, but no dated end-to-end test recording, exact route, role, cohort, environment or independent authenticated verification. | Closed on explicit owner approval. GitHub Mission UI responsive CSS fix committed as 20e1850; deployment and cross-device retest not independently verified. Screenshots raised a possible mismatch between mission-submitted and individual-evidence statuses; unresolved observation, not a confirmed defect. No independent role/cohort isolation, audit or persistence verification claimed. |\n\n| 01.006 | 24 Dec 2026 | Owner-reported PASS for seven manual checks: weekly schedule and module dates, live-session details and joining links, session states, attendance persistence, resources/downloads, locked-resource restrictions, and desktop/mobile responsiveness. No screenshots, exact routes, test role, cohort, environment or backend evidence supplied. | Closed on explicit owner approval based on reported results only. No independent authenticated end-to-end testing, Supabase permissions/attendance audit, wrong-role or cross-cohort isolation verification, link availability verification or cross-device visual retest claimed. No defects reported; no independent retest conducted. |\n\n## Safe test-account cleanup — pending identification
 
 Do not delete users merely because display names match. First list exact Auth user IDs, email addresses, cohort memberships, dependent records and ownership. Distinguish test-only identities from legitimate owner/staff accounts. Obtain explicit approval of the precise IDs and cleanup plan; then remove test-only records transactionally with a rollback/audit record. Never bulk-delete historical learner or staff records.
