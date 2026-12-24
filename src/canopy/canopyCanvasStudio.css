@@ -131,3 +131,14 @@ html[data-canopy-theme="dark"] .cc-page .cc-artboard{background:#142723}
 .cc-page .cc-characterGrid button{min-height:76px;padding:7px;display:flex;align-items:center;justify-content:center}
 .cc-page .cc-characterGrid .cc-elementIcon{display:flex;align-items:center;justify-content:center}
 .cc-page .cc-characterGrid svg{width:45px;height:49px}
+
+/* Canvas toolbar: readable format/zoom controls in both themes. */
+.cc-page .cc-studioToolbar{min-width:0;gap:14px;align-items:end}
+.cc-page .cc-studioSettings{display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));gap:12px;min-width:0;max-width:100%}
+.cc-page .cc-studioSettings label{display:grid;gap:7px;min-width:0;color:#173d32;font-size:13px;font-weight:750;line-height:1.35}
+.cc-page .cc-studioSettings select{display:block;width:100%;min-width:0;min-height:44px;padding:9px 32px 9px 12px;border-radius:10px;border:1px solid #a9c4b5;background:#fff;color:#103b2f;font-size:14px;font-weight:700;line-height:1.4;color-scheme:light;opacity:1}
+.cc-page .cc-studioSettings select option{background:#fff;color:#103b2f}
+html[data-canopy-theme="dark"] .cc-page .cc-studioSettings label{color:#f4fff8!important}
+html[data-canopy-theme="dark"] .cc-page .cc-studioSettings select{background:#173b32!important;color:#f4fff8!important;border-color:#7ca293!important;color-scheme:dark}
+html[data-canopy-theme="dark"] .cc-page .cc-studioSettings select option{background:#173b32;color:#f4fff8}
+@media(max-width:540px){.cc-page .cc-studioSettings{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.cc-page .cc-studioSettings label{font-size:12px}.cc-page .cc-studioToolbar .cc-canvas-actions{width:100%;flex-wrap:wrap}}
