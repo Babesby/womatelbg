@@ -6189,3 +6189,7 @@ html[data-canopy-theme="light"] .canopyConfirmDialog p{color:#426456}
 .canopyConfirmDialog{text-align:center}
 .canopyConfirmIcon{margin:0 auto 18px}
 .canopyConfirmActions{justify-content:center}
+
+/* Security confirmation dialog keeps its premium dark surface in both site themes. */
+html[data-canopy-theme="light"] .canopyConfirmDialog{background:#12352c;color:#f7fff9;border-color:#557b6c}
+html[data-canopy-theme="light"] .canopyConfirmDialog p{color:#d3e7dc}
