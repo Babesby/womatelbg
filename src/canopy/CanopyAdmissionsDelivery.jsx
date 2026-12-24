@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import React,{useEffect,useState} from 'react';
 import {Mail,RefreshCw,Clock3,Settings2} from 'lucide-react';
 import {getAdmissionsEmailQueue,getAdmissionsMailStatus,setAdmissionsMailEnabled,queueAdmissionsReminders} from './canopyAdmissionsApi';
@@ -15,7 +16,7 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
  const enabled=Boolean(worker?.enabled&&worker?.worker_job_active);
  const act=async(kind)=>{
   if(tester||busy)return;
-  if(kind==='worker'&&!window.confirm(enabled?'Pause automatic admissions email for all cohorts?':'Confirm the WOMATE test email was received in womatead@gmail.com. Enable automatic admissions email for all cohorts?'))return;
+  if(kind==='worker'&&!await confirmCanopy(enabled?'Pause automatic admissions email for all cohorts?':'Confirm the WOMATE test email was received in womatead@gmail.com. Enable automatic admissions email for all cohorts?'))return;
   setBusy(kind);setNotice('');try{
    if(kind==='worker'){await setAdmissionsMailEnabled(!enabled,viewer.session);setNotice(enabled?'Automatic sending paused.':'Automatic sending enabled.')}
    else{const r=await queueAdmissionsReminders(cohortKey,viewer.session);setNotice((r?.offer_reminders||0)+' offer reminders and '+(r?.onboarding_reminders||0)+' onboarding reminders queued.')}

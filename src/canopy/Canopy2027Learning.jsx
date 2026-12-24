@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import {assignmentWindowState,ASIA_COHORT} from './canopyAssignmentWindows';
 import useAsiaGraduationReadiness from './useAsiaGraduationReadiness';
 import {get2027Graduation} from './canopyLearningApi';
@@ -976,7 +977,7 @@ function Assignments({cohort,modules,data,reload,tester,session,userId}){
 
   }
 
-  const confirmed=window.confirm(
+  const confirmed=await confirmCanopy(
    'Submit Module '+m.id+' for review? '+
    'This will use attempt '+(attempts+1)+' of 3. '+
    'Check that all evidence links can be opened by your reviewer.'

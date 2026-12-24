@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {ArrowRight,BookOpen,ClipboardCheck,FileText,GraduationCap,RefreshCw,Search,UsersRound,X} from 'lucide-react';
 import {getCourseAdminWorkspace,adminReviewExpert,adminReviewCourse,adminReviewAssessment,approveCourseCertificate,issueCourseCertificate} from './canopyLearningApi';
@@ -60,7 +61,7 @@ export default function CourseAdminWorkspace({viewer,path}){
  useEffect(()=>{let active=true;if(!valid)return;setLoading(true);setError('');setSelected(null);getCourseAdminWorkspace({p_section:section,p_query:query,p_status:status,p_country:country,p_course:course||null,p_from:from||null,p_to:to||null,p_page:page},viewer.session).then(value=>{if(!active)return;setData(value);if(page>0&&Number(value.total||0)<=page*10)setPage(Math.max(0,Math.ceil(Number(value.total||0)/10)-1))}).catch(e=>{if(active){setData(null);setError(e.message||'Unable to load records')}}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[section,valid,query,status,country,course,from,to,page,revision,viewer.session?.access_token]);
  useEffect(()=>{if(selected){regionRef.current?.focus({preventScroll:true});regionRef.current?.scrollIntoView({block:'start',behavior:'auto'});}},[selected]);
  const close=()=>{setSelected(null);triggerRef.current?.focus()};
- const onAction=async(title,fn)=>{if(busy||loading||!selected||!window.confirm(title+' for '+selected.title+'?'))return;setBusy(true);setError('');setNotice('');try{await fn();setNotice('Decision saved.');setSelected(null);setRevision(n=>n+1)}catch(e){setError(e.message||'Could not save your decision')}finally{setBusy(false)}};
+ const onAction=async(title,fn)=>{if(busy||loading||!selected||!await confirmCanopy(title+' for '+selected.title+'?'))return;setBusy(true);setError('');setNotice('');try{await fn();setNotice('Decision saved.');setSelected(null);setRevision(n=>n+1)}catch(e){setError(e.message||'Could not save your decision')}finally{setBusy(false)}};
  const countryFilter=['applications','proposals','learners','assessments','certificates'].includes(section),courseFilter=['catalog','masterclasses','assessments','learners','certificates','reports','settings'].includes(section);
  const showReports=section==='reports',showSettings=section==='settings',showCertificates=section==='certificates',rows=data?.rows||[];
  const statuses=[...new Set([...(sections[section]||[]),...Object.keys(data?.status_counts||{})])];

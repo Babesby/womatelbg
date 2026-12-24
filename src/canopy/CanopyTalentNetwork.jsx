@@ -1,3 +1,4 @@
+import {confirmCanopy,promptCanopy} from './canopyDialogs.js';
 import {OperationsRecords,OperationsMetrics} from './CanopyOperationsUI';
 import useCollaborationReadReceipts from './useCollaborationReadReceipts';
 import React,{useEffect,useMemo,useRef,useState}from'react';
@@ -428,12 +429,12 @@ function CanopyTalentNetworkInner({viewer,view='directory'}){
    (!q||[x.full_name,x.country,x.headline,...interestList(x.climate_interests)].some(v=>String(v||'').toLowerCase().includes(q)))
  )},[data.directory,selectedDirectoryRegion,query,country,achievement,mentorOnly]);
  const chooseCountry=value=>{setCountry(value);setDisplayLimit(9)};
- const copyProfile=async()=>{const url=profileUrl(me.public_slug);if(!url)return;try{await navigator.clipboard.writeText(url);setMsg('Your personal Talent Discovery link was copied.')}catch{window.prompt('Copy your personal WOMATE link',url)}};
+ const copyProfile=async()=>{const url=profileUrl(me.public_slug);if(!url)return;try{await navigator.clipboard.writeText(url);setMsg('Your personal Talent Discovery link was copied.')}catch{await promptCanopy('Select and copy your personal WOMATE link.',url,{title:'Copy your link',confirmLabel:'Done',readOnly:true})}};
  const save=async patch=>{setBusy('settings');try{await saveCanopyTalentSettings(viewer.session,{discoverable:me.discoverable,mentorAvailable:patch.mentor_available??me.mentor_available,collaborationOpen:patch.collaboration_open??me.collaboration_open,headline:patch.headline??me.headline,interests:patch.climate_interests??interestList(me.climate_interests)});await load();setMsg('Talent profile updated.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const send=async userId=>{const text=clean(note[userId]);if(!text){setMsg('Add a short collaboration note first.');return}setBusy(userId);try{await sendCanopyCollaborationRequest(viewer.session,userId,text);setNote(n=>({...n,[userId]:''}));await load();setMsg('Collaboration request sent.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const respond=async(id,accept)=>{setBusy(id);try{await respondCanopyCollaborationRequest(viewer.session,id,accept);await load();setMsg(accept?'Collaboration request accepted.':'Request declined.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const respondExternal=async(id,accept)=>{setBusy(id);try{await respondCanopyExternalCollaborationRequest(viewer.session,id,accept);await loadExternal();if(accept)setActiveExternal(id);setMsg(accept?'Public collaboration request accepted. Private chat is now open.':'Public collaboration request declined.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
- const closeExternal=async id=>{if(!window.confirm('Close this collaboration and revoke the requester’s existing private chat link? This cannot be undone.'))return;setBusy(id);try{await closeExternalCollaboration(viewer.session,id);if(activeExternal===id){setActiveExternal('');setExternalThread(null)}await loadExternal();setMsg('This collaboration has been closed and its previous private link revoked.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
+ const closeExternal=async id=>{if(!await confirmCanopy('Close this collaboration and revoke the requester’s existing private chat link? This cannot be undone.'))return;setBusy(id);try{await closeExternalCollaboration(viewer.session,id);if(activeExternal===id){setActiveExternal('');setExternalThread(null)}await loadExternal();setMsg('This collaboration has been closed and its previous private link revoked.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
 
  // WOMATE 08.6J3E2 SEND ISOLATION
 
@@ -630,11 +631,11 @@ function CanopyTalentNetworkInner({viewer,view='directory'}){
   <div role="group" aria-label="Collaboration region" style={{display:'flex',gap:8,margin:'0 0 14px',flexWrap:'wrap'}}>{['africa','asia'].map(region=><button type="button" key={region} className="ct-chatRefresh" aria-pressed={selectedInboxRegion===region} style={{fontWeight:700,background:selectedInboxRegion===region?'#073b39':'transparent',color:selectedInboxRegion===region?'#fff':'inherit'}} onClick={()=>{setInboxRegion(region);setActiveExternal('');setExternalThread(null);setExternalDraft('');setMobilePane('inbox');setShowDetails(false)}}>{region==='asia'?'Asia':'Africa'} ({(external.requests||[]).filter(r=>r.talent_region===region).length})</button>)}</div>
   <div className="ct-chatLayout">
    <aside className="ct-chatInbox" aria-label="Collaboration request list"><div className="ct-chatInboxHead"><strong>Conversations</strong><span>{regionalRequests.length}</span></div><div className="ct-inboxTools"><input type="search" aria-label="Search conversations" placeholder="Search conversations" value={inboxQuery} onChange={e=>setInboxQuery(e.target.value)}/><div role="group" aria-label="Conversation filter">{[['all','All'],['unread','Unread'],['pending','Requests'],['accepted','Accepted']].map(([k,v])=><button key={k} aria-pressed={inboxFilter===k} onClick={()=>setInboxFilter(k)}>{v}</button>)}</div></div>
-    {inboxRows.length?inboxRows.map(r=><button type="button" key={r.id} className={'ct-chatInboxItem '+(activeExternal===r.id?'active':'')} aria-pressed={activeExternal===r.id} onClick={()=>{
+    {inboxRows.length?inboxRows.map(r=><button type="button" key={r.id} className={'ct-chatInboxItem '+(activeExternal===r.id?'active':'')} aria-pressed={activeExternal===r.id} onClick={async()=>{
 
  if(activeExternal!==r.id){
 
-  if(clean(externalDraft)&&!window.confirm(
+  if(clean(externalDraft)&&!await confirmCanopy(
    'Switch conversation and discard your unsent message?'
   ))return;
 

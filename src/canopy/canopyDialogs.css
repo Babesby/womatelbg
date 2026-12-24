@@ -1,0 +1,16 @@
+/* CANOPY action dialogs: isolated from application page styles. */
+.canopy-dialog{--cd-bg:#fff;--cd-ink:#143d32;--cd-muted:#536c62;--cd-line:#d9e5dd;--cd-soft:#edf5ee;--cd-accent:#174b38;--cd-on:#fff;--cd-danger:#a72831;--cd-danger-soft:#fff0ee;box-sizing:border-box;width:min(100% - 32px,420px);max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:28px;border:1px solid var(--cd-line);border-radius:22px;background:var(--cd-bg);color:var(--cd-ink);box-shadow:0 24px 90px #07281d40;font:inherit;text-align:left;overscroll-behavior:contain}
+html[data-canopy-theme="dark"] .canopy-dialog{--cd-bg:#173a2e;--cd-ink:#fff;--cd-muted:#c0d4c9;--cd-line:#426254;--cd-soft:#244c3d;--cd-accent:#c2eb91;--cd-on:#173a2e;--cd-danger:#ffb6ad;--cd-danger-soft:#58322f}
+.canopy-dialog::backdrop{background:rgba(6,25,19,.58);backdrop-filter:blur(3px)}
+.canopy-dialog .canopy-dialog-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--cd-soft);color:var(--cd-ink);font-size:25px;font-weight:700;margin-bottom:20px}
+.canopy-dialog[data-tone="danger"] .canopy-dialog-icon{color:var(--cd-danger);background:var(--cd-danger-soft)}
+.canopy-dialog .canopy-dialog-title{margin:0 0 9px;color:var(--cd-ink);font:inherit;font-size:22px;line-height:1.2;font-weight:750;overflow-wrap:anywhere}
+.canopy-dialog .canopy-dialog-message{margin:0;color:var(--cd-muted);font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.canopy-dialog .canopy-dialog-input{box-sizing:border-box;width:100%;margin-top:18px;padding:12px;border-radius:10px;border:1px solid var(--cd-line);font:inherit;color:var(--cd-ink);background:var(--cd-bg)}
+.canopy-dialog .canopy-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.canopy-dialog .canopy-dialog-actions button{box-sizing:border-box;min-height:44px;padding:11px 18px;font:inherit;font-size:14px;line-height:1.3;font-weight:650;border-radius:10px;cursor:pointer;white-space:normal}
+.canopy-dialog .canopy-dialog-cancel{background:transparent;color:var(--cd-ink);border:1px solid var(--cd-line)}
+.canopy-dialog .canopy-dialog-accept{background:var(--cd-accent);color:var(--cd-on);border:1px solid transparent}
+.canopy-dialog[data-tone="danger"] .canopy-dialog-accept{background:#a72831;color:#fff}
+.canopy-dialog button:focus-visible,.canopy-dialog input:focus-visible{outline:3px solid #79ad63;outline-offset:3px}
+@media(max-width:480px){.canopy-dialog{padding:22px;border-radius:19px}.canopy-dialog .canopy-dialog-title{font-size:20px}.canopy-dialog .canopy-dialog-actions button{flex:1;padding:11px 9px}}

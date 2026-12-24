@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import {RefreshCw} from 'lucide-react';
 import {OperationsRecords,OperationsTabs,OperationsMetrics} from './CanopyOperationsUI';
 import React,{useEffect,useState} from 'react';
@@ -122,7 +123,7 @@ export default function CanopyCollaborationOversight({session,cohortKey}){
 
   }
 
-  if(!window.confirm(
+  if(!await confirmCanopy(
    'Submit these optional commercial terms for separate consent from both parties? No payment will be taken.'
   ))return;
 

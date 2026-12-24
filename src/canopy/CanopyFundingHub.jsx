@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import React,{useEffect,useMemo,useState}from'react';
 import{BriefcaseBusiness,CalendarDays,CheckCircle2,Clapperboard,ExternalLink,Globe2,HandCoins,MapPin,Search,Trophy,UsersRound}from'lucide-react';
 import{getCanopyFundingFeed,submitCanopyFundingApplication,withdrawCanopyFundingApplication,getAdminCanopyFundingCalls,getAdminCanopyFundingApplications,saveAdminCanopyFundingCall,notifyAdminCanopyFundingCall,updateAdminCanopyFundingApplication,requestCanopyFundingSupport,reviewCanopyFundingSupport}from'./canopyApi';
@@ -49,7 +50,7 @@ export default function CanopyFundingHub({viewer}){
  const currentPage=Math.min(page,Math.max(0,Math.ceil(rows.length/12)-1));
  const openApply=c=>{setApplyId(c.id);setForm({pitch:c.application?.pitch||'',plan:c.application?.plan||'',evidence_url:c.application?.evidence_url||'',permission_to_submit:c.application?.permission_to_submit||false});setMsg('')};
  const submit=async c=>{setBusy(c.id);try{if(c.url&&!c.managed_by_womate)await requestCanopyFundingSupport(viewer.session,c.id,form);else await submitCanopyFundingApplication(viewer.session,c.id,form);setApplyId(null);setForm({pitch:'',plan:'',evidence_url:''});await load();setMsg(c.url&&!c.managed_by_womate?'Review requested from WOMATE. No external submission has occurred.':'Application received by WOMATE.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
- const withdraw=async c=>{if(!confirm('Withdraw this application?'))return;setBusy(c.id);try{await withdrawCanopyFundingApplication(viewer.session,c.id);await load();setMsg('Application withdrawn.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
+ const withdraw=async c=>{if(!await confirmCanopy('Withdraw this application?'))return;setBusy(c.id);try{await withdrawCanopyFundingApplication(viewer.session,c.id);await load();setMsg('Application withdrawn.')}catch(e){setMsg(e.message)}finally{setBusy('')}};
  return <main className="cf-page">
   <header className="cf-hero"><h1>Funding &amp; paid work</h1><span className="cf-matchCount">{(data.calls||[]).filter(x=>x.matched&&(!x.application||x.application.status==='withdrawn')).length} matches</span></header>
   <section className="cf-toolbar"><div className="cf-tabs"><button className={tab==='strong'?'on strong-fit-tab':''} onClick={()=>setTab('strong')}>Strong fit</button><button className={tab==='open'?'on':''} onClick={()=>setTab('open')}>Open calls</button><button className={tab==='mine'?'on':''} onClick={()=>setTab('mine')}>My applications</button></div><OperationsSearch label="Search funding" value={query} onChange={setQuery}/></section>

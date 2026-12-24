@@ -1,3 +1,4 @@
+import {confirmCanopy,promptCanopy} from './canopyDialogs.js';
 import React,{useEffect,useState} from 'react';
 import {getCanopyCredentialCandidates,updateCanopyCredentialStatus} from './canopyApi';
 import {countryLabel} from './CanopyOperationsUI';
@@ -13,8 +14,8 @@ export default function CanopyCredentialAdmin({viewer}){
   const csv=[columns.join(','),...rows.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\r\n');
   const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='WOMATE-Cohort2-Prospective-Graduates-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
  };
- async function change(row){const revoke=row.credential_status!=='revoked';const reason=revoke?window.prompt('Enter the formal reason for revoking '+row.credential_id+'. Minimum 12 characters.'):'';if(revoke&&(!reason||reason.trim().length<12))return;
- if(!window.confirm((revoke?'Revoke':'Reinstate')+' the credential '+row.credential_id+'?'))return;
+ async function change(row){const revoke=row.credential_status!=='revoked';const reason=revoke?await promptCanopy('Enter the formal reason for revoking '+row.credential_id+'. Minimum 12 characters.'):'';if(revoke&&(!reason||reason.trim().length<12))return;
+ if(!await confirmCanopy((revoke?'Revoke':'Reinstate')+' the credential '+row.credential_id+'?'))return;
  setBusy(true);setError('');setNote('');try{await updateCanopyCredentialStatus(viewer.session,row.credential_id,revoke?'revoked':'issued',reason);setNote('Credential status updated.');await load()}catch(e){setError(e.message)}finally{setBusy(false)}}
  const columns=[
   {label:'Candidate',render:r=><div><strong>{r.full_name}</strong><small>Rank {r.rank??'—'}</small></div>},
