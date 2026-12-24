@@ -572,7 +572,7 @@ const manager=canManageCanopy(viewer);
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
  const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/')); 
  const courseItems=[['/canopy/manage/courses','Overview',BarChart3],['/canopy/manage/courses/applications','Instructor applications',UsersRound],['/canopy/manage/courses/proposals','Course proposals',FileText],['/canopy/manage/courses/catalog','Course management',BookOpen],['/canopy/manage/courses/masterclasses','Masterclass review',BookMarked],['/canopy/manage/courses/assessments','Assessment review',ClipboardCheck],['/canopy/manage/courses/learners','Learners & enrolments',UsersRound],['/canopy/manage/courses/certificates','Certificates',Award],['/canopy/manage/courses/reports','Reports & analytics',BarChart3],['/canopy/manage/courses/settings','Course settings',ShieldCheck],['/canopy/courses','Course library',GraduationCap]];
- const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/feedback','Feedback',MessageSquare],['/canopy/test/mission-closed','Explore past missions',ShieldCheck]]:staffItems);
+ const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/feedback','Feedback',MessageSquare]]:staffItems);
  const items=!courseAdmin&&viewer?.staffAccess&&viewer?.cohortStaff?.some(a=>a.status==='active')?[['/canopy/cohort-staff','Asia 2027 staff workspace',Globe2],...baseItems]:baseItems;
  return <><aside
  id="canopy-navigation-drawer"
@@ -877,6 +877,7 @@ function Profile({viewer,onReload}){
  const[name,setName]=useState(initialName);
  const[country,setCountry]=useState(initialCountry);
  const[theme,setTheme]=useState(()=>getCanopyTheme());
+ const[profileSection,setProfileSection]=useState('account');
  const[reducedMotion,setReducedMotion]=useState(()=>{try{return localStorage.getItem('canopy_reduced_motion')==='true'}catch{return false}});
  useEffect(()=>{document.documentElement.dataset.canopyReducedMotion=reducedMotion?'true':'false'},[reducedMotion]);
  const[busy,setBusy]=useState('');
@@ -977,8 +978,8 @@ function Profile({viewer,onReload}){
    </aside>
 
    <div className="canopyProfileMain">
-    <nav className="canopyProfileSectionNav" aria-label="Account settings sections"><a href="#canopy-account">Account &amp; Preferences</a><a href="#canopy-security">Sign-in &amp; Security</a><a href="#canopy-talent">Talent Visibility</a><a href="#canopy-accessibility">Accessibility</a></nav>
-    <h2 id="canopy-account" className="canopyProfileGroupHeading">Account & Preferences</h2>
+    <nav className="canopyProfileSectionNav canopyProfileSegmented" aria-label="Account settings sections">{[['account','Account'],['security','Security'],['talent','Talent'],['accessibility','Accessibility']].map(([key,label])=><button key={key} type="button" className={profileSection===key?'is-selected':''} aria-current={profileSection===key?'page':undefined} onClick={()=>setProfileSection(key)}>{label}</button>)}</nav>
+    {profileSection==='account'&&<><h2 id="canopy-account" className="canopyProfileGroupHeading">Account & Preferences</h2>
     <form className="canopyProfileSection" onSubmit={saveProfile}>
      <div className="canopyProfileSectionHead">
       <div><h2>Personal information</h2></div>
@@ -1028,10 +1029,10 @@ function Profile({viewer,onReload}){
        </div>
      }
     </section>}
-    <h2 id="canopy-security" className="canopyProfileGroupHeading">Sign-in & Security</h2>
+    </>} {profileSection==='security'&&<><h2 id="canopy-security" className="canopyProfileGroupHeading">Sign-in & Security</h2>
     <section className="canopyProfileSection"><div className="canopyProfileSectionHead"><div><h2>Sign-in details</h2><p>Sign-in email: {viewer.user?.email}</p></div></div><button type="button" className="canopySecondary" onClick={async()=>{try{await requestPasswordReset(viewer.user?.email||'');setMsg('If this account can receive password-reset email, check your inbox for the recovery link.')}catch(err){setMsg(err?.message||'Could not send the recovery link.')}}}>Send password-reset link</button></section>
     <CanopyMfaSettings/>
-    <h2 id="canopy-talent" className="canopyProfileGroupHeading">Talent Visibility</h2>
+    </>} {profileSection==='talent'&&<><h2 id="canopy-talent" className="canopyProfileGroupHeading">Talent Visibility</h2>
     {participantEditable&&<form className="canopyProfileSection canopyPublicProfileSection" onSubmit={savePublicProfile}>
      <div className="canopyProfileSectionHead">
       <div><h2>Public Profile & Talent Network</h2><p>Control how you appear to other verified She Leads participants. </p></div>
@@ -1058,7 +1059,7 @@ function Profile({viewer,onReload}){
      <div className="canopySettingsActions"><button className="canopyPrimary" disabled={!talentLoaded||busy==='talent'}>{busy==='talent'?'Saving public profile...':'Save public profile'}</button><button type="button" className="canopySecondary" onClick={()=>go('/canopy/talent')}>View Talent Network</button></div>
     </form>}
 
-    <h2 id="canopy-accessibility" className="canopyProfileGroupHeading">Accessibility</h2>
+    </>} {profileSection==='accessibility'&&<><h2 id="canopy-accessibility" className="canopyProfileGroupHeading">Accessibility</h2>
     <section className="canopyProfileSection canopyProfileSectionRow">
      <div className="canopyProfileSectionHead">
       <div><h2>Appearance</h2><p>Choose how Canopy looks on this device.</p></div>
@@ -1069,7 +1070,7 @@ function Profile({viewer,onReload}){
       <span className="canopyThemeSwitchTrack"><span/></span>
      </button>
      <label className="canopyAccessibilityToggle"><input type="checkbox" checked={reducedMotion} onChange={e=>{const value=e.target.checked;setReducedMotion(value);try{localStorage.setItem('canopy_reduced_motion',String(value))}catch{}}}/><span><b>Reduce animations</b><small>Minimise transitions and moving effects on this device.</small></span></label>
-    </section>
+    </section></>}
 
 
    </div>
@@ -1677,8 +1678,8 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyMissionMentorship viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to manage Mission mentorship.</h1></main>;
  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
     content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
-  } else if(tester&&path==='/canopy/test/mission-closed'){
-    content=<CanopyMissionClosedPreview/>;
+  } else if(path==='/canopy/test/mission-closed'){
+    return <CanopyRedirect to="/canopy/test/mission" replace/>;
   } else if(tester&&path==='/canopy/test/celebration-asia'){
     if(testerCohortKey!=='she-leads-asia-c1-2027')return <CanopyRedirect to="/canopy/classroom" replace/>;
     content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={testerCohortKey} membershipStatus="active" path={path} tester/>;
