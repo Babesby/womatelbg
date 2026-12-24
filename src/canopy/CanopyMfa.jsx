@@ -29,9 +29,9 @@ export function CanopyMfaChallenge({onVerified}){
  const [factor,setFactor]=useState(null),[code,setCode]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  useEffect(()=>{getCanopyMfaStatus().then(s=>{if(!s.required){onVerified();return}setFactor(s.verified[0])}).catch(e=>setMessage(e.message))},[]);
  const verify=async e=>{e.preventDefault();setBusy(true);setMessage('');try{await verifyCanopyMfa(factor.id,code);onVerified()}catch(e){setMessage(e.message)}finally{setBusy(false)}};
- return <main className="canopyMfaGate"><section className="canopyMfaGateCard"><h1>Verify it's you</h1><p>Enter the six-digit code from your authenticator app to continue to Canopy.</p>
+ return <main className="canopyMfaGate"><section className="canopyMfaGateCard"><div className="canopyMfaGateContent"><h1>Verify it's you</h1><p>Enter the six-digit code from your authenticator app to continue to Canopy.</p>
   <form onSubmit={verify}><label>Authentication code<input autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/></label><button className="canopyPrimary" disabled={!factor||busy||code.length!==6}>{busy?'Verifying…':'Verify and continue'}</button></form>
   {message&&<p role="alert">{message}</p>}
-  <button className="canopySecondary" type="button" onClick={async()=>{await signOut();window.location.assign('/canopy/login')}}>Sign out</button>
+  <div className="canopyMfaGateFooter"><button className="canopySecondary" type="button" onClick={async()=>{await signOut();window.location.assign('/canopy/login')}}>Sign out</button></div></div>
  </section></main>;
 }
