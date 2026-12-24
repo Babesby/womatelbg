@@ -13,8 +13,10 @@ async function request(path,{method='GET',body}={}){
 function assurance(token){try{return JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).aal||'aal1'}catch{return 'aal1'}}
 export async function getCanopyMfaStatus(){
  const user=await request('user');
- const verified=(user?.factors||[]).filter(f=>f.factor_type==='totp'&&f.status==='verified');
- return {verified,required:verified.length>0&&assurance(getStoredSession()?.access_token||'')!=='aal2'};
+ const factors=(user?.factors||[]).filter(f=>f.factor_type==='totp');
+ const verified=factors.filter(f=>f.status==='verified');
+ const pending=factors.filter(f=>f.status!=='verified');
+ return {verified,pending,required:verified.length>0&&assurance(getStoredSession()?.access_token||'')!=='aal2'};
 }
 export async function beginCanopyMfa(){return request('factors',{method:'POST',body:{factor_type:'totp',friendly_name:'WOMATE Canopy'}})}
 export async function cancelCanopyMfa(factorId){return request('factors/'+encodeURIComponent(factorId),{method:'DELETE'})}
