@@ -1025,8 +1025,9 @@ function Profile({viewer,onReload}){
         </button>
        </div>
      }
-    </section>}    <h2 id="canopy-security" className="canopyProfileGroupHeading">Sign-in & Security</h2>
-    <section className="canopyProfileSection"><div className="canopyProfileSectionHead"><div><h2>Sign-in details</h2><p>Your sign-in email is ${viewer.user?.email}</p></div></div><button type="button" className="canopySecondary" onClick={()=>go('/canopy/reset-password')}>Password recovery</button></section>
+    </section>}
+    <h2 id="canopy-security" className="canopyProfileGroupHeading">Sign-in & Security</h2>
+    <section className="canopyProfileSection"><div className="canopyProfileSectionHead"><div><h2>Sign-in details</h2><p>Sign-in email: {viewer.user?.email}</p></div></div><button type="button" className="canopySecondary" onClick={async()=>{try{await requestPasswordReset(viewer.user?.email||'');setMsg('If this account can receive password-reset email, check your inbox for the recovery link.')}catch(err){setMsg(err?.message||'Could not send the recovery link.')}}}>Send password-reset link</button></section>
     <CanopyMfaSettings/>
     <h2 id="canopy-talent" className="canopyProfileGroupHeading">Talent Visibility</h2>
     {participantEditable&&<form className="canopyProfileSection canopyPublicProfileSection" onSubmit={savePublicProfile}>
