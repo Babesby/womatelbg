@@ -6184,3 +6184,8 @@ html[data-canopy-theme="light"] .canopyMfaGateCard::after{
 html[data-canopy-theme="light"] .canopyConfirmDialog{background:#fff;color:#143a2d;border-color:#c5d9cd}
 html[data-canopy-theme="light"] .canopyConfirmDialog p{color:#426456}
 @media(max-width:480px){.canopyConfirmActions{flex-direction:column-reverse}.canopyConfirmActions button{width:100%!important}}
+
+/* Center MFA confirmation icon, heading, copy and actions. */
+.canopyConfirmDialog{text-align:center}
+.canopyConfirmIcon{margin:0 auto 18px}
+.canopyConfirmActions{justify-content:center}
