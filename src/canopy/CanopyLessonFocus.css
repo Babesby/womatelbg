@@ -107,5 +107,6 @@ html[data-canopy-theme="dark"] .clf-hero{background:radial-gradient(ellipse at 9
 }
 @media(max-width:600px){
   .clf-reader .c27-intro{padding:clamp(16px,4vw,22px);gap:18px}
+  .clf-reader .c27-intro h2{font-size:clamp(1.15rem,4.5vw,1.4rem);line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
   .clf-reader .c27-intro .c27-video{border-radius:10px}
 }
