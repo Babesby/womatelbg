@@ -1,3 +1,4 @@
+import {canopyReadCache,sessionScope} from './canopyReadCache.mjs';
 const URL=(import.meta.env.VITE_CANOPY_SUPABASE_URL||'').replace(/\/$/,'');
 const KEY=import.meta.env.VITE_CANOPY_SUPABASE_ANON_KEY||'';
 const STORE='womate_canopy_session_v1';
@@ -11,6 +12,8 @@ export function getStoredSession(){
   try{return JSON.parse(localStorage.getItem(STORE)||'null')}catch{return null}
 }
 export function storeSession(session){
+  const previous=getStoredSession();
+  if(!session||previous?.access_token!==session.access_token||previous?.user?.id!==session.user?.id)canopyReadCache.clear();
   if(session)localStorage.setItem(STORE,JSON.stringify(session));else localStorage.removeItem(STORE);
 }
 async function parse(r){const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch{data=txt}if(!r.ok)throw new Error(data?.msg||data?.message||data?.error_description||data?.error||`Request failed (${r.status})`);return data}
@@ -247,7 +250,8 @@ export async function getAdmin2027Portfolio(session){
 }
 export async function setAdminCohortMembership(session,{userId,cohortKey,status='active'}){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)throw new Error('Your Canopy session has expired. Sign in again.');
-  return rest('rpc/canopy_admin_set_cohort_membership',{token:s.access_token,method:'POST',body:{p_user_id:userId,p_cohort_key:cohortKey,p_status:status}});
+  canopyReadCache.invalidate(sessionScope(s));
+  try{return await rest('rpc/canopy_admin_set_cohort_membership',{token:s.access_token,method:'POST',body:{p_user_id:userId,p_cohort_key:cohortKey,p_status:status}})}finally{canopyReadCache.invalidate(sessionScope(s))}
 }
 export async function getProgress(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
@@ -532,39 +536,63 @@ export async function savePuzzleCompletion(session,weekKey){
   const s=await refreshSession(session||getStoredSession());
   return rest('canopy_puzzle_progress?on_conflict=user_id,week_key',{token:s.access_token,method:'POST',prefer:'resolution=merge-duplicates,return=representation',body:{user_id:s.user.id,week_key:weekKey,completed:true,completed_at:new Date().toISOString()}});
 }
+// Preserve the existing list API for any other consumers; inbox uses cursor pages.
+const NOTIFICATION_FIELDS='id,type,title,body,link,created_at,read_at';
 export async function getCanopyNotifications(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   return rest(`canopy_notifications?select=*&user_id=eq.${s.user.id}&cleared_at=is.null&order=created_at.desc&limit=100`,{token:s.access_token});
 }
-
+export async function getCanopyNotificationPage(session,cursor=null){
+  const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return {items:[],next:null};
+  const params=new URLSearchParams({select:NOTIFICATION_FIELDS,user_id:'eq.'+s.user.id,cleared_at:'is.null',order:'created_at.desc,id.desc',limit:'26'});
+  if(cursor)params.set('or',`(created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id}))`);
+  const path='canopy_notifications?'+params.toString();
+  const rows=await canopyReadCache.read(sessionScope(s),'notification-page',path,()=>rest(path,{token:s.access_token}));
+  if(!Array.isArray(rows))throw new Error('Invalid notification response.');
+  const items=rows.slice(0,25),last=items.at(-1);
+  return {items,next:rows.length>25&&last?{created_at:last.created_at,id:last.id}:null};
+}
 export async function getUnreadNotificationCount(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return 0;
-  const rows=await rest(`canopy_notifications?select=id&user_id=eq.${s.user.id}&read_at=is.null&cleared_at=is.null&limit=100`,{token:s.access_token});
-  return Array.isArray(rows)?rows.length:0;
+  return canopyReadCache.read(sessionScope(s),'notification-count',{},async()=>{
+    const r=await fetch(`${URL}/rest/v1/canopy_notifications?select=id&user_id=eq.${s.user.id}&read_at=is.null&cleared_at=is.null`,{method:'HEAD',headers:headers(s.access_token,{Prefer:'count=exact'}),signal:AbortSignal.timeout(15000)});
+    if(!r.ok)throw new Error(`Notification count failed (${r.status}).`);
+    const total=r.headers.get('content-range')?.split('/').at(-1);
+    if(!/^\d+$/.test(total||''))throw new Error('Notification count was unavailable.');
+    return Number(total);
+  });
 }
-export async function markAllNotificationsRead(session){
+export async function markAllNotificationsRead(session,{minimal=false}={}){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
-  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&read_at=is.null`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{read_at:new Date().toISOString()}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
+  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&read_at=is.null`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{read_at:new Date().toISOString()}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
   window.dispatchEvent(new Event('canopy:notifications-changed'));
   return result;
 }
-export async function markNotificationRead(session,id){
+export async function markNotificationRead(session,id,{minimal=false}={}){
   const s=await refreshSession(session||getStoredSession());
-  const result=await rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{read_at:new Date().toISOString()}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
+  const result=await rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{read_at:new Date().toISOString()}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
   window.dispatchEvent(new Event('canopy:notifications-changed'));
   return result;
 }
-export async function clearNotification(session,id){
+export async function clearNotification(session,id,{minimal=false}={}){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   const now=new Date().toISOString();
-  const result=await rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{cleared_at:now,read_at:now}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
+  const result=await rest(`canopy_notifications?id=eq.${encodeURIComponent(id)}&user_id=eq.${s.user.id}`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{cleared_at:now,read_at:now}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
   window.dispatchEvent(new Event('canopy:notifications-changed'));
   return result;
 }
-export async function clearAllNotifications(session){
+export async function clearAllNotifications(session,{minimal=false}={}){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   const now=new Date().toISOString();
-  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&cleared_at=is.null`,{token:s.access_token,method:'PATCH',prefer:'return=representation',body:{cleared_at:now,read_at:now}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
+  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&cleared_at=is.null`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{cleared_at:now,read_at:now}});
+  canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
   window.dispatchEvent(new Event('canopy:notifications-changed'));
   return result;
 }
@@ -742,7 +770,7 @@ export async function getAdminCollaborationOverview(session,cohortKey){const s=a
 export async function reportCollaborationSafety(session,channel,requestId,reason,description){const s=await refreshSession(session||getStoredSession());return rest('rpc/canopy_report_collaboration_safety',{token:s.access_token,method:'POST',body:{p_channel:channel,p_request:requestId,p_reason:reason,p_description:description}})}
 export async function recordCollaborationMilestone(session,channel,requestId,milestone){const s=await refreshSession(session||getStoredSession());return rest('rpc/canopy_record_collaboration_milestone',{token:s.access_token,method:'POST',body:{p_channel:channel,p_request:requestId,p_milestone:milestone}})}
 
-export async function getCanopyCollaborationAccess(session){const s=await refreshSession(session||getStoredSession());return rest('rpc/canopy_my_collaboration_access',{token:s.access_token,method:'POST',body:{}})}
+export async function getCanopyCollaborationAccess(session){const s=await refreshSession(session||getStoredSession());return canopyReadCache.read(sessionScope(s),'collaboration-access',{},()=>rest('rpc/canopy_my_collaboration_access',{token:s.access_token,method:'POST',body:{}}))}
 export async function markCanopyCollaborationRead(session,id){const s=await refreshSession(session||getStoredSession());return rest('rpc/canopy_mark_collaboration_read',{token:s.access_token,method:'POST',body:{p_request:id}})}
 export async function getCanopyExternalCollaborationRequests(session){const s=await refreshSession(session||getStoredSession());return rest('rpc/canopy_get_external_collaboration_requests',{token:s.access_token,method:'POST',body:{}})}
 export async function getCanopyExternalCollaborationThread(session,requestId){const s=await refreshSession(session||getStoredSession());return rest('rpc/canopy_get_external_collaboration_thread',{token:s.access_token,method:'POST',body:{p_request:requestId}})}

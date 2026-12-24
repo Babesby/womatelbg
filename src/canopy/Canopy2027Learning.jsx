@@ -423,7 +423,7 @@ function ModuleVideo({video,moduleId}){
 function ModuleIntroduction({cohort,module}){
  const src=moduleIntroVideos[cohort.cohortKey]?.[module.id];
  let video=null;try{const u=new URL(src);if(u.protocol==='https:'&&u.hostname==='share.synthesia.io'&&u.pathname.startsWith('/embeds/videos/'))video=u.href}catch{}
- return <section className="c27-intro"><div><span className="c27-editorial-label">YOUR MODULE BRIEFING</span><h2>{module.title}</h2></div>{video&&<ModuleVideo key={video} video={video} moduleId={module.id}/>}</section>;
+ return <section className="c27-intro"><div><h2>{module.title}</h2></div>{video&&<ModuleVideo key={video} video={video} moduleId={module.id}/>}</section>;
 }
 const visualStages=[
  {title:'Understand climate risk',nodes:['Hazard','Exposure','Vulnerability'],caption:'Connect the climate hazard to the people, livelihoods and systems exposed to it.'},
@@ -1285,16 +1285,19 @@ function Certificate({data}){
 export default function Canopy2027Learning({viewer,cohortKey,section='overview',path='/canopy/classroom',tester=false}){
  const cohort=getCanopy2027Curriculum(cohortKey),modules=cohort?.modules||[];
  const [data,setData]=useState(null),[error,setError]=useState('');const sequence=useRef(0);const scope=cohortKey+':'+(viewer?.user?.id||'')+':'+tester;const [loadedScope,setLoadedScope]=useState(null);
+ const needsDrafts=section==='assignments';
+ const needsQuizzes=section==='progress'||/\/quiz$/.test(path);
+ const loadScope=scope+':'+needsDrafts+':'+needsQuizzes;
  const testerProgressKey='womate:canopy:tester:lessons:v1:'+scope;
  const testerLessonMemory=useRef({});
  const readTesterLessons=()=>{if(!tester||!viewer?.user?.id)return [];let stored=[];try{const parsed=JSON.parse(sessionStorage.getItem(testerProgressKey)||'[]');if(Array.isArray(parsed))stored=parsed}catch{}const valid=new Set(modules.flatMap(m=>m.lessons.map(l=>l.id)));return [...new Set([...stored,...(testerLessonMemory.current[testerProgressKey]||[])])].filter(id=>valid.has(id))};
  const markTesterLesson=id=>{if(!tester||!viewer?.user?.id||!modules.some(m=>m.lessons.some(l=>l.id===id)))throw new Error('Tester lesson could not be identified.');const lessons=[...new Set([...readTesterLessons(),id])];testerLessonMemory.current[testerProgressKey]=lessons;try{sessionStorage.setItem(testerProgressKey,JSON.stringify(lessons))}catch{}setData(previous=>previous?{...previous,lessons}:previous)};
- const load=async()=>{const id=++sequence.current;if(tester){let schedule={},scheduleError='';try{schedule=await get2027ModuleSchedule(cohortKey,viewer.session)}catch(e){scheduleError='Published schedule could not be retrieved for this tester account.'}if(id!==sequence.current)return;setLoadedScope(scope);setError('');setData({lessons:readTesterLessons(),submissions:[],attendance:[],schedule,scheduleError,drafts:[],quizzes:[],programme_open:true,open_modules:modules.map(m=>m.id)});return}try{const [workspace,drafts,quizzes]=await Promise.all([getCohortWorkspace(cohortKey,viewer.session),getCohortAssignmentDrafts(cohortKey,viewer.session),getPracticeQuizzes(cohortKey,viewer.session)]);if(id!==sequence.current)return;setData({...workspace,drafts,quizzes});setLoadedScope(scope);setError('')}catch(e){if(id===sequence.current){setError(e.message);setData(null);setLoadedScope(scope)}}};
- useEffect(()=>{load();return()=>{sequence.current++}},[cohortKey,viewer?.user?.id,viewer?.session?.access_token,tester]);
+ const load=async()=>{const id=++sequence.current;if(tester){let schedule={},scheduleError='';try{schedule=await get2027ModuleSchedule(cohortKey,viewer.session)}catch(e){scheduleError='Published schedule could not be retrieved for this tester account.'}if(id!==sequence.current)return;setLoadedScope(loadScope);setError('');setData({lessons:readTesterLessons(),submissions:[],attendance:[],schedule,scheduleError,drafts:[],quizzes:[],programme_open:true,open_modules:modules.map(m=>m.id)});return}try{const [workspace,drafts,quizzes]=await Promise.all([getCohortWorkspace(cohortKey,viewer.session),needsDrafts?getCohortAssignmentDrafts(cohortKey,viewer.session):Promise.resolve([]),needsQuizzes?getPracticeQuizzes(cohortKey,viewer.session):Promise.resolve([])]);if(id!==sequence.current)return;setData({...workspace,drafts,quizzes});setLoadedScope(loadScope);setError('')}catch(e){if(id===sequence.current){setError(e.message);setData(null);setLoadedScope(loadScope)}}};
+ useEffect(()=>{load();return()=>{sequence.current++}},[cohortKey,viewer?.user?.id,viewer?.session?.access_token,tester,needsDrafts,needsQuizzes]);
  const done=useMemo(()=>new Set(data?.lessons||[]),[data?.lessons]);
  if(!cohort)return null;
- if(error&&loadedScope===scope)return <main className="canopyDashboard"><section className="canopyLockedState"><ShieldCheck/><div><h2>Canopy could not load this cohort.</h2><p>{error}</p><button className="canopySecondary" onClick={load}>Retry</button></div></section></main>;
- if(!data||loadedScope!==scope)return <main className="canopyDashboard" role="status"><section className="canopyLockedState"><BookOpen/><div><h2>Loading your cohort workspace…</h2><p>Retrieving your learning records.</p></div></section></main>;
+ if(error&&loadedScope===loadScope)return <main className="canopyDashboard"><section className="canopyLockedState"><ShieldCheck/><div><h2>Canopy could not load this cohort.</h2><p>{error}</p><button className="canopySecondary" onClick={load}>Retry</button></div></section></main>;
+ if(!data||loadedScope!==loadScope)return <main className="canopyDashboard" role="status"><section className="canopyLockedState"><BookOpen/><div><h2>Loading your cohort workspace…</h2><p>Retrieving your learning records.</p></div></section></main>;
  if(!tester&&data.programme_open===false&&!(cohortKey==='she-leads-asia-c1-2027'&&section==='certificate'))return <Waiting cohort={cohort} data={data} viewer={viewer}/>;
  const match=path.match(/^\/canopy\/course\/she-leads\/([^/]+)\/([^/]+)$/);
  if(match){

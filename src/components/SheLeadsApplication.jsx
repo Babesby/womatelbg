@@ -65,8 +65,10 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
     <div className="sla-cohortIdentity">
      {!isAsia&&<div className="sla-programmeBadge">WOMATE · SHE LEADS</div>}
      <h2>{cohortLabel}</h2>
+     {isAsia&&<p className="sla-asiaProgramme"><strong>Programme</strong><span>She Leads Climate Mentorship Programme</span></p>}
     </div>
     <div className={'sla-openState '+(open?'is-open':'')} aria-label="Application dates">
+     {isAsia&&(opensOn||closesOn)&&<strong className="sla-asiaDatesLabel">Application dates</strong>}
      {opensOn&&<p><strong>Opens</strong><span>{opensOn}</span></p>}
      {closesOn&&<p><strong>Closes</strong><span>{closesOn}</span></p>}
     </div>
