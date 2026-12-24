@@ -1314,7 +1314,9 @@
 .canopyProfileAccessRows strong.isWaiting{color:#7b8e88}
 
 .canopyProfileDangerSection{background:#fffdfc}
-.canopyProfileDangerSection .canopyProfileSectionHead h2{color:#8f3932}
+.canopyProfileDangerSection .canopyProfileSectionHead{justify-content:center;text-align:center}
+.canopyProfileDangerSection .canopyProfileSectionHead>div{width:100%;text-align:center}
+.canopyProfileDangerSection .canopyProfileSectionHead h2{color:#8f3932;text-align:center}
 .canopyProfileDangerSection .canopyProfileSectionHead p{max-width:720px}
 .canopyDeleteControlsModern{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;min-width:0}
 .canopyDeleteControlsModern label{display:flex;flex-direction:column;align-items:center;gap:9px;width:min(100%,360px);min-width:0;font-size:13px;line-height:1.5;text-align:center;color:var(--canopy-ink);font-weight:700}
