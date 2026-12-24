@@ -1678,8 +1678,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  content=selectedAdminCohort?.cohort_key==='she-leads-asia-c1-2027'?<CanopyMissionMentorship viewer={viewer} admin/>:<main className="canopyManager"><h1>Select Asia 2027 to manage Mission mentorship.</h1></main>;
  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
     content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
-  } else if(path==='/canopy/test/mission-closed'){
-    return <CanopyRedirect to="/canopy/test/mission" replace/>;
+
   } else if(tester&&path==='/canopy/test/celebration-asia'){
     if(testerCohortKey!=='she-leads-asia-c1-2027')return <CanopyRedirect to="/canopy/classroom" replace/>;
     content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={testerCohortKey} membershipStatus="active" path={path} tester/>;
