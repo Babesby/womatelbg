@@ -76,3 +76,6 @@
 .atr-form-card .womate-application-receipt{background:#0e4d4a;border-radius:18px;padding:clamp(24px,4vw,40px) clamp(16px,3vw,30px)}
 .atr-form-card .womate-application-receipt__title{color:#ffffff}
 .atr-form-card .womate-application-receipt p,.atr-form-card .womate-application-receipt .womate-application-receipt__deadline{color:#d9eee6}
+
+/* All Asia recruitment pathways: transparent outer application form card. */
+.atr-page .atr-form-card{background:transparent;box-shadow:none}
