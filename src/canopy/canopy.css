@@ -6086,3 +6086,42 @@ html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a :is(h2,h3,st
 @media (max-width:600px){
  .canopyMain :is(.canopyProfile,.canopyDashboard,.canopyResources,.canopyProgressPage){padding-inline:clamp(14px,4vw,20px)}
 }
+
+
+/* Authenticator setup actions: compact controls, never a stretched primary
+   button alongside a squeezed or vertically wrapped Cancel. */
+.canopyMfaSetup :is(.actions,.form-actions,.button-row,.button-group),
+.canopyMfaSetup form :is(.actions,.form-actions,.button-row,.button-group){
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  width:100%;
+  min-width:0;
+}
+.canopyMfaSetup button,
+.canopyMfaSetup form button{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:42px;
+  padding:10px 16px!important;
+  font-size:14px!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.canopyMfaSetup button[type="submit"]{max-width:calc(100% - 100px)!important}
+@media(max-width:420px){
+  .canopyMfaSetup button,.canopyMfaSetup form button{
+    font-size:13px!important;
+    padding:10px 12px!important;
+  }
+}
