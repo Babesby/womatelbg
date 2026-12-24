@@ -1498,3 +1498,11 @@ html[data-canopy-theme="dark"] .c27-asiaResultDisclosure .c27-resultNote{color:#
 .c27-asiaResultPart>div:first-child>span{min-width:0;overflow-wrap:break-word}
 .c27-asiaResultFeedback{padding-top:14px}
 @media(max-width:600px){.c27-asiaResultDisclosureToggle{padding:15px 16px!important}.c27-asiaResultMarks{gap:18px}.c27-asiaResultPart>div:first-child{font-size:12px}.c27-asiaResultFeedback p{font-size:13px;line-height:1.65}}
+
+/* Resource index: consistent gutters and no nested row surfaces. */
+.canopyResources.c27-library.c27-library-compact .c27-library-rows{border-top:1px solid var(--lib-border);background:transparent}
+.canopyResources.c27-library.c27-library-compact .c27-library-rows li{background:transparent;border-bottom:1px solid var(--lib-border)}
+.canopyResources.c27-library.c27-library-compact .c27-library-rows li>a{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;min-height:56px;padding:15px clamp(16px,2.5vw,28px);background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--lib-ink)}
+.canopyResources.c27-library.c27-library-compact .c27-library-rows li>a>span:first-child{min-width:0;max-width:75ch;overflow-wrap:break-word}
+.canopyResources.c27-library.c27-library-compact .c27-library-rows li>a>svg{flex:0 0 18px;width:18px;height:18px;margin-left:auto;color:var(--lib-muted)}
+@media(max-width:600px){.canopyResources.c27-library.c27-library-compact .c27-library-rows li>a{padding:14px 16px;min-height:52px}}
