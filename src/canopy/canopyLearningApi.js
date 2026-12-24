@@ -1,4 +1,4 @@
-import {getStoredSession,refreshSession} from './canopyApi';
+import {getStoredSession,refreshSession,canopyApiError} from './canopyApi';
 import {canopyReadCache,sessionScope} from './canopyReadCache.mjs';
 
 const URL=(import.meta.env.VITE_CANOPY_SUPABASE_URL||'').replace(/\/$/,'');
@@ -22,7 +22,7 @@ async function rpc(method,body={},session=null){
   try{
     const response=await fetch(`${URL}/rest/v1/rpc/${method}`,{method:'POST',signal:controller.signal,headers:{apikey:KEY,Authorization:`Bearer ${s.access_token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});
     let data=null;const raw=await response.text();if(raw.trim()){try{data=JSON.parse(raw)}catch{throw new Error('Canopy returned an invalid response. Please refresh.')}}
-    if(!response.ok)throw new Error(data?.message||data?.error||'Unable to complete your request');
+    if(!response.ok)throw canopyApiError(data,response.status,s.access_token);
     return data;
   }catch(e){if(controller.signal.aborted)throw new Error('Canopy request timed out. Refresh before retrying an action.');throw e}
   finally{clearTimeout(timeout)}

@@ -16,7 +16,22 @@ export function storeSession(session){
   if(!session||previous?.access_token!==session.access_token||previous?.user?.id!==session.user?.id)canopyReadCache.clear();
   if(session)localStorage.setItem(STORE,JSON.stringify(session));else localStorage.removeItem(STORE);
 }
-async function parse(r){const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch{data=txt}if(!r.ok)throw new Error(data?.msg||data?.message||data?.error_description||data?.error||`Request failed (${r.status})`);return data}
+export function canopyApiError(data,status,token){
+ const message=String(data?.msg||data?.message||data?.error_description||data?.error||(typeof data==='string'&&data)||`Request failed (${status})`);
+ const code=String(data?.error_code||data?.code||data?.error||'').toLowerCase();
+ const terminal=['session_not_found','session_expired','refresh_token_not_found','refresh_token_already_used','invalid_grant'].includes(code)||/session from session_id claim in jwt does not exist|session (?:expired|not found)|invalid refresh token|refresh token (?:not found|already used|expired)/i.test(message);
+ if(terminal&&[400,401,403].includes(status)){
+  const current=getStoredSession();
+  if(token&&current?.access_token===token){
+   storeSession(null);
+   try{sessionStorage.setItem('canopy_session_notice','Your session has ended. Please sign in again to continue.')}catch{}
+   if(typeof window!=='undefined')window.dispatchEvent(new Event('canopy-session-expired'));
+  }
+  const error=new Error('Your session has ended. Please sign in again to continue.');error.code='CANOPY_SESSION_ENDED';return error;
+ }
+ const error=new Error(message);error.code=code;return error;
+}
+async function parse(r,token){const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch{data=txt}if(!r.ok)throw canopyApiError(data,r.status,token);return data}
 
 const callbackUrl=()=>`${window.location.origin}/canopy/auth/callback`;
 const recoveryUrl=()=>`${window.location.origin}/canopy/auth/callback`;
@@ -80,7 +95,10 @@ export async function consumeAuthCallback(){
 }
 export async function refreshSession(session){
   const stored=getStoredSession();
-  if(session?.user?.id&&stored?.user?.id===session.user.id&&stored.access_token&&stored.expires_at>Date.now()/1000+90)session=stored;
+  if(!stored?.access_token)return null;
+  if(session?.user?.id&&stored.user?.id!==session.user.id)return null;
+  if(session?.access_token&&stored.access_token!==session.access_token&&(!session.user?.id||stored.user?.id!==session.user.id))return null;
+  session=stored;
   if(!session?.refresh_token||!canopyConfigured)return session;
   if(session.expires_at&&Date.now()/1000 < session.expires_at-90)return session;
 
@@ -95,16 +113,15 @@ export async function refreshSession(session){
         headers:headers(),
         body:JSON.stringify({refresh_token:refreshToken})
       });
-      const data=await parse(r);
+      const data=await parse(r,session.access_token);
+      const current=getStoredSession();
+      if(!current||current.user?.id!==session.user?.id)return null;
+      if(current.access_token!==session.access_token||current.refresh_token!==refreshToken)return current;
       storeSession(data);
       return data;
     }catch(error){
-      const message=String(error?.message||error||'');
-      // A revoked/expired refresh token is not recoverable. Remove it so a stale
-      // identity can never drive protected routing on the next render.
-      if(/refresh token|invalid[_ ]?grant|session (?:expired|not found)|jwt.*expired/i.test(message)){
-        storeSession(null);
-      }
+      const current=getStoredSession();
+      if(current&&current.user?.id===session.user?.id&&current.access_token!==session.access_token)return current;
       throw error;
     }
   })();
@@ -115,8 +132,8 @@ export async function refreshSession(session){
 }
 export async function signOut(){
   const session=getStoredSession();
-  try{if(session?.access_token&&canopyConfigured)await fetch(`${URL}/auth/v1/logout`,{method:'POST',headers:headers(session.access_token)})}catch{}
   storeSession(null);
+  try{if(session?.access_token&&canopyConfigured)await fetch(`${URL}/auth/v1/logout?scope=local`,{method:'POST',headers:headers(session.access_token)})}catch{}
 }
 async function rest(path,{token,method='GET',body,prefer,timeoutMs=20000}={}){
   if(!canopyConfigured)throw new Error('Canopy database is not configured yet.');
@@ -124,7 +141,7 @@ async function rest(path,{token,method='GET',body,prefer,timeoutMs=20000}={}){
   const timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
   try{
     const r=await fetch(`${URL}/rest/v1/${path}`,{method,headers:{...headers(token),...(prefer?{Prefer:prefer}:{})},body:body?JSON.stringify(body):undefined,signal:controller?.signal});
-    return await parse(r);
+    return await parse(r,token);
   }catch(error){if(controller?.signal.aborted)throw new Error('Canopy data request timed out. Please retry.');throw error}
   finally{if(timer!==null)clearTimeout(timer)}
 }
@@ -154,7 +171,7 @@ async function restAll(path,{token,method='GET',body,prefer,pageSize=500,maxPage
       window.clearTimeout(timeout);
     }
     if(r.status===416)break;
-    const page=await parse(r);
+    const page=await parse(r,token);
     if(!Array.isArray(page)||page.length===0)break;
 
     const first=page[0]||{};

@@ -6193,3 +6193,39 @@ html[data-canopy-theme="light"] .canopyConfirmDialog p{color:#426456}
 /* Security confirmation dialog keeps its premium dark surface in both site themes. */
 html[data-canopy-theme="light"] .canopyConfirmDialog{background:#12352c;color:#f7fff9;border-color:#557b6c}
 html[data-canopy-theme="light"] .canopyConfirmDialog p{color:#d3e7dc}
+
+/* Mobile notification control: preserve contrast in the workspace and lesson header. */
+@media(max-width:850px){
+ html body .canopyApp .canopyAppTop > .canopyTopNotification{
+  box-sizing:border-box;display:grid!important;place-items:center;position:relative;
+  width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;
+  padding:0;border:1px solid #073b39!important;border-radius:50%;
+  background:#073b39!important;color:#fff!important;opacity:1;overflow:visible
+ }
+ html body .canopyApp .canopyAppTop > .canopyTopNotification > svg{
+  display:block;width:24px;height:24px;flex:none;stroke:currentColor!important;stroke-width:2.5;opacity:1
+ }
+ html[data-canopy-theme="dark"] body .canopyApp .canopyAppTop > .canopyTopNotification,
+ html body .canopyApp.clf-focus-shell .canopyAppTop > .canopyTopNotification{
+  background:#c6ff52!important;border-color:#c6ff52!important;color:#073b39!important
+ }
+ html body .canopyApp .canopyAppTop > .canopyTopNotification > .canopyNotificationBadge{
+  background:#b42318!important;color:#fff!important;border:2px solid #fff;
+  top:-3px;right:-3px;min-width:20px;height:20px;line-height:16px;padding:0 3px;
+  box-sizing:border-box;display:grid;place-items:center;font-size:10px!important;opacity:1;pointer-events:none
+ }
+ html body .canopyApp .canopyAppTop > .canopyTopNotification:focus-visible{outline:3px solid #278568;outline-offset:3px}
+ html[data-canopy-theme="dark"] body .canopyApp .canopyAppTop > .canopyTopNotification:focus-visible,
+ html body .canopyApp.clf-focus-shell .canopyAppTop > .canopyTopNotification:focus-visible{outline-color:#fff}
+}
+
+/* Open, collapse and close navigation controls: contrast against each actual surface. */
+.canopyApp .canopySidebar :is(.canopySidebarInsideToggle,.canopySideClose),
+.canopyApp .canopyAppTop > .canopyMenu{
+ color:#073b39!important;background:transparent;border:0;box-shadow:none
+}
+.canopyApp .canopySidebar :is(.canopySidebarInsideToggle,.canopySideClose)>svg,
+.canopyApp .canopyAppTop > .canopyMenu>svg{stroke:currentColor!important;opacity:1}
+html[data-canopy-theme="dark"] .canopyApp .canopySidebar :is(.canopySidebarInsideToggle,.canopySideClose),
+html[data-canopy-theme="dark"] .canopyApp .canopyAppTop > .canopyMenu,
+.canopyApp.clf-focus-shell .canopyAppTop > .canopyMenu{color:#fff!important}
