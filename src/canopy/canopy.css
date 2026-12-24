@@ -6052,3 +6052,18 @@ html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a{color:#f5fff
 html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a :is(span,small,p){color:#cce5d8!important}
 html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a :is(h2,h3,strong){color:#f5fff9!important}
 @media(max-width:600px){.canopyResources:not(.c27-library) a{padding:16px 12px!important;column-gap:10px!important}}
+
+/* Responsive workspace: collapse the fixed sidebar before the content becomes unusable. */
+@media (max-width:1180px){
+ .canopyApp{display:block!important;grid-template-columns:minmax(0,1fr)!important;width:100%;min-width:0;max-width:100%}
+ .canopyApp>.canopyMain{display:block!important;width:100%;min-width:0;max-width:100%}
+ .canopySidebar{position:fixed!important;z-index:80!important;left:0!important;top:0!important;width:min(300px,88vw)!important;height:100dvh!important;min-height:0!important;transform:translateX(-105%)!important;transition:transform .2s ease!important;overflow-y:auto}
+ .canopySidebar.open{transform:translateX(0)!important;box-shadow:30px 0 70px rgba(0,0,0,.24)}
+ .canopySideClose,.canopyMenu{display:grid!important;place-items:center}
+ .canopyAppTop{width:100%;max-width:100%;box-sizing:border-box;justify-content:space-between;padding-inline:clamp(16px,3vw,28px)}
+ .canopyAppTop>.canopyMenu{margin-right:auto}
+ .canopyMain>main,.canopyMain>section{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+}
+@media (max-width:600px){
+ .canopyMain>main,.canopyMain>section{padding-inline:clamp(14px,4vw,22px)}
+}
