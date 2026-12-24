@@ -1549,3 +1549,79 @@ html[data-canopy-theme="dark"] .c27-asiaResultDisclosure .c27-resultNote{color:#
   .canopyResources.c27-library.c27-library-asia .c27-library-heading{padding:0 12px!important}
   .canopyResources.c27-library.c27-library-asia .c27-library-rows li>a{padding:14px 12px!important}
 }
+
+/* Resource directory: structural flat links, shared by Asia and Africa. */
+.canopyResources.c27-library .c27-library-section .c27-resource-directory{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+}
+.canopyResources.c27-library .c27-library-section .c27-resource-entry{
+  display:block;
+  margin:0;
+  padding:0;
+  background:none;
+  border:0;
+  border-bottom:1px solid var(--lib-border);
+  border-radius:0;
+  box-shadow:none;
+}
+.canopyResources.c27-library .c27-library-section .c27-resource-entry>a{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 20px;
+  align-items:center;
+  column-gap:24px;
+  width:100%;
+  min-width:0;
+  min-height:64px;
+  box-sizing:border-box;
+  padding:16px clamp(20px,3vw,36px);
+  background:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  color:var(--lib-ink);
+  font-size:clamp(14px,1.25vw,17px);
+  font-weight:600;
+  line-height:1.5;
+  text-decoration:none;
+}
+.canopyResources.c27-library .c27-library-section .c27-resource-entry>a>span:first-child{
+  min-width:0;
+  overflow-wrap:break-word;
+}
+.canopyResources.c27-library .c27-library-section .c27-resource-entry>a>svg{
+  width:18px;
+  height:18px;
+  color:var(--lib-muted);
+  justify-self:end;
+}
+.canopyResources.c27-library .c27-library-section .c27-resource-entry>a:hover{
+  background:rgba(128,180,158,.07);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.canopyResources.c27-library .c27-library-section .c27-resource-entry>a:focus-visible{
+  outline:2px solid var(--lib-accent);
+  outline-offset:-2px;
+}
+.canopyResources.c27-library .c27-library-section>h2,
+.canopyResources.c27-library .c27-library-section .c27-library-heading{
+  padding-inline:clamp(20px,3vw,36px)!important;
+}
+@media(max-width:600px){
+  .canopyResources.c27-library .c27-library-section .c27-resource-entry>a{
+    min-height:56px;
+    column-gap:14px;
+    padding:14px 16px;
+  }
+  .canopyResources.c27-library .c27-library-section>h2,
+  .canopyResources.c27-library .c27-library-section .c27-library-heading{
+    padding-inline:16px!important;
+  }
+}
