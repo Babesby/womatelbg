@@ -792,3 +792,19 @@ html[data-canopy-theme="dark"] .ct-chatIntroMessage{
 .ct-directoryFilters .ct-searchWide input{width:100%!important;max-width:100%!important;padding-inline:12px!important;box-sizing:border-box!important}
 @media(max-width:900px){.ct-directoryFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ct-directoryFilters .ct-searchWide{grid-column:1/-1!important}.ct-directoryFilters .td28-check{grid-column:1/-1!important}}
 @media(max-width:700px){.ct-directoryFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.ct-directoryFilters>*{grid-column:auto!important;width:100%!important}.ct-directoryFilters .ct-searchWide,.ct-directoryFilters .td28-check{grid-column:1/-1!important}.ct-directoryFilters .ct-filterSelect select{font-size:12px!important;padding:8px 26px 8px 9px!important}}
+
+/* Talent directory: ensure country/achievement controls remain legible in dark mode. */
+.ct-directoryFilters{min-width:0;gap:12px}
+.ct-directoryFilters .ct-filterSelect{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;color:#315749;font-size:12px;font-weight:750;line-height:1.4;min-width:0}
+.ct-directoryFilters .ct-filterSelect select{min-height:46px;border:1px solid #adc7b9;border-radius:10px;background:#fff;color:#103c30;font-size:14px;font-weight:650;padding:10px 34px 10px 12px;color-scheme:light;opacity:1}
+.ct-directoryFilters .ct-filterSelect select option{background:#fff;color:#103c30}
+.ct-directoryFilters .ct-searchWide input{min-height:46px;background:#fff;color:#103c30;border:1px solid #adc7b9}
+html[data-canopy-theme="dark"] .ct-directoryFilters .ct-filterSelect{color:#d9eee1!important}
+html[data-canopy-theme="dark"] .ct-directoryFilters .ct-filterSelect select{background:#14372f!important;color:#f5fff9!important;border-color:#749b89!important;color-scheme:dark}
+html[data-canopy-theme="dark"] .ct-directoryFilters .ct-filterSelect select option{background:#14372f;color:#f5fff9}
+html[data-canopy-theme="dark"] .ct-directoryFilters .ct-searchWide input{background:#14372f!important;color:#f5fff9!important;border-color:#749b89!important}
+html[data-canopy-theme="dark"] .ct-directoryFilters .ct-searchWide input::placeholder{color:#c1d8cb!important}
+html[data-canopy-theme="dark"] .ct-directoryFilters .td28-check{color:#e4f4ea!important}
+.ct-directoryFilters :is(input,select):focus-visible{outline:3px solid #b5ef51;outline-offset:2px}
+@media(max-width:700px){.ct-directoryFilters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.ct-directoryFilters .ct-searchWide{grid-column:1/-1!important}.ct-directoryFilters .ct-filterSelect{grid-column:auto!important}.ct-directoryFilters .td28-check{grid-column:1/-1!important}}
+@media(max-width:390px){.ct-directoryFilters{grid-template-columns:minmax(0,1fr)!important}.ct-directoryFilters>*{grid-column:1/-1!important}}
