@@ -68,3 +68,24 @@ html[data-canopy-theme="dark"] .sc27-enhanced .sc27-calendar-grid button[aria-pr
 .sc27-speakerImage,.sc27-speakerImagePreview{width:min(100%,440px);height:auto;aspect-ratio:auto;min-height:180px;overflow:visible;background:#f1f5f0}
 .sc27-speakerImage img,.sc27-speakerImagePreview img{width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;display:block;border-radius:12px}
 @media(max-width:520px){.sc27-speakerImage,.sc27-speakerImagePreview{width:100%;max-width:440px}}
+
+/* Calendar must size to its actual content width, not just the viewport. */
+.sc27-page.sc27-enhanced{box-sizing:border-box;width:100%;max-width:1240px;min-width:0;margin-inline:auto}
+.sc27-enhanced .sc27-overview{min-width:0}
+.sc27-enhanced .sc27-calendar{min-width:0}
+.sc27-enhanced .sc27-calendar-head h2{min-width:0;overflow-wrap:normal;word-break:normal}
+.sc27-enhanced .sc27-calendar-grid{min-width:0;width:100%}
+.sc27-enhanced .sc27-attendance-summary{min-width:0}
+.sc27-enhanced .sc27-ring{width:min(185px,100%);max-width:100%;box-sizing:border-box}
+@media(max-width:1180px){
+ .sc27-enhanced .sc27-overview{grid-template-columns:minmax(0,1fr)!important;gap:22px}
+ .sc27-enhanced .sc27-attendance-summary{border-left:0!important;border-top:1px solid var(--sc-line);padding:24px 0 0!important}
+ .sc27-enhanced .sc27-calendar-head{flex-wrap:wrap}
+}
+@media(max-width:520px){
+ .sc27-page.sc27-enhanced{padding:18px 14px 36px}
+ .sc27-enhanced .sc27-calendar-head h2{font-size:clamp(18px,5vw,23px)}
+ .sc27-enhanced .sc27-calendar-grid button{font-size:12px;min-height:40px;padding:3px 1px}
+ .sc27-enhanced .sc27-day-label{font-size:10px}
+ .sc27-enhanced .sc27-ring{width:min(170px,70vw)}
+}
