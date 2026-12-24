@@ -877,6 +877,8 @@ function Profile({viewer,onReload}){
  const[name,setName]=useState(initialName);
  const[country,setCountry]=useState(initialCountry);
  const[theme,setTheme]=useState(()=>getCanopyTheme());
+ const[reducedMotion,setReducedMotion]=useState(()=>{try{return localStorage.getItem('canopy_reduced_motion')==='true'}catch{return false}});
+ useEffect(()=>{document.documentElement.dataset.canopyReducedMotion=reducedMotion?'true':'false'},[reducedMotion]);
  const[busy,setBusy]=useState('');
  const[msg,setMsg]=useState('');
  const[deletion,setDeletion]=useState(null);
@@ -1066,6 +1068,7 @@ function Profile({viewer,onReload}){
       <span className="canopyThemeModeCopy"><b>{theme==='dark'?'Dark':'Light'}</b><small>mode</small></span>
       <span className="canopyThemeSwitchTrack"><span/></span>
      </button>
+     <label className="canopyAccessibilityToggle"><input type="checkbox" checked={reducedMotion} onChange={e=>{const value=e.target.checked;setReducedMotion(value);try{localStorage.setItem('canopy_reduced_motion',String(value))}catch{}}}/><span><b>Reduce animations</b><small>Minimise transitions and moving effects on this device.</small></span></label>
     </section>
 
 
