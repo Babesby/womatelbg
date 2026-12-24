@@ -5917,3 +5917,15 @@ html[data-canopy-theme="dark"] .canopyProgressModules article>span,html[data-can
 html[data-canopy-theme="dark"] .canopyProgressModules article :is(h2,h3,strong){color:#f5fff9!important}
 html[data-canopy-theme="dark"] .canopyProgressModules article :is(p,small){color:#cde2d7!important}
 html[data-canopy-theme="dark"] .canopyResourceList a,html[data-canopy-theme="dark"] .canopyResourceList button{color:#f5fff9!important}
+
+/* Account settings: only the selected section is visible; premium compact navigation. */
+.canopyProfile .canopyProfileSegmented{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;border:1px solid var(--canopy-line,#d4e2da);border-radius:12px;background:#edf4ef;margin:0 0 22px;min-width:0}
+.canopyProfile .canopyProfileSegmented button{appearance:none;min-width:0;min-height:44px;border:0;border-radius:8px;background:transparent;color:#315a4e;font:700 13px Manrope,system-ui,sans-serif;padding:10px 8px;cursor:pointer;white-space:normal}
+.canopyProfile .canopyProfileSegmented button.is-selected{background:#fff;color:#073b39;box-shadow:0 1px 5px #092d261a}
+.canopyProfile .canopyProfileSegmented button:focus-visible{outline:3px solid #a5da4c;outline-offset:2px}
+.canopyProfile .canopyProfileMain{min-width:0;overflow-wrap:anywhere}
+.canopyProfile .canopyProfileGroupHeading{margin:8px 0 18px}
+html[data-canopy-theme="dark"] .canopyProfile .canopyProfileSegmented{background:#102b26;border-color:#3a5a4e}
+html[data-canopy-theme="dark"] .canopyProfile .canopyProfileSegmented button{color:#c6dcd1}
+html[data-canopy-theme="dark"] .canopyProfile .canopyProfileSegmented button.is-selected{background:#c6ff52;color:#092b23;box-shadow:none}
+@media(max-width:620px){.canopyProfile .canopyProfileSegmented{grid-template-columns:repeat(2,minmax(0,1fr))}.canopyProfile .canopyProfileSegmented button{font-size:12px}.canopyProfile .canopyProfileMain{padding-inline:clamp(12px,3vw,20px)}}
