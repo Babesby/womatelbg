@@ -6229,3 +6229,27 @@ html[data-canopy-theme="light"] .canopyConfirmDialog p{color:#d3e7dc}
 html[data-canopy-theme="dark"] .canopyApp .canopySidebar :is(.canopySidebarInsideToggle,.canopySideClose),
 html[data-canopy-theme="dark"] .canopyApp .canopyAppTop > .canopyMenu,
 .canopyApp.clf-focus-shell .canopyAppTop > .canopyMenu{color:#fff!important}
+
+/* Myth Busters: preserve the lesson question and proposed answer throughout feedback. */
+.cx-truthmyth .cx-myth-context{display:grid;justify-items:start;align-content:start;text-align:left;gap:9px;overflow-wrap:anywhere}
+.cx-truthmyth .cx-myth-context .cx-myth-topic{font-size:14px;line-height:1.4;font-weight:700;color:#0e4d4a}
+.cx-truthmyth .cx-myth-context .cx-myth-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:#536e63;margin-top:10px}
+.cx-truthmyth .cx-myth-context .cx-myth-question{margin:0;max-width:none;font-size:clamp(17px,2.5vw,22px);line-height:1.4;color:#153d32}
+.cx-truthmyth .cx-myth-context .cx-myth-statement{margin:0;max-width:none;font-size:clamp(16px,2.2vw,19px);font-weight:650;color:#153d32;line-height:1.5}
+.cx-truthmyth .cx-myth-context .cx-myth-prompt{margin:8px 0 0;color:#536e63;font-size:13px}
+.cx-truthmyth .cx-myth-result{width:100%;padding:14px;margin-top:8px;border-radius:10px;background:#f6eae7;color:#8f3832;border:1px solid #d9a09a}
+.cx-truthmyth .cx-myth-result.is-truth{background:#e7f4e9;color:#216c3a;border-color:#9bd4ad}
+.cx-truthmyth .cx-myth-result strong{color:inherit;font-size:15px}.cx-truthmyth .cx-myth-result p{margin:6px 0 0;font-size:14px;color:inherit;max-width:none}
+.cx-truthmyth .cx-myth-next{display:flex;justify-content:flex-end;margin-top:12px}.cx-truthmyth .cx-myth-next button{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-context .cx-myth-topic{color:#c2eb91}
+html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-context .cx-myth-question,html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-context .cx-myth-statement{color:#fff!important}
+html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-context .cx-myth-label,html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-context .cx-myth-prompt{color:#c0d4c9!important}
+html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-result{background:#3b211f;border-color:#75433e;color:#ffd6d1}
+html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-result.is-truth{background:#123527;border-color:#376c4d;color:#c9f7d7}
+html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-result p{color:inherit!important}
+
+/* All Truth/Myth activities: transparent, centered statement, no card counter. */
+.cx-game.cx-truthmyth,html[data-canopy-theme="dark"] .cx-game.cx-truthmyth{background:transparent;box-shadow:none}
+.cx-truthmyth .cx-myth-context,html[data-canopy-theme="dark"] .cx-truthmyth .cx-myth-context{background:transparent;border:0;box-shadow:none;justify-items:center;align-content:center;text-align:center;gap:12px;padding:clamp(18px,4vw,34px) 10px;min-height:150px}
+.cx-truthmyth .cx-myth-context .cx-myth-question,.cx-truthmyth .cx-myth-context .cx-myth-statement{width:100%;max-width:680px;text-align:center;margin:0 auto}
+.cx-truthmyth .cx-myth-context .cx-myth-result{text-align:center;max-width:680px}

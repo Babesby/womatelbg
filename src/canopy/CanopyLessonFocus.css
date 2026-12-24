@@ -116,3 +116,13 @@ html[data-canopy-theme="dark"] .clf-hero{background:radial-gradient(ellipse at 9
 .clf-reader .c27-intro h2{color:#143e34}
 html[data-canopy-theme="dark"] .clf-reader .c27-intro{background:#103d38;color:#fff;border-color:#3d746b}
 html[data-canopy-theme="dark"] .clf-reader .c27-intro h2{color:#fff}
+
+/* Audio belongs to the open lesson reader; transparent in both themes. */
+.clf-reader .clf-reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.clf-reader .clf-reader-tools button.canopyReadAloud,.c27-premium .clf-reader .clf-reader-tools .c27-listen-controls>button.canopyReadAloud{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:0;min-height:44px;min-width:44px;width:44px;height:44px;padding:0;background:transparent;border:0;border-radius:50%;color:#0e4d4a;box-shadow:none;font-size:14px;font-weight:700}
+.clf-reader .clf-reader-tools button.canopyReadAloud>span{display:inline}
+.clf-reader .clf-reader-tools button.canopyReadAloud:hover,.clf-reader .clf-reader-tools button.canopyReadAloud:active{background:transparent;text-decoration:none}
+html[data-canopy-theme="dark"] .clf-reader .clf-reader-tools button.canopyReadAloud,html[data-canopy-theme="dark"] .c27-premium .clf-reader .clf-reader-tools .c27-listen-controls>button.canopyReadAloud{background:transparent;color:#fff;border:0;box-shadow:none}
+.clf-reader .clf-reader-tools button.canopyReadAloud:focus-visible{outline:2px solid #b88a22;outline-offset:3px}
+
+.clf-reader .clf-reader-tools button.canopyReadAloud>svg,.c27-premium .clf-reader .clf-reader-tools .c27-listen-controls>button.canopyReadAloud>svg{display:block;flex:0 0 20px;width:20px;height:20px;min-width:20px;max-width:20px;stroke:currentColor}

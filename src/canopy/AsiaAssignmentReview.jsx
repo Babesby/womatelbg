@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import React,{useState} from 'react';
 import './Canopy2027Learning.css';
 
@@ -74,7 +75,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
 
  };
 
- const submit=decision=>{
+ const submit=async decision=>{
 
   if(busy||!validReview)return;
 
@@ -91,7 +92,7 @@ export default function AsiaAssignmentReview({record,busy,onReview}){
    rejected:'Reject'
   };
 
-  if(!window.confirm(
+  if(!await confirmCanopy(
    labels[decision]+' this assignment with a score of '+
    total+'/100? The decision will be recorded for this learner.'
   ))return;

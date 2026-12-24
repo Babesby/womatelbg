@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import {RefreshCw} from "lucide-react";
 import {OperationsRecords,OperationsTabs} from './CanopyOperationsUI';
 ﻿import React,{useEffect,useState}from'react';
@@ -65,7 +66,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
   };
   const publishDirectory=async publish=>{
     if(!is2027Directory)return;
-    if(publish&&!window.confirm('Publish the '+cohort.display_name+' selected-participant directory? Only accepted participants who explicitly opted in will be listed. Personal selection codes will stay private.'))return;
+    if(publish&&!await confirmCanopy('Publish the '+cohort.display_name+' selected-participant directory? Only accepted participants who explicitly opted in will be listed. Personal selection codes will stay private.'))return;
     setDirectoryBusy(true);setMsg('');
     try{
       await rpc(session,'womate_2027_admin_publish_selected_directory',{p_cohort:cohort.cohort_key,p_publish:publish});
@@ -174,7 +175,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
   };
 
   const revoke=async(row)=>{
-    if(!window.confirm(
+    if(!await confirmCanopy(
       `Revoke the selection code for ${row.full_name}?`
     ))return;
 

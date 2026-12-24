@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import React,{useEffect,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,CheckCircle2,ExternalLink,GraduationCap,LockKeyhole,ShieldCheck} from 'lucide-react';
 import {getCourseWorkspace,readCourse,completeCourseLesson,submitCourseAssessment,applyExpert,createExpertCourse,saveExpertLesson,saveExpertLayout,saveExpertAssessment,submitExpertCourse} from './canopyLearningApi';
@@ -88,9 +89,9 @@ function LayoutBuilder({blocks,setBlocks,body,activity}){
   setActive(to);
  };
 
- const remove=index=>{
+ const remove=async index=>{
 
-  if(!window.confirm('Remove this content block?'))return;
+  if(!await confirmCanopy('Remove this content block?'))return;
 
   setBlocks(items=>items.filter((_,i)=>i!==index));
 
@@ -544,11 +545,11 @@ export function ExpertStudio({viewer,tester=false,publicMode=false}){
   'course','module','number'
  ];
 
- const change=(k,v)=>{
+ const change=async(k,v)=>{
 
   if(lessonKeys.includes(k)){
 
-   if(lessonDirty&&!window.confirm(
+   if(lessonDirty&&!await confirmCanopy(
     'Switch lesson? Unsaved edits will be discarded.'
    ))return false;
 
@@ -616,7 +617,7 @@ export function ExpertStudio({viewer,tester=false,publicMode=false}){
    return;
   }
 
-  if(lessonDirty&&!window.confirm(
+  if(lessonDirty&&!await confirmCanopy(
    'Reload this lesson and discard unsaved edits?'
   ))return;
 
@@ -787,7 +788,7 @@ export function ExpertStudio({viewer,tester=false,publicMode=false}){
  <section><div className="es27-row"><div><strong>{model.instructor.display_name}</strong><p>Instructor · {label(model.instructor.status)}</p></div></div>{model.instructor.review_note&&<p className="es27-note">{model.instructor.review_note}</p>}{!approved&&<p>Course authoring unlocks after WOMATE approves your instructor application.</p>}</section>
  {approved&&<><div className="es27-stats"><div><strong>{owned.length}</strong><small>My courses</small></div><div><strong>{editable.length}</strong><small>Editable drafts</small></div><div><strong>{owned.filter(x=>x.expert_review_status==='submitted').length}</strong><small>Under review</small></div><div><strong>{owned.filter(x=>x.expert_review_status==='approved'&&x.publication_status==='enrolling').length}</strong><small>Enrolling</small></div></div>
  <nav className="es27-nav" aria-label="Expert studio sections">{[['courses','My courses'],['new','Create course'],['lesson','Lessons'],['assessment','Assessments']].map(([k,l])=><button key={k} aria-pressed={tab===k} onClick={()=>setTab(k)}>{l}</button>)}</nav>
- {tab==='courses'&&<section><h2>My courses</h2>{!owned.length&&<p>No courses yet. Create your first private draft.</p>}{owned.map(x=><article className="es27-row" key={x.id}><div><h3>{x.title}</h3><p>{x.summary}</p><small>{label(x.expert_review_status)} · {label(x.publication_status)}</small>{x.review_note&&<p className="es27-note">{x.review_note}</p>}</div><div className="es27-actions"><button disabled={tester} onClick={()=>publicMode?setReviewSlug(x.slug):go('/canopy/courses/'+x.slug)}>Review course</button>{editable.some(y=>y.id===x.id)&&<><button onClick={()=>{if(change('course',x.id)!==false)setTab('lesson')}}>Build course</button><button className="primary" disabled={disabled} onClick={()=>act(()=>submitExpertCourse(x.id,viewer.session))}>Submit for review</button></>}</div></article>)}</section>}
+ {tab==='courses'&&<section><h2>My courses</h2>{!owned.length&&<p>No courses yet. Create your first private draft.</p>}{owned.map(x=><article className="es27-row" key={x.id}><div><h3>{x.title}</h3><p>{x.summary}</p><small>{label(x.expert_review_status)} · {label(x.publication_status)}</small>{x.review_note&&<p className="es27-note">{x.review_note}</p>}</div><div className="es27-actions"><button disabled={tester} onClick={()=>publicMode?setReviewSlug(x.slug):go('/canopy/courses/'+x.slug)}>Review course</button>{editable.some(y=>y.id===x.id)&&<><button onClick={async()=>{if(await change('course',x.id)!==false)setTab('lesson')}}>Build course</button><button className="primary" disabled={disabled} onClick={()=>act(()=>submitExpertCourse(x.id,viewer.session))}>Submit for review</button></>}</div></article>)}</section>}
  {tab==='new'&&<section className="es27-form"><h2>Create private course draft</h2>{field('title','Course title')}{field('summary','Summary and learning outcomes','textarea',{rows:4})}{field('price','Proposed price (USD)','number',{min:0,max:500})}<button className="primary" disabled={disabled} onClick={()=>act(()=>createExpertCourse(f.title||'',f.summary||'',Number(f.price||0),viewer.session))}>Create private draft</button></section>}
  {['lesson','assessment'].includes(tab)&&<section className="es27-form"><h2>{tab==='lesson'?'Write a lesson':'Module assessment'}</h2><label>Draft course<select disabled={busy||lessonLoading} value={f.course||''} onChange={e=>change('course',e.target.value)}><option value="">Select draft</option>{editable.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>{!editable.length&&<p>Create an editable draft first.</p>}<div className="es27-cols">{field('module','Module number','number',{min:1,max:12})}{tab==='lesson'&&field('number','Lesson number','number',{min:1,max:12})}</div>{tab==='lesson'?<>
 

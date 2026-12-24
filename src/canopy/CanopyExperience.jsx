@@ -201,15 +201,18 @@ function TruthMythGame({lessonId,activity}){
   const[streak,setStreak]=useState(0);
   const[bestCombo,setBestCombo]=useState(0);
   const[feedback,setFeedback]=useState(null);
+  const[choice,setChoice]=useState(null);
+  const answeredRef=useRef(false);
   const[pairMode,setPairMode]=useState(false);
   const[pairScores,setPairScores]=useState([0,0]);
   const dragStart=useRef(null);
   const items=activity.items||[];
   const current=items[index];
-  function reset(){setComplete(null);setPlaying(false);setIndex(0);setTime(GAME_SECONDS);setScore(0);setPoints(0);setStreak(0);setBestCombo(0);setFeedback(null);setPairScores([0,0])}
+  function reset(){answeredRef.current=false;setChoice(null);setComplete(null);setPlaying(false);setIndex(0);setTime(GAME_SECONDS);setScore(0);setPoints(0);setStreak(0);setBestCombo(0);setFeedback(null);setPairScores([0,0])}
   function finish(nextScore,nextPoints,nextBest,nextPair){setPlaying(false);setComplete(savePlayResult(lessonId,{type:'truth-myth',score:nextScore,points:nextPoints,total:items.length,bestCombo:nextBest,pairMode,pairScores:nextPair}))}
   function answer(choice){
-    if(!playing||feedback||!current)return;
+    if(!playing||feedback||!current||answeredRef.current)return;
+    answeredRef.current=true;setChoice(choice);
     const correct=choice===current[1];
     const nextStreak=correct?streak+1:0;
     const nextBest=Math.max(bestCombo,nextStreak);
@@ -222,7 +225,8 @@ function TruthMythGame({lessonId,activity}){
     setScore(nextScore);setPoints(nextPoints);setStreak(nextStreak);setBestCombo(nextBest);setPairScores(nextPair);setFeedback(correct?'correct':'wrong');
     try{navigator.vibrate?.(correct?25:[35,30,35])}catch{}
     if(correct)playCanopyCorrectSound();else playCanopyErrorSound();
-    window.setTimeout(()=>{setFeedback(null);if(index>=items.length-1)finish(nextScore,nextPoints,nextBest,nextPair);else{setIndex(i=>i+1);setTime(GAME_SECONDS)}},520);
+    }
+  function nextCard(){if(!feedback||!answeredRef.current)return;answeredRef.current=false;setFeedback(null);setChoice(null);if(index>=items.length-1)finish(score,points,bestCombo,pairScores);else{setIndex(i=>i+1);setTime(GAME_SECONDS)}
   }
   useEffect(()=>{if(!playing||feedback||complete)return;const t=window.setTimeout(()=>{if(time<=1)answer(null);else setTime(v=>v-1)},1000);return()=>window.clearTimeout(t)},[playing,feedback,complete,time,index]);
   if(complete)return <ActivityComplete saved={complete} pairMode={complete.pairMode} onReplay={reset}/>;
@@ -231,11 +235,13 @@ function TruthMythGame({lessonId,activity}){
   return <div className={`cx-game cx-truthmyth ${feedback?`is-${feedback}`:''}`}>
     <div className="cx-game-top"><span>{activity.eyebrow||'MYTH BUSTER'}</span><div><b>{activePlayer?`PLAYER ${activePlayer}`:`COMBO ×${Math.max(1,streak)}`}</b><em>{time}s</em></div></div>
     <div className="cx-timer"><span style={{width:`${(time/GAME_SECONDS)*100}%`}}/></div>
-    <div className="cx-game-card" onPointerDown={e=>{dragStart.current=e.clientX}} onPointerUp={e=>{if(dragStart.current==null)return;const delta=e.clientX-dragStart.current;dragStart.current=null;if(delta>55)answer(true);else if(delta<-55)answer(false)}}>
-      <small>{index+1} / {items.length}</small><h3>{current?.[0]}</h3>{feedback&&<p>{current?.[2]}</p>}
+    <div className="cx-game-card cx-myth-context" onPointerDown={e=>{dragStart.current=e.clientX}} onPointerCancel={()=>{dragStart.current=null}} onPointerUp={e=>{if(dragStart.current==null)return;const delta=e.clientX-dragStart.current;dragStart.current=null;if(delta>55)answer(true);else if(delta<-55)answer(false)}}>
+      <h3 className="cx-myth-question">{activity.cardTitle||activity.question||activity.title}</h3>
+      <p className="cx-myth-statement">{current?.[0]}</p>
+      {feedback&&<div className={'cx-myth-result '+(current?.[1]?'is-truth':'is-myth')} role="status"><strong>{choice===null?'Time is up':feedback==='correct'?'Correct!':'Not quite.'} · {current?.[1]?'TRUTH':'MYTH'}</strong><p>{choice===null?'No answer selected.':'You chose '+(choice?'Truth.':'Myth.')} {current?.[2]}</p></div>}
     </div>
-    <div className="cx-swipe-actions"><button type="button" className="is-myth" onClick={()=>answer(false)}>← Myth</button><button type="button" className="is-truth" onClick={()=>answer(true)}>Truth →</button></div>
-    <p className="cx-swipe-hint">Swipe the card or tap a side. Not graded.</p>
+    {feedback?<div className="cx-myth-next"><button type="button" className="canopySecondary" onClick={nextCard}>{index>=items.length-1?'See results':'Next statement'} <ArrowRight size={16}/></button></div>:<div className="cx-swipe-actions"><button type="button" className="is-myth" onClick={()=>answer(false)}>← Myth</button><button type="button" className="is-truth" onClick={()=>answer(true)}>Truth →</button></div>}
+    <p className="cx-swipe-hint">{feedback?'Review the explanation before continuing.':'Swipe the card or tap a side. Not graded.'}</p>
   </div>;
 }
 

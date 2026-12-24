@@ -18,7 +18,7 @@ export function usePracticeCompletion(key){
  return {result,celebrate,finish:value=>{setResult(value);setCelebrate(true);if(key)try{localStorage.setItem('canopy-practice-v1:'+key,JSON.stringify(value))}catch{}},replay:()=>{setResult(null);setCelebrate(false);if(key)try{localStorage.removeItem('canopy-practice-v1:'+key)}catch{}}};
 }
 
-export function ProgressiveLesson({lessonKey,started,onBack,children,finalAction,heading}){
+export function ProgressiveLesson({lessonKey,started,onBack,children,finalAction,heading,readerTools}){
  const [page,setPage]=useState(0);
  const root=React.useRef(null);
  useEffect(()=>{setPage(0)},[lessonKey]);
@@ -41,5 +41,5 @@ export function ProgressiveLesson({lessonKey,started,onBack,children,finalAction
  const count=groups.length||1,index=Math.min(page,count-1),last=index===count-1;
  function move(next){setPage(next);requestAnimationFrame(()=>{root.current?.scrollIntoView({block:'start',behavior:'auto'});root.current?.focus({preventScroll:true})})}
  if(!started)return null;
- return <section className="clf-reader" ref={root} tabIndex={-1} aria-label="Lesson reader"><div className="clf-reader-top"><button type="button" onClick={onBack}>← Overview</button><span>SECTION {index+1} OF {count}</span></div><h1>{heading}</h1><div className="clf-reader-progress" role="progressbar" aria-label="Reading section" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index+1}><i style={{width:((index+1)/count*100)+'%'}}/></div><div className="canopyLessonBody" id="clf-lesson-body">{groups.map((g,i)=><div key={i} hidden={i!==index}>{g.items}</div>)}</div><div className="clf-reader-actions"><button type="button" className="canopySecondary" disabled={index===0} onClick={()=>move(index-1)}>← Previous section</button>{!last?<button type="button" className="clf-start" onClick={()=>move(index+1)}>Next section <ArrowRight size={18}/></button>:finalAction}</div></section>
+ return <section className="clf-reader" ref={root} tabIndex={-1} aria-label="Lesson reader"><div className="clf-reader-top"><button type="button" onClick={onBack}>← Overview</button><span>SECTION {index+1} OF {count}</span></div><h1>{heading}</h1>{readerTools&&<div className="clf-reader-tools">{readerTools}</div>}<div className="clf-reader-progress" role="progressbar" aria-label="Reading section" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index+1}><i style={{width:((index+1)/count*100)+'%'}}/></div><div className="canopyLessonBody" id="clf-lesson-body">{groups.map((g,i)=><div key={i} hidden={i!==index}>{g.items}</div>)}</div><div className="clf-reader-actions"><button type="button" className="canopySecondary" disabled={index===0} onClick={()=>move(index-1)}>← Previous section</button>{!last?<button type="button" className="clf-start" onClick={()=>move(index+1)}>Next section <ArrowRight size={18}/></button>:finalAction}</div></section>
 }

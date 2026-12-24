@@ -1,3 +1,4 @@
+import {confirmCanopy} from './canopyDialogs.js';
 import React,{useEffect,useState} from 'react';
 import {getCanopySimpleInactivity2026,unenrollCanopySimple2026,getCanopyC2StatusIndex,restoreCanopyWithdrawn2026} from './canopyApi';
 import {RefreshCw} from 'lucide-react';
@@ -39,7 +40,7 @@ export default function CanopySimpleInactivity({viewer}){
 
  async function unenroll(row){
   const name=row.full_name||row.email||'this learner';
-  if(!window.confirm('Unenrol '+name+' from Cohort 2? Confirm you have checked the learner\'s attendance forms and other participation evidence. Their account will enter the seven-day withdrawal period.'))return;
+  if(!await confirmCanopy('Unenrol '+name+' from Cohort 2? Confirm you have checked the learner\'s attendance forms and other participation evidence. Their account will enter the seven-day withdrawal period.'))return;
   setBusy(row.user_id);setError('');setNotice('');
   try{
    await unenrollCanopySimple2026(viewer.session,row.user_id);
@@ -56,7 +57,7 @@ export default function CanopySimpleInactivity({viewer}){
   const name=row.full_name||row.email||'this learner';
   const note=reason.trim();
   if(note.length<15){setError('Enter a restoration reason of at least 15 characters.');return}
-  if(!window.confirm('Restore '+name+' to active Cohort 2 enrolment? This cancels their pending seven-day deletion.'))return;
+  if(!await confirmCanopy('Restore '+name+' to active Cohort 2 enrolment? This cancels their pending seven-day deletion.'))return;
   setBusy(row.user_id);setError('');setNotice('');
   try{
    await restoreCanopyWithdrawn2026(viewer.session,row.user_id,note);
