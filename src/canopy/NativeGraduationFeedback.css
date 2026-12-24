@@ -35,3 +35,10 @@ html[data-canopy-theme="dark"] .cfb-preview p,html[data-canopy-theme="dark"] .cf
 html[data-canopy-theme="dark"] .cfb-rating span{background:#183c32;color:#f4fff8;border-color:#527465}
 html[data-canopy-theme="dark"] .cfb-rating input:checked+span{background:#c6ff52;color:#092d26;border-color:#c6ff52}
 html[data-canopy-theme="dark"] .cfb-form textarea{background:#14382f;color:#fff;border-color:#527465}
+
+/* Consent must remain legible in both themes. */
+html[data-canopy-theme="dark"] .cfb-consent{background:transparent!important;border:1px solid #52766a!important;color:#f5fff9!important}
+html[data-canopy-theme="dark"] .cfb-consent :is(strong,p,legend,label,span){color:#f5fff9!important;opacity:1!important}
+html[data-canopy-theme="dark"] .cfb-consent input[type=radio]{accent-color:#c6ff52!important}
+.cfb-consent{padding:clamp(18px,2vw,26px)!important;gap:12px!important}
+.cfb-consent p{line-height:1.65!important}
