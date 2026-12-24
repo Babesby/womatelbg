@@ -5863,3 +5863,38 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 /* Asia course completion: plain text only, no inherited circular arrow shell. */
 .canopyCoursePage .canopyCurriculum .canopyModuleRow .canopyModuleArrow{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;flex:0 0 auto!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;padding:0!important;position:static!important;color:inherit!important}
 .canopyCoursePage .canopyCurriculum .canopyModuleRow .canopyModuleOpenDate{position:static!important;right:auto!important;width:auto!important;max-width:100%!important;text-align:right!important}
+
+/* CANOPY 01.009 — account section navigation and authenticator MFA */
+.canopyProfileSectionNav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.canopyProfileSectionNav a{display:inline-flex;align-items:center;min-height:42px;padding:10px 14px;border:1px solid var(--canopy-line,#cbd9d3);border-radius:9px;color:var(--canopy-ink,#153a32);background:var(--canopy-surface,#fff);font-size:13px;font-weight:700;text-decoration:none}
+.canopyProfileSectionNav a:hover,.canopyProfileSectionNav a:focus-visible{outline:2px solid #0e7c65;outline-offset:2px}
+.canopyProfileGroupHeading{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.035em;line-height:1.25;margin:30px 0 14px;scroll-margin-top:90px;color:var(--canopy-ink,#153a32)}
+.canopyProfileGroupHeading:first-of-type{margin-top:4px}
+.canopyMfaStatus{display:flex;flex-direction:column;gap:5px;margin:0 0 16px}
+.canopyMfaStatus span,.canopyMfaSection p{line-height:1.55}
+.canopyMfaSetup{display:grid;gap:15px;max-width:420px}
+.canopyMfaSetup label,.canopyMfaGateCard label{display:grid;gap:7px;font-size:13px;font-weight:700}
+.canopyMfaSetup input,.canopyMfaGateCard input{width:100%;max-width:280px;min-height:48px;padding:11px 14px;border:1px solid var(--canopy-line,#b8c9c2);border-radius:9px;background:var(--canopy-surface,#fff);color:var(--canopy-ink,#153a32);font-size:18px;letter-spacing:.08em}
+.canopyMfaQr{display:block;width:190px;max-width:100%;height:auto;padding:8px;background:white;border:1px solid #cbd9d3;border-radius:8px}
+.canopyMfaSetup code{display:block;overflow-wrap:anywhere;margin-top:8px}
+.canopyMfaMessage{margin-top:12px}
+.canopyMfaGate{min-height:100vh;display:grid;place-items:center;padding:24px;background:#071d19;color:#f6fff9}
+.canopyMfaGateCard{width:min(100%,460px);padding:clamp(24px,5vw,42px);border:1px solid #36574c;border-radius:18px;background:#103129}
+.canopyMfaGateCard h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:14px 0}
+.canopyMfaGateCard p{color:#d2e7db;line-height:1.6}
+.canopyMfaEyebrow{font-size:11px;letter-spacing:.12em;font-weight:800;color:#c6ff52}
+.canopyMfaGateCard form{display:grid;gap:18px;margin:24px 0}
+.canopyMfaGateCard input{background:#071d19;color:#fff;border-color:#6b8b7d}
+.canopyMfaGateCard button{width:100%;margin-top:8px}
+@media(max-width:640px){.canopyProfileSectionNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.canopyProfileSectionNav a{justify-content:center;text-align:center;font-size:12px;padding:10px 8px}.canopyProfileGroupHeading{margin-top:25px}}
+@media(max-width:360px){.canopyProfileSectionNav{grid-template-columns:minmax(0,1fr)}}
+html[data-canopy-theme="dark"] .canopyProfileSectionNav a{background:#12342d;border-color:#47665b;color:#f3fff8}
+html[data-canopy-theme="dark"] .canopyProfileGroupHeading{color:#f3fff8}
+html[data-canopy-theme="dark"] .canopyMfaSetup input{background:#102a25;border-color:#5a786b;color:#fff}
+/* Public /canopy hero: explicit dark background and accessible text contrast. */
+html[data-canopy-theme="dark"] .canopyLandingHero{background:linear-gradient(120deg,#061914 0%,#0b2922 58%,#10382b 100%)!important;color:#f5fff9}
+html[data-canopy-theme="dark"] .canopyLandingHero .canopyHeroCopy h1{color:#f5fff9!important}
+html[data-canopy-theme="dark"] .canopyLandingHero .canopyEyebrow{color:#c6ff52!important}
+html[data-canopy-theme="dark"] .canopyLandingHero .canopyHeroCopy p{color:#d5e8df!important}
+html[data-canopy-theme="dark"] .canopyLandingHero .canopySecondary{background:#153c32!important;border-color:#729788!important;color:#f5fff9!important}
+html[data-canopy-theme="dark"] .canopyLandingHero .canopyPrimary{color:#08231a!important}
