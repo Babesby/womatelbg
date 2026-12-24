@@ -5929,3 +5929,17 @@ html[data-canopy-theme="dark"] .canopyProfile .canopyProfileSegmented{background
 html[data-canopy-theme="dark"] .canopyProfile .canopyProfileSegmented button{color:#c6dcd1}
 html[data-canopy-theme="dark"] .canopyProfile .canopyProfileSegmented button.is-selected{background:#c6ff52;color:#092b23;box-shadow:none}
 @media(max-width:620px){.canopyProfile .canopyProfileSegmented{grid-template-columns:repeat(2,minmax(0,1fr))}.canopyProfile .canopyProfileSegmented button{font-size:12px}.canopyProfile .canopyProfileMain{padding-inline:clamp(12px,3vw,20px)}}
+
+/* Profile: prevent narrow-column letter stacking and align the settings layout. */
+.canopyProfileShell{width:100%;min-width:0;grid-template-columns:minmax(220px,260px) minmax(0,1fr)}
+.canopyProfileMain{min-width:0!important;width:100%;padding:20px clamp(16px,2.5vw,30px) 30px;box-sizing:border-box}
+.canopyProfileMain>.canopyProfileSectionNav{margin-bottom:22px}
+.canopyProfileMain .canopyProfileSection{padding:22px 0;border-bottom:1px solid #dbe7e0;min-width:0}
+.canopyProfileMain .canopyProfileFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.canopyProfileMain :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+.canopyProfileMain :is(h2,h3,p,label,span,strong){overflow-wrap:break-word;word-break:normal;hyphens:none}
+.canopyProfileIdentityText h2{overflow-wrap:break-word;word-break:normal}
+html[data-canopy-theme="dark"] .canopyProfileMain{background:#0e2a27;color:#f3fff8}
+html[data-canopy-theme="dark"] .canopyProfileMain .canopyProfileSection{border-color:#3b5b50}
+@media(max-width:920px){.canopyProfileShell{grid-template-columns:minmax(0,1fr)}.canopyProfileRail{border-right:0;border-bottom:1px solid #dbe7e0;padding:18px}.canopyProfileIdentityModern{display:flex;align-items:center;gap:14px}.canopyProfileRailMeta{display:flex;flex-wrap:wrap;gap:12px}.canopyProfileMain{padding:18px}}
+@media(max-width:620px){.canopyProfileMain .canopyProfileFields{grid-template-columns:minmax(0,1fr)}.canopyProfileMain{padding:16px 14px}.canopyProfile .canopyProfileSegmented{gap:4px}.canopyProfile .canopyProfileSegmented button{min-height:46px}}
