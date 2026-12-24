@@ -1,5 +1,6 @@
 export const SIZE=7, TYPES=6;
 export const CRUSH_RULES=Object.freeze({startMoves:8,bonusMoves:2});
+export function isCrushDefeat({moves,extra,busy,won,finished}){return moves<=0&&!extra&&!busy&&!won&&!finished}
 export const rand=n=>Math.floor(Math.random()*n);
 export function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 export function adjacent(a,b){return a>=0&&b>=0&&a<SIZE*SIZE&&b<SIZE*SIZE&&Math.abs(Math.floor(a/SIZE)-Math.floor(b/SIZE))+Math.abs(a%SIZE-b%SIZE)===1}
