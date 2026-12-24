@@ -190,7 +190,7 @@ import {CanopyAdminCohortBar,CanopyAdminCohortSafeHold,LEGACY_CANOPY_COHORT} fro
 import {isPost2026RuntimeCohort} from './canopyCohortRuntime2027';
 import {getCanopy2027Curriculum} from './canopyCurricula2027';
 import {getCohortWorkspace} from './canopyLearningApi';
-import{LogIn,ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ChevronLeft,ChevronDown,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
+import{LogIn,ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ChevronLeft,ChevronDown,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Pause,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
 import'./canopy.css';
 import {LessonHero,LessonStepper,ProgressiveLesson} from './CanopyLessonFocus';
 import{CANOPY_BRAND,modules,resources}from'./canopyData';
@@ -812,8 +812,8 @@ function Lesson({moduleId,lessonId,progress,session,reload,tester=false}){
  const[showComplete,setShowComplete]=useState(false);
  const[started,setStarted]=useState(false);
  useEffect(()=>setStarted(false),[moduleId,lessonId]);
- const[reading,setReading]=useState(false);
- useEffect(()=>{setReading(false);try{window.speechSynthesis?.cancel()}catch{};return()=>{try{window.speechSynthesis?.cancel()}catch{}}},[moduleId,lessonId,started]);
+ const[reading,setReading]=useState('idle');const readingRun=useRef(0);
+ useEffect(()=>{readingRun.current++;setReading('idle');try{window.speechSynthesis?.cancel()}catch{};return()=>{readingRun.current++;try{window.speechSynthesis?.cancel()}catch{}}},[moduleId,lessonId,started]);
  const m=modules.find(x=>x.id===moduleId);
  if(!m)return <main className="canopyLockedModule"><Lock/><h1>Module not found.</h1><p>Return to the course and choose an available module.</p><button className="canopySecondary" onClick={()=>go('/canopy/course/she-leads')}>Back to course</button></main>;
  if(!tester&&!canopyModuleIsOpen(m))return <main className="canopyLockedModule"><Lock/><h1>This module opens with the cohort.</h1><p>Canopy releases learning week by week so everyone moves through the programme together. This module opens {canopyModuleOpenLabel(m)}.</p><button className="canopySecondary" onClick={()=>go('/canopy/course/she-leads')}>Back to course</button></main>;
@@ -824,17 +824,18 @@ function Lesson({moduleId,lessonId,progress,session,reload,tester=false}){
  const canListen=started&&isLongLesson(lesson)&&typeof window!=='undefined'&&'speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance==='function';
  const toggleReadAloud=()=>{
   if(!canListen)return;
-  if(reading){window.speechSynthesis.cancel();setReading(false);return}
-  window.speechSynthesis.cancel();
+  if(reading==='playing'){window.speechSynthesis.pause();setReading('paused');return}
+  if(reading==='paused'){readingRun.current++;window.speechSynthesis.cancel();setReading('idle');return}
+  const token=++readingRun.current;window.speechSynthesis.cancel();
   const text=[lesson.title,...(lesson.body||[]),lesson.takeaway?`Key takeaway. ${lesson.takeaway}`:''].filter(Boolean).join(' ');
   const utterance=new SpeechSynthesisUtterance(text);
   const voices=window.speechSynthesis.getVoices?.()||[];
   utterance.voice=voices.find(v=>/^en[-_]GB/i.test(v.lang||'')&&/natural|google|microsoft|daniel|serena/i.test(v.name||''))||voices.find(v=>/^en[-_]GB/i.test(v.lang||''))||voices.find(v=>/^en/i.test(v.lang||''))||null;
   utterance.rate=.94;utterance.pitch=1;utterance.volume=1;
-  utterance.onend=()=>setReading(false);utterance.onerror=()=>setReading(false);
-  setReading(true);window.speechSynthesis.speak(utterance);
+  utterance.onend=utterance.onerror=()=>{if(token===readingRun.current)setReading('idle')};
+  setReading('playing');window.speechSynthesis.speak(utterance);
  };
- return <main className="canopyLesson clf-lesson"><div className="canopyLessonCrumb"><button onClick={()=>go('/canopy/course/she-leads')}><ArrowLeft/> Course</button><span>Module {m.number}</span></div><div className="canopyLessonLayout clf-layout"><article>{!started&&<><LessonHero onStart={()=>{setStarted(true);window.scrollTo(0,0)}} moduleId={String(m.number||m.id).padStart(2,'0')} moduleTitle={m.title} lesson={lesson} index={index} lessonCount={totalLessons} completedCount={progress.filter(x=>x.completed).length}/><LessonStepper lessons={m.lessons} currentId={lesson.id} completed={id=>progress.some(x=>x.lesson_id===id&&x.completed)} onLesson={id=>go(`/canopy/course/she-leads/${m.id}/${id}`)} onQuiz={()=>go(`/canopy/course/she-leads/${m.id}/quiz`)}/></>}<ProgressiveLesson lessonKey={lesson.id} started={started} heading={lesson.title} readerTools={canListen?<button type="button" className={`canopyReadAloud ${reading?'is-reading':''}`} onClick={toggleReadAloud} aria-pressed={reading} aria-label={reading?'Stop reading lesson aloud':'Read lesson aloud'} title={reading?'Stop reading':'Read aloud'}>{reading?<Square size={15}/>:<Volume2 size={18}/>}<span>{reading?'Stop':'Read aloud'}</span></button>:null} onBack={()=>{setStarted(false);window.scrollTo(0,0)}} finalAction={<button className="clf-start" type="button" onClick={complete}>{tester||done?'Continue':'Complete lesson'} <ArrowRight size={18}/></button>}>{lesson.body.map((p,i)=><p key={i}>{p}</p>)}<div className="canopyTakeaway"><Leaf/><div><span>KEY TAKEAWAY</span><p>{lesson.takeaway}</p></div></div><CanopyLessonActivity moduleId={m.id} lessonId={lesson.id}/></ProgressiveLesson></article></div>{showComplete&&<CanopyModuleComplete module={m} onClose={()=>setShowComplete(false)}/>}</main>
+ return <main className="canopyLesson clf-lesson"><div className="canopyLessonCrumb"><button onClick={()=>go('/canopy/course/she-leads')}><ArrowLeft/> Course</button><span>Module {m.number}</span></div><div className="canopyLessonLayout clf-layout"><article>{!started&&<><LessonHero onStart={()=>{setStarted(true);window.scrollTo(0,0)}} moduleId={String(m.number||m.id).padStart(2,'0')} moduleTitle={m.title} lesson={lesson} index={index} lessonCount={totalLessons} completedCount={progress.filter(x=>x.completed).length}/><LessonStepper lessons={m.lessons} currentId={lesson.id} completed={id=>progress.some(x=>x.lesson_id===id&&x.completed)} onLesson={id=>go(`/canopy/course/she-leads/${m.id}/${id}`)} onQuiz={()=>go(`/canopy/course/she-leads/${m.id}/quiz`)}/></>}<ProgressiveLesson lessonKey={lesson.id} started={started} heading={lesson.title} readerTools={canListen?<button type="button" className="canopyReadAloud" onClick={toggleReadAloud} aria-label={reading==='playing'?'Pause reading':reading==='paused'?'Stop reading':'Read aloud'} title={reading==='playing'?'Pause reading':reading==='paused'?'Stop reading':'Read aloud'}>{reading==='playing'?<Pause size={18} aria-hidden="true"/>:reading==='paused'?<Square size={18} aria-hidden="true"/>:<Volume2 size={20} aria-hidden="true"/>}</button>:null} onBack={()=>{setStarted(false);window.scrollTo(0,0)}} finalAction={<button className="clf-start" type="button" onClick={complete}>{tester||done?'Continue':'Complete lesson'} <ArrowRight size={18}/></button>}>{lesson.body.map((p,i)=><p key={i}>{p}</p>)}<div className="canopyTakeaway"><Leaf/><div><span>KEY TAKEAWAY</span><p>{lesson.takeaway}</p></div></div><CanopyLessonActivity moduleId={m.id} lessonId={lesson.id}/></ProgressiveLesson></article></div>{showComplete&&<CanopyModuleComplete module={m} onClose={()=>setShowComplete(false)}/>}</main>
 }
 
 function Quiz({moduleId,session,tester=false}){

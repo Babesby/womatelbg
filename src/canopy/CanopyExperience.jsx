@@ -236,7 +236,6 @@ function TruthMythGame({lessonId,activity}){
     <div className="cx-game-top"><span>{activity.eyebrow||'MYTH BUSTER'}</span><div><b>{activePlayer?`PLAYER ${activePlayer}`:`COMBO ×${Math.max(1,streak)}`}</b><em>{time}s</em></div></div>
     <div className="cx-timer"><span style={{width:`${(time/GAME_SECONDS)*100}%`}}/></div>
     <div className="cx-game-card cx-myth-context" onPointerDown={e=>{dragStart.current=e.clientX}} onPointerCancel={()=>{dragStart.current=null}} onPointerUp={e=>{if(dragStart.current==null)return;const delta=e.clientX-dragStart.current;dragStart.current=null;if(delta>55)answer(true);else if(delta<-55)answer(false)}}>
-      <small>Card {index+1} of {items.length}</small>
       <h3 className="cx-myth-question">{activity.cardTitle||activity.question||activity.title}</h3>
       <p className="cx-myth-statement">{current?.[0]}</p>
       {feedback&&<div className={'cx-myth-result '+(current?.[1]?'is-truth':'is-myth')} role="status"><strong>{choice===null?'Time is up':feedback==='correct'?'Correct!':'Not quite.'} · {current?.[1]?'TRUTH':'MYTH'}</strong><p>{choice===null?'No answer selected.':'You chose '+(choice?'Truth.':'Myth.')} {current?.[2]}</p></div>}
