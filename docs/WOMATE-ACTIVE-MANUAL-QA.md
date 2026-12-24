@@ -28,7 +28,7 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 ### 02.008 — Programme rehearsal and academic/operational acceptance.
 
-- [ ] **Where:** WOMATE Courses catalogue / CANOPY My Courses / Expert Studio / module and lesson pages, using authorised instructor and learner accounts.
+- [ ] **Where:** SHE LEADS ASIA 2027 authorised learner experience: WOMATE Courses catalogue, CANOPY My Courses, programme modules and lesson pages. Expert Studio / standalone expert-course authoring, instructor workflows and full course-system acceptance are deferred to Release 09 (Courses) and are not included in this checkpoint.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
 - [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
 - [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
@@ -36,6 +36,8 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 - [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+**In-progress owner-reported testing (24 Dec 2026; not closure):** Test 1 Open relevant screens — PASS reported; Test 2 Normal academic workflow — PASS reported; Test 3 Boundary cases and permissions — PASS reported for applicable SHE LEADS ASIA 2027 learner restrictions, with Expert Studio/instructor-specific tests excluded and carried forward to Release 09. No actual URLs, screenshots/recordings, test-account identifiers, environment or detailed test observations supplied for independent verification; no defects reported. Tests 4–7 pending. Checkpoint remains OPEN pending explicit owner closure authorization.
 
 ### 02.009 — Public host application, partner enquiry and verified-alumni coordinator application tests; final recruitment experience approval.
 
@@ -787,6 +789,8 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 - [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+**Carried-forward scope (owner direction, 24 Dec 2026):** Build and test Expert Studio as a Courses feature in Release 09, including instructor/creator authoring, access and role permissions, functional workflows, learner-facing integration, persistence, desktop/mobile UX and evidence-based acceptance. Expert Studio is NOT passed or accepted under SHE LEADS ASIA 2027 QA 02.008. Coordinate with Release 09 course-system checkpoints, especially 09.011–09.015, 09.032 and 09.104, without claiming any of them complete.
 
 ### 09.006 — Individual course landing pages.
 
