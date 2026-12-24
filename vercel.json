@@ -159,7 +159,8 @@
     "deploymentEnabled": {
       "main": true,
       "womate-work": false,
-      "womate-work/**": false
+      "womate-work/**": false,
+      "fix/climate-crush-difficulty-20261224": false
     }
   },
   "images": {
