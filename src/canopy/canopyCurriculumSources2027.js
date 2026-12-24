@@ -102,7 +102,8 @@ export function getCanopy2027LessonActivity(cohortKey,lesson){
  if(truthMyth){
   const correct=q.options?.[q.answer];
   const wrong=q.options?.find((_,i)=>i!==q.answer);
-  return {type:'truth-myth',eyebrow:'MYTH BUSTERS',title:lesson.title,question:q.question,topic:lesson.title,intro:'Read the question, then decide whether the proposed answer is correct. You have 10 seconds per card.',items:[
+  const cardTitle=q.question==='Why map connected systems?'?'Map connected systems':q.question||lesson.title;
+  return {type:'truth-myth',eyebrow:'MYTH BUSTERS',title:cardTitle,question:q.question,cardTitle,intro:'Read the question, then decide whether the proposed answer is correct. You have 10 seconds per card.',items:[
    [correct,true,q.explanation],
    [wrong,false,q.explanation]
   ].filter(x=>x[0])};
