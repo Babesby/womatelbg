@@ -85,3 +85,21 @@
 
 @media(max-width:720px){.cgo-page{padding:18px 14px 64px;min-width:0}.cgo-page :is(section,article,form){min-width:0;max-width:100%}.cgo-page :is(input,select,textarea){max-width:100%;box-sizing:border-box}}
 html[data-canopy-theme="dark"] .cgo-page{color:#eaf6ef}
+
+/* Dark mode: graduate opportunity form uses one consistent readable surface. */
+html[data-canopy-theme="dark"] .cgo-page{color:#f3fff8}
+html[data-canopy-theme="dark"] .cgo-form{background:#102e29!important;border-color:#41685a!important;color:#f3fff8!important}
+html[data-canopy-theme="dark"] .cgo-form :is(h2,h3,legend,label,.cgo-section-heading h3){color:#f3fff8!important}
+html[data-canopy-theme="dark"] .cgo-form :is(p,small){color:#c8ded2!important}
+html[data-canopy-theme="dark"] .cgo-chips label{background:#173a30!important;color:#f3fff8!important;border:1px solid #517565!important;line-height:1.5}
+html[data-canopy-theme="dark"] .cgo-chips label:has(input:checked){background:#244b36!important;border-color:#c6ff52!important}
+html[data-canopy-theme="dark"] .cgo-chips input{accent-color:#c6ff52;flex-shrink:0;width:18px;height:18px}
+html[data-canopy-theme="dark"] .cgo-form :is(input:not([type=checkbox]),textarea,select){background:#09241e!important;color:#f3fff8!important;border-color:#658676!important}
+html[data-canopy-theme="dark"] .cgo-form :is(input,textarea)::placeholder{color:#a9c4b5!important}
+html[data-canopy-theme="dark"] .cgo-section-heading{color:#f3fff8!important}
+.cgo-form-section{min-width:0}
+.cgo-section-body{min-width:0}
+.cgo-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cgo-chips label{min-width:0;display:flex;align-items:flex-start;gap:10px;overflow-wrap:anywhere}
+.cgo-chips input{flex-shrink:0;margin:2px 0 0}
+@media(max-width:680px){.cgo-chips{grid-template-columns:minmax(0,1fr)}.cgo-form{padding:20px 16px}}
