@@ -14,3 +14,17 @@
 .cc-victory{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,#226a45ee,#042b29f5 80%);border-radius:16px;color:#c6ff52;text-align:center;overflow:hidden}.cc-victory>strong{font-size:clamp(1.25rem,4vw,2rem);color:#f6fff1!important}.cc-victory>span{color:#e6f6d9}.cc-victory>div:not(.cc-sparks){display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.cc-victory button,.cc-victory-mini button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;background:#c6ff52;color:#073b39;font:inherit;font-weight:800;min-height:44px;padding:10px 16px;cursor:pointer}.cc-victory-mini{display:flex;align-items:center;gap:14px;color:#c6ff52;flex-wrap:wrap}.cc-victory-mini span{margin-left:auto;color:#effff5}.cc-sparks{position:absolute;inset:0;pointer-events:none}.cc-sparks i{position:absolute;left:50%;top:75%;width:7px;height:10px;animation:cc-spark 1.25s ease-out both}@keyframes cc-spark{0%{transform:translate(0,0);opacity:1}75%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}100%{transform:translate(var(--dx),40px) rotate(var(--r));opacity:0}}@keyframes cc-pulse{50%{box-shadow:0 0 25px #b6ff45bb}}
 @media(max-width:480px){.cc-arcade{padding:12px;border-radius:16px}.cc-hud{gap:8px}.cc-targets{gap:5px}.cc-targets .c27-crush-tile{width:25px;height:25px}.cc-targets b{font-size:.75rem}.cc-dock{gap:12px}.cc-tool{width:44px;height:44px;flex-basis:44px}.cc-board-wrap .c27-crush-board{padding:4px;gap:3px}}
 @media(prefers-reduced-motion:reduce){.cc-tool[aria-pressed=true]{animation:none}.cc-sparks{display:none}}
+
+/* Climate Crush defeat: only after the last possible move and completed cascades. */
+.cc-board-wrap.is-defeated .c27-crush-board{opacity:.32}
+.cc-defeat{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:10px;border-radius:16px;background:#042b2980;overflow:auto}
+.cc-defeat-panel{width:min(100%,360px);box-sizing:border-box;background:#124b45;border:1px solid #548078;box-shadow:0 15px 40px #001d1999;border-radius:20px;padding:clamp(12px,3vw,24px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff}
+.cc-defeat-face{display:block;width:clamp(70px,19vw,120px);height:auto;flex:none}
+.cc-defeat-copy{display:grid;gap:6px;width:100%}
+.cc-defeat-copy>strong{font-size:clamp(1.2rem,4vw,1.8rem);color:#fff!important;line-height:1.12;letter-spacing:-.03em}
+.cc-arcade .cc-defeat-copy>p{font-size:.8rem;color:#e2eee9!important;line-height:1.45;margin:0}
+.cc-defeat-copy>small{margin-top:4px;text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;color:#c1d9d0}
+.cc-defeat-copy>b{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1;color:#c6ff52!important}
+.cc-defeat button{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-radius:99px;padding:9px 12px;background:#c6ff52;color:#073b39;font:inherit;font-weight:800;cursor:pointer}
+.cc-defeat button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:480px){.cc-defeat{padding:6px}.cc-defeat-panel{gap:5px;border-radius:14px;padding:9px 12px}.cc-defeat-face{width:70px}.cc-defeat-copy{gap:4px}.cc-defeat-copy>p{font-size:.73rem}.cc-defeat-copy>small{margin-top:1px}}
