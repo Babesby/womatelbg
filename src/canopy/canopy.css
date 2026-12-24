@@ -5943,3 +5943,16 @@ html[data-canopy-theme="dark"] .canopyProfileMain{background:#0e2a27;color:#f3ff
 html[data-canopy-theme="dark"] .canopyProfileMain .canopyProfileSection{border-color:#3b5b50}
 @media(max-width:920px){.canopyProfileShell{grid-template-columns:minmax(0,1fr)}.canopyProfileRail{border-right:0;border-bottom:1px solid #dbe7e0;padding:18px}.canopyProfileIdentityModern{display:flex;align-items:center;gap:14px}.canopyProfileRailMeta{display:flex;flex-wrap:wrap;gap:12px}.canopyProfileMain{padding:18px}}
 @media(max-width:620px){.canopyProfileMain .canopyProfileFields{grid-template-columns:minmax(0,1fr)}.canopyProfileMain{padding:16px 14px}.canopyProfile .canopyProfileSegmented{gap:4px}.canopyProfile .canopyProfileSegmented button{min-height:46px}}
+
+/* Assignment brief: dark mode has no nested cards. Keep a deliberate reading gutter. */
+html[data-canopy-theme="dark"] .ca-threefold{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin:24px 0!important;border:1px solid #36564d!important;border-radius:0!important;background:transparent!important;overflow:visible}
+html[data-canopy-theme="dark"] .ca-threefold>div,
+html[data-canopy-theme="dark"] .ca-threefold>div.ca-asia-practical{min-width:0!important;box-sizing:border-box!important;padding:24px clamp(18px,2vw,30px)!important;margin:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-canopy-theme="dark"] .ca-threefold>div+div{border-left:1px solid #36564d!important}
+html[data-canopy-theme="dark"] .ca-threefold :is(h3,p,small){overflow-wrap:break-word;word-break:normal;hyphens:none}
+html[data-canopy-theme="dark"] .ca-threefold h3{margin:14px 0 18px!important;line-height:1.35!important}
+html[data-canopy-theme="dark"] .ca-threefold p{margin:0 0 16px!important;line-height:1.75!important}
+html[data-canopy-theme="dark"] .ca-threefold b{display:inline-block;line-height:1.2}
+html[data-canopy-theme="dark"] .ca-threefold .ca-challenge-tag{margin-left:10px}
+@media(max-width:980px){html[data-canopy-theme="dark"] .ca-threefold{grid-template-columns:minmax(0,1fr)!important}html[data-canopy-theme="dark"] .ca-threefold>div+div{border-left:0!important;border-top:1px solid #36564d!important}html[data-canopy-theme="dark"] .ca-threefold>div{padding:22px 20px!important}}
+@media(max-width:480px){html[data-canopy-theme="dark"] .ca-threefold>div{padding:20px 16px!important}html[data-canopy-theme="dark"] .ca-threefold h3{margin:12px 0 14px!important}}
