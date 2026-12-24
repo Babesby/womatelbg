@@ -5885,7 +5885,12 @@ html[data-canopy-theme="dark"] .clf-rail button:focus-visible{
 .canopyMfaEyebrow{font-size:11px;letter-spacing:.12em;font-weight:800;color:#c6ff52}
 .canopyMfaGateCard form{display:grid;gap:18px;margin:24px 0}
 .canopyMfaGateCard input{background:#071d19;color:#fff;border-color:#6b8b7d}
-.canopyMfaGateCard button{width:100%;margin-top:8px}
+.canopyMfaGateCard button{width:auto;max-width:100%;min-width:0;margin-top:0;padding:11px 18px;font-size:14px;line-height:1.3;white-space:normal;overflow-wrap:normal}
+.canopyMfaGateCard form :is(.actions,.form-actions,.button-row,.button-group){display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px;min-width:0}
+.canopyMfaGateCard form :is(.actions,.form-actions,.button-row,.button-group)>button{flex:0 1 auto}
+.canopyMfaGateCard form button[type="submit"]{width:auto!important;max-width:100%;flex:0 1 auto!important;padding-inline:clamp(16px,2vw,24px)!important}
+.canopyMfaGateCard form button[type="button"]{width:auto!important;max-width:100%;flex:0 1 auto!important;padding-inline:16px!important}
+@media(max-width:420px){.canopyMfaGateCard{padding:22px 18px}.canopyMfaGateCard form button{font-size:13px;padding:10px 14px}.canopyMfaGateCard form :is(.actions,.form-actions,.button-row,.button-group){gap:8px}}
 @media(max-width:640px){.canopyProfileSectionNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.canopyProfileSectionNav a{justify-content:center;text-align:center;font-size:12px;padding:10px 8px}.canopyProfileGroupHeading{margin-top:25px}}
 @media(max-width:360px){.canopyProfileSectionNav{grid-template-columns:minmax(0,1fr)}}
 html[data-canopy-theme="dark"] .canopyProfileSectionNav a{background:#12342d;border-color:#47665b;color:#f3fff8}
