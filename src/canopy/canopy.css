@@ -5898,3 +5898,9 @@ html[data-canopy-theme="dark"] .canopyLandingHero .canopyEyebrow{color:#c6ff52!i
 html[data-canopy-theme="dark"] .canopyLandingHero .canopyHeroCopy p{color:#d5e8df!important}
 html[data-canopy-theme="dark"] .canopyLandingHero .canopySecondary{background:#153c32!important;border-color:#729788!important;color:#f5fff9!important}
 html[data-canopy-theme="dark"] .canopyLandingHero .canopyPrimary{color:#08231a!important}
+
+.canopyAccessibilityToggle{display:flex;align-items:center;gap:12px;margin-top:20px;cursor:pointer}
+.canopyAccessibilityToggle input{width:19px;height:19px;accent-color:#0e6551;flex-shrink:0}
+.canopyAccessibilityToggle span{display:grid;gap:4px}
+.canopyAccessibilityToggle small{font-size:12px;line-height:1.45;color:var(--canopy-muted,#60756c)}
+html[data-canopy-reduced-motion="true"] .canopyPublic *,html[data-canopy-reduced-motion="true"] .canopyProfile *,html[data-canopy-reduced-motion="true"] .canopyWorkspace *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
