@@ -67,3 +67,7 @@
 .atr-form-card .womate-application-receipt__edit:hover{background:#c5ed13}
 .atr-form-card .womate-application-receipt__edit:focus-visible{outline:3px solid #075451;outline-offset:3px}
 @media(max-width:620px){.atr-form-card .womate-application-receipt{gap:12px}.atr-form-card .womate-application-receipt__edit{width:100%;margin-top:4px}}
+
+/* Center the application receipt content and edit action. */
+.atr-form-card .womate-application-receipt{align-items:center;text-align:center}
+.atr-form-card .womate-application-receipt__title,.atr-form-card .womate-application-receipt p{text-align:center}
