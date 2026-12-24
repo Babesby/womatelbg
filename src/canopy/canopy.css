@@ -6045,3 +6045,10 @@ html[data-canopy-theme="dark"] .cx-live-copy p,html[data-canopy-theme="dark"] .c
  .canopyProgressPage .canopyProgressModules article{grid-template-columns:26px minmax(0,1fr)!important}
  .canopyProgressPage .canopyProgressModules article>strong{grid-column:2!important;justify-self:start!important}
 }
+
+/* Resource list: eliminate nested dark panels, restore left/right gutters. */
+.canopyResources:not(.c27-library) a{background:transparent!important;border:0!important;border-bottom:1px solid var(--canopy-line,#52766a)!important;border-radius:0!important;box-shadow:none!important;padding:18px clamp(16px,2vw,24px)!important;min-width:0!important;column-gap:16px!important}
+html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a{color:#f5fff9!important;border-color:#52766a!important}
+html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a :is(span,small,p){color:#cce5d8!important}
+html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a :is(h2,h3,strong){color:#f5fff9!important}
+@media(max-width:600px){.canopyResources:not(.c27-library) a{padding:16px 12px!important;column-gap:10px!important}}
