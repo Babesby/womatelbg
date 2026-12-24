@@ -5994,3 +5994,54 @@ html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-p
 html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-progress-parts>span.ready{background:#c6ff52!important;color:#0b2921!important;border-color:#c6ff52!important}
 @media(max-width:760px){.ca-form>.ca-assignment-progress .ca-assignment-progress-parts{grid-template-columns:minmax(0,1fr)!important;gap:8px}.ca-form>.ca-assignment-progress{padding:20px!important}}
 @media(max-width:480px){.ca-form>.ca-assignment-progress{padding:16px!important}.ca-form>.ca-assignment-progress .ca-assignment-progress-head{align-items:flex-start!important}.ca-form>.ca-assignment-progress .ca-assignment-progress-parts>span{min-height:44px;padding:10px 12px!important}}
+
+
+/* CANOPY progress and dashboard alignment consolidation — 2026-12-24 */
+/* One surface and one grid for progress, instead of inset cards. */
+.canopyProgressPage .canopyProgressModules{gap:0!important;margin-top:24px!important}
+.canopyProgressPage .canopyProgressModules article{display:grid!important;grid-template-columns:44px minmax(0,1fr) 64px!important;align-items:center!important;column-gap:20px!important;margin:0!important;padding:24px 0!important;border:0!important;border-bottom:1px solid var(--canopy-line,#38594f)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:0!important}
+.canopyProgressPage .canopyProgressModules article>span{grid-column:1!important;position:static!important;margin:0!important;transform:none!important;justify-self:start!important}
+.canopyProgressPage .canopyProgressModules article>div{grid-column:2!important;min-width:0!important}
+.canopyProgressPage .canopyProgressModules article>strong{grid-column:3!important;justify-self:end!important;margin:0!important}
+.canopyProgressPage .canopyProgressModules article :is(h2,h3,p,small){overflow-wrap:anywhere}
+html[data-canopy-theme="dark"] .canopyProgressPage .canopyProgressModules article{background:transparent!important;border-color:#38594f!important}
+html[data-canopy-theme="dark"] .canopyProgressPage .canopyProgressModules article>span{color:#c6ff52!important}
+html[data-canopy-theme="dark"] .canopyProgressPage .canopyProgressModules article>strong{color:#f5fff9!important}
+/* Statistics: strong foreground values, no dark-teal-on-dark text. */
+.canopyProgressPage .canopyProgressHero>div{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+html[data-canopy-theme="dark"] .canopyProgressHero strong,html[data-canopy-theme="dark"] .canopyProgressHero b{color:#f5fff9!important}
+html[data-canopy-theme="dark"] .canopyProgressHero span{color:#cce5d8!important}
+/* Journey belongs to the page, not a nested banner. Keep semantic states distinct. */
+.cx-journey{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:22px 0!important}
+html[data-canopy-theme="dark"] .cx-journey{background:transparent!important}
+.cx-journey-stop.is-complete .cx-journey-node{background:#0e4d4a!important;border-color:#62b7a3!important;color:#fff!important}
+.cx-journey-stop.is-active .cx-journey-node{background:#c6ff52!important;border-color:#c6ff52!important;color:#09261d!important}
+.cx-journey-stop:not(.is-complete):not(.is-active) .cx-journey-node{background:transparent!important;border-color:#69877b!important;color:inherit!important}
+html[data-canopy-theme="dark"] .cx-journey-stop:not(.is-complete):not(.is-active) .cx-journey-node{color:#cce5d8!important}
+/* Live session: let the session title lead and the timer support it. */
+.cx-live{grid-template-columns:minmax(0,1fr) auto!important;gap:16px 24px!important;background:transparent!important;background-image:none!important;border:0!important;border-bottom:1px solid var(--canopy-line,#38594f)!important;border-radius:0!important;box-shadow:none!important;padding:24px 0!important;overflow:visible!important}
+.cx-live:after{display:none!important}
+.cx-live-copy{min-width:0!important}
+.cx-live-copy h3{font-size:clamp(20px,2vw,28px)!important;line-height:1.2!important}
+.cx-countdown{gap:10px!important;flex-wrap:wrap!important}
+.cx-countdown>div{min-width:46px!important;padding:4px 2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.cx-countdown strong{font-size:clamp(17px,1.7vw,23px)!important}
+.cx-countdown small,.cx-countdown span{font-size:11px!important}
+html[data-canopy-theme="dark"] .cx-live{background:transparent!important;border-color:#38594f!important}
+html[data-canopy-theme="dark"] .cx-live-copy h3,html[data-canopy-theme="dark"] .cx-countdown strong{color:#f5fff9!important}
+html[data-canopy-theme="dark"] .cx-live-copy p,html[data-canopy-theme="dark"] .cx-countdown small{color:#cce5d8!important}
+/* Allow space for the persistent assistant, without obscuring final rows. */
+.cx-dashboard,.canopyProgressPage{padding-bottom:max(120px,calc(92px + env(safe-area-inset-bottom,0px)))!important}
+@media(max-width:760px){
+ .canopyProgressPage .canopyProgressModules article{grid-template-columns:30px minmax(0,1fr) 48px!important;column-gap:12px!important;padding:20px 0!important}
+ .cx-journey{padding:18px 0!important}
+ .cx-journey-track{gap:8px!important;overflow-x:auto!important;scrollbar-width:thin}
+ .cx-journey-stop{min-width:62px!important;padding:0 2px!important}
+ .cx-live{grid-template-columns:minmax(0,1fr)!important}
+ .cx-countdown{justify-content:flex-start!important}
+ .cx-dashboard,.canopyProgressPage{padding-bottom:max(144px,calc(112px + env(safe-area-inset-bottom,0px)))!important}
+}
+@media(max-width:400px){
+ .canopyProgressPage .canopyProgressModules article{grid-template-columns:26px minmax(0,1fr)!important}
+ .canopyProgressPage .canopyProgressModules article>strong{grid-column:2!important;justify-self:start!important}
+}
