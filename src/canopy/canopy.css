@@ -6067,3 +6067,17 @@ html[data-canopy-theme="dark"] .canopyResources:not(.c27-library) a :is(h2,h3,st
 @media (max-width:600px){
  .canopyMain>main,.canopyMain>section{padding-inline:clamp(14px,4vw,22px)}
 }
+
+/* 905–980px regression: the account workspace must never retain a narrow grid track. */
+@media (max-width:1180px){
+ html body .canopyApp{display:block!important;grid-template-columns:none!important;grid-auto-columns:auto!important;max-width:100%!important;min-width:0!important}
+ html body .canopyApp>.canopyMain{display:block!important;grid-column:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+ html body .canopyApp>.canopyMain>.canopyAppTop{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ html body .canopyApp>.canopyMain>main,
+ html body .canopyApp>.canopyMain>section{display:block;max-width:100%!important;width:100%;min-width:0!important;margin-inline:auto;overflow-wrap:normal;word-break:normal}
+ .canopyMain :is(h1,h2,h3){word-break:normal;overflow-wrap:break-word;hyphens:none}
+ .canopyProfile,.canopyDashboard,.canopyResources,.canopyProgressPage{width:100%;min-width:0;max-width:1240px;box-sizing:border-box}
+}
+@media (max-width:600px){
+ .canopyMain :is(.canopyProfile,.canopyDashboard,.canopyResources,.canopyProgressPage){padding-inline:clamp(14px,4vw,20px)}
+}
