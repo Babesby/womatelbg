@@ -1671,3 +1671,76 @@ html[data-canopy-theme="dark"] .canopyResources.c27-library .c27-resource-entry>
    padding:14px 16px!important;
  }
 }
+
+
+/* Asia 2027 resource directory: restore full-width readable rows and remove
+   legacy three-column link grids / secondary green surfaces. */
+.canopyResources.c27-library.c27-library-asia .c27-library-section,
+.canopyResources.c27-library.c27-library-asia .c27-library-rows,
+.canopyResources.c27-library.c27-library-asia .c27-library-rows>li,
+.canopyResources.c27-library.c27-library-asia .c27-resource-directory,
+.canopyResources.c27-library.c27-library-asia .c27-resource-entry{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.canopyResources.c27-library.c27-library-asia .c27-library-rows>li,
+.canopyResources.c27-library.c27-library-asia .c27-resource-entry{
+  border:0!important;
+  border-bottom:1px solid var(--lib-border,#47675c)!important;
+}
+.canopyResources.c27-library.c27-library-asia .c27-library-rows>li>a,
+.canopyResources.c27-library.c27-library-asia .c27-resource-entry>a{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(12px,2vw,24px)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:56px!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  padding:16px clamp(16px,2.5vw,28px)!important;
+  grid-template-columns:none!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-decoration:none;
+}
+.canopyResources.c27-library.c27-library-asia .c27-library-rows>li>a>span:first-child,
+.canopyResources.c27-library.c27-library-asia .c27-resource-entry>a>span:first-child{
+  display:block!important;
+  flex:1 1 0%!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+}
+.canopyResources.c27-library.c27-library-asia .c27-library-rows>li>a>svg,
+.canopyResources.c27-library.c27-library-asia .c27-resource-entry>a>svg{
+  display:block!important;
+  flex:0 0 18px!important;
+  width:18px!important;
+  height:18px!important;
+  margin-left:auto!important;
+  color:#a9d9c6!important;
+}
+@media(max-width:600px){
+ .canopyResources.c27-library.c27-library-asia .c27-library-rows>li>a,
+ .canopyResources.c27-library.c27-library-asia .c27-resource-entry>a{
+   padding:14px 12px!important;
+   min-height:52px!important;
+ }
+}
