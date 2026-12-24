@@ -49,3 +49,15 @@ html[data-canopy-theme="dark"] .canopyApp .cm27-editorial{--cm-ink:#e9f9ef;--cm-
 .cm27-page .md27-grid{gap:clamp(18px,3vw,32px)}
 .cm27-page .md27-section{min-width:0}
 @media(max-width:600px){.cm27-page .md27-stages>li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 14px}.cm27-page .md27-stages>li small{font-size:13px}}
+
+/* Mission instructions: one continuous editorial list, never stacked cards. */
+.canopyApp .cm27-page .md27-stages{display:grid;gap:0;list-style:none;margin:20px 0 28px;padding:0;min-width:0}
+.canopyApp .cm27-page .md27-stages>li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:clamp(14px,2.2vw,24px);align-items:start;min-width:0;margin:0;padding:clamp(18px,2.5vw,26px) clamp(16px,2.5vw,28px);background:transparent;border:0;border-bottom:1px solid var(--cm-line,#385a50);border-radius:0;box-shadow:none}
+.canopyApp .cm27-page .md27-stages>li:first-child{border-top:1px solid var(--cm-line,#385a50)}
+.canopyApp .cm27-page .md27-stages>li>b{min-width:0;margin:0;font-size:16px;line-height:1.45}
+.canopyApp .cm27-page .md27-stages>li>span{min-width:0;max-width:72ch}
+.canopyApp .cm27-page .md27-stages>li small{line-height:1.7;overflow-wrap:break-word;word-break:normal}
+@media(max-width:600px){
+ .canopyApp .cm27-page .md27-stages>li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:18px 14px}
+ .canopyApp .cm27-page .md27-stages>li small{font-size:13px}
+}
