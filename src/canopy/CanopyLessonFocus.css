@@ -110,3 +110,9 @@ html[data-canopy-theme="dark"] .clf-hero{background:radial-gradient(ellipse at 9
   .clf-reader .c27-intro h2{font-size:clamp(1.15rem,4.5vw,1.4rem);line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
   .clf-reader .c27-intro .c27-video{border-radius:10px}
 }
+
+/* Approved module video theme variants; use the existing CANOPY theme switch. */
+.clf-reader .c27-intro{background:#f3f7f2;color:#143e34;border-color:#d8e7df}
+.clf-reader .c27-intro h2{color:#143e34}
+html[data-canopy-theme="dark"] .clf-reader .c27-intro{background:#103d38;color:#fff;border-color:#3d746b}
+html[data-canopy-theme="dark"] .clf-reader .c27-intro h2{color:#fff}
