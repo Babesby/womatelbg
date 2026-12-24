@@ -57,3 +57,25 @@
 .atr-form-card .atr-engagement-note{font-size:12px;line-height:1.55;color:#647970;margin:0;padding:0}
 @media(max-width:850px){.atr-portrait img{height:clamp(280px,43vw,380px)}}
 @media(max-width:580px){.atr-hero-art.atr-portrait{padding-top:10px}.atr-portrait img{height:290px;max-width:100%}.atr-portrait-orbit{width:min(80%,275px);bottom:5%}}
+
+/* Recruitment confirmation: compact, aligned and responsive. */
+.atr-form-card .womate-application-receipt{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;min-width:0;padding:8px 0 2px;line-height:1.55;overflow-wrap:anywhere}
+.atr-form-card .womate-application-receipt__title{display:block;margin:0;color:#0e4d4a;font-size:clamp(22px,2.5vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.atr-form-card .womate-application-receipt p{margin:0;color:#526b61;font-size:clamp(14px,1.3vw,16px);line-height:1.6}
+.atr-form-card .womate-application-receipt .womate-application-receipt__deadline{font-size:13px;color:#526b61}
+.atr-form-card .womate-application-receipt__edit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;width:auto;margin:7px 0 0;padding:12px 20px;border:0;border-radius:12px;background:#d4fc22;color:#073b32;font:inherit;font-size:14px;font-weight:750;line-height:1.35;cursor:pointer;white-space:normal;text-align:center}
+.atr-form-card .womate-application-receipt__edit:hover{background:#c5ed13}
+.atr-form-card .womate-application-receipt__edit:focus-visible{outline:3px solid #075451;outline-offset:3px}
+@media(max-width:620px){.atr-form-card .womate-application-receipt{gap:12px}.atr-form-card .womate-application-receipt__edit{width:100%;margin-top:4px}}
+
+/* Center the application receipt content and edit action. */
+.atr-form-card .womate-application-receipt{align-items:center;text-align:center}
+.atr-form-card .womate-application-receipt__title,.atr-form-card .womate-application-receipt p{text-align:center}
+
+/* Approved application receipt: forest-green surface with readable contrast. */
+.atr-form-card .womate-application-receipt{background:#0e4d4a;border-radius:18px;padding:clamp(24px,4vw,40px) clamp(16px,3vw,30px)}
+.atr-form-card .womate-application-receipt__title{color:#ffffff}
+.atr-form-card .womate-application-receipt p,.atr-form-card .womate-application-receipt .womate-application-receipt__deadline{color:#d9eee6}
+
+/* All Asia recruitment pathways: transparent outer application form card. */
+.atr-page .atr-form-card{background:transparent;box-shadow:none}
