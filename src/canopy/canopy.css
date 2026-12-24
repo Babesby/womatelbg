@@ -5976,3 +5976,21 @@ html[data-canopy-theme="dark"] .canopySidebar nav .canopyNavGroup[open]>summary 
 html[data-canopy-theme="dark"] .canopySidebar nav .canopyNavGroupItems button{color:#d3e9dd!important;opacity:1!important}
 html[data-canopy-theme="dark"] .canopySidebar nav .canopyNavGroupItems button.active{color:#c6ff52!important;background:#193c34!important}
 html[data-canopy-theme="dark"] .canopySidebar nav .canopyNavGroupItems button:hover{color:#fff!important;background:#20483e!important}
+
+/* Assignment readiness: remove nested dark slab and restore real content gutters. */
+.ca-form>.ca-assignment-progress{box-sizing:border-box;width:100%;min-width:0;margin:0 0 28px!important;padding:clamp(18px,2.4vw,30px)!important;border-radius:14px}
+.ca-form>.ca-assignment-progress .ca-assignment-progress-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px!important}
+.ca-form>.ca-assignment-progress .ca-assignment-progress-head strong{font-size:clamp(15px,1.2vw,18px);line-height:1.4}
+.ca-form>.ca-assignment-progress .ca-assignment-progress-head span{font-size:13px;line-height:1.4;opacity:1}
+.ca-form>.ca-assignment-progress .ca-assignment-progress-track{height:8px;margin:0!important}
+.ca-form>.ca-assignment-progress .ca-assignment-progress-parts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px!important}
+.ca-form>.ca-assignment-progress .ca-assignment-progress-parts>span{display:flex;align-items:center;min-height:50px;box-sizing:border-box;padding:12px 16px!important;line-height:1.45;overflow-wrap:break-word}
+html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress{background:transparent!important;background-image:none!important;border:1px solid #3c6054!important;box-shadow:none!important}
+html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-progress-head{color:#f2fff7!important}
+html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-progress-head span{color:#bfe9d5!important}
+html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-progress-track{background:#294b40!important}
+html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-progress-track>span{background:#c6ff52!important}
+html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-progress-parts>span{background:transparent!important;color:#e4f5e9!important;border:1px solid #45685a!important;border-radius:9px!important}
+html[data-canopy-theme="dark"] .ca-form>.ca-assignment-progress .ca-assignment-progress-parts>span.ready{background:#c6ff52!important;color:#0b2921!important;border-color:#c6ff52!important}
+@media(max-width:760px){.ca-form>.ca-assignment-progress .ca-assignment-progress-parts{grid-template-columns:minmax(0,1fr)!important;gap:8px}.ca-form>.ca-assignment-progress{padding:20px!important}}
+@media(max-width:480px){.ca-form>.ca-assignment-progress{padding:16px!important}.ca-form>.ca-assignment-progress .ca-assignment-progress-head{align-items:flex-start!important}.ca-form>.ca-assignment-progress .ca-assignment-progress-parts>span{min-height:44px;padding:10px 12px!important}}
