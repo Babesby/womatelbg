@@ -5,6 +5,7 @@ import {canopyPost2026Runtime} from '../canopy/canopyCohortRuntime2027';
 import './she-leads-application.css';
 import './she-leads-asia.css';
 import {useApplicationReceipt,ApplicationReceipt} from './applicationReceipt';
+import {validAsiaApplicationEmail} from './asiaApplicationValidation.js';
 import {useRecruitmentState,RecruitmentClock,recruitmentLabels} from './RecruitmentDates';
 
 const AFRICA_BRIEF='https://docs.google.com/document/d/15BxTdNxJvFcWr0-stuOUL1yibeSQHrnnD6YgpYjUO5Q/edit?usp=sharing';
@@ -40,7 +41,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
  const closesOn=dateLabel(state?.application_closes_at||schedule?.closes);
  const motivationWords=useMemo(()=>wordCount(form.motivation),[form.motivation]);
 
- const stepOneValid=form.full_name.trim().length>=2&&form.full_name.trim().length<=120&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&form.phone_whatsapp.replace(/[^\d]/g,'').length>=7&&form.gender&&form.nationality.trim().length>=2&&form.country.trim().length>=2&&form.city_region.trim()&&form.age_range&&form.current_status;
+ const stepOneValid=form.full_name.trim().length>=2&&form.full_name.trim().length<=120&&(isAsia?validAsiaApplicationEmail(form.email):/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))&&form.phone_whatsapp.replace(/[^\d]/g,'').length>=7&&form.gender&&form.nationality.trim().length>=2&&form.country.trim().length>=2&&form.city_region.trim()&&form.age_range&&form.current_status;
  const stepTwoValid=form.motivation&&motivationWords>=150&&motivationWords<=200&&form.hopes_to_gain.trim().length>=40;
  const stepThreeValid=form.committed_all_sessions&&form.commitment.trim().length>=20&&form.heard_about&&form.accuracy_confirmed&&form.consent&&form.privacy_accepted;
  const next=()=>{setMessage('');if(!open)return;if(step===1&&stepOneValid)setStep(2);else if(step===2&&stepTwoValid)setStep(3)};
@@ -83,7 +84,7 @@ export default function SheLeadsApplication({cohortKey='she-leads-asia-c1-2027'}
       <div className="sla-stepHead">{!isAsia&&<span>01 · ABOUT YOU</span>}<h2>{isAsia?'Personal details':'Tell us who you are.'}</h2>{!isAsia&&<p>Use the email you plan to use for Canopy.</p>}</div>
       <div className="sla-grid two">
        <Field label="Full Name"><input disabled={!open} required autoComplete="name" value={form.full_name} onChange={e=>change('full_name',e.target.value)} placeholder="Your full name"/></Field>
-       <Field label="Email Address" hint={isAsia?"Use the email you plan to use for Canopy.":undefined}><input disabled={!open} readOnly={editing} required type="email" autoComplete="email" value={form.email} onChange={e=>change('email',e.target.value)} placeholder="you@example.com"/></Field>
+       <Field label="Email Address" hint={isAsia?(form.email.trim()&&!validAsiaApplicationEmail(form.email)?"Enter a valid personal or work email address.":"Use your personal or work email address for Canopy."):undefined}><input disabled={!open} readOnly={editing} required type="email" autoComplete="email" aria-invalid={isAsia&&Boolean(form.email.trim())&&!validAsiaApplicationEmail(form.email)?true:undefined} value={form.email} onChange={e=>change('email',e.target.value)} placeholder="you@example.com"/></Field>
        <Field label="Phone / WhatsApp Number"><input disabled={!open} required type="tel" autoComplete="tel" value={form.phone_whatsapp} onChange={e=>change('phone_whatsapp',e.target.value)} placeholder="+country code and number"/></Field>
        <Field label="Gender"><Select disabled={!open} value={form.gender} onChange={e=>change('gender',e.target.value)}><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></Select></Field>
        <Field label="Nationality"><input disabled={!open} required value={form.nationality} onChange={e=>change('nationality',e.target.value)} placeholder="Nationality"/></Field>

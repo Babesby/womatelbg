@@ -14,7 +14,7 @@ insert into private.womate_asia_application_rate_secret(singleton,secret)
 values (true,extensions.gen_random_bytes(32)) on conflict(singleton) do nothing;
 
 create table if not exists private.womate_asia_application_rate_buckets (
- dimension text not null check(dimension in ('global','receipt','email','network_signal')),
+ dimension text not null check(dimension in ('global','receipt','network_signal')),
  bucket_start timestamptz not null,
  key_hash text not null,
  attempts integer not null default 0 check(attempts between 0 and 1000000),
@@ -42,30 +42,89 @@ revoke all on function private.womate_asia_application_rate_bump(text,timestampt
 
 -- IP-like request metadata is advisory ONLY, may be absent or spoofed, and never denies an application.
 -- No raw network address, email or receipt token is stored in a rate bucket.
-create or replace function private.womate_asia_application_rate_check(p_token text,p_email text)
+create or replace function private.womate_asia_application_rate_check(p_token text)
 returns boolean language plpgsql security invoker set search_path='' as $$
 declare
  v_bucket timestamptz:=date_bin(interval '10 minutes',clock_timestamp(),'2000-01-01 00:00:00+00'::timestamptz);
- v_headers jsonb; v_network text; v_global integer; v_receipt integer; v_email integer:=0;
+ v_headers jsonb; v_network text; v_global integer; v_receipt integer;
 begin
- -- Retention is bounded on active submissions; schedule cleanup separately if required.
- delete from private.womate_asia_application_rate_buckets where bucket_start<clock_timestamp()-interval '48 hours';
+ -- Prune once per active bucket instead of repeating cleanup on every submission.
  v_global:=private.womate_asia_application_rate_bump('global',v_bucket,'all');
+ if v_global=1 then delete from private.womate_asia_application_rate_buckets where bucket_start<clock_timestamp()-interval '48 hours'; end if;
  if v_global>5000 then return false; end if;
  v_receipt:=private.womate_asia_application_rate_bump('receipt',v_bucket,p_token);
- if p_email is not null and length(p_email)<=254 and p_email~'^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$' then
-  v_email:=private.womate_asia_application_rate_bump('email',v_bucket,p_email);
- end if;
  begin
   v_headers:=coalesce(nullif(current_setting('request.headers',true),''),'{}')::jsonb;
   v_network:=host(trim(split_part(coalesce(v_headers->>'cf-connecting-ip',v_headers->>'x-forwarded-for',''),',',1))::inet);
  exception when others then v_network:=null;
  end;
  if v_network is not null then perform private.womate_asia_application_rate_bump('network_signal',v_bucket,v_network); end if;
- -- Unverified email can be spoofed; monitor it, but do not let an attacker lock out its owner.
  return v_receipt<=8;
 end $$;
-revoke all on function private.womate_asia_application_rate_check(text,text) from public,anon,authenticated;
+revoke all on function private.womate_asia_application_rate_check(text) from public,anon,authenticated;
+
+
+-- Syntax validation only: permit personal, institutional and work domains, including punycode.
+-- No DNS, SMTP, email verification, provider allowlist or external request.
+create or replace function private.womate_asia_valid_email(p_email text)
+returns boolean language sql immutable security invoker set search_path='' as $valid_email$
+ select coalesce(
+  length(trim(p_email)) between 3 and 254
+  and length(split_part(trim(p_email),'@',1)) between 1 and 64
+  and trim(p_email) ~ $email$^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+([.][A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*[.]([A-Za-z]{2,63}|[xX][nN]--[A-Za-z0-9]([A-Za-z0-9-]{0,57}[A-Za-z0-9])?)$$email$,
+  false
+ );
+$valid_email$;
+revoke all on function private.womate_asia_valid_email(text) from public,anon,authenticated;
+
+-- Match multiple identifiers together; do not block people solely on a shared name, phone, or IP.
+create or replace function private.womate_asia_identity_name(p_value text)
+returns text language sql immutable security invoker set search_path='' as $$
+ select lower(trim(regexp_replace(coalesce(p_value,''),'[[:space:]]+',' ','g')));
+$$;
+create or replace function private.womate_asia_identity_phone(p_value text)
+returns text language sql immutable security invoker set search_path='' as $$
+ select regexp_replace(regexp_replace(coalesce(p_value,''),'[^0-9]','','g'),'^00','');
+$$;
+revoke all on function private.womate_asia_identity_name(text) from public,anon,authenticated;
+revoke all on function private.womate_asia_identity_phone(text) from public,anon,authenticated;
+
+-- Nonunique expression index: preserves historical records, and makes exact match lookup inexpensive.
+create index if not exists womate_asia_active_identity_match_idx
+ on public.womate_cohort_applications(
+  private.womate_asia_identity_name(full_name),
+  private.womate_asia_identity_phone(phone_whatsapp),
+  private.womate_asia_identity_name(country))
+ where cohort_key='she-leads-asia-c1-2027' and status<>'withdrawn';
+
+create or replace function private.womate_asia_guard_matching_application(
+ p_name text,p_phone text,p_country text,p_exclude uuid default null
+) returns void language plpgsql security invoker set search_path='' as $$
+declare
+ v_name text:=private.womate_asia_identity_name(p_name);
+ v_phone text:=private.womate_asia_identity_phone(p_phone);
+ v_country text:=private.womate_asia_identity_name(p_country);
+begin
+ -- An applicant editing other fields on an existing receipt must not be locked out by a legacy match.
+ if p_exclude is not null and exists (
+  select 1 from public.womate_cohort_applications x where x.id=p_exclude
+  and private.womate_asia_identity_name(x.full_name)=v_name
+  and private.womate_asia_identity_phone(x.phone_whatsapp)=v_phone
+  and private.womate_asia_identity_name(x.country)=v_country
+ ) then return; end if;
+ if length(v_phone)<7 then raise exception 'Enter a valid phone or WhatsApp number'; end if;
+ if length(v_name)<2 or length(v_country)<2 then raise exception 'Enter your full name and country of residence'; end if;
+ perform pg_advisory_xact_lock(hashtextextended('asia-application-identity:'||jsonb_build_array(v_name,v_phone,v_country)::text,0));
+ if exists (
+  select 1 from public.womate_cohort_applications x
+  where x.cohort_key='she-leads-asia-c1-2027' and x.status<>'withdrawn'
+  and (p_exclude is null or x.id<>p_exclude)
+  and private.womate_asia_identity_name(x.full_name)=v_name
+  and private.womate_asia_identity_phone(x.phone_whatsapp)=v_phone
+  and private.womate_asia_identity_name(x.country)=v_country
+ ) then raise exception 'An application matching these details has already been recorded. Please use your original application or contact WOMATE.'; end if;
+end $$;
+revoke all on function private.womate_asia_guard_matching_application(text,text,text,uuid) from public,anon,authenticated;
 
 -- Keep existing business logic; private implementations are not executable by public clients.
 CREATE OR REPLACE FUNCTION private.womate_asia_submit_inner(p_cohort text, p_full_name text, p_email text, p_phone_whatsapp text, p_gender text, p_nationality text, p_country text, p_city_region text, p_age_range text, p_current_status text, p_university_program text, p_year_of_study text, p_motivation text, p_hopes_to_gain text, p_commitment text, p_committed_all_sessions boolean, p_heard_about text, p_consent boolean, p_privacy_accepted boolean, p_accuracy_confirmed boolean, p_website text DEFAULT ''::text)
@@ -92,6 +151,7 @@ begin
 
   v_email:=lower(trim(coalesce(p_email,'')));
   if position('@' in v_email)<2 then raise exception 'Enter a valid email address'; end if;
+  if p_cohort='she-leads-asia-c1-2027' and not private.womate_asia_valid_email(v_email) then raise exception 'Enter a valid personal or work email address'; end if;
   if length(trim(coalesce(p_full_name,''))) not between 2 and 120 then raise exception 'Enter your full name'; end if;
   if length(trim(coalesce(p_phone_whatsapp,''))) not between 6 and 40 then raise exception 'Enter your phone or WhatsApp number'; end if;
   if coalesce(p_gender,'') not in ('Female','Male','Other','Prefer not to say') then raise exception 'Choose a valid gender option'; end if;
@@ -113,6 +173,7 @@ begin
     where x.cohort_key=p_cohort and lower(x.email)=v_email and x.status<>'withdrawn'
   ) then raise exception 'An application for this email has already been received'; end if;
 
+  if p_cohort='she-leads-asia-c1-2027' then perform private.womate_asia_guard_matching_application(p_full_name,p_phone_whatsapp,p_country,null); end if;
   v_ref:='WOM-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,10));
 
   insert into public.womate_cohort_applications(
@@ -158,6 +219,7 @@ begin
  if pg_column_size(p_data)>30000 or coalesce(p_data->>'website','')<>'' then raise exception 'Invalid application data'; end if;
  v_email:=lower(trim(coalesce(p_data->>'email','')));
  if length(v_email)>254 or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$' then raise exception 'Enter a valid email address'; end if;
+ if p_scope='she-leads-asia-c1-2027' and not private.womate_asia_valid_email(v_email) then raise exception 'Enter a valid personal or work email address'; end if;
  if role_key='coordinators' and (not exists(select 1 from auth.users u where u.id=auth.uid() and u.email_confirmed_at is not null and lower(u.email)=v_email) or not coalesce(private.womate_is_verified_graduate(auth.uid()),false)) then raise exception 'Verified WOMATE alumni only'; end if;
  perform pg_advisory_xact_lock(hashtextextended('application:'||p_scope||':'||v_email,0));
  if p_action='edit' then
@@ -188,6 +250,7 @@ begin
  if p_action='edit' then
  select * into a from public.womate_cohort_applications where id=rec.application_id and cohort_key=p_scope for update;
  if not found or a.email<>v_email or a.status<>'submitted' or a.reviewed_at is not null then raise exception 'This application is no longer editable'; end if;
+ if p_scope='she-leads-asia-c1-2027' then perform private.womate_asia_guard_matching_application(p_data->>'full_name',p_data->>'phone_whatsapp',p_data->>'country',a.id); end if;
  update public.womate_cohort_applications set full_name=trim(coalesce(p_data->>'full_name','')),phone_whatsapp=trim(coalesce(p_data->>'phone_whatsapp','')),gender=trim(coalesce(p_data->>'gender','')),nationality=trim(coalesce(p_data->>'nationality','')),country=trim(coalesce(p_data->>'country','')),city_region=trim(coalesce(p_data->>'city_region','')),age_range=trim(coalesce(p_data->>'age_range','')),current_status=trim(coalesce(p_data->>'current_status','')),university_program=trim(coalesce(p_data->>'university_program','')),year_of_study=trim(coalesce(p_data->>'year_of_study','')),motivation=trim(coalesce(p_data->>'motivation','')),hopes_to_gain=trim(coalesce(p_data->>'hopes_to_gain','')),commitment=trim(coalesce(p_data->>'commitment','')),heard_about=trim(coalesce(p_data->>'heard_about','')),climate_focus=trim(p_data->>'motivation'),experience=coalesce(nullif(trim(p_data->>'university_program'),''),'Not provided'),updated_at=now() where id=a.id;
  v_id:=a.id;
  else
@@ -267,7 +330,7 @@ returns jsonb language plpgsql security definer set search_path='' as $$
 begin
  if p_scope='she-leads-asia-c1-2027' and p_action in ('submit','edit') then
   if p_token is null or p_token !~ '^[a-f0-9]{64}$' then return jsonb_build_object('application_error','Invalid application request'); end if;
-  if not private.womate_asia_application_rate_check(p_token,lower(trim(coalesce(p_data->>'email','')))) then
+  if not private.womate_asia_application_rate_check(p_token) then
    return jsonb_build_object('application_error','Too many attempts. Please wait a few minutes and try again.');
   end if;
   begin

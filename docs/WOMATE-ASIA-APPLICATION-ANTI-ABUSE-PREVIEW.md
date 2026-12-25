@@ -1,27 +1,25 @@
 # Asia application anti-abuse — PREVIEW ONLY (25 Dec 2026)
 
-Scope: SHE LEADS ASIA 2027 participant application. Team recruitment, Africa, other cohorts, and QA status are unchanged. The existing 24-hour window starts on form start and ends earlier if the application is reviewed, as the owner accepted.
+Scope: SHE LEADS ASIA 2027 participant application. Team recruitment, Africa, other cohorts, and QA status are unchanged. The existing 24-hour editing window starts on form start and ends earlier if the application is reviewed, as approved.
 
-## What is staged
+## Owner decision: no email verification
 
-- The centered receipt CSS is already present on this branch.
-- The browser receipt remains the same across refreshes, reusing stored tokens. If Asia site storage is unavailable, show a clear error rather than silently issue an unretained token.
-- The database already has a unique active application index on normalized email/cohort. No duplicate records are deleted, no index change is necessary.
-- The staged operation adds a per-receipt 8 submission/edit attempts per fixed ten-minute bucket and a protective 5,000-attempt global ceiling per ten minutes. These are initial review thresholds, not capacity guarantees. Existing successful duplicate requests are still caught by the original receipt/unique-index logic.
-- It counts unverified email and request network signals in keyed, time-bucketed hashes only: no raw IP, email or receipt token in telemetry. These are advisory; neither shared IP nor an unverified email signal blocks submission. The header can be spoofed or absent. No fingerprinting. Counts older than 48 hours are pruned during active submissions; schedule dedicated cleanup if needed.
-- The old legacy public learner submission endpoint rejects Asia calls; the internal receipt uses a private implementation; its existing non-Asia call signature is preserved. Current status/start, edit/receipt, programme gates and non-Asia pathways retain existing logic.
-- Controlled application errors return JSON so the rate counter is retained even when the application is rejected. The frontend handles this new result.
+No OTP, confirmation link, mailbox ownership challenge, DNS lookup, external verification API, provider allowlist or new email-sending workflow. Accept conventional personal, academic and work email addresses with valid syntax, including plus-addressing and punycode domains. This cannot establish that a mailbox exists or belongs to the applicant. The browser and database both validate email format; the database is authoritative.
 
-## Mandatory email verification: HOLD
+## Staged changes
 
-Do not enable an email challenge yet. Existing WOMATE operational documentation caps its admissions Gmail worker at 200 emails per rolling 24 hours, and the programme anticipates up to 1,000 applicants. Supabase Auth's default email provider has a shared low quota and custom SMTP is required for production external recipients. Supabase Auth passwordless signup may create Auth users before admission, which must not be introduced as an unintended workflow. Confirm a production transactional sender/SMTP or an approved separate email verification service with sufficient capacity and an account-free challenge design. Do not send verification emails from the staff recruitment flow; prior owner approval retired those messages.
+- Centered transparent receipt and persistent browser token; reload restores the original receipt when site storage remains available. Existing edit expiry and reviewed status remain authoritative.
+- Existing unique active email/cohort index remains in use (case-insensitive); withdrawn applications retain existing behavior. No records deleted.
+- New indexed exact match on normalized full name, phone/WhatsApp and country of residence. Matching all three identifiers blocks a new active Asia application even with a different email. Normalize case, repeated whitespace, phone punctuation and international 00 prefix. A transaction advisory lock protects against concurrent identity submissions. Existing applicants may edit their own record within the existing window; unchanged legacy matching identities are not locked out. No automatic rejection on shared name, phone, or IP alone. Intentional changes to multiple identifiers may evade detection.
+- Existing public legacy v2 endpoint blocks direct Asia calls, while non-Asia paths retain their original logic; private helpers are not exposed to clients.
+- 8 submission/edit attempts per receipt per fixed ten-minute bucket and protective 5,000-attempt global ceiling; initial review thresholds, not capacity guarantees. Keyed time-bucketed network signals are advisory only: never block solely on a shared IP, which can also be missing or spoofed. No raw IP stored by this new telemetry. Prune counters older than 48 hours once per active bucket. No extra email counter, fingerprinting or scheduled polling.
+- All checks run within the existing application RPC; no additional browser requests, mail, Edge Function invocations or separate Vercel/Render service. There is incremental database compute/storage for the index, indexed lookup and small counters; no measured production savings or guarantee of free-plan capacity.
 
-## Required before any production change
+## Required before production
 
-1. Use an isolated test database / development branch. There was no available Supabase branch or local PostgreSQL/CLI in the current session. The SQL operation is deliberately not an active migration and has not been applied.
-2. Confirm exact original function definitions and grants still match those used on 25 Dec 2026. Review all legacy API consumers; check direct v2 Asia denied and other cohorts unchanged. Backup function definitions, grants and database before release; restore the original definitions/grants if rollback is needed. Retain all application records.
-3. Test 8 allowed attempts plus the ninth limit; concurrent requests; valid and invalid requests; normalized email duplicates; original token restoration; cleared storage; second browser; shared network (no IP block), malformed/absent IP header; expired/reviewed edits and existing saved receipts; status/Africa/team/instructor routes. Test test-only fixtures with mail disabled. Verify privacy/grants/RLS and telemetry retention.
-4. Read-only administrator review of advisory network counts: query private.womate_asia_application_rate_buckets filtered to dimension='network_signal', ordered by attempts descending; do not disclose hashes, and never treat a signal as proof of identity.
-5. Verify approved email delivery, capacity and anti-abuse plan before introducing mandatory verification; stage and test that separate change. Apply the database operation only after owner approval and successful isolated regression testing, then deploy the frontend.
+1. Use an isolated test database/development branch. No available test DB or local PostgreSQL was found; this operation is review-only, not an active migration, and has not been applied.
+2. Confirm production function definitions/grants still match inspected originals. Check all legacy consumers; backup definitions/grants and data; prepare rollback preserving all applications.
+3. Test new email validation with personal/work/academic examples, malformed addresses, case and whitespace; direct RPC bypass; same email; different email with identical three fields (including normalization and concurrent submissions); shared IP or phone with different applicants; existing receipt refresh, new browser, cleared storage, own edits, expiry/reviewed edits; existing legacy duplicates; 8 attempts then ninth; absent/spoofed IP; non-Asia/team/instructor routes. Use test-only fixtures; suppress mail. Verify RLS/grants and telemetry retention. Never infer identity from advisory network counts.
+4. Apply only after successful isolated regression testing and explicit owner approval. Then deploy the frontend and retest production.
 
-No production data, code, database or QA checkpoint state changed.
+No production data, deployment or canonical QA checkpoint changed.
