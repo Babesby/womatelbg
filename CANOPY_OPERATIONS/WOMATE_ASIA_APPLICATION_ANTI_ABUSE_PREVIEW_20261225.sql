@@ -77,7 +77,7 @@ returns boolean language sql immutable security invoker set search_path='' as $v
 $valid_email$;
 revoke all on function private.womate_asia_valid_email(text) from public,anon,authenticated;
 
--- Match multiple identifiers together; do not block people solely on a shared name, phone, or IP.
+-- Match all three independently provided details: name, phone, city/region. Country is never a duplicate signal.
 create or replace function private.womate_asia_identity_name(p_value text)
 returns text language sql immutable security invoker set search_path='' as $$
  select lower(trim(regexp_replace(coalesce(p_value,''),'[[:space:]]+',' ','g')));
@@ -90,39 +90,39 @@ revoke all on function private.womate_asia_identity_name(text) from public,anon,
 revoke all on function private.womate_asia_identity_phone(text) from public,anon,authenticated;
 
 -- Nonunique expression index: preserves historical records, and makes exact match lookup inexpensive.
-create index if not exists womate_asia_active_identity_match_idx
+create index if not exists womate_asia_active_identity_city_idx
  on public.womate_cohort_applications(
   private.womate_asia_identity_name(full_name),
   private.womate_asia_identity_phone(phone_whatsapp),
-  private.womate_asia_identity_name(country))
+  private.womate_asia_identity_name(city_region))
  where cohort_key='she-leads-asia-c1-2027' and status<>'withdrawn';
 
 create or replace function private.womate_asia_guard_matching_application(
- p_name text,p_phone text,p_country text,p_exclude uuid default null
+ p_name text,p_phone text,p_city text,p_exclude uuid default null
 ) returns void language plpgsql security invoker set search_path='' as $$
 declare
  v_name text:=private.womate_asia_identity_name(p_name);
  v_phone text:=private.womate_asia_identity_phone(p_phone);
- v_country text:=private.womate_asia_identity_name(p_country);
+ v_city text:=private.womate_asia_identity_name(p_city);
 begin
  -- An applicant editing other fields on an existing receipt must not be locked out by a legacy match.
  if p_exclude is not null and exists (
   select 1 from public.womate_cohort_applications x where x.id=p_exclude
   and private.womate_asia_identity_name(x.full_name)=v_name
   and private.womate_asia_identity_phone(x.phone_whatsapp)=v_phone
-  and private.womate_asia_identity_name(x.country)=v_country
+  and private.womate_asia_identity_name(x.city_region)=v_city
  ) then return; end if;
  if length(v_phone)<7 then raise exception 'Enter a valid phone or WhatsApp number'; end if;
- if length(v_name)<2 or length(v_country)<2 then raise exception 'Enter your full name and country of residence'; end if;
- perform pg_advisory_xact_lock(hashtextextended('asia-application-identity:'||jsonb_build_array(v_name,v_phone,v_country)::text,0));
+ if length(v_name)<2 or length(v_city)<1 then raise exception 'Enter your full name and city or region'; end if;
+ perform pg_advisory_xact_lock(hashtextextended('asia-application-identity:'||jsonb_build_array(v_name,v_phone,v_city)::text,0));
  if exists (
   select 1 from public.womate_cohort_applications x
   where x.cohort_key='she-leads-asia-c1-2027' and x.status<>'withdrawn'
   and (p_exclude is null or x.id<>p_exclude)
   and private.womate_asia_identity_name(x.full_name)=v_name
   and private.womate_asia_identity_phone(x.phone_whatsapp)=v_phone
-  and private.womate_asia_identity_name(x.country)=v_country
- ) then raise exception 'An application matching these details has already been recorded. Please use your original application or contact WOMATE.'; end if;
+  and private.womate_asia_identity_name(x.city_region)=v_city
+ ) then raise exception 'Possible duplicate application: please use your original application or contact WOMATE if this is your first submission.'; end if;
 end $$;
 revoke all on function private.womate_asia_guard_matching_application(text,text,text,uuid) from public,anon,authenticated;
 
@@ -173,7 +173,7 @@ begin
     where x.cohort_key=p_cohort and lower(x.email)=v_email and x.status<>'withdrawn'
   ) then raise exception 'An application for this email has already been received'; end if;
 
-  if p_cohort='she-leads-asia-c1-2027' then perform private.womate_asia_guard_matching_application(p_full_name,p_phone_whatsapp,p_country,null); end if;
+  if p_cohort='she-leads-asia-c1-2027' then perform private.womate_asia_guard_matching_application(p_full_name,p_phone_whatsapp,p_city_region,null); end if;
   v_ref:='WOM-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,10));
 
   insert into public.womate_cohort_applications(
@@ -250,7 +250,7 @@ begin
  if p_action='edit' then
  select * into a from public.womate_cohort_applications where id=rec.application_id and cohort_key=p_scope for update;
  if not found or a.email<>v_email or a.status<>'submitted' or a.reviewed_at is not null then raise exception 'This application is no longer editable'; end if;
- if p_scope='she-leads-asia-c1-2027' then perform private.womate_asia_guard_matching_application(p_data->>'full_name',p_data->>'phone_whatsapp',p_data->>'country',a.id); end if;
+ if p_scope='she-leads-asia-c1-2027' then perform private.womate_asia_guard_matching_application(p_data->>'full_name',p_data->>'phone_whatsapp',p_data->>'city_region',a.id); end if;
  update public.womate_cohort_applications set full_name=trim(coalesce(p_data->>'full_name','')),phone_whatsapp=trim(coalesce(p_data->>'phone_whatsapp','')),gender=trim(coalesce(p_data->>'gender','')),nationality=trim(coalesce(p_data->>'nationality','')),country=trim(coalesce(p_data->>'country','')),city_region=trim(coalesce(p_data->>'city_region','')),age_range=trim(coalesce(p_data->>'age_range','')),current_status=trim(coalesce(p_data->>'current_status','')),university_program=trim(coalesce(p_data->>'university_program','')),year_of_study=trim(coalesce(p_data->>'year_of_study','')),motivation=trim(coalesce(p_data->>'motivation','')),hopes_to_gain=trim(coalesce(p_data->>'hopes_to_gain','')),commitment=trim(coalesce(p_data->>'commitment','')),heard_about=trim(coalesce(p_data->>'heard_about','')),climate_focus=trim(p_data->>'motivation'),experience=coalesce(nullif(trim(p_data->>'university_program'),''),'Not provided'),updated_at=now() where id=a.id;
  v_id:=a.id;
  else
