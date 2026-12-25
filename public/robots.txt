@@ -1,7 +1,12 @@
+# Public pages remain indexable. These rules are voluntary crawler guidance,
+# not an access-control or anti-bot firewall.
 User-agent: *
 Allow: /
 Disallow: /canopy/
 Disallow: /selected
 Disallow: /talent/chat/
+Disallow: /she-leads/asia/apply
+Disallow: /she-leads/africa/apply
+Disallow: /api/
 
 Sitemap: https://www.womate.org/sitemap.xml
