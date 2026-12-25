@@ -62,6 +62,8 @@ export const expireCohortOffers=(cohortKey,session)=>rpc('womate_admin_expire_of
 export const queueAdmissionsReminders=(cohortKey,session)=>rpc('womate_admin_queue_admissions_reminders',{p_cohort:cohortKey},session);
 export const getAdmissionsAnalytics=(cohortKey,session)=>rpc('womate_admin_admissions_analytics',{p_cohort:cohortKey},session);
 export const getAdmissionsEmailQueue=(cohortKey,session)=>rpc('womate_admin_email_queue_summary',{p_cohort:cohortKey},session);
+export const archiveAdmissionsDelivery=(cohortKey,ids,all,session)=>rpc('womate_admin_archive_delivery',{p_cohort:cohortKey,p_ids:all?null:ids,p_all:Boolean(all)},session);
+export const restoreAdmissionsDelivery=(cohortKey,ids,all,session)=>rpc('womate_admin_restore_delivery',{p_cohort:cohortKey,p_ids:all?null:ids,p_all:Boolean(all)},session);
 export const getAdmissionsMailStatus=(session)=>rpc('womate_admin_mail_status',{},session);
 export const setAdmissionsMailEnabled=(enabled,session)=>rpc('womate_admin_set_mail_enabled',{p_enabled:Boolean(enabled)},session);
 
