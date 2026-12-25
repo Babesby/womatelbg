@@ -1,21 +1,20 @@
-# QA 03.002 — Anti-bot and scraping coverage (implementation audit)
+# QA 03.002 — Passive security umbrella (owner-scoped, 25 December 2026)
 
-Date: 25 Dec 2026. Status: PARTIAL, NOT ACCEPTED. This file is not evidence of a WAF deployment.
+## Owner directive
+Protect WOMATE's public website and CANOPY against unauthorized access, bulk scraping, opportunistic cloning and abusive automated traffic **without changing established workflows**. Do not reopen completed application validation, duplicate detection, receipt, login, payments or form limits. Do not introduce CAPTCHA, OTP, additional login steps, paid vendors, external network calls, polling, cron jobs, or aggressive IP/country blocks. Stay within free Vercel, Supabase and GitHub plans; avoid extra egress and database scans. Do not change robots.txt/SEO, routes, public content, UI, or UX without explicit approval.
 
-## Existing verified controls
-- Asia applicant receipt RPC uses private ten-minute rate counters (8 per receipt, 5,000 global) and identity/email duplicate checks. The functions exist in production Supabase.
-- Public storage image uploads use authenticated owner-path policies.
-- Public robots.txt discourages crawlers from CANOPY and application paths. **robots.txt is voluntary and does not stop malicious scraping.**
+## Zero-friction implementation track
+1. **Build-time protection (preferred):** inspect production build artifacts and source maps. Ensure private keys, service-role tokens, internal documentation, database dumps, source maps and unpublished assets are not emitted into public static files. This requires no per-request overhead.
+2. **Server/database permissions:** read-only audit of Supabase anonymous grants, RLS, SECURITY DEFINER functions, storage policies, and public response shapes. Tighten only demonstrably overbroad data access, with a minimal migration and regression proof; never restrict intentional public content or established workflows.
+3. **Hosting controls:** inspect available no-cost built-in Vercel security features. Use only already-included passive protections that do not challenge ordinary users or change latency materially. No assumed WAF entitlement and no paid upgrade.
+4. **Scraping realism:** keep intentionally public website pages and SEO indexable. Never claim that robots.txt prevents copying. Protect confidential records and unpublished content rather than blocking ordinary browsing.
 
-## Required enforcement before calling site-wide protection implemented
-1. In the Vercel production project, enable/configure available Firewall/WAF bot and rate-limiting controls for automated abusive traffic. Use managed challenges and conservative rules first; verify plan entitlement and avoid blanket country/IP blocking. Preserve legitimate public content and applications. Confirm settings via actual dashboard/API evidence, not repo config.
-2. Inventory all public Supabase RPC endpoints. Requests go directly from browsers to Supabase; a Vercel WAF alone does not protect them. Review every anonymous SECURITY DEFINER RPC for least privilege, response minimization, ownership checks, and bounded query/response behavior. Implement database-side throttles for sensitive mutating endpoints after isolated regression tests.
-3. For sensitive data, enforce authorization at the database, not robots.txt or frontend routing. Keep intended public catalogue and SEO content accessible.
-4. Test approved fixtures in staging: normal users, invalid requests, bounded repeated attempts, shared networks, unauthorized roles, and cooldown recovery. No aggressive load tests in production.
+## Mandatory regression gates
+- Compare existing route, SEO, form, CANOPY learner/staff, public talent, upload and collaboration behavior before/after.
+- No additional browser requests, network calls, scheduled jobs or runtime dependencies.
+- Verify static build excludes sensitive files and source maps; confirm no server secrets in client bundle.
+- Confirm RLS and grants preserve authorized access and public content.
+- Keep QA 03.002 OPEN until actual checks and explicit owner closure.
 
-## Evidence still required
-- Vercel firewall configuration screenshot or API export, rules and observed actions.
-- Per-endpoint Supabase RPC review, security tests, and proof no cross-cohort regression.
-- Browser/device testing and QA owner sign-off.
-
-No claim of universal scraping prevention: publicly served content can always be copied by determined visitors. Aim to protect private data and raise the cost of abusive automation.
+## Current status
+Planning/audit only. No passive protection change deployed; no Vercel firewall access available. Previous staged form-rate-limit proposal was withdrawn as out of scope. Existing application protections remain untouched.
