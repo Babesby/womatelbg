@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const url=Deno.env.get("SUPABASE_URL")||"";
-const service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
+const legacyService=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";\nlet secretKey="";try{secretKey=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}").default||""}catch{}\nconst service=secretKey||legacyService;
 const clientId=Deno.env.get("GOOGLE_CLIENT_ID")||"";
 const clientSecret=Deno.env.get("GOOGLE_CLIENT_SECRET")||"";
 const refreshToken=Deno.env.get("GOOGLE_REFRESH_TOKEN")||"";
