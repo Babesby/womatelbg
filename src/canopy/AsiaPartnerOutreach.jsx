@@ -13,7 +13,7 @@ const message=(row,followup)=>{
  return {
   kind:followup?'follow_up':'introduction',recipient:row.email,
   subject:(followup?'Following up: ':inbound?'Regarding your partnership enquiry: ':'Exploring collaboration: ')+'WOMATE She Leads Asia 2027 | '+row.institution,
-  body:greeting+'\\n\\n'+(followup?follow:introduction)+'\\n\\nIf this is of interest, please reply to this email with a suitable time for an introductory conversation. We would be pleased to discuss the opportunity and agree on next steps together.\\n\\nKind regards,\\nWOMATE | She Leads Asia 2027'
+  body:greeting+'\n\n'+(followup?follow:introduction)+'\n\nIf this is of interest, please reply to this email with a suitable time for an introductory conversation. We would be pleased to discuss the opportunity and agree on next steps together.\n\nKind regards,\nWOMATE | She Leads Asia 2027'
  };
 };
 
