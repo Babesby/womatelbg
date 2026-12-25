@@ -71,3 +71,18 @@ html[data-canopy-theme="dark"] .ar-workspace{--ar-text:#eaf5ee;--ar-muted:#a5bdb
 .ar-workspace .ar-toolbar .co-iconSearch.is-expanded input[type=search]{border:0;background:transparent;min-height:38px;height:38px;padding:0 2px}
 .ar-workspace .ar-toolbar .co-searchTrigger{height:42px}
 @media(max-width:600px){.ar-workspace .ar-toolbar>label{max-width:none;flex-basis:42%}.ar-workspace .ar-toolbar .co-iconSearch.is-expanded{flex-basis:100%;width:100%;max-width:none}.ar-workspace .ar-toolbar .co-iconSearch.is-expanded input[type=search]{font-size:16px}}
+
+/* Recruitment decision catalogs: visual grouping only; records remain in the database. */
+.ar-catalog-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0 0 10px;border-bottom:1px solid var(--ar-line)}
+.ar-catalog-tabs button{border:1px solid var(--ar-line);background:transparent;color:inherit;border-radius:999px;padding:8px 13px;font:inherit;font-size:12px;cursor:pointer}
+.ar-catalog-tabs button[aria-pressed="true"]{background:#dceee5;border-color:#8ab6a0;color:#164b35;font-weight:700}
+.ar-table tr.ar-row-status-shortlisted{background:#fff9df}
+.ar-table tr.ar-row-status-selected,.ar-table tr.ar-row-status-accepted,.ar-table tr.ar-row-status-appointed{background:#e9f7ee}
+.ar-table tr.ar-row-status-rejected{background:#fff0f0}
+.ar-table tr.ar-row-status-closed{background:#f4eee7}
+.ar-status-shortlisted{background:#fff0b8;color:#795500}
+.ar-status-selected,.ar-status-accepted,.ar-status-appointed{background:#d7f0de;color:#17623a}
+.ar-status-rejected{background:#ffe0e0;color:#a42a2a}
+.ar-status-closed{background:#ead8c7;color:#765137}
+.ar-status-received{background:#e9eef1;color:#455766}
+@media(max-width:600px){.ar-catalog-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px}.ar-catalog-tabs button{flex:0 0 auto}}
