@@ -1,6 +1,6 @@
 # WOMATE & CANOPY — ONE ACTIVE MASTER MANUAL QA CHECKLIST
 
-**Reorganized:** 22 December 2026. **START: 03.001. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
+**Reorganized:** 22 December 2026. **START: 03.002. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
 
 ## Read this first
 
@@ -27,17 +27,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 ## Release 02 — Academic, creative, recruitment and operational readiness
 
 ## Release 03 — Cybersecurity, privacy and intellectual property
-
-### 03.001 — Authorised vulnerability and attack-surface assessment.
-
-- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
 ### 03.002 — Anti-scraping, automated bots and abuse prevention.
 
@@ -1974,6 +1963,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 | 02.008 | 25 Dec 2026 | Owner-reported PASS: Test 1 relevant screens; Test 2 normal academic workflow; Test 3 applicable boundary/permissions; Test 4 persistence/feedback; Test 5 desktop/mobile review and post-deployment retest; Test 6 final production retest and evidence capture; Test 7 explicit closure approval. Production commit 6669d3bc402301bb2aab8f5bb94831457547f0d3 deployed successfully per Vercel status; isolated component/syntax tests passed for module layouts, branded dialogs, Myth Busters and read-aloud changes. No actual URLs, test-account identifiers, detailed observations, dated screenshots/recordings, saved-state evidence, reauthentication outcomes or persistence/audit logs were supplied for independent review. No outstanding defects reported. | Closed by explicit owner approval on 25 Dec 2026, accepting documented evidence gaps and owner-reported results. Expert Studio, standalone expert-course authoring, instructor workflows and full course-system acceptance remain deferred to Release 09 (not passed under 02.008). No independent authenticated end-to-end learner, permissions, cross-cohort, persistence or final production retest claimed. Prior issues addressed through approved deployments; deployment and isolated component tests are not evidence of every manual workflow. |
 
-| 02.009 | 25 Dec 2026 | Owner explicitly approved closure following checklist completion marked by the user. Asia application safeguards installed in Supabase; PR #18 merged to main at commit 3109e402069bf6bca30dbc7fa37ae21691e1dfe2, including receipt UI and client validation. The checklist also covers host applications, partner enquiries and verified-alumni coordinator recruitment, for which independent end-to-end evidence was not supplied. Live Vercel build status, exact routes, screenshots, test accounts, delivery/audit logs and authenticated role-boundary tests were not independently verified. | Closed on explicit owner instruction, accepting these documented evidence gaps; not represented as independently passing all manual tests. No verified end-to-end production retest claimed. Next active checkpoint: 03.001. |\n\n## Safe test-account cleanup — pending identification
+| 02.009 | 25 Dec 2026 | Owner explicitly approved closure following checklist completion marked by the user. Asia application safeguards installed in Supabase; PR #18 merged to main at commit 3109e402069bf6bca30dbc7fa37ae21691e1dfe2, including receipt UI and client validation. The checklist also covers host applications, partner enquiries and verified-alumni coordinator recruitment, for which independent end-to-end evidence was not supplied. Live Vercel build status, exact routes, screenshots, test accounts, delivery/audit logs and authenticated role-boundary tests were not independently verified. | Closed on explicit owner instruction, accepting these documented evidence gaps; not represented as independently passing all manual tests. No verified end-to-end production retest claimed. Next active checkpoint: 03.001. |\n\n| 03.001 | 25 Dec 2026 | Read-only Supabase production assessment: no public tables lacking RLS returned; storage avatar bucket owner-path policies reviewed; 41 anonymous-executable SECURITY DEFINER functions identified for deeper review; Security Advisor reported RLS-enabled tables without policies (not necessarily vulnerabilities). Owner subsequently stated the workflow works and explicitly approved closure. No independent authenticated browser/role-boundary or comprehensive function-level exploit testing was performed; no screenshots or test-account evidence supplied. | Closed by explicit owner approval with evidence limitations and residual function-authorization review documented. No claim of independently verified full penetration test. Next active checkpoint 03.002. |\n\n## Safe test-account cleanup — pending identification
 
 Do not delete users merely because display names match. First list exact Auth user IDs, email addresses, cohort memberships, dependent records and ownership. Distinguish test-only identities from legitimate owner/staff accounts. Obtain explicit approval of the precise IDs and cleanup plan; then remove test-only records transactionally with a rollback/audit record. Never bulk-delete historical learner or staff records.
