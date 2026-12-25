@@ -230,3 +230,33 @@
  .sla-page--asia .sla-formCard form{padding-inline:2px}
  .sla-page--asia .sla-formNav{margin-inline:-2px;padding-inline:2px;background:rgba(243,248,245,.92)}
 }
+
+/* Asia learner admission receipt: match team recruitment hierarchy while retaining the translucent form. */
+.sla-page--asia .sla-formCard .womate-application-receipt{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+ width:100%;min-width:0;min-height:200px;padding:clamp(24px,4vw,40px) clamp(16px,3vw,30px);
+ text-align:center;overflow-wrap:anywhere;background:transparent;
+ border:1px solid #d5e4dc;border-radius:18px;box-shadow:none;line-height:1.55
+}
+.sla-page--asia .sla-formCard .womate-application-receipt__title{
+ display:block;margin:0;color:#0e4d4a;font-size:clamp(22px,2.5vw,30px);
+ font-weight:800;letter-spacing:-.035em;line-height:1.2;text-align:center
+}
+.sla-page--asia .sla-formCard .womate-application-receipt p{
+ margin:0;color:#526b61;font-size:clamp(14px,1.3vw,16px);line-height:1.6;text-align:center
+}
+.sla-page--asia .sla-formCard .womate-application-receipt p strong{color:#073b39}
+.sla-page--asia .sla-formCard .womate-application-receipt .womate-application-receipt__deadline{
+ font-size:13px;color:#526b61
+}
+.sla-page--asia .sla-formCard .womate-application-receipt__edit{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;
+ width:auto;margin:7px 0 0;padding:12px 20px;border:0;border-radius:12px;background:#d4fc22;
+ color:#073b32;font:inherit;font-size:14px;font-weight:750;line-height:1.35;cursor:pointer;white-space:normal;text-align:center
+}
+.sla-page--asia .sla-formCard .womate-application-receipt__edit:hover{background:#c5ed13}
+.sla-page--asia .sla-formCard .womate-application-receipt__edit:focus-visible{outline:3px solid #075451;outline-offset:3px}
+@media(max-width:620px){
+ .sla-page--asia .sla-formCard .womate-application-receipt{gap:12px;min-height:0;padding:24px 18px;border-radius:16px}
+ .sla-page--asia .sla-formCard .womate-application-receipt__edit{width:100%;margin-top:4px}
+}
