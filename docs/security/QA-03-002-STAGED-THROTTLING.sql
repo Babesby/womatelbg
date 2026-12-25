@@ -11,7 +11,7 @@ revoke all on private.womate_public_abuse_counters from public,anon,authenticate
 
 create or replace function private.womate_public_abuse_guard(
  p_endpoint text,p_email text,p_hourly_limit integer
-) returns void language plpgsql security invoker set search_path='' as $fn$
+) returns boolean language plpgsql security invoker set search_path='' as $fn$
 declare v_bucket timestamptz:=date_trunc('hour',clock_timestamp());
  v_key text; v_attempts integer;
 begin
@@ -27,16 +27,17 @@ begin
  set attempts=least(c.attempts+1,1000000)
  returning attempts into v_attempts;
  if v_attempts>p_hourly_limit then
-  raise exception 'Too many requests. Please try again later.';
+  return false;
  end if;
+ return true;
 end $fn$;
 revoke all on function private.womate_public_abuse_guard(text,text,integer) from public,anon,authenticated;
 
 -- Integration instructions: insert the guard into the EXISTING validated RPC
 -- AFTER honeypot and field validation, BEFORE the first write.
--- asia_interest: perform private.womate_public_abuse_guard('asia_interest',e,5);
--- public_collaboration: perform private.womate_public_abuse_guard('public_collaboration',clean_email,3);
+-- asia_interest: IF NOT private.womate_public_abuse_guard('asia_interest',e,5) THEN\n--   RETURN jsonb_build_object('ok',true); END IF;\n-- CAUTION: returning ok=true may mislead a legitimate user. Agree on truthful UX\n-- before integrating; consider a separate neutral rate-limit response.
+-- public_collaboration: IF NOT private.womate_public_abuse_guard('public_collaboration',clean_email,3) THEN\n--   RETURN jsonb_build_object('rate_limited',true); END IF;
 -- Do not blindly replace existing functions: preserve grants, ownership,
 -- search_path, existing validation, duplicate behavior and notification writes.
--- The helper alone DOES NOT enforce throttling until integrated.
+-- The helper alone DOES NOT enforce throttling until integrated.\n-- IMPORTANT: throwing an exception after increment would roll back the counter\n-- in PostgreSQL; callers must return normally when denied. A caller that raises\n-- an exception later may also roll back its counter increment. Test this.\n-- This is email-keyed, not site-wide IP/device throttling; rotating emails bypasses it.\n-- Prune expired counters through a reviewed maintenance path; do not add unbounded scans.
 commit;
