@@ -1,18 +1,30 @@
 import {confirmCanopy} from './canopyDialogs.js';
 import React,{useEffect,useState} from 'react';
-import {Mail,RefreshCw,Clock3,Settings2} from 'lucide-react';
-import {getAdmissionsEmailQueue,getAdmissionsMailStatus,setAdmissionsMailEnabled,queueAdmissionsReminders} from './canopyAdmissionsApi';
+import {Mail,RefreshCw,Clock3,Settings2,Archive,RotateCcw} from 'lucide-react';
+import {getAdmissionsEmailQueue,getAdmissionsMailStatus,setAdmissionsMailEnabled,queueAdmissionsReminders,archiveAdmissionsDelivery,restoreAdmissionsDelivery} from './canopyAdmissionsApi';
 import {AdminMailList} from './Canopy2027AdminTables';
 import './canopyOperationsUI.css';
 
 export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}){
- const [mail,setMail]=useState(null),[worker,setWorker]=useState(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[notice,setNotice]=useState('');
+ const [selected,setSelected]=useState([]),[archivedSelected,setArchivedSelected]=useState([]),[showArchive,setShowArchive]=useState(false);const [mail,setMail]=useState(null),[worker,setWorker]=useState(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[notice,setNotice]=useState('');
  const load=async()=>{if(tester){setLoading(false);return}setLoading(true);try{
   const [queue,status]=await Promise.allSettled([getAdmissionsEmailQueue(cohortKey,viewer.session),getAdmissionsMailStatus(viewer.session)]);
   if(queue.status==='fulfilled')setMail(queue.value);else{setMail(null);setNotice(queue.reason?.message||'Cannot load the email queue.')}
   if(status.status==='fulfilled')setWorker(status.value);else{setWorker(null);setNotice(status.reason?.message||'Cannot load Gmail settings.')}
  }finally{setLoading(false)}};
  useEffect(()=>{load()},[cohortKey,viewer?.session?.access_token,tester]);
+ const archiveAction=async(restore=false,all=false)=>{
+  if(tester||busy||loading||!mail)return;
+  const ids=restore?archivedSelected:selected;
+  if(!all&&!ids.length)return;
+  const verb=restore?'restore':'archive';
+  const scope=all?'ALL '+(restore?'archived':'active')+' records for this cohort':ids.length+' selected record(s)';
+  if(!await confirmCanopy('Confirm '+verb+' of '+scope+'? This changes only ledger visibility. It will not cancel queued emails, alter delivery statuses, or delete delivery history.'))return;
+  setBusy(verb);setNotice('');
+  try{const result=restore?await restoreAdmissionsDelivery(cohortKey,ids,all,viewer.session):await archiveAdmissionsDelivery(cohortKey,ids,all,viewer.session);
+   setSelected([]);setArchivedSelected([]);setNotice((result?.[restore?'restored':'archived']??0)+' delivery records '+(restore?'restored.':'archived.')+' Sending and retry scheduling remain unchanged.');await load();
+  }catch(e){setNotice(e.message)}finally{setBusy('')}
+ };
  const enabled=Boolean(worker?.enabled&&worker?.worker_job_active);
  const act=async(kind)=>{
   if(tester||busy)return;
@@ -31,6 +43,19 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
    <div className="co-sectionHead"><div><h3><Mail size={17}/> Automatic sending</h3><p>All cohorts · WOMATE (womatead@gmail.com)</p></div><button type="button" className={'co-button '+(enabled?'co-danger':'co-primary')} disabled={tester||loading||Boolean(busy)||!worker} onClick={()=>act('worker')}>{busy==='worker'?'Updating…':enabled?'Pause sending':'Enable sending'}</button></div>
    <p className="co-help">{enabled?'The scheduled worker processes queued admissions emails automatically.':'Enable only after confirming the WOMATE admissions mail test was received in the official inbox.'} Limits: 200 per rolling 24 hours, 20 per hour, 2 per cycle.</p>
   </div></details>
-  <AdminMailList rows={mail?.latest||[]} busy={loading}/>
+  <div className="co-actions" style={{flexWrap:'wrap',gap:8,margin:'12px 0'}}>
+   <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!selected.length} onClick={()=>archiveAction(false,false)}><Archive size={16}/> Archive selected ({selected.length})</button>
+   <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!mail?.latest?.length} onClick={()=>archiveAction(false,true)}><Archive size={16}/> Archive all cohort records</button>
+   <button type="button" className="co-button" disabled={loading||Boolean(busy)} aria-expanded={showArchive} onClick={()=>setShowArchive(v=>!v)}><RotateCcw size={16}/> {showArchive?'Hide archive':'View archive'} ({mail?.archived_count||0})</button>
+  </div>
+  <p className="co-help">Archiving hides records from the active ledger only. Pending emails continue sending and retrying normally. Delivery history is retained and can be restored.</p>
+  <AdminMailList rows={mail?.latest||[]} busy={loading} selected={selected} onSelectionChange={setSelected}/>
+  {showArchive&&<section aria-label="Archived admissions delivery records">
+   <div className="co-actions" style={{flexWrap:'wrap',gap:8,margin:'12px 0'}}>
+    <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!archivedSelected.length} onClick={()=>archiveAction(true,false)}><RotateCcw size={16}/> Restore selected ({archivedSelected.length})</button>
+    <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!mail?.archived_count} onClick={()=>archiveAction(true,true)}><RotateCcw size={16}/> Restore all cohort records</button>
+   </div>
+   <AdminMailList rows={mail?.archived_latest||[]} busy={loading} selected={archivedSelected} onSelectionChange={setArchivedSelected} archived/>
+  </section>}
  </section>;
 }
