@@ -34,3 +34,11 @@ Do not mark master checkpoint 03.002 closed solely on this addendum.
 - Structured post-meeting report: attendance, decisions, commitments, owners, deadlines, attachments where supported.
 - Link report actions to proposal, agreement and contribution records; preserve audit trail and avoid duplicate notifications.
 - Keep emails disabled until sender/account and consent are configured and owner approves sending.
+
+## Calendar integration decision — approved 2026-12-26
+- Connected official organiser: womatead@gmail.com (Google Calendar owner confirmed).
+- Internal notifications must use private/BCC delivery to: asaagyebiadjei@gmail.com, habu4142@gmail.com, phillipaaidoo12345@gmail.com, rubydbrown08@gmail.com.
+- NEVER include internal team emails in externally visible Google Calendar attendee list, description, or invite body. Calendar attendees are not BCC-capable.
+- External partners receive calendar invitations with RSVP; internal team receives a separate BCC email with details. If internal RSVP is needed, issue separate private event invitations, not public guest entries.
+- Calendar creation, rescheduling and cancellations require explicit send confirmation in Canopy; do not send on saving draft.
+- Owner acceptance remains blocked until implemented and tested. No meeting or invitation has been created.
