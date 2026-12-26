@@ -16,7 +16,7 @@ This is an addendum to the existing master routine, not a renumbering or closure
 ## Master QA cases to execute
 - 03.002-P01: PASS (owner-reported, 2026-12-26). Administrator created meeting activity and verified persistence after reload.
 - 03.002-P02: PASS (owner-reported, 2026-12-26). Meeting outcome, date and status changes persisted after refresh.
-- 03.002-P03: Create proposal, agreement review, contribution and reminder records; verify filtering by partner.
+- 03.002-P03: BLOCKED / DESIGN GAP (owner feedback, 2026-12-26). Existing meeting activity is an internal log only. Requires two-way calendar invitations/RSVPs, attendee notifications, meeting reports and linked partnership follow-up before acceptance. Other proposal/agreement/contribution/reminder record checks remain untested.
 - 03.002-P04: Verify unauthorized/non-admin cannot read or write via RPC; anon cannot execute.
 - 03.002-P05: Verify confirmed partnership remains a separate deliberate stage change with agreed scope note; milestones alone do not confirm.
 - 03.002-P06: Verify desktop/mobile layouts and email composer unaffected; no messages sent.
@@ -25,6 +25,12 @@ This is an addendum to the existing master routine, not a renumbering or closure
 ## Checkpoint status
 Database/schema/security smoke checks: PASSED.
 Development Vercel build: PASSED.
-Authenticated admin UI end-to-end tests: P01–P02 owner PASS; P03–P07 pending. Mobile checks and remaining production smoke tests: PENDING.
+Authenticated admin UI end-to-end tests: P01–P02 owner PASS; P03 blocked pending meeting workflow upgrade; P04–P07 pending. Mobile checks and remaining production smoke tests: PENDING.
 Owner acceptance: PENDING.
 Do not mark master checkpoint 03.002 closed solely on this addendum.
+## Required enhancement before P03 retest
+- Schedule meeting with time zone, agenda, attendees, location/video link and calendar provider event ID.
+- Explicitly approved invitations and reminders to institutional contacts; RSVP/status reconciliation and rescheduling/cancellation.
+- Structured post-meeting report: attendance, decisions, commitments, owners, deadlines, attachments where supported.
+- Link report actions to proposal, agreement and contribution records; preserve audit trail and avoid duplicate notifications.
+- Keep emails disabled until sender/account and consent are configured and owner approves sending.
