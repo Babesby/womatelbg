@@ -14,7 +14,7 @@ This is an addendum to the existing master routine, not a renumbering or closure
 - No automated partner email or agreement signing added.
 
 ## Master QA cases to execute
-- 03.002-P01: Administrator opens existing partner and creates meeting activity; reload shows persisted record.
+- 03.002-P01: PASS (owner-reported, 2026-12-26). Administrator created meeting activity and verified persistence after reload.
 - 03.002-P02: Edit meeting outcome, date and status; verify persisted history.
 - 03.002-P03: Create proposal, agreement review, contribution and reminder records; verify filtering by partner.
 - 03.002-P04: Verify unauthorized/non-admin cannot read or write via RPC; anon cannot execute.
@@ -25,6 +25,6 @@ This is an addendum to the existing master routine, not a renumbering or closure
 ## Checkpoint status
 Database/schema/security smoke checks: PASSED.
 Development Vercel build: PASSED.
-Authenticated admin UI end-to-end tests, mobile checks, production smoke tests: PENDING.
+Authenticated admin UI end-to-end tests: P01 owner PASS; P02–P07 pending. Mobile checks and remaining production smoke tests: PENDING.
 Owner acceptance: PENDING.
 Do not mark master checkpoint 03.002 closed solely on this addendum.
