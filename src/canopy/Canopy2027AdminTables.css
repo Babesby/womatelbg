@@ -150,3 +150,24 @@
 .c27-archivePanel .c27-deliveryList{border:0!important;padding:0!important;border-radius:0!important}
 .c27-archivePanel .c27-mailActions{margin:0 0 18px!important;justify-content:center}
 @media(max-width:700px){.c27-list.c27-deliveryList .c27-mailFilterRow{grid-template-columns:minmax(0,1fr)!important}.c27-list.c27-deliveryList,.c27-archivePanel{padding:16px!important}.c27-list.c27-deliveryList .c27-mailHeader,.c27-archivePanel .c27-archiveHeader{padding:8px 8px 18px!important}.c27-list.c27-deliveryList .c27-listTable th,.c27-list.c27-deliveryList .c27-listTable td{padding:12px 14px}}
+
+/* Attendance: approved desktop/mobile grouped bulk controls. */
+.co-attendance .co-attendanceBulk{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px!important;align-items:start!important;padding:clamp(18px,2.5vw,28px)!important;margin:18px!important;background:transparent!important;border:1px solid rgba(64,112,95,.22)!important;border-radius:18px!important;box-shadow:none!important}
+.co-attendanceBulkHeading{grid-column:1/-1;text-align:left}
+.co-attendanceBulkHeading h2{font-size:clamp(19px,2vw,24px);margin:0 0 6px;line-height:1.25}
+.co-attendanceBulkHeading p{margin:0;font-size:13px;opacity:.75;line-height:1.5}
+.co-attendanceBulkSelection{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:44px}
+.co-attendanceBulkSelection label{display:inline-flex;align-items:center;gap:10px;font-size:13px;cursor:pointer}
+.co-attendanceBulkSelection input{width:18px;height:18px;accent-color:#0e6b56}
+.co-attendanceBulkSelection strong{font-size:13px;white-space:nowrap}
+.co-attendanceBulkSessions{grid-column:1/-1;min-width:0;margin:0;padding:0;border:0}
+.co-attendanceBulkSessions legend{font-size:13px;font-weight:750;padding:0;margin-bottom:12px}
+.co-attendanceBulkSessions>div{display:flex;flex-wrap:wrap;gap:9px}
+.co-attendanceBulkSessions label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:66px;min-height:42px;padding:7px 14px;border:1px solid rgba(64,112,95,.3);border-radius:11px;cursor:pointer;font-size:13px;font-weight:650;box-sizing:border-box;background:transparent}
+.co-attendanceBulkSessions label.is-active{border-color:#13765c;background:rgba(26,116,85,.1);box-shadow:inset 0 0 0 1px #13765c}
+.co-attendanceBulkSessions label input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer}
+.co-attendanceBulkSessions label:focus-within{outline:2px solid #13765c;outline-offset:2px}
+.co-attendanceBulkActions{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.co-attendanceBulkActions .co-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:11px}
+.co-attendanceBulkHint{grid-column:1/-1;font-size:12px;opacity:.7;margin:-8px 0 0}
+@media(max-width:760px){.co-attendance .co-attendanceBulk{grid-template-columns:minmax(0,1fr);margin:12px!important;padding:16px!important;gap:18px!important}.co-attendanceBulkHeading,.co-attendanceBulkSessions,.co-attendanceBulkHint{grid-column:1}.co-attendanceBulkActions{flex-direction:column;align-items:stretch}.co-attendanceBulkActions .co-button{width:100%}.co-attendanceBulkSessions label{flex:1 1 65px}}
