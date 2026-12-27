@@ -4,6 +4,7 @@ import{createRoot}from'react-dom/client';
 import{Helmet,HelmetProvider}from'react-helmet-async';
 import { ArrowUpRight, Menu, X, ChevronRight, ChevronDown, ChevronLeft, Leaf, Users, Award, Microscope, Quote, Sparkles, ShieldCheck, Brain, MoveRight, Play, Heart, Radio, Globe2, BookOpen, Search, FileCheck, PenTool, Files, Target, Equal, Cpu, Handshake, GraduationCap } from 'lucide-react';
 import'./style.css';
+import'./homepagePremiumPreview.css';
 const CanopyApp=React.lazy(()=>import('./canopy/CanopyApp.jsx'));
 const VerifyCertificate=React.lazy(()=>import('./verification/VerifyCertificate.jsx'));
 
