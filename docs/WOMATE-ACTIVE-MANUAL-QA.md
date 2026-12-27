@@ -127,6 +127,18 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
+### Pre-launch design gate — Premium global UI/UX transformation (owner-requested; must precede admissions launch)
+
+**Purpose:** Elevate the existing WOMATE public website, CANOPY participant and staff journeys, and application/onboarding screens to a coherent premium, luxurious, internationally credible design **before public applications are activated**. This is a design/implementation and owner-acceptance gate, **not** a claim that the upgrade has been delivered. Do not renumber existing checkpoints or reopen approved content merely to change appearance.
+
+**Design benchmark references:** Apple (clarity, restraint and excellent typography), Google (intuitive information architecture and accessibility), Tesla (precision and product polish), Amazon (reliable, frictionless task completion), Airbnb (warmth and human-centred flows), leading international institutions (trust), and luxury editorial design (finesse, materiality, sophisticated layouts). These are quality benchmarks, not templates to imitate. Preserve WOMATE brand identity, approved programme content, and existing working features.
+
+**Scope:** Premium visual hierarchy, brand consistency, type, spacing, imagery, iconography, micro-interactions, responsive mobile/tablet/desktop layouts, light/dark modes, accessibility, navigation, application and onboarding forms, error/loading/empty states, and public-to-Canopy journey continuity. Protect performance and core functionality; no unrelated backend rewrites.
+
+**Acceptance:** Work through one numbered design test at a time with Where / What / Why and explicit Pass, Not yet tested, Failed plus feedback. Owner approves each test; close this gate only on explicit owner approval. Before activating admissions, confirm premium design gate closure plus existing functional launch requirements. Keep 08.005 and 10.012 as later regression/brand-audit checks, not substitutes for this pre-launch upgrade.
+
+**Sequencing:** Continue current 03.005 Test 3 through Test 6 and owner closure without interruption. Plan the premium design implementation and acceptance ahead of Release 04 launch/admissions; do not activate applications until this gate is explicitly approved.
+
 ## Release 04 — Production acceptance and launch
 
 ### 04.001 — Full participant journey.
