@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const base=Deno.env.get("SUPABASE_URL")||"";
-const service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
+const legacy=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";let service="";try{service=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}").default||""}catch{}service=service||legacy;
 const respond=(v:unknown,status=200)=>new Response(JSON.stringify(v),{status,headers:{"content-type":"application/json","access-control-allow-origin":"https://www.womate.org","access-control-allow-headers":"authorization,apikey,content-type","access-control-allow-methods":"POST,OPTIONS"}});
 async function rpc(name:string,args:unknown,token:string){const r=await fetch(base+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:service,Authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify(args)});const data=await r.json().catch(()=>null);if(!r.ok)throw Error(data?.message||"Database request failed");return data;}
 function encode(s:string){const bytes=new TextEncoder().encode(s);let binary="";for(const b of bytes)binary+=String.fromCharCode(b);return btoa(binary).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");}
