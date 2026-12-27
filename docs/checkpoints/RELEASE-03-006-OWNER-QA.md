@@ -7,9 +7,11 @@
 
 - **Test 1 — Sign-in and session access: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner confirmed normal sign-in, correct dashboard, session persistence after refresh, and no unexpected wrong-account redirect. Feedback: none provided. No independent browser evidence supplied. No application changes made.
 
+- **Test 2 — Sign-out and session termination: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner confirmed sign-out and protection against accessing private dashboard content afterward. Feedback: none provided. No independent browser evidence supplied. No application changes made.
+
 ## Active test queue — unfinished only
 
-- **Test 2 — Sign-out and session termination: NOT YET TESTED.**
+- **Test 3 — Invalid credentials and account enumeration resistance: NOT YET TESTED.**
 - Remaining tests: pending sequential definition and owner testing; do not pre-mark PASS.
 
 ## Acceptance discipline
