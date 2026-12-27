@@ -13,14 +13,14 @@ create table if not exists private.womate_meeting_report_delivery (
  unique(meeting_id,recipient_email,report_fingerprint)
 );
 revoke all on private.womate_meeting_report_delivery from public,anon,authenticated;
-create or replace function public.womate_meeting_report_queue(p_meeting uuid,p_recipients text[],p_fingerprint text)
+create or replace function public.womate_meeting_report_queue(p_meeting uuid,p_recipients text[])
 returns jsonb language plpgsql security definer set search_path='' as $$
-declare m record; v text; result jsonb:='[]'::jsonb;
+declare m record; v text; p_fingerprint text;
 begin
  if auth.uid() is null or not public.canopy_is_womate_admin(auth.uid()) then raise exception 'Administrator required';end if;
  select mt.id,mt.report,mt.title,mt.reported_at into m from private.womate_asia_partner_meetings mt join private.womate_asia_partner_outreach p on p.id=mt.partner_id where mt.id=p_meeting and p.cohort_key='she-leads-asia-c1-2027' for update of mt;
  if not found or m.report is null or m.reported_at is null then raise exception 'Saved report required';end if;
- if p_fingerprint is distinct from encode(extensions.digest(m.report::text,'sha256'),'hex') then raise exception 'Report changed; review recipients again';end if;
+ p_fingerprint:=encode(extensions.digest(m.report::text,'sha256'),'hex');
  if array_length(p_recipients,1) is null or array_length(p_recipients,1)>20 then raise exception 'Select 1–20 recipients';end if;
  foreach v in array p_recipients loop
   v:=lower(trim(v));
@@ -52,5 +52,5 @@ begin
 end $$;
 revoke all on function public.womate_meeting_report_claim(uuid),public.womate_meeting_report_finish(uuid,boolean,text,text) from public,anon,authenticated;
 grant execute on function public.womate_meeting_report_claim(uuid),public.womate_meeting_report_finish(uuid,boolean,text,text) to service_role;
-revoke all on function public.womate_meeting_report_queue(uuid,text[],text) from public,anon;
-grant execute on function public.womate_meeting_report_queue(uuid,text[],text) to authenticated;
+revoke all on function public.womate_meeting_report_queue(uuid,text[]) from public,anon;
+grant execute on function public.womate_meeting_report_queue(uuid,text[]) to authenticated;
