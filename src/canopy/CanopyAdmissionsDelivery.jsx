@@ -30,7 +30,7 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
   if(tester||loading||busy||!deletableSelected.length)return;
   if(!await confirmCanopy('Permanently delete '+deletableSelected.length+' selected completed delivery record(s)? This cannot be undone in Canopy. Pending and retrying messages will not be deleted.'))return;
   setBusy('delete');setNotice('');
-  try{const result=await deleteAdmissionsDelivery(cohortKey,deletableSelected,viewer.session);setSelected([]);setNotice((result?.deleted||0)+' delivery record(s) deleted.');await load()}
+  try{const result=await deleteAdmissionsDelivery(cohortKey,deletableSelected,viewer.session);if(result?.ok!==true||result.deleted!==deletableSelected.length)throw new Error('Deletion could not be verified. Refresh and retry.');const refreshed=await getAdmissionsEmailQueue(cohortKey,viewer.session);setMail(refreshed);setSelected([]);setNotice(result.deleted+' records permanently deleted. '+(refreshed?.archived_count??0)+' remain archived.')}
   catch(e){setNotice(e.message)}finally{setBusy('')}
  };
  const deletableArchived=(mail?.archived_latest||[]).filter(x=>archivedSelected.includes(x.id)&&['sent','failed','cancelled'].includes(x.status)).map(x=>x.id);
@@ -38,7 +38,7 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
   if(tester||loading||busy||!deletableArchived.length)return;
   if(!await confirmCanopy('Permanently delete '+deletableArchived.length+' selected archived delivery records? They will no longer be restorable in Canopy.'))return;
   setBusy('delete-archived');setNotice('');
-  try{const result=await deleteAdmissionsDelivery(cohortKey,deletableArchived,viewer.session);setArchivedSelected([]);setNotice((result?.deleted||0)+' archived delivery record(s) deleted.');await load()}
+  try{const result=await deleteAdmissionsDelivery(cohortKey,deletableArchived,viewer.session);if(result?.ok!==true||result.deleted!==deletableArchived.length)throw new Error('Deletion could not be verified. Refresh and retry.');const refreshed=await getAdmissionsEmailQueue(cohortKey,viewer.session);if(Number(refreshed?.archived_count)!==Number(result.remaining_archived))throw new Error('Deletion succeeded, but the archive count could not be verified. Refresh the page.');setMail(refreshed);setArchivedSelected([]);setNotice(result.deleted+' archived records permanently deleted. '+refreshed.archived_count+' remain archived.')}
   catch(e){setNotice(e.message)}finally{setBusy('')}
  };
  const enabled=Boolean(worker?.enabled&&worker?.worker_job_active);
