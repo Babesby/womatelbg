@@ -565,7 +565,7 @@ export async function getCanopyNotificationPage(session,cursor=null,cohort=null)
   const params=new URLSearchParams({select:NOTIFICATION_FIELDS,user_id:'eq.'+s.user.id,cleared_at:'is.null',order:'created_at.desc,id.desc',limit:'26'});
   if(cursor)params.set('or',`(created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id}))`);
   const cohortFilter=notificationCohortFilter(cohort);if(cohortFilter)params.set('cohortScope',cohortFilter);
-  const path='canopy_notifications?'+params.toString().replace(/&cohortScope=[^&]*/,cohortFilter?'&'+cohortFilter:'');
+  const path='canopy_notifications?'+params.toString().replace(/&cohortScope=[^&]*/,cohortFilter?'&'+(cursor&&cohortFilter.startsWith('or=')?'and=('+cohortFilter.replace(/^or=/,'or')+')':cohortFilter):'');
   const rows=await canopyReadCache.read(sessionScope(s),'notification-page',path,()=>rest(path,{token:s.access_token}));
   if(!Array.isArray(rows))throw new Error('Invalid notification response.');
   const items=rows.slice(0,25),last=items.at(-1);
