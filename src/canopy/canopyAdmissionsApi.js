@@ -72,3 +72,5 @@ export const revealSelectionScratch=token=>rpc('womate_reveal_selection_scratch'
 export const reopenDeclinedOffer=(applicationId,session)=>rpc('womate_admin_reopen_declined_offer',{p_application:applicationId},session);
 
 export const deleteAdmissionsDelivery=(cohortKey,ids,session)=>rpc('womate_admin_delete_delivery',{p_cohort:cohortKey,p_ids:ids},session);
+
+export const resendSelectionOffer=(cohortKey,queueId,session)=>rpc('womate_admin_resend_selection_offer',{p_cohort:cohortKey,p_queue:queueId},session);
