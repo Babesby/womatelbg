@@ -15,8 +15,14 @@
 
 - **Test 5 — Audit logging of denied privileged actions: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Owner accepted denial of unauthorised privileged access and corresponding audit entry; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
 
+- **Test 6 — Final staff/admin audit trail stability: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Owner accepted final audit trail stability and normal administrator dashboard operation; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
+
 ## Active owner QA — unfinished only
 
-- **Test 6 — Final staff/admin audit trail stability: NOT YET TESTED.**
+None. All six tests are individually CLOSED / PASS. **Release 03.007 remains OPEN pending explicit owner approval for formal release closure.**
 
 Proceed one test at a time. Archive each owner PASS immediately and remove it from active testing. Investigate only reported failures. Master 03.005 and 03.006 remain formally closed.
+
+## Release closure gate
+
+All six owner-reported PASS results are individually archived and removed from active testing. **Do not formally close release 03.007, update the master closure ledger, or advance to another release until the owner explicitly approves release-level closure.**
