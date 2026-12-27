@@ -13,9 +13,11 @@
 
 - **Test 4 — Password reset and account recovery protection: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner reported PASS for the password reset and recovery protection check. Feedback: none provided. No independent browser evidence supplied; no application changes made.
 
+- **Test 5 — MFA availability and verification enforcement: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner reported PASS for MFA availability and verification enforcement. Feedback: none provided. No independent browser evidence supplied; no application changes made.
+
 ## Active test queue — unfinished only
 
-- **Test 5 — MFA availability and verification enforcement: NOT YET TESTED.**
+- **Test 6 — Session expiry and reauthentication: NOT YET TESTED.**
 - Remaining tests: pending sequential definition and owner testing; do not pre-mark PASS.
 
 ## Acceptance discipline
