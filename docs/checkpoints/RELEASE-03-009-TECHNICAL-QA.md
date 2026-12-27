@@ -38,3 +38,20 @@
 5. Record provider, scope, responsible responder, escalation procedure, timestamps and owner acceptance before archiving Test 1.
 
 **Current gate: 03.009 Test 1 remains IN PROGRESS / NOT YET VERIFIED; release OPEN.**
+
+## Hosting confirmation and safest monitoring approach — 27 Dec 2026
+
+- Owner confirms **Vercel** as production host. Supabase remains the connected backend.
+- Read-only inspection of `cron.job` shows six active scheduled jobs for application operations (deletion, finance snapshot, cohort workflow, email queue, matching, graduation). None is established as a dedicated production error alerting job. No jobs were altered.
+- Existing Supabase unified logs remain available. Attempted fetch of conventional `.github/workflows/monitoring.yml` and `api/health.js` returned 404; this is not proof that no monitoring or health endpoint exists elsewhere.
+- Vercel project settings, alerts, notification delivery and production function logs are **not accessible through currently connected tools**. Do not claim they are absent or configured.
+
+### Low-risk implementation decision
+1. **First preference:** inspect existing Vercel project Observability/Logs/Notifications and any configured incident or monitoring integration; reuse supported native alerts and existing team notification destinations if available. No new database cron job or dependency by default.
+2. Check that monitoring covers production deployment/runtime errors and availability, with defined severity, owner, notification channel and escalation. Supabase logs are a separate backend evidence stream; Vercel alerts alone do not prove backend alert coverage.
+3. If native Vercel alerts are unavailable on the current plan, propose a minimal no-cost-compatible external uptime check with a single approved destination, only after owner approval and confirmation of provider limitations; do not promise comprehensive runtime error coverage from uptime checks.
+4. Use one non-disruptive provider test-notification function where available; do not deliberately crash production or insert sensitive data into logs.
+5. Archive Test 1 only after evidence of actual configured alerts, delivery and ownership. **Current status: NOT YET VERIFIED; 03.009 OPEN.**
+
+### Only manual step currently required
+An authorised Vercel team member must inspect the WOMATE production project's monitoring/notification settings and provide a redacted screenshot or textual summary of configured alerts and destinations, plus whether a provider test notification can be sent. Do not share API keys, credentials, private logs, or personal data. If the provider has no supported alert feature, report that rather than marking PASS.
