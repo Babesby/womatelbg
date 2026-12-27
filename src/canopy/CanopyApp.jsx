@@ -625,7 +625,7 @@ const manager=canManageCanopy(viewer);
   <div className="canopySideBottom"><small>{courseAdmin?'WOMATE COURSES':manager?'WOMATE OPERATIONS':isCanopyOperationsStaff(viewer)?'WOMATE DELIVERY TEAM':tester?(testerRuntime?'TESTER · SHE LEADS CLIMATE MENTORSHIP':'PROGRAMME EXPLORATION'):runtimeCohort?'SHE LEADS CLIMATE MENTORSHIP':CANOPY_BRAND.programme}</small><b>{courseAdmin?'Independent learning workspace':manager?'All WOMATE programmes · Switch workspace in header':isCanopyOperationsStaff(viewer)?teamRoleLabel(viewer.staffAccess?.role):tester?(testerRuntime?canopyTesterCohortLabel(testerCohort)+' · unrestricted':'All modules · all assignments · unrestricted'):runtimeCohort?(runtimeCohort.cohort_key==='she-leads-asia-c1-2027'?'Cohort 1 · 2027 · Asia':'Cohort 3 · 2027 · Africa'):CANOPY_BRAND.cohort}</b></div>
  </aside>{focusLesson&&<nav className="clf-rail" aria-label="Compact Canopy navigation"><button type="button" onClick={()=>setOpen(true)} aria-label="Expand navigation" title="Expand navigation"><Leaf size={25}/></button>{learnerItems.filter(([p])=>['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources','/canopy/portfolio','/canopy/help'].includes(p)).map(([p,n,I])=><button type="button" key={p} aria-label={n} title={n} aria-current={p==='/canopy/course/she-leads'?'page':undefined} onClick={()=>{go(p);setOpen(false)}}><I size={22}/></button>)}<button type="button" aria-label="Expand full navigation" title="Expand full navigation" onClick={()=>setOpen(true)}><ChevronRight size={22}/></button></nav>}</>
 }
-function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohort=null,workspaceSwitcher=null}){
+function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohort=null,notificationCohort=null,workspaceSwitcher=null}){
  const[open,setOpen]=useState(false);
  const[sidebarCollapsed,setSidebarCollapsed]=useState(false);
  const[unread,setUnread]=useState(0);
@@ -648,7 +648,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
    lastRequest=Date.now();
    loading=true;
    try{
-    const count=await getUnreadNotificationCount(viewer?.session,viewer?.profile?.role==='admin'?adminCohort?.cohort_key:(viewer?.runtimeCohort?.cohort_key||null));
+    const count=await getUnreadNotificationCount(viewer?.session,notificationCohort);
     if(live)setUnread(Number(count)||0);
    }catch{}finally{loading=false;if(pendingChange&&live){pendingChange=false;run({type:'canopy:notifications-changed'})}}
   }
@@ -664,7 +664,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
    window.removeEventListener('focus',run);
    document.removeEventListener('visibilitychange',run);
   };
- },[viewer?.session?.access_token,adminCohort?.cohort_key,viewer?.runtimeCohort?.cohort_key]);
+ },[viewer?.session?.access_token,notificationCohort]);
  // Warm only the authorized Asia recruitment JavaScript while the admin is idle.
  useEffect(()=>{
   if(!manager||viewer?.profile?.role!=='admin'||adminCohort?.cohort_key!=='she-leads-asia-c1-2027')return;
@@ -1742,7 +1742,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(!active&&!['/canopy/profile','/canopy/notifications','/canopy/help','/canopy/certificate','/canopy/rollover','/canopy/graduate-opportunities','/canopy/alumni-checkin'].includes(path))content=<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;
  else if(path==='/canopy/course/she-leads')content=<CourseOverview progress={progress} tester={tester}/>;
  else if(path==='/canopy/canvas')content=<CanopyCanvas viewer={viewer}/>;
- else if(path==='/canopy/notifications')content=<CanopyNotifications viewer={viewer} cohortKey={viewer?.profile?.role==='admin'?adminCohortKey:(viewer?.runtimeCohort?.cohort_key||null)}/>;
+ else if(path==='/canopy/notifications')content=<CanopyNotifications viewer={viewer} cohortKey={viewer?.profile?.role==='admin'?adminCohortKey:(tester?testerCohortKey:(runtimeCohort?.cohort_key||'2026'))}/>;
  else if(path==='/canopy/graduate-opportunities')content=<CanopyGraduateOpportunities viewer={viewer} tester={tester}/>;
  else if(path==='/canopy/rollover')content=<CanopyRolloverOffer viewer={viewer}/>;
  else if(path==='/canopy/help')content=<Suspense fallback={<main className="canopyHelp"><div className="canopyHelpLazyState">Opening Help & complaints…</div></main>}><CanopyHelp viewer={viewer}/></Suspense>;
@@ -1769,5 +1769,5 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     onCourses={go}
     onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key)||key===testerCohortKey)return;setCanopyTesterCohort(key);setTesterSelection(key);const shared=['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/alumni-checkin','/canopy/canvas','/canopy/opportunity-board','/canopy/funding','/canopy/profile','/canopy/notifications'];if(!shared.includes(path))go(path.startsWith('/canopy/course/she-leads/')?'/canopy/course/she-leads':'/canopy/classroom')}}/>
   :null;
- return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={selectedAdminCohort} workspaceSwitcher={workspaceSwitcher}><React.Fragment key={tester?testerCohortKey:undefined}>{content}</React.Fragment></LearnerShell>{learnerRuntimeCohort&&['active','completed'].includes(learnerRuntimeCohort.membership_status)&&['she-leads-asia-c1-2027','she-leads-climate-c3-2027'].includes(learnerRuntimeCohort.cohort_key)&&<GraduationFeedbackGate key={learnerRuntimeCohort.cohort_key+':'+viewer.user.id} viewer={viewer} cohortKey={learnerRuntimeCohort.cohort_key}/>}</>
+ return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={selectedAdminCohort} notificationCohort={viewer?.profile?.role==='admin'?adminCohortKey:(tester?testerCohortKey:(runtimeCohort?.cohort_key||'2026'))} workspaceSwitcher={workspaceSwitcher}><React.Fragment key={tester?testerCohortKey:undefined}>{content}</React.Fragment></LearnerShell>{learnerRuntimeCohort&&['active','completed'].includes(learnerRuntimeCohort.membership_status)&&['she-leads-asia-c1-2027','she-leads-climate-c3-2027'].includes(learnerRuntimeCohort.cohort_key)&&<GraduationFeedbackGate key={learnerRuntimeCohort.cohort_key+':'+viewer.user.id} viewer={viewer} cohortKey={learnerRuntimeCohort.cohort_key}/>}</>
 }
