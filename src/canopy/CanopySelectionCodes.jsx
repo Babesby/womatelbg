@@ -1,5 +1,5 @@
 import {confirmCanopy} from './canopyDialogs.js';
-import {RefreshCw} from "lucide-react";
+import {RefreshCw,Trash2} from "lucide-react";
 import {OperationsRecords,OperationsTabs} from './CanopyOperationsUI';
 ﻿import React,{useEffect,useState}from'react';
 
@@ -198,6 +198,18 @@ export default function CanopySelectionCodes({session,cohort=null}){
     }
   };
 
+  const deleteRevoked=async row=>{
+    if(row.status!=='revoked'||busy)return;
+    if(!await confirmCanopy('Permanently delete the revoked selection code ending '+(row.code_hint||'unknown')+' for '+row.email+'? This cannot be undone. Active codes will not be affected.'))return;
+    setBusy(row.id);setMsg('');
+    try{
+      const result=await rpc(session,'womate_admin_delete_revoked_selection_code',{p_id:row.id});
+      if(!result?.ok||result.deleted!==1)throw Error('Deletion could not be verified.');
+      setMsg('Revoked selection code deleted for '+row.email+'.');
+      await load();
+    }catch(e){setMsg(e.message)}finally{setBusy('')}
+  };
+
   const copy=async()=>{
     if(!generated?.selection_code)return;
 
@@ -261,7 +273,7 @@ export default function CanopySelectionCodes({session,cohort=null}){
         </form>
       </section>}
 
-      {tab==='register'&&<OperationsRecords className="co-teamRecords" key={filter} loading={loading} empty={displayRows.length?'No matching codes':'No learner codes yet'} searchLabel="Search learner codes" rows={displayRows.filter(r=>filter==='all'||r.status===filter)} columns={[{label:'Learner',key:'full_name'},{label:'Email',key:'email'},{label:'Status',key:'status'},{label:'Code hint',key:'code_hint'},{label:'Action',render:row=>row.status==='active'&&<div className="co-actions"><button className="co-button" disabled={busy===row.id} onClick={()=>regenerate(row)}>Regenerate</button><button className="co-button" disabled={busy===row.id} onClick={()=>revoke(row)}>Revoke</button></div>}]} filters={<select aria-label="Status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All statuses</option>{[...new Set(displayRows.map(r=>r.status))].map(x=><option key={x}>{x}</option>)}</select>} toolbar={<div className="co-toolbarActions"><button type="button" className="co-button co-iconButton" title="Refresh codes" aria-label="Refresh codes" onClick={load} disabled={loading}><RefreshCw size={17}/></button></div>}/>}
+      {tab==='register'&&<OperationsRecords className="co-teamRecords" key={filter} loading={loading} empty={displayRows.length?'No matching codes':'No learner codes yet'} searchLabel="Search learner codes" rows={displayRows.filter(r=>filter==='all'||r.status===filter)} columns={[{label:'Learner',key:'full_name'},{label:'Email',key:'email'},{label:'Status',key:'status'},{label:'Code hint',key:'code_hint'},{label:'Action',render:row=>row.status==='active'?<div className="co-actions"><button className="co-button" disabled={Boolean(busy)} onClick={()=>regenerate(row)}>Regenerate</button><button className="co-button" disabled={Boolean(busy)} onClick={()=>revoke(row)}>Revoke</button></div>:row.status==='revoked'?<button type="button" className="co-button co-danger co-iconButton" aria-label={'Delete revoked selection code for '+row.email} title="Permanently delete revoked code" disabled={Boolean(busy)} onClick={()=>deleteRevoked(row)}><Trash2 size={16}/></button>:null}]} filters={<select aria-label="Status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All statuses</option>{[...new Set(displayRows.map(r=>r.status))].map(x=><option key={x}>{x}</option>)}</select>} toolbar={<div className="co-toolbarActions"><button type="button" className="co-button co-iconButton" title="Refresh codes" aria-label="Refresh codes" onClick={load} disabled={loading}><RefreshCw size={17}/></button></div>}/>}
 
 
     </main>
