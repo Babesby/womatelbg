@@ -145,3 +145,5 @@ export const sendModuleCommunication=(cohort,module,users,kind,subject,message,s
 export const spotlightRequest=(method,body,s)=>rpc(method,body,s);
 
 export const getAsiaDocumentHistory=(id,s)=>rpc('womate_asia_document_history',{p_id:id},s);
+
+export const deleteCanopyCorrespondence=(cohort,ids,session)=>rpc('canopy_admin_delete_correspondence',{p_cohort_key:cohort,p_ids:ids},session);
