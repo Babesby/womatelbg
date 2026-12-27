@@ -21,12 +21,12 @@ Essential read-only review completed with no demonstrated critical blocker. Pres
 
 - **03.005 Test 1 — Access and cohort isolation: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot.
 - **03.005 Test 2 — Staff and administrator permissions: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot.
+- **03.005 Test 3 — Cross-cohort data boundaries: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Owner confirms correct cohort separation; no independent browser verification claimed.
 
 ## Active owner QA steps (only unfinished)
 
-- **Test 3 — Cross-cohort data boundaries: Not yet tested.**
 - **Test 4: Not yet tested.**
 - **Test 5: Not yet tested.**
 - **Test 6: Not yet tested.**
 
-Do not reopen Tests 1 or 2 absent a concrete regression. The parent 03.005 release stays open until its remaining tests are accepted and the owner approves closure.
+Do not reopen Tests 1–3 absent a concrete regression. The parent 03.005 release stays open until its remaining tests are accepted and the owner approves closure.
