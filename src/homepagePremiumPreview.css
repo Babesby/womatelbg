@@ -5,8 +5,8 @@
 .hero-home{background:radial-gradient(circle at 76% 18%,rgba(198,255,82,.12),transparent 32%),linear-gradient(125deg,#0a3b37,#0b4943 75%,#0a3531);min-height:min(820px,100svh);padding-top:clamp(130px,13vw,170px);padding-bottom:75px}
 .hero-home .heroTop{max-width:1500px;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(22px,4vw,75px)}
 .hero-home .heroCopy{padding:clamp(10px,2vw,30px) 0;position:relative}
-.hero-home .heroCopy:before{content:"WOMATE  /  WOMEN IN CLIMATE";display:block;color:#c6ff52;font-size:10px;font-weight:800;letter-spacing:.2em;margin-bottom:28px}
-.hero-home h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(50px,6.4vw,103px);font-weight:400;letter-spacing:-.065em;line-height:1.035;max-width:840px;text-wrap:balance}
+
+.hero-home h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(50px,6.4vw,103px);font-weight:600;letter-spacing:-.052em;line-height:1.035;max-width:840px;text-wrap:balance}
 .hero-home .actions{margin-top:37px;gap:13px;flex-wrap:wrap}
 .hero-home .actions .pill{min-height:50px;padding:15px 23px;border-radius:6px;font-size:12px;letter-spacing:.005em;transition:transform .2s ease,box-shadow .2s ease}
 .hero-home .actions .pill:hover{transform:translateY(-2px)}
@@ -24,13 +24,13 @@ body:has(.hero-home) .programmeIntro h3,
 body:has(.hero-home) .impactCopy h3,
 body:has(.hero-home) .voices h3,
 body:has(.hero-home) .partner h3,
-body:has(.hero-home) .ctaBand h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.048em;line-height:1.1;text-wrap:balance}
+body:has(.hero-home) .ctaBand h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.038em;line-height:1.1;text-wrap:balance}
 body:has(.hero-home) .manifesto h3{font-size:clamp(40px,5.2vw,74px)}
 body:has(.hero-home) .manifesto .lead{line-height:1.9}
 body:has(.hero-home) .programGrid{gap:18px}
 body:has(.hero-home) .program{border-radius:9px;box-shadow:0 10px 34px rgba(7,43,37,.07);transition:transform .25s ease,box-shadow .25s ease}
 body:has(.hero-home) .program:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(7,43,37,.15)}
-body:has(.hero-home) .program h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.04em}
+body:has(.hero-home) .program h4{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.03em}
 body:has(.hero-home) .impactPhoto{border-radius:10px}
 body:has(.hero-home) .globalFooter{background-color:#082d29}
 body:has(.hero-home) :is(a,button,input,select,textarea):focus-visible{outline:3px solid #7bba2c;outline-offset:4px}
@@ -44,7 +44,7 @@ body:has(.hero-home) :is(a,button,input,select,textarea):focus-visible{outline:3
 }
 @media(max-width:600px){
  .hero-home{padding:112px 20px 42px}
- .hero-home .heroCopy:before{font-size:9px;letter-spacing:.15em;margin-bottom:19px}
+ 
  .hero-home h1{font-size:clamp(43px,12vw,64px);line-height:1.07}
  .hero-home .actions{margin-top:25px;gap:9px}
  .hero-home .actions .pill{min-height:48px;padding:12px 15px;font-size:11px}
@@ -56,3 +56,8 @@ body:has(.hero-home) :is(a,button,input,select,textarea):focus-visible{outline:3
 @media(prefers-reduced-motion:reduce){
  .hero-home .actions .pill,body:has(.hero-home) .program{transition:none!important;transform:none!important}
 }
+
+/* Owner review refinements: fuller editorial weight, no generated hero eyebrow. */
+@media(min-width:601px) and (max-width:1100px){.hero-home{padding-top:clamp(115px,12vw,145px)}.hero-home .heroTop{gap:clamp(18px,3vw,36px)}.hero-home h1{font-size:clamp(46px,6.5vw,72px)}.hero-home .heroVisual{height:clamp(370px,45vw,510px)}body:has(.hero-home) .programGrid{gap:12px}}
+@media(max-width:600px){.hero-home .heroTop{width:100%;min-width:0}.hero-home .heroCopy,.hero-home .actions{max-width:100%;min-width:0}.hero-home h1{font-weight:600;overflow-wrap:break-word}.hero-home .actions .pill{max-width:100%;white-space:normal;text-align:center}.hero-home .heroVisual{max-width:100%;overflow:hidden}}
+@media(max-width:375px){.hero-home{padding-left:16px;padding-right:16px}.hero-home h1{font-size:clamp(38px,11vw,44px)}.hero-home .actions{align-items:stretch}.hero-home .actions .pill{width:100%;justify-content:center}}
