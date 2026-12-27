@@ -1,3 +1,4 @@
+import useCanopyInlineFeedback from './useCanopyInlineFeedback';
 import {isLongLesson} from './canopyLessonAudio.js';
 import {confirmCanopy} from './canopyDialogs.js';
 const CanopyStaffHandbooks=canopyDeferred(()=>import('./CanopyStaffHandbooks'));
@@ -1543,6 +1544,7 @@ function CanopyLearningGuide({path,viewer}){
 }
 
 export default function CanopyApp({path:appPath}){
+ useCanopyInlineFeedback();
  const hasBooted=useRef(false);const snapshotRequest=useRef(new Map());const snapshotRevision=useRef(0);const loadSeq=useRef(0);const lastHiddenAt=useRef(0);const path=appPath||route();const[loading,setLoading]=useState(true);const[mfaRequired,setMfaRequired]=useState(false);const[bootstrapError,setBootstrapError]=useState('');const[viewer,setViewer]=useState(null);const[progress,setProgress]=useState([]);const[submissions,setSubmissions]=useState([]);const[snapshot,setSnapshot]=useState(null);const[staffDashboard,setStaffDashboard]=useState(null);const[adminCohorts,setAdminCohorts]=useState([]);const[cohortCatalogStatus,setCohortCatalogStatus]=useState('loading');const[testerSelection,setTesterSelection]=useState(getCanopyTesterCohort);const[adminCohortKey,setAdminCohortKey]=useState(()=>{try{return localStorage.getItem('canopy_admin_cohort_key')||LEGACY_CANOPY_COHORT}catch{return LEGACY_CANOPY_COHORT}});
  useEffect(()=>{applyCanopyTheme(getCanopyTheme(),{persist:false});try{sessionStorage.removeItem('womate_canopy_tester_cohort')}catch{}},[]);
  const load=async()=>{setBootstrapError('');const seq=++loadSeq.current;const isCurrent=()=>seq===loadSeq.current;const session=getStoredSession();if(!session){if(!isCurrent())return;setMfaRequired(false);setViewer(null);setProgress([]);setSubmissions([]);setSnapshot(null);setStaffDashboard(null);setLoading(false);return}try{
