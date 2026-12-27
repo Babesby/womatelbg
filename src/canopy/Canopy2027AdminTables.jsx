@@ -99,8 +99,8 @@ export function AdminResourceList({title,description,rows=[],kind='missions',bus
 export function AdminMailList({rows=[],busy=false,selected=[],onSelectionChange=null,archived=false,hideHeader=false}){
  const [query,setQuery]=useState(''),[status,setStatus]=useState('all'),[limit,setLimit]=useState(25);
  const filtered=rows.filter(r=>(status==='all'||r.status===status)&&(!query||clean(r.recipient_email).includes(clean(query))||clean(r.template_key).includes(clean(query))));
- return <section className="c27-list" aria-label="Recent admissions emails">
-  {!hideHeader&&<div className="c27-mailHeader"><div><h2>{archived?'Archived delivery records':'Admissions delivery ledger'}</h2><p>Manage email delivery records for this cohort.</p></div><span className="c27-total">{filtered.length} of {rows.length}</span></div>}
+ return <section className="c27-list c27-deliveryList" aria-label={archived?"Archived admissions emails":"Recent admissions emails"}>
+  {!hideHeader&&<div className="c27-mailHeader"><div className="c27-mailHeadingText"><h2>{archived?'Archived delivery records':'Admissions delivery ledger'}</h2><p>Manage email delivery records for this cohort.</p></div><span className="c27-total">{filtered.length} of {rows.length}</span></div>}
   <div className="c27-mailToolbar">
    <div className="c27-mailFilterRow">
     <label className="c27-mailSearch"><span>Search records</span><input type="search" placeholder="Recipient or message" value={query} onChange={e=>{setQuery(e.target.value);setLimit(25)}}/></label>
