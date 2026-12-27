@@ -581,10 +581,10 @@ export async function getUnreadNotificationCount(session,cohort=null){
     return Number(total);
   });
 }
-export async function markAllNotificationsRead(session,{minimal=false}={}){
+export async function markAllNotificationsRead(session,{minimal=false,cohort='2026'}={}){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
-  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&read_at=is.null`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{read_at:new Date().toISOString()}});
+  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&read_at=is.null&${notificationCohortFilter(cohort)}`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{read_at:new Date().toISOString()}});
   canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
   window.dispatchEvent(new Event('canopy:notifications-changed'));
   return result;
@@ -606,11 +606,11 @@ export async function clearNotification(session,id,{minimal=false}={}){
   window.dispatchEvent(new Event('canopy:notifications-changed'));
   return result;
 }
-export async function clearAllNotifications(session,{minimal=false}={}){
+export async function clearAllNotifications(session,{minimal=false,cohort='2026'}={}){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   const now=new Date().toISOString();
   canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
-  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&cleared_at=is.null`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{cleared_at:now,read_at:now}});
+  const result=await rest(`canopy_notifications?user_id=eq.${s.user.id}&cleared_at=is.null&${notificationCohortFilter(cohort)}`,{token:s.access_token,method:'PATCH',prefer:minimal?'return=minimal':'return=representation',body:{cleared_at:now,read_at:now}});
   canopyReadCache.invalidate(sessionScope(s),['notification-count','notification-page']);
   window.dispatchEvent(new Event('canopy:notifications-changed'));
   return result;
