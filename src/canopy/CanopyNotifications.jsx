@@ -29,7 +29,7 @@ export default function CanopyNotifications({viewer,cohortKey=null}){
     setMsg('');
     const target=String(n.link||'').trim();
     // A notification without a destination is still a message: show its full content.
-    if(!target){setFullMessages(v=>({...v,[n.id]:true}));setExpanded(v=>({...v,[n.id]:true}));try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}return;}
+    if(!target||target==='/canopy/notifications'||target==='/canopy/notifications/'){setFullMessages(v=>({...v,[n.id]:true}));setExpanded(v=>({...v,[n.id]:true}));try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}return;}
     try{
       const u=new URL(target,window.location.origin);
       if(!['http:','https:'].includes(u.protocol))throw Error('Unsupported notification link.');
