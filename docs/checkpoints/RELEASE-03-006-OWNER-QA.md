@@ -9,9 +9,11 @@
 
 - **Test 2 — Sign-out and session termination: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner confirmed sign-out and protection against accessing private dashboard content afterward. Feedback: none provided. No independent browser evidence supplied. No application changes made.
 
+- **Test 3 — Invalid credentials and account enumeration resistance: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner confirmed incorrect credentials are rejected, fictional-email sign-in does not reveal account existence, and the sign-in page remains usable. Feedback: none provided. No independent browser evidence supplied. No application changes made.
+
 ## Active test queue — unfinished only
 
-- **Test 3 — Invalid credentials and account enumeration resistance: NOT YET TESTED.**
+- **Test 4 — Password reset and recovery protection: NOT YET TESTED.**
 - Remaining tests: pending sequential definition and owner testing; do not pre-mark PASS.
 
 ## Acceptance discipline
