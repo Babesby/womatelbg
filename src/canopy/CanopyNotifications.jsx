@@ -27,7 +27,9 @@ export default function CanopyNotifications({viewer,cohortKey=null}){
   async function markOne(n){setBusy(true);setMsg('');try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}finally{setBusy(false)}}
   async function open(n){
     setMsg('');
-    const target=String(n.link||'').trim();
+    const rawTarget=String(n.link||'').trim();
+    // Legacy complaint notifications pointed to a route that does not exist.
+    const target=rawTarget.replace(/^\/canopy\/manage\/complaints(?=[?#]|$)/,'/canopy/manage/communications#complaints');
     // A notification without a destination is still a message: show its full content.
     if(!target||target==='/canopy/notifications'||target==='/canopy/notifications/'){setFullMessages(v=>({...v,[n.id]:true}));setExpanded(v=>({...v,[n.id]:true}));try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}return;}
     try{
