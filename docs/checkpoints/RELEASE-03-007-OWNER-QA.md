@@ -11,8 +11,10 @@
 
 - **Test 3 — Audit log access restrictions: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Owner accepted restricted audit-log access for participant, staff and administrator roles; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
 
+- **Test 4 — Audit record integrity and persistence: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Owner accepted audit record persistence and integrity checks; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
+
 ## Active owner QA — unfinished only
 
-- **Test 4 — Audit record integrity and persistence: NOT YET TESTED.**
+- **Test 5 — Audit logging of denied privileged actions: NOT YET TESTED.**
 
 Proceed one test at a time. Archive each owner PASS immediately and remove it from active testing. Investigate only reported failures. Master 03.005 and 03.006 remain formally closed.
