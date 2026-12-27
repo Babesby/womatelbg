@@ -11,9 +11,11 @@
 
 - **Test 3 — Private file access after sign-out and reauthentication: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted protected document-page access after sign-out and restored access to unchanged private test file following authorised reauthentication. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
 
+- **Test 4 — Private document metadata and personal information visibility: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted appropriate document metadata visibility and protection of associated personal information from unauthorised test accounts. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
+
 ## Active test queue — unfinished only
 
-- **Test 4 — Private document metadata and personal information visibility: NOT YET TESTED.**
+- **Test 5 — Private upload ownership and cross-account isolation: NOT YET TESTED.**
 
 ## Acceptance discipline
 
