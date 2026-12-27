@@ -1,0 +1,5 @@
+create or replace function public.womate_asia_partner_list(p_country text default '',p_offset integer default 0) returns jsonb language plpgsql stable security definer set search_path='' as $$
+begin
+ if auth.uid() is null or not public.canopy_is_womate_admin(auth.uid()) then raise exception 'Administrator required';end if;
+ return coalesce((select jsonb_agg(to_jsonb(q)||jsonb_build_object('history',coalesce((select jsonb_agg(to_jsonb(h) order by h.created_at desc) from (select id,stage,note,created_at from private.womate_asia_partner_outreach_events where partner_id=q.id order by created_at desc limit 10) h),'[]'::jsonb))) from (select * from private.womate_asia_partner_outreach where cohort_key='she-leads-asia-c1-2027' and (coalesce(trim(p_country),'')='' or lower(country)=lower(trim(p_country))) order by next_action asc nulls last,updated_at desc,id limit 50 offset greatest(0,coalesce(p_offset,0))) q),'[]'::jsonb);
+end $$;
