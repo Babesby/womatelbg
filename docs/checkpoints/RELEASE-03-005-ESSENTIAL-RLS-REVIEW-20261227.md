@@ -24,10 +24,12 @@ Essential read-only review completed with no demonstrated critical blocker. Pres
 - **03.005 Test 3 — Cross-cohort data boundaries: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Owner confirms correct cohort separation; no independent browser verification claimed.
 - **03.005 Test 4 — Unauthorised access protection: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Covers sign-out, protection of private records after logout, and normal sign-in recovery; owner-reported, not independently browser-verified.
 - **03.005 Test 5 — Privileged actions and permission boundaries: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Covers participant restriction and authorised staff management actions; owner-reported, not independently browser-verified.
+- **03.005 Test 6 — Final cohort access and stability check: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Covers dashboard, assigned courses/content loading and sign-out; owner-reported, not independently browser-verified.
 - **03.005 Test 5 — Privileged actions and permission boundaries: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Covers participant restriction and authorised staff actions; owner-reported, not independently browser-verified.
 
 ## Active owner QA steps (only unfinished)
 
-- **Test 6: Not yet tested.**
+None — all six tests passed; awaiting explicit release-level closure approval.
 
-Do not reopen Tests 1–5 absent a concrete regression. The parent 03.005 release stays open until its remaining tests are accepted and the owner approves closure.
+
+All six owner QA tests are CLOSED / PASS and archived. **Master release 03.005 remains OPEN pending explicit owner approval to close the release.** Do not reopen Tests 1–6 absent a concrete regression; do not advance to 03.006 without release closure.
