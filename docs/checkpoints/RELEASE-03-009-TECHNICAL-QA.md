@@ -20,3 +20,21 @@
 
 ### Decision
 **Test 1: NOT YET VERIFIED / technical inspection in progress.** Do not archive as PASS or advance to Test 2 until evidence and owner acceptance. No configuration or application changes made.
+
+## Follow-up technical investigation — 27 Dec 2026
+
+- Owner cannot confirm whether automated alerts are configured. **Owner answer: UNKNOWN**, not PASS/FAIL.
+- Additional read-only Supabase SQL confirms `pg_cron`, `pg_net`, and `supabase_vault` extensions installed. Extension availability **does not** prove an alert job, notification recipient, or delivery.
+- No table names matching incident, alert, monitor or backup were found in accessible `information_schema.tables` query. This is **not** proof no external monitoring exists.
+- GitHub `package.json` shows Vite/React dependencies and build audit scripts, but no listed Sentry client dependency. `vercel.json` confirms a Vercel deployment configuration; it does not establish alerting settings.
+- GitHub code search for `alert`, `cron`, `monitoring`, `sentry`, `incident`, `backup` returned no indexed results; negative code-search results are inconclusive.
+- Supabase log ingestion remains confirmed. **Automatic production error notification: NOT VERIFIED.** Do not claim implementation or PASS. No production changes made.
+
+### Implementation plan (not executed)
+1. Inventory existing Vercel/Supabase monitoring and notification rules; avoid duplicate services and unnecessary costs.
+2. Define actionable error thresholds and minimum alert routing for production failures, auth/storage outages and database availability; use redacted summaries and no PII in alert messages.
+3. Configure alerting through an approved supported provider only after confirming owner/team destination, free-tier implications and credentials.
+4. Perform one controlled, non-disruptive test notification; collect receipt time, routing and acknowledgement evidence. Never generate a production outage.
+5. Record provider, scope, responsible responder, escalation procedure, timestamps and owner acceptance before archiving Test 1.
+
+**Current gate: 03.009 Test 1 remains IN PROGRESS / NOT YET VERIFIED; release OPEN.**
