@@ -1453,7 +1453,7 @@ const[path,setPath]=useState(normalizePath);
 
 useEffect(()=>{
  const commitRoute=nextPath=>{
-  const next=(nextPath||normalizePath()).replace(/\/$/,'')||'/';
+  const next=new URL(nextPath||normalizePath(),window.location.origin).pathname.replace(/\/$/,'')||'/';
   flushSync(()=>setPath(current=>current===next?current:next));
  };
 
