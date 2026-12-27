@@ -7,8 +7,10 @@
 
 - **Test 1 — Staff and administrator role access: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Staff/admin role access accepted by owner; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
 
+- **Test 2 — Audit logging of authorised staff actions: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Owner accepted audit logging of authorised staff actions; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
+
 ## Active owner QA — unfinished only
 
-- **Test 2 — Audit log creation for authorised staff actions: NOT YET TESTED.**
+- **Test 3 — Audit log access restrictions: NOT YET TESTED.**
 
 Proceed one test at a time. Archive each owner PASS immediately and remove it from active testing. Investigate only reported failures. Master 03.005 and 03.006 remain formally closed.
