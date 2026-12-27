@@ -1,0 +1,14 @@
+# WOMATE Canopy master 03.007 — Sequential owner QA
+
+**Scope:** Staff/administrator permissions and audit logging.
+**Release status:** OPEN — owner closure approval required after remaining tests.
+
+## Closed owner QA tests — archived, not active
+
+- **Test 1 — Staff and administrator role access: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Staff/admin role access accepted by owner; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
+
+## Active owner QA — unfinished only
+
+- **Test 2 — Audit log creation for authorised staff actions: NOT YET TESTED.**
+
+Proceed one test at a time. Archive each owner PASS immediately and remove it from active testing. Investigate only reported failures. Master 03.005 and 03.006 remain formally closed.
