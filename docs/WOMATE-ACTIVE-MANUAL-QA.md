@@ -61,17 +61,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 03.005 — RLS, privileged functions and cohort isolation.
-
-- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
 ### 03.006 — MFA, account takeover prevention and session security.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
@@ -137,7 +126,7 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 **Acceptance:** Work through one numbered design test at a time with Where / What / Why and explicit Pass, Not yet tested, Failed plus feedback. Owner approves each test; close this gate only on explicit owner approval. Before activating admissions, confirm premium design gate closure plus existing functional launch requirements. Keep 08.005 and 10.012 as later regression/brand-audit checks, not substitutes for this pre-launch upgrade.
 
-**Sequencing:** Continue current 03.005 Test 3 through Test 6 and owner closure without interruption. Plan the premium design implementation and acceptance ahead of Release 04 launch/admissions; do not activate applications until this gate is explicitly approved.
+**Sequencing:** 03.005 is fully closed on owner approval (27 Dec 2026). Continue remaining Release 03 checkpoints sequentially; Plan the premium design implementation and acceptance ahead of Release 04 launch/admissions; do not activate applications until this gate is explicitly approved.
 
 ## Release 04 — Production acceptance and launch
 
@@ -1960,6 +1949,7 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 | ID | Owner-confirmed closure date | Evidence | Notes |
 |---|---|---|---|
+| 03.005 | 27 Dec 2026 | Owner explicitly approved formal closure after all six owner-reported PASS results; archived evidence: `docs/checkpoints/RELEASE-03-005-ESSENTIAL-RLS-REVIEW-20261227.md` | **CLOSED.** Tests 1–6 individually closed and removed from active testing. No independent browser verification claimed. Preserve evidence; reopen only for a demonstrated regression. |
 | Historical 14.01–14.03 | 17 Dec 2026 | Launch acceptance register | Permanently closed owner approvals |
 | Historical 14.04–14.06 | 20 Dec 2026 or approved record | Launch acceptance register | Permanently closed owner approvals; unrelated technical tests remain active |
 
