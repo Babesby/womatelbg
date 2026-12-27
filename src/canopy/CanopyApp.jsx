@@ -648,7 +648,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
    lastRequest=Date.now();
    loading=true;
    try{
-    const count=await getUnreadNotificationCount(viewer?.session);
+    const count=await getUnreadNotificationCount(viewer?.session,viewer?.profile?.role==='admin'?adminCohort?.cohort_key:(viewer?.runtimeCohort?.cohort_key||null));
     if(live)setUnread(Number(count)||0);
    }catch{}finally{loading=false;if(pendingChange&&live){pendingChange=false;run({type:'canopy:notifications-changed'})}}
   }
@@ -664,7 +664,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
    window.removeEventListener('focus',run);
    document.removeEventListener('visibilitychange',run);
   };
- },[viewer?.session?.access_token]);
+ },[viewer?.session?.access_token,adminCohort?.cohort_key,viewer?.runtimeCohort?.cohort_key]);
  // Warm only the authorized Asia recruitment JavaScript while the admin is idle.
  useEffect(()=>{
   if(!manager||viewer?.profile?.role!=='admin'||adminCohort?.cohort_key!=='she-leads-asia-c1-2027')return;
