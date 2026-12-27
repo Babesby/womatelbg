@@ -260,3 +260,22 @@
  .sla-page--asia .sla-formCard .womate-application-receipt{gap:12px;min-height:0;padding:24px 18px;border-radius:16px}
  .sla-page--asia .sla-formCard .womate-application-receipt__edit{width:100%;margin-top:4px}
 }
+
+/* Cohort application receipt: centered transparent layout on every viewport. */
+.womate-application-receipt{margin-inline:auto;max-width:520px;align-items:center;text-align:center;background:transparent;gap:14px}
+.womate-application-receipt__success{color:#196b4b;flex-shrink:0}
+.womate-application-receipt__terminal{box-sizing:border-box;width:100%;max-width:440px;min-width:0;background:#132c29;color:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:16px;box-shadow:none}
+.womate-application-receipt__terminalHead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:750;letter-spacing:.08em;color:#d9ed77}
+.womate-application-receipt__dots{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.womate-application-receipt__dots i{display:block;width:7px;height:7px;border-radius:50%;background:#7b9d96}
+.womate-application-receipt__dots i:first-child{background:#d9ed77}
+.womate-application-receipt__terminal code{display:block;max-width:100%;overflow-wrap:anywhere;color:#fff;font-size:clamp(16px,3.5vw,22px);font-weight:750;letter-spacing:.035em;text-align:center;font-variant-numeric:tabular-nums}
+.womate-application-receipt__actions{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.womate-application-receipt__actions button{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #cbdcd2;border-radius:11px;background:transparent;color:#174c3c;cursor:pointer}
+.womate-application-receipt__actions button:hover{background:#e9f4ed}
+.womate-application-receipt__actions button:focus-visible,.womate-application-receipt__edit:focus-visible{outline:3px solid #4caa82;outline-offset:3px}
+.womate-application-receipt__feedback{font-size:12px;color:#196b4b}
+.womate-application-receipt__note{font-size:12px!important;color:#526b61!important;max-width:320px}
+.sla-page--asia .sla-formCard .womate-application-receipt__edit{display:inline-flex;gap:9px;align-items:center;justify-content:center;width:min(100%,250px);min-height:46px;background:#196b4b;color:#fff;margin:2px auto 0;border-radius:10px}
+.sla-page--asia .sla-formCard .womate-application-receipt__edit:hover{background:#12583e}
+@media(max-width:480px){.womate-application-receipt{padding:24px 14px;gap:13px}.womate-application-receipt__terminal{padding:14px 12px}.womate-application-receipt__terminalHead{font-size:9px}.womate-application-receipt__terminal code{font-size:clamp(14px,4.6vw,19px)}}
