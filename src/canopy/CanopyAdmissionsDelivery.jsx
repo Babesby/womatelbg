@@ -33,6 +33,14 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
   try{const result=await deleteAdmissionsDelivery(cohortKey,deletableSelected,viewer.session);setSelected([]);setNotice((result?.deleted||0)+' delivery record(s) deleted.');await load()}
   catch(e){setNotice(e.message)}finally{setBusy('')}
  };
+ const deletableArchived=(mail?.archived_latest||[]).filter(x=>archivedSelected.includes(x.id)&&['sent','failed','cancelled'].includes(x.status)).map(x=>x.id);
+ const deleteArchived=async()=>{
+  if(tester||loading||busy||!deletableArchived.length)return;
+  if(!await confirmCanopy('Permanently delete '+deletableArchived.length+' selected archived delivery records? They will no longer be restorable in Canopy.'))return;
+  setBusy('delete-archived');setNotice('');
+  try{const result=await deleteAdmissionsDelivery(cohortKey,deletableArchived,viewer.session);setArchivedSelected([]);setNotice((result?.deleted||0)+' archived delivery record(s) deleted.');await load()}
+  catch(e){setNotice(e.message)}finally{setBusy('')}
+ };
  const enabled=Boolean(worker?.enabled&&worker?.worker_job_active);
  const act=async(kind)=>{
   if(tester||busy)return;
@@ -59,12 +67,14 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
   </div>
 
   <AdminMailList rows={mail?.latest||[]} busy={loading} selected={selected} onSelectionChange={setSelected}/>
-  {showArchive&&<section aria-label="Archived admissions delivery records">
-   <div className="co-actions" style={{flexWrap:'wrap',gap:8,margin:'12px 0'}}>
+  {showArchive&&<section className="c27-archivePanel" aria-label="Archived admissions delivery records">
+   <div className="c27-archiveHeader"><div><h2>Archived delivery records</h2><p>Manage archived email delivery records for this cohort.</p></div><span className="c27-total">{(mail?.archived_latest||[]).length} of {mail?.archived_count||0}</span></div>
+   <div className="co-actions c27-mailActions c27-archiveActions">
     <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!archivedSelected.length} onClick={()=>archiveAction(true,false)}><RotateCcw size={16}/> Restore selected ({archivedSelected.length})</button>
+    <button type="button" className="co-button co-danger" disabled={tester||loading||Boolean(busy)||!deletableArchived.length} onClick={deleteArchived} title="Permanently delete selected completed archived records"><Trash2 size={16}/> Delete selected ({deletableArchived.length})</button>
     <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!mail?.archived_count} onClick={()=>archiveAction(true,true)}><RotateCcw size={16}/> Restore all cohort records</button>
    </div>
-   <AdminMailList rows={mail?.archived_latest||[]} busy={loading} selected={archivedSelected} onSelectionChange={setArchivedSelected} archived/>
-  </section>}
+   <AdminMailList rows={mail?.archived_latest||[]} busy={loading} selected={archivedSelected} onSelectionChange={setArchivedSelected} archived hideHeader/>
+ </section>}
  </section>;
 }
