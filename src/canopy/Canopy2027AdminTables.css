@@ -187,3 +187,15 @@
 /* Complaint opened from a notification: visible but restrained focus treatment. */
 .c27-listTable tr.co-complaintTarget>td{background:rgba(31,132,95,.10)!important;border-top:1px solid rgba(31,132,95,.34);border-bottom:1px solid rgba(31,132,95,.34)}
 .c27-listTable tr.co-complaintTarget>td:first-child{box-shadow:inset 3px 0 0 #198565}
+
+/* Communications cleanup: quiet transparent bulk controls and accessible row actions. */
+.co-correspondenceDeleteBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:12px 0;border:1px solid rgba(73,121,101,.24);border-radius:12px;background:transparent!important}
+.co-correspondenceDeleteBar label{display:inline-flex;align-items:center;gap:9px;font-size:13px;cursor:pointer}
+.co-correspondenceDeleteBar input,.co-correspondenceRowActions input{width:17px;height:17px;accent-color:#176e56}
+.co-correspondenceDeleteBar>span{font-size:13px;opacity:.8}
+.co-correspondenceDeleteBar .co-button{display:inline-flex;align-items:center;gap:8px;min-height:38px;margin-left:auto}
+.co-correspondenceRowActions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.co-correspondenceRowActions label{display:inline-flex;align-items:center;cursor:pointer}
+.co-correspondenceRowActions button{display:inline-flex;align-items:center;gap:5px}
+.co-correspondenceRowActions button[aria-label^="Delete"]{color:#b43b37}
+@media(max-width:650px){.co-correspondenceDeleteBar{padding:12px}.co-correspondenceDeleteBar .co-button{width:100%;justify-content:center;margin-left:0}.co-correspondenceRowActions{justify-content:flex-start}}
