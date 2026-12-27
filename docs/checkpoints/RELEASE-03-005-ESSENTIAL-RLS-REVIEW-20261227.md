@@ -33,3 +33,7 @@ None — all six tests passed; awaiting explicit release-level closure approval.
 
 
 All six owner QA tests are CLOSED / PASS and archived. **Master release 03.005 remains OPEN pending explicit owner approval to close the release.** Do not reopen Tests 1–6 absent a concrete regression; do not advance to 03.006 without release closure.
+
+## Formal master release closure — owner approved 27 Dec 2026
+
+**STATUS: CLOSED / OWNER APPROVED.** All six sequential owner QA tests are individually CLOSED / PASS and archived above. The owner explicitly authorised closure of master 03.005 after Test 6, and the active checkpoint was removed from `docs/WOMATE-ACTIVE-MANUAL-QA.md`; the master closure ledger preserves the decision. No further testing of 03.005 unless a concrete regression is demonstrated. This closure reflects owner-reported functional acceptance and the earlier limited read-only metadata review, not independent penetration testing or exhaustive RPC verification.
