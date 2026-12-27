@@ -1,7 +1,7 @@
 import {confirmCanopy} from './canopyDialogs.js';
 import React,{useEffect,useState} from 'react';
-import {Mail,RefreshCw,Clock3,Settings2,Archive,RotateCcw} from 'lucide-react';
-import {getAdmissionsEmailQueue,getAdmissionsMailStatus,setAdmissionsMailEnabled,queueAdmissionsReminders,archiveAdmissionsDelivery,restoreAdmissionsDelivery} from './canopyAdmissionsApi';
+import {Mail,RefreshCw,Clock3,Settings2,Archive,RotateCcw,Trash2} from 'lucide-react';
+import {getAdmissionsEmailQueue,getAdmissionsMailStatus,setAdmissionsMailEnabled,queueAdmissionsReminders,archiveAdmissionsDelivery,restoreAdmissionsDelivery,deleteAdmissionsDelivery} from './canopyAdmissionsApi';
 import {AdminMailList} from './Canopy2027AdminTables';
 import './canopyOperationsUI.css';
 
@@ -25,6 +25,14 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
    setSelected([]);setArchivedSelected([]);setNotice((result?.[restore?'restored':'archived']??0)+' delivery records '+(restore?'restored.':'archived.')+' Sending and retry scheduling remain unchanged.');await load();
   }catch(e){setNotice(e.message)}finally{setBusy('')}
  };
+ const deletableSelected=(mail?.latest||[]).filter(x=>selected.includes(x.id)&&['sent','failed'].includes(x.status)).map(x=>x.id);
+ const deleteSelected=async()=>{
+  if(tester||loading||busy||!deletableSelected.length)return;
+  if(!await confirmCanopy('Permanently delete '+deletableSelected.length+' selected sent/failed delivery record(s)? This cannot be undone in Canopy. Pending and retrying messages will not be deleted.'))return;
+  setBusy('delete');setNotice('');
+  try{const result=await deleteAdmissionsDelivery(cohortKey,deletableSelected,viewer.session);setSelected([]);setNotice((result?.deleted||0)+' delivery record(s) deleted.');await load()}
+  catch(e){setNotice(e.message)}finally{setBusy('')}
+ };
  const enabled=Boolean(worker?.enabled&&worker?.worker_job_active);
  const act=async(kind)=>{
   if(tester||busy)return;
@@ -45,10 +53,11 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
   </div></details>
   <div className="co-actions" style={{flexWrap:'wrap',gap:8,margin:'12px 0'}}>
    <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!selected.length} onClick={()=>archiveAction(false,false)}><Archive size={16}/> Archive selected ({selected.length})</button>
+   <button type="button" className="co-button co-danger" disabled={tester||loading||Boolean(busy)||!deletableSelected.length} onClick={deleteSelected} title="Delete selected completed delivery records"><Trash2 size={16}/> Delete selected ({deletableSelected.length})</button>
    <button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!mail?.latest?.length} onClick={()=>archiveAction(false,true)}><Archive size={16}/> Archive all cohort records</button>
    <button type="button" className="co-button" disabled={loading||Boolean(busy)} aria-expanded={showArchive} onClick={()=>setShowArchive(v=>!v)}><RotateCcw size={16}/> {showArchive?'Hide archive':'View archive'} ({mail?.archived_count||0})</button>
   </div>
-  <p className="co-help">Archiving hides records from the active ledger only. Pending emails continue sending and retrying normally. Delivery history is retained and can be restored.</p>
+  <p className="co-help">Delete selected permanently removes completed sent/failed ledger records (with a restricted audit snapshot); pending/retrying and selection-offer records are protected. Archiving hides records from the active ledger only. Pending emails continue sending and retrying normally. Delivery history is retained and can be restored.</p>
   <AdminMailList rows={mail?.latest||[]} busy={loading} selected={selected} onSelectionChange={setSelected}/>
   {showArchive&&<section aria-label="Archived admissions delivery records">
    <div className="co-actions" style={{flexWrap:'wrap',gap:8,margin:'12px 0'}}>
