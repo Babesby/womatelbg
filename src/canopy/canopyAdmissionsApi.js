@@ -70,3 +70,5 @@ export const setAdmissionsMailEnabled=(enabled,session)=>rpc('womate_admin_set_m
 export const revealSelectionScratch=token=>rpc('womate_reveal_selection_scratch',{p_token:token});
 
 export const reopenDeclinedOffer=(applicationId,session)=>rpc('womate_admin_reopen_declined_offer',{p_application:applicationId},session);
+
+export const deleteAdmissionsDelivery=(cohortKey,ids,session)=>rpc('womate_admin_delete_delivery',{p_cohort:cohortKey,p_ids:ids},session);
