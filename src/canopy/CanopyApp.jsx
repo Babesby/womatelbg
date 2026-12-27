@@ -1448,7 +1448,7 @@ function ManagerCorrespondence({actions,nameFor,detail,reminders=false}){
   setQuery('');setStatus('all');setPage(Math.floor(index/25));setExpanded(id);
   const timer=window.setTimeout(()=>document.getElementById('canopy-complaint-'+id)?.scrollIntoView({behavior:'smooth',block:'center'}),180);
   return()=>window.clearTimeout(timer);
- },[actions]);
+ },[actions.map(a=>a.id).join(',')]);
  const statuses=['all','open','resolved',...new Set(actions.map(x=>x.status).filter(x=>x&&!['all','open','resolved'].includes(x)))];
  const filtered=actions.filter(a=>(status==='all'||a.status===status)&&[nameFor(a.learner_id),a.subject,a.message].join(' ').toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  const current=Math.min(page,Math.max(0,Math.ceil(filtered.length/25)-1));
