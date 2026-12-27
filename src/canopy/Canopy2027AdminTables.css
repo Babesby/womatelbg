@@ -171,3 +171,15 @@
 .co-attendanceBulkActions .co-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:11px}
 .co-attendanceBulkHint{grid-column:1/-1;font-size:12px;opacity:.7;margin:-8px 0 0}
 @media(max-width:760px){.co-attendance .co-attendanceBulk{grid-template-columns:minmax(0,1fr);margin:12px!important;padding:16px!important;gap:18px!important}.co-attendanceBulkHeading,.co-attendanceBulkSessions,.co-attendanceBulkHint{grid-column:1}.co-attendanceBulkActions{flex-direction:column;align-items:stretch}.co-attendanceBulkActions .co-button{width:100%}.co-attendanceBulkSessions label{flex:1 1 65px}}
+
+/* Attendance desktop refinement: compact, aligned control groups. */
+@media(min-width:761px){
+.co-attendance .co-attendanceBulk{grid-template-columns:minmax(0,1fr)!important;max-width:none;gap:18px!important;padding:24px 30px!important}
+.co-attendanceBulkHeading{grid-column:1!important}
+.co-attendanceBulkSelection{grid-column:1!important;display:flex!important;justify-content:flex-start!important;gap:20px!important;min-height:30px!important}
+.co-attendanceBulkSessions{grid-column:1!important}
+.co-attendanceBulkActions{grid-column:1!important;justify-content:flex-start!important}
+.co-attendanceBulkHint{grid-column:1!important;margin:0!important}
+.co-attendanceBulkSessions>div{gap:10px!important}
+.co-attendanceBulkSessions label{min-width:74px!important}
+}
