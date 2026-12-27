@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {CheckCircle2,Copy,Download,Pencil} from 'lucide-react';
 import {teamRpc} from './asiaTeamApi';
 const tokenKey=(scope,session)=>'womate:application:v1:'+scope+(scope==='team:coordinators'?':'+(session?.user?.id||'guest'):'');
 function stored(key){try{return localStorage.getItem(key)||''}catch{return ''}}
@@ -14,6 +15,35 @@ export function useApplicationReceipt(scope,session=null,enabled=true){
  return {receipt,checking,error,begin,save};
 }
 export function ApplicationReceipt({receipt,onEdit,children}){
+ const [copied,setCopied]=useState(false);
  if(!receipt?.received)return null;
- return <div role="status" className="womate-application-receipt"><strong className="womate-application-receipt__title">Application received.</strong><p>{receipt.already_received?'An application for this email has already been recorded.':children||'WOMATE will contact you after review.'}</p>{receipt.reference&&<p>Reference: <strong>{receipt.reference}</strong></p>}{receipt.editable&&onEdit?<><p className="womate-application-receipt__deadline">Editable until {new Date(receipt.edit_until).toLocaleString()}.</p><button type="button" onClick={onEdit} className="womate-application-receipt__edit">Edit application</button></>:null}</div>
+ const reference=String(receipt.reference||'').trim();
+ const deadline=receipt.edit_until?new Date(receipt.edit_until).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'';
+ const download=()=>{
+  if(!reference)return;
+  const lines=['WOMATE — Application reference','', 'Application received.', 'Reference: '+reference,deadline?'Editable until: '+deadline:'','', 'Keep this reference safe to check or edit your application.','WOMATE will contact you after review.'].filter(Boolean).join('\n');
+  const url=URL.createObjectURL(new Blob([lines],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='WOMATE-'+reference+'-reference.txt';document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ const copy=async()=>{
+  if(!reference)return;
+  try{await navigator.clipboard.writeText(reference);setCopied(true)}catch{setCopied(false)}
+ };
+ return <div role="status" className="womate-application-receipt">
+  <CheckCircle2 className="womate-application-receipt__success" size={34} aria-hidden="true"/>
+  <strong className="womate-application-receipt__title">Application received.</strong>
+  <p>{receipt.already_received?'An application for this email has already been recorded.':children||'WOMATE will contact you after review.'}</p>
+  {reference&&<div className="womate-application-receipt__terminal" aria-label={'Application reference '+reference}>
+   <div className="womate-application-receipt__terminalHead"><span className="womate-application-receipt__dots" aria-hidden="true"><i/><i/><i/></span><span>APPLICATION REFERENCE</span></div>
+   <code>{reference}</code>
+  </div>}
+  {deadline&&<p className="womate-application-receipt__deadline">Editable until {deadline}.</p>}
+  {reference&&<div className="womate-application-receipt__actions">
+   <button type="button" onClick={download} aria-label="Download application reference" title="Download application reference"><Download size={20} aria-hidden="true"/></button>
+   <button type="button" onClick={copy} aria-label="Copy application reference" title="Copy application reference"><Copy size={20} aria-hidden="true"/></button>
+  </div>}
+  {copied&&<span className="womate-application-receipt__feedback" aria-live="polite">Reference copied.</span>}
+  {receipt.editable&&onEdit&&<button type="button" onClick={onEdit} className="womate-application-receipt__edit"><Pencil size={16} aria-hidden="true"/> Edit application</button>}
+  <p className="womate-application-receipt__note">Keep your reference safe. No confirmation email is sent.</p>
+ </div>;
 }
