@@ -46,86 +46,34 @@ const CanopyNotifications = canopyDeferred(() => import('./CanopyNotifications')
 // WOMATE 08.6I2A - Deferred route failure recovery
 
 class CanopyDeferredErrorBoundary extends React.Component{
-
- constructor(props){
-
-  super(props);
-
-  this.state={failed:false};
-
- }
-
- static getDerivedStateFromError(){
-
-  return {failed:true};
-
- }
-
- componentDidCatch(error){
-
-  console.warn(
-   'Canopy deferred workspace could not open.',
-   error?.name||'Error'
-  );
-
- }
-
+ constructor(props){super(props);this.state={failed:false,errorMessage:'',attempt:0};}
+ static getDerivedStateFromError(error){return {failed:true,errorMessage:String(error?.message||'Unknown workspace error').slice(0,240)};}
+ componentDidCatch(error,info){console.error('Canopy workspace render failure',error,info?.componentStack);}
+ retry=()=>{if(this.props.onRetry)this.props.onRetry();else this.setState({failed:false,errorMessage:''});};
  render(){
-
   if(this.state.failed){
-
-   return <section
-    className="canopyDeferredError"
-    role="alert"
-   >
-
+   const chunkIssue=/dynamically imported module|loading chunk|failed to fetch|importing a module script/i.test(this.state.errorMessage);
+   return <section className="canopyDeferredError" role="alert">
     <h2>We could not open this workspace.</h2>
-
-    <p>
-     Check your internet connection and
-     reload to try again.
-    </p>
-
-    <button
-     type="button"
-     className="canopySecondary"
-     onClick={()=>window.location.reload()}
-    >
-
-     Reload workspace
-
-    </button>
-
+    <p>{chunkIssue?'A workspace update may not have loaded correctly. Try again or refresh the page.':'This workspace encountered an error. Your saved records have not been changed.'}</p>
+    <div className="canopyDeferredErrorActions" style={{display:'flex',justifyContent:'center',gap:10,flexWrap:'wrap'}}>
+     <button type="button" className="canopySecondary" onClick={this.retry}>Try workspace again</button>
+     <button type="button" className="canopySecondary" onClick={()=>window.location.reload()}>Refresh page</button>
+    </div>
+    <details style={{marginTop:14,maxWidth:600,overflowWrap:'anywhere'}}><summary>Technical details for support</summary><code>{this.state.errorMessage}</code></details>
    </section>;
-
   }
-
   return this.props.children;
-
  }
-
 }
-
 function canopyDeferred(loader){
-
- const DeferredComponent=lazy(loader);
-
  return function CanopyDeferredRoute(props){
-
-  return <CanopyDeferredErrorBoundary>
-
-   <Suspense
-    fallback={<CanopyDeferredFallback/>}
-   >
-
-    <DeferredComponent {...props}/>
-
-   </Suspense>
-
+  const [retryKey,setRetryKey]=React.useState(0);
+  const DeferredComponent=React.useMemo(()=>lazy(loader),[retryKey]);
+  return <CanopyDeferredErrorBoundary key={retryKey} onRetry={()=>setRetryKey(n=>n+1)}>
+   <Suspense fallback={<CanopyDeferredFallback/>}><DeferredComponent {...props}/></Suspense>
   </CanopyDeferredErrorBoundary>;
-
  };
-
 }
 
 const loadAsiaTeamRecruitment=()=>import('./AsiaTeamRecruitmentAdmin');
