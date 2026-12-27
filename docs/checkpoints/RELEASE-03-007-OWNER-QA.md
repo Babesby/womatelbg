@@ -13,8 +13,10 @@
 
 - **Test 4 — Audit record integrity and persistence: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Owner accepted audit record persistence and integrity checks; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
 
+- **Test 5 — Audit logging of denied privileged actions: CLOSED / PASS**, owner-reported 27 Dec 2026. Feedback: none provided. Owner accepted denial of unauthorised privileged access and corresponding audit entry; no independent browser evidence or screenshots supplied, no application code changed. Do not reopen without a demonstrated regression.
+
 ## Active owner QA — unfinished only
 
-- **Test 5 — Audit logging of denied privileged actions: NOT YET TESTED.**
+- **Test 6 — Final staff/admin audit trail stability: NOT YET TESTED.**
 
 Proceed one test at a time. Archive each owner PASS immediately and remove it from active testing. Investigate only reported failures. Master 03.005 and 03.006 remain formally closed.
