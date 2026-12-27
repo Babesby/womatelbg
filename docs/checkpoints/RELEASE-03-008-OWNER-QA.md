@@ -13,9 +13,11 @@
 
 - **Test 4 — Private document metadata and personal information visibility: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted appropriate document metadata visibility and protection of associated personal information from unauthorised test accounts. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
 
+- **Test 5 — Private upload ownership and cross-account isolation: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted private upload ownership and isolation between unrelated test accounts, including denial of access to another account's authenticated document page. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
+
 ## Active test queue — unfinished only
 
-- **Test 5 — Private upload ownership and cross-account isolation: NOT YET TESTED.**
+- **Test 6 — Private upload persistence and safe retrieval after refresh: NOT YET TESTED.**
 
 ## Acceptance discipline
 
