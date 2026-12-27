@@ -1742,7 +1742,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(!active&&!['/canopy/profile','/canopy/notifications','/canopy/help','/canopy/certificate','/canopy/rollover','/canopy/graduate-opportunities','/canopy/alumni-checkin'].includes(path))content=<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;
  else if(path==='/canopy/course/she-leads')content=<CourseOverview progress={progress} tester={tester}/>;
  else if(path==='/canopy/canvas')content=<CanopyCanvas viewer={viewer}/>;
- else if(path==='/canopy/notifications')content=<CanopyNotifications viewer={viewer}/>;
+ else if(path==='/canopy/notifications')content=<CanopyNotifications viewer={viewer} cohortKey={viewer?.profile?.role==='admin'?adminCohortKey:(viewer?.runtimeCohort?.cohort_key||null)}/>;
  else if(path==='/canopy/graduate-opportunities')content=<CanopyGraduateOpportunities viewer={viewer} tester={tester}/>;
  else if(path==='/canopy/rollover')content=<CanopyRolloverOffer viewer={viewer}/>;
  else if(path==='/canopy/help')content=<Suspense fallback={<main className="canopyHelp"><div className="canopyHelpLazyState">Opening Help & complaints…</div></main>}><CanopyHelp viewer={viewer}/></Suspense>;
