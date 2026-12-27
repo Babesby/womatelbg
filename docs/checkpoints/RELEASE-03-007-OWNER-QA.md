@@ -1,7 +1,7 @@
 # WOMATE Canopy master 03.007 — Sequential owner QA
 
 **Scope:** Staff/administrator permissions and audit logging.
-**Release status:** OPEN — owner closure approval required after remaining tests.
+**Release status: CLOSED / OWNER APPROVED (27 Dec 2026).** All six tests individually archived as owner-reported PASS; evidence preserved.
 
 ## Closed owner QA tests — archived, not active
 
@@ -19,10 +19,10 @@
 
 ## Active owner QA — unfinished only
 
-None. All six tests are individually CLOSED / PASS. **Release 03.007 remains OPEN pending explicit owner approval for formal release closure.**
+None. All six tests are individually CLOSED / PASS. Release 03.007 formally closed by explicit owner approval on 27 Dec 2026.
 
 Proceed one test at a time. Archive each owner PASS immediately and remove it from active testing. Investigate only reported failures. Master 03.005 and 03.006 remain formally closed.
 
 ## Release closure gate
 
-All six owner-reported PASS results are individually archived and removed from active testing. **Do not formally close release 03.007, update the master closure ledger, or advance to another release until the owner explicitly approves release-level closure.**
+**OWNER EXPLICITLY APPROVED FORMAL CLOSURE (27 Dec 2026).** All six owner-reported PASS results are archived. The master active checklist no longer contains 03.007 and the master closure ledger records CLOSED. No independent browser verification claimed. Preserve evidence and reopen only for demonstrated regression.
