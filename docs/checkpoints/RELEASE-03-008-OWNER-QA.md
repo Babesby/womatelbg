@@ -9,9 +9,11 @@
 
 - **Test 2 — Private upload validation and safe rejection: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted valid test document upload, safe rejection of unsupported file type with feedback, and preservation of the previously uploaded file. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
 
+- **Test 3 — Private file access after sign-out and reauthentication: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted protected document-page access after sign-out and restored access to unchanged private test file following authorised reauthentication. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
+
 ## Active test queue — unfinished only
 
-- **Test 3 — Private file access after account sign-out and reauthentication: NOT YET TESTED.**
+- **Test 4 — Private document metadata and personal information visibility: NOT YET TESTED.**
 
 ## Acceptance discipline
 
