@@ -5,20 +5,12 @@ import {OperationsSearch,OperationsPages} from './CanopyOperationsUI';
 import './Canopy2027AdminTables.css';
 import {
  getAdmissionsState,listCohortApplications,reviewCohortApplication,setCohortAdmissions,
- scoreCohortApplication,promoteWaitlistedApplication,expireCohortOffers,
+ promoteWaitlistedApplication,expireCohortOffers,
  getAdmissionsAnalytics,reopenDeclinedOffer
 } from './canopyAdmissionsApi';
 
 const labels={submitted:'New',under_review:'Under review',selected:'Selected',waitlisted:'Waitlisted',not_selected:'Not selected',offer_accepted:'Offer accepted',offer_declined:'Offer declined',account_linked:'Account linked',onboarding_complete:'Onboarding complete',withdrawn:'Withdrawn'};
 const statusOptions=[['all','All'],['submitted','New'],['under_review','Under review'],['selected','Selected'],['waitlisted','Waitlisted'],['not_selected','Not selected'],['offer_accepted','Accepted'],['account_linked','Account linked'],['onboarding_complete','Onboarded'],['offer_declined','Declined'],['withdrawn','Withdrawn']];
-const rubricMeta=[
- ['motivation','Motivation',30],
- ['climate_alignment','Climate alignment',20],
- ['leadership_community','Leadership & community',20],
- ['commitment','Commitment',20],
- ['cohort_contribution','Cohort contribution',10]
-];
-
 function csvEscape(v){let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s}
 function downloadCsv(rows,cohort){
  const cols=[
@@ -35,7 +27,7 @@ function downloadCsv(rows,cohort){
 
 export default function CanopyAdmissionsAdmin({viewer,cohort}){
  const [rows,setRows]=useState([]),[state,setState]=useState(null),[analytics,setAnalytics]=useState(null);
- const [filter,setFilter]=useState('all'),[q,setQ]=useState(''),[busy,setBusy]=useState(''),[msg,setMsg]=useState(''),[drafts,setDrafts]=useState({}),[rubrics,setRubrics]=useState({});
+ const [filter,setFilter]=useState('all'),[q,setQ]=useState(''),[busy,setBusy]=useState(''),[msg,setMsg]=useState(''),[drafts,setDrafts]=useState({});
  const [windowForm,setWindowForm]=useState({opens:'',closes:''});
  const [tab,setTab]=useState('applications'),[page,setPage]=useState(0),[expanded,setExpanded]=useState(''),[detail,setDetail]=useState('application'),[country,setCountry]=useState('all'),[order,setOrder]=useState('recent'),[loading,setLoading]=useState(true);
  const size=25;
@@ -66,11 +58,6 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
 
  const draft=x=>drafts[x.id]||{status:x.status==='submitted'?'under_review':x.status,score:x.review_score??'',private_note:x.reviewer_note_private||'',public_note:x.decision_note_public||'',offer_expires_at:''};
  const setDraft=(id,patch)=>setDrafts(d=>({...d,[id]:{...draft(rows.find(x=>x.id===id)||{}),...patch}}));
- const rubric=x=>rubrics[x.id]||{motivation:Number(x.rubric_scores?.motivation||0),climate_alignment:Number(x.rubric_scores?.climate_alignment||0),leadership_community:Number(x.rubric_scores?.leadership_community||0),commitment:Number(x.rubric_scores?.commitment||0),cohort_contribution:Number(x.rubric_scores?.cohort_contribution||0)};
- const setRubric=(id,k,v)=>setRubrics(r=>({...r,[id]:{...rubric(rows.find(x=>x.id===id)||{}),[k]:Math.max(0,Number(v||0))}}));
- const rubricTotal=x=>Object.values(rubric(x)).reduce((a,b)=>a+Number(b||0),0);
-
- const saveRubric=async x=>{setBusy('rubric:'+x.id);setMsg('');try{await scoreCohortApplication(x.id,rubric(x),draft(x).private_note,viewer.session);setMsg('Rubric saved · '+rubricTotal(x)+'/100.');setDraft(x.id,{score:rubricTotal(x)});await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const save=async x=>{const d=draft(x);setBusy(x.id);setMsg('');try{const r=await reviewCohortApplication(x.id,d.status,d.score,d.private_note,d.public_note,null,viewer.session);setMsg(r?.offer_code?'Selected. Offer code generated and queued for WOMATE Gmail delivery.':'Admissions decision saved.');setDrafts(old=>{const next={...old};delete next[x.id];return next});await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const promote=async x=>{setBusy('promote:'+x.id);setMsg('');try{await promoteWaitlistedApplication(x.id,'A place has become available and WOMATE is pleased to offer you admission.',null,viewer.session);setMsg('Waitlisted applicant promoted. Offer email queued.');setDrafts(old=>{const next={...old};delete next[x.id];return next});await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
  const toggle=async open=>{setBusy('window');setMsg('');try{await setCohortAdmissions(key,open,windowForm.opens?new Date(windowForm.opens+'Z').toISOString():null,windowForm.closes?new Date(windowForm.closes+'Z').toISOString():null,viewer.session);setMsg(open?'Scheduled admissions enabled.':'Admissions paused.');await load()}catch(e){setMsg(e.message)}finally{setBusy('')}};
@@ -117,9 +104,6 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
        <dl className="co-answerList">{[['Motivation',x.motivation],['Hopes to gain',x.hopes_to_gain],['Commitment',x.commitment]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v||'—'}</dd></div>)}</dl>
        {editable(x)&&<button type="button" className="co-button co-primary" onClick={()=>setDetail('review')}>Assess & decide <ArrowRight size={15}/></button>}
       </>:<>
-       <div className="co-sectionHead"><h3>Weighted rubric</h3><strong className="co-score">{total}/100</strong></div>
-       <div className="co-fields co-rubricFields">{rubricMeta.map(([k,l,max])=><label key={k}>{l} <span>/{max}</span><input type="number" min="0" max={max} value={r[k]} onChange={e=>setRubric(x.id,k,Math.min(max,Number(e.target.value)||0))}/></label>)}</div>
-       <div className="co-actions"><button type="button" className="co-button" disabled={Boolean(busy)||total>100} onClick={()=>saveRubric(x)}>{busy==='rubric:'+x.id?'Saving…':'Save rubric'}</button></div>
        <form className="co-decision" onSubmit={e=>{e.preventDefault();save(x)}}>
         <div className="co-fields"><label>Decision<select value={d.status} onChange={e=>setDraft(x.id,{status:e.target.value})}><option value="under_review">Under review</option><option value="selected">Selected</option><option value="waitlisted">Waitlisted</option><option value="not_selected">Not selected</option></select></label><label>Review score /100<input type="number" min="0" max="100" value={d.score} onChange={e=>setDraft(x.id,{score:e.target.value})}/></label><label>Private reviewer note<textarea rows="3" value={d.private_note} onChange={e=>setDraft(x.id,{private_note:e.target.value})}/></label><label>Applicant-facing decision note<textarea rows="3" value={d.public_note} onChange={e=>setDraft(x.id,{public_note:e.target.value})}/></label></div>
         {d.status==='selected'&&<p className="co-help">Offers expire {state?.offer_acceptance_days||7} days after successful email dispatch.</p>}
