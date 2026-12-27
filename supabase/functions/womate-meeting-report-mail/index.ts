@@ -14,11 +14,11 @@ Deno.serve(async req=>{
  const auth=await fetch(base+"/auth/v1/user",{headers:{apikey:service,Authorization:bearer}});
  if(!auth.ok)return respond({error:"Sign in required"},401);
  const input=await req.json().catch(()=>null);
- if(typeof input?.meeting!=="string"||!Array.isArray(input?.recipients)||typeof input?.fingerprint!=="string"||input.fingerprint.length!==64||input.recipients.length<1||input.recipients.length>20||input.confirm!==true)return respond({error:"Review and explicitly approve 1–20 recipients"},400);
+ if(typeof input?.meeting!=="string"||!Array.isArray(input?.recipients)||input.recipients.length<1||input.recipients.length>20||input.confirm!==true)return respond({error:"Review and explicitly approve 1–20 recipients"},400);
  const client=Deno.env.get("GOOGLE_CLIENT_ID")||"",secret=Deno.env.get("GOOGLE_CLIENT_SECRET")||"",refresh=Deno.env.get("GOOGLE_REFRESH_TOKEN")||"";
  if(!client||!secret||!refresh)return respond({error:"WOMATE Gmail not configured"},503);
  try{
-  const deliveries=await rpc("womate_meeting_report_queue",{p_meeting:input.meeting,p_recipients:input.recipients,p_fingerprint:input.fingerprint},bearer.slice(7));
+  const deliveries=await rpc("womate_meeting_report_queue",{p_meeting:input.meeting,p_recipients:input.recipients},bearer.slice(7));
   const tokenResponse=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:client,client_secret:secret,refresh_token:refresh,grant_type:"refresh_token"})});
   const token=await tokenResponse.json();if(!tokenResponse.ok||!token.access_token)return respond({error:"WOMATE Gmail authorization unavailable; no report sent",deliveries},503);
   const results=[];
