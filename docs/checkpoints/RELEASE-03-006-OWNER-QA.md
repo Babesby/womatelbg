@@ -1,0 +1,17 @@
+# WOMATE Canopy master 03.006 — Sequential owner QA
+
+**Release:** MFA, account takeover prevention and session security.
+**Status:** OPEN. Owner acceptance is stepwise; do not close release before all planned tests and explicit owner approval.
+
+## Closed / archived tests — never retest without demonstrated regression
+
+- **Test 1 — Sign-in and session access: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner confirmed normal sign-in, correct dashboard, session persistence after refresh, and no unexpected wrong-account redirect. Feedback: none provided. No independent browser evidence supplied. No application changes made.
+
+## Active test queue — unfinished only
+
+- **Test 2 — Sign-out and session termination: NOT YET TESTED.**
+- Remaining tests: pending sequential definition and owner testing; do not pre-mark PASS.
+
+## Acceptance discipline
+
+Record one owner result at a time; archive every PASS and remove it from active testing immediately. Investigate only demonstrated failures. Release 03.005 is formally closed and must not be reopened absent a demonstrated regression.
