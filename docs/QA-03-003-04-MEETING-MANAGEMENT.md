@@ -30,3 +30,10 @@ Branch: feat/canopy-meeting-management-03003-04. Based on fix/canopy-inline-feed
 
 ## Owner QA standard
 For each test show WHERE, WHAT, WHY, result Pass / Not yet tested / Failed, free-text feedback and Submit. Keep all tests Not yet tested until performed. Owner requested deployment on 27 December 2026, but release remains gated on verified build, authenticated tests, safe calendar/email behavior, and owner acceptance.
+
+## Notification isolation regression — 27 December 2026
+- Root cause confirmed: `public.canopy_notifications` has no `cohort_key` column and existing inbox/bell APIs filtered only by `user_id`. Switching admin cohorts did not change their notification query.
+- Branch fix: add nullable `cohort_key` migration; scope inbox pages and unread bell counts to the active cohort; refresh on cohort switch; treat historical untagged notifications as legacy Africa only. Never reassign historical notifications to Asia based on guesswork.
+- Open fix: expand full message for missing or self-referential inbox link; route same-origin Canopy links through in-app navigation; do not block navigation on read-status failure.
+- Release dependency: notification cohort migration must be applied before deploying the UI because the query selects `cohort_key`. Notification producers must explicitly tag new Asia notifications; otherwise they will not appear in the Asia inbox. Test Asia and Africa with actual tagged records and verify counts and navigation.
+- No authenticated browser test or production deployment confirmed.
