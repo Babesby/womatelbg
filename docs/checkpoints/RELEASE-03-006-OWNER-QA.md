@@ -15,11 +15,17 @@
 
 - **Test 5 — MFA availability and verification enforcement: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner reported PASS for MFA availability and verification enforcement. Feedback: none provided. No independent browser evidence supplied; no application changes made.
 
+- **Test 6 — Session expiry and reauthentication: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner reported PASS for expiry and reauthentication. Feedback: none provided. No independent browser evidence supplied; no application changes made.
+
 ## Active test queue — unfinished only
 
-- **Test 6 — Session expiry and reauthentication: NOT YET TESTED.**
+None. All six owner QA tests are CLOSED / PASS. **Release 03.006 remains OPEN pending explicit owner approval to close.**
 - Remaining tests: pending sequential definition and owner testing; do not pre-mark PASS.
 
 ## Acceptance discipline
 
 Record one owner result at a time; archive every PASS and remove it from active testing immediately. Investigate only demonstrated failures. Release 03.005 is formally closed and must not be reopened absent a demonstrated regression.
+
+## Release closure gate
+
+All six sequential tests are archived as owner-reported PASS. **Do not mark release 03.006 CLOSED until the owner explicitly approves release-level closure.** Do not advance to 03.007 or reopen passed tests without a demonstrated regression.
