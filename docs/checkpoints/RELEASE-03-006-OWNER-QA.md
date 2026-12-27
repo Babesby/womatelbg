@@ -11,9 +11,11 @@
 
 - **Test 3 — Invalid credentials and account enumeration resistance: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner confirmed incorrect credentials are rejected, fictional-email sign-in does not reveal account existence, and the sign-in page remains usable. Feedback: none provided. No independent browser evidence supplied. No application changes made.
 
+- **Test 4 — Password reset and account recovery protection: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner reported PASS for the password reset and recovery protection check. Feedback: none provided. No independent browser evidence supplied; no application changes made.
+
 ## Active test queue — unfinished only
 
-- **Test 4 — Password reset and recovery protection: NOT YET TESTED.**
+- **Test 5 — MFA availability and verification enforcement: NOT YET TESTED.**
 - Remaining tests: pending sequential definition and owner testing; do not pre-mark PASS.
 
 ## Acceptance discipline
