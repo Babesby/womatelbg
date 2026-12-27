@@ -183,3 +183,7 @@
 .co-attendanceBulkSessions>div{gap:10px!important}
 .co-attendanceBulkSessions label{min-width:74px!important}
 }
+
+/* Complaint opened from a notification: visible but restrained focus treatment. */
+.c27-listTable tr.co-complaintTarget>td{background:rgba(31,132,95,.10)!important;border-top:1px solid rgba(31,132,95,.34);border-bottom:1px solid rgba(31,132,95,.34)}
+.c27-listTable tr.co-complaintTarget>td:first-child{box-shadow:inset 3px 0 0 #198565}
