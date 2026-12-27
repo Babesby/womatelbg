@@ -1,7 +1,7 @@
 name: Verify WOMATE development UI
 on:
   push:
-    branches: [womate-work]
+    branches: [womate-work, feat/canopy-meeting-management-03003-04]
   workflow_dispatch:
 jobs:
   ui-build:
