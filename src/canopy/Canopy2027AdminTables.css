@@ -109,3 +109,12 @@
 .c27-mailActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .c27-mailActions .co-button{min-height:42px;border-radius:10px}
 @media(max-width:650px){.c27-list .c27-mailFilterRow{grid-template-columns:minmax(0,1fr)}.c27-list .c27-mailToolbar{padding:12px}.c27-mailActions .co-button{max-width:100%}.c27-list .c27-mailHeader{gap:8px}}
+
+/* Archived ledger matches the approved active ledger hierarchy. */
+.c27-archivePanel{margin-top:24px;padding:20px;border:1px solid #dce8e1;border-radius:16px;min-width:0}
+.c27-archiveHeader{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.c27-archiveHeader h2{font-size:clamp(18px,2.2vw,23px);letter-spacing:-.025em;line-height:1.25;margin:0}
+.c27-archiveHeader p{font-size:13px;opacity:.72;margin:6px 0 0}
+.c27-archiveActions{margin:0 0 16px!important}
+.c27-archivePanel .c27-list{min-width:0}
+@media(max-width:650px){.c27-archivePanel{padding:12px;margin-top:18px}.c27-archiveActions .co-button{flex:1 1 auto;justify-content:center}}
