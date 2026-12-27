@@ -118,3 +118,11 @@
 .c27-archiveActions{margin:0 0 16px!important}
 .c27-archivePanel .c27-list{min-width:0}
 @media(max-width:650px){.c27-archivePanel{padding:12px;margin-top:18px}.c27-archiveActions .co-button{flex:1 1 auto;justify-content:center}}
+
+/* Center ledger headings and descriptions with safe horizontal breathing room. */
+.c27-list .c27-mailHeader,.c27-archivePanel .c27-archiveHeader{position:relative;display:flex;justify-content:center;align-items:center;text-align:center;padding:18px clamp(18px,4vw,36px) 20px;box-sizing:border-box;min-width:0}
+.c27-list .c27-mailHeader>div,.c27-archivePanel .c27-archiveHeader>div{width:100%;max-width:640px;margin-inline:auto;text-align:center}
+.c27-list .c27-mailHeader h2,.c27-archivePanel .c27-archiveHeader h2{margin:0 auto 7px;text-align:center}
+.c27-list .c27-mailHeader p,.c27-archivePanel .c27-archiveHeader p{margin:0 auto;text-align:center;line-height:1.5}
+.c27-list .c27-mailHeader>.c27-total,.c27-archivePanel .c27-archiveHeader>.c27-total{position:absolute;right:clamp(18px,3vw,30px);top:18px}
+@media(max-width:720px){.c27-list .c27-mailHeader,.c27-archivePanel .c27-archiveHeader{flex-direction:column;gap:12px;padding:20px 18px}.c27-list .c27-mailHeader>.c27-total,.c27-archivePanel .c27-archiveHeader>.c27-total{position:static;align-self:center}}
