@@ -23,6 +23,7 @@ Essential read-only review completed with no demonstrated critical blocker. Pres
 - **03.005 Test 2 — Staff and administrator permissions: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot.
 - **03.005 Test 3 — Cross-cohort data boundaries: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Owner confirms correct cohort separation; no independent browser verification claimed.
 - **03.005 Test 4 — Unauthorised access protection: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Covers sign-out, protection of private records after logout, and normal sign-in recovery; owner-reported, not independently browser-verified.
+- **03.005 Test 5 — Privileged actions and permission boundaries: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Covers participant restriction and authorised staff management actions; owner-reported, not independently browser-verified.
 - **03.005 Test 5 — Privileged actions and permission boundaries: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot. Covers participant restriction and authorised staff actions; owner-reported, not independently browser-verified.
 
 ## Active owner QA steps (only unfinished)
