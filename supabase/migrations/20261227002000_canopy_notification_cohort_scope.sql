@@ -1,0 +1,3 @@
+alter table public.canopy_notifications add column if not exists cohort_key text;
+create index if not exists canopy_notifications_user_cohort_active_idx on public.canopy_notifications(user_id,cohort_key,created_at desc) where cleared_at is null;
+comment on column public.canopy_notifications.cohort_key is 'Explicit originating cohort; legacy untagged notifications remain in legacy Africa inbox, never inferred as Asia.';

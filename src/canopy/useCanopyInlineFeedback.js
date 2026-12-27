@@ -8,7 +8,8 @@ export default function useCanopyInlineFeedback(){
   const root=document.querySelector('.canopyShell, .canopyApp, #root')||document.body;
   let recent=null;
   const excluded='dialog,[role="dialog"],[role="alertdialog"],[popover],.toast,.Toastify,.sonner,.canopyToast,.canopyProfileToast,[data-sonner-toaster]';
-  const feedbackSelector='[data-canopy-feedback],.canopyFormMsg,.ar-notice,[role="alert"],[role="status"]';
+  // Only opt-in operation feedback: never relocate arbitrary accessibility alerts or statuses.
+  const feedbackSelector='[data-canopy-feedback],.canopyFormMsg,.ar-notice';
   const actionSelector='button:not([disabled]),input[type="submit"],input[type="button"]';
   const areaSelector='form,article,section,[role="region"],.canopyCard,.canopyPanel,.canopySection,.ar-section,.ar-disclosure';
   const placements=new Map();
@@ -37,13 +38,16 @@ export default function useCanopyInlineFeedback(){
    const entry=placements.get(original);
    if(!entry)return;
    entry.copy.remove();
-   original.style.removeProperty('display');
+   if(entry.previousDisplay)original.style.setProperty('display',entry.previousDisplay.value,entry.previousDisplay.priority);
+   else original.style.removeProperty('display');
    original.removeAttribute('data-canopy-feedback-relocated');
    placements.delete(original);
   };
   const move=node=>{
    if(!eligible(node)||!recent||Date.now()-recent.time>15000||!recent.button.isConnected)return;
    if(node.closest('form')&&node.closest('form')!==recent.button.closest('form'))return;
+   // Do not duplicate interactive controls, links, or labels into a second DOM location.
+   if(node.querySelector('button,input,select,textarea,a,[tabindex],label,[contenteditable]'))return;
    const nodeArea=node.closest(areaSelector);
    if(nodeArea&&nodeArea!==recent.area&&!nodeArea.contains(recent.area)&&!recent.area.contains(nodeArea))return;
    if(recent.area.contains(node)&&recent.button.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)return;
@@ -54,15 +58,18 @@ export default function useCanopyInlineFeedback(){
    clear(node);
    const copy=node.cloneNode(true);
    copy.removeAttribute('id');
+   copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+   copy.querySelectorAll('[aria-labelledby],[aria-describedby],[for]').forEach(el=>{el.removeAttribute('aria-labelledby');el.removeAttribute('aria-describedby');el.removeAttribute('for')});
    copy.setAttribute('data-canopy-feedback-copy','');
    copy.setAttribute('aria-live',node.getAttribute('role')==='alert'?'assertive':'polite');
    copy.style.margin='8px 0';
    copy.style.maxWidth='100%';
    copy.style.overflowWrap='anywhere';
    recent.button.insertAdjacentElement('afterend',copy);
+   const previousDisplay=node.style.getPropertyValue('display')?{value:node.style.getPropertyValue('display'),priority:node.style.getPropertyPriority('display')}:null;
    node.style.display='none';
    node.setAttribute('data-canopy-feedback-relocated','true');
-   placements.set(node,{copy,text,button:recent.button});
+   placements.set(node,{copy,text,button:recent.button,previousDisplay});
   };
   let running=false;
   const observer=new MutationObserver(mutations=>{

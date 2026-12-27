@@ -160,7 +160,8 @@
       "main": true,
       "womate-work": false,
       "womate-work/**": false,
-      "fix/asia-receipt-centered-20261225": false
+      "fix/asia-receipt-centered-20261225": false,
+      "fix/canopy-inline-feedback-03003-02": false
     }
   },
   "images": {

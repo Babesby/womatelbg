@@ -554,25 +554,27 @@ export async function savePuzzleCompletion(session,weekKey){
   return rest('canopy_puzzle_progress?on_conflict=user_id,week_key',{token:s.access_token,method:'POST',prefer:'resolution=merge-duplicates,return=representation',body:{user_id:s.user.id,week_key:weekKey,completed:true,completed_at:new Date().toISOString()}});
 }
 // Preserve the existing list API for any other consumers; inbox uses cursor pages.
-const NOTIFICATION_FIELDS='id,type,title,body,link,created_at,read_at';
+const NOTIFICATION_FIELDS='id,type,title,body,link,created_at,read_at,cohort_key';
+const notificationCohortFilter=cohort=>cohort==='she-leads-asia-c1-2027'?'cohort_key=eq.she-leads-asia-c1-2027':cohort==='she-leads-climate-c3-2027'?'cohort_key=eq.she-leads-climate-c3-2027':cohort==='she-leads-climate-c2-2026'||cohort==='2026'?'or=(cohort_key.is.null,cohort_key.eq.she-leads-climate-c2-2026)':'';
 export async function getCanopyNotifications(session){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return[];
   return rest(`canopy_notifications?select=*&user_id=eq.${s.user.id}&cleared_at=is.null&order=created_at.desc&limit=100`,{token:s.access_token});
 }
-export async function getCanopyNotificationPage(session,cursor=null){
+export async function getCanopyNotificationPage(session,cursor=null,cohort=null){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return {items:[],next:null};
   const params=new URLSearchParams({select:NOTIFICATION_FIELDS,user_id:'eq.'+s.user.id,cleared_at:'is.null',order:'created_at.desc,id.desc',limit:'26'});
   if(cursor)params.set('or',`(created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id}))`);
-  const path='canopy_notifications?'+params.toString();
+  const cohortFilter=notificationCohortFilter(cohort);if(cohortFilter)params.set('cohortScope',cohortFilter);
+  const path='canopy_notifications?'+params.toString().replace(/&cohortScope=[^&]*/,cohortFilter?'&'+(cursor&&cohortFilter.startsWith('or=')?'and=('+cohortFilter.replace(/^or=/,'or')+')':cohortFilter):'');
   const rows=await canopyReadCache.read(sessionScope(s),'notification-page',path,()=>rest(path,{token:s.access_token}));
   if(!Array.isArray(rows))throw new Error('Invalid notification response.');
   const items=rows.slice(0,25),last=items.at(-1);
   return {items,next:rows.length>25&&last?{created_at:last.created_at,id:last.id}:null};
 }
-export async function getUnreadNotificationCount(session){
+export async function getUnreadNotificationCount(session,cohort=null){
   const s=await refreshSession(session||getStoredSession());if(!s?.access_token)return 0;
-  return canopyReadCache.read(sessionScope(s),'notification-count',{},async()=>{
-    const r=await fetch(`${URL}/rest/v1/canopy_notifications?select=id&user_id=eq.${s.user.id}&read_at=is.null&cleared_at=is.null`,{method:'HEAD',headers:headers(s.access_token,{Prefer:'count=exact'}),signal:AbortSignal.timeout(15000)});
+  return canopyReadCache.read(sessionScope(s),'notification-count',{cohort},async()=>{
+    const r=await fetch(`${URL}/rest/v1/canopy_notifications?select=id&user_id=eq.${s.user.id}&read_at=is.null&cleared_at=is.null${notificationCohortFilter(cohort)?'&'+notificationCohortFilter(cohort):''}`,{method:'HEAD',headers:headers(s.access_token,{Prefer:'count=exact'}),signal:AbortSignal.timeout(15000)});
     if(!r.ok)throw new Error(`Notification count failed (${r.status}).`);
     const total=r.headers.get('content-range')?.split('/').at(-1);
     if(!/^\d+$/.test(total||''))throw new Error('Notification count was unavailable.');

@@ -648,7 +648,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
    lastRequest=Date.now();
    loading=true;
    try{
-    const count=await getUnreadNotificationCount(viewer?.session);
+    const count=await getUnreadNotificationCount(viewer?.session,viewer?.profile?.role==='admin'?adminCohort?.cohort_key:(viewer?.runtimeCohort?.cohort_key||null));
     if(live)setUnread(Number(count)||0);
    }catch{}finally{loading=false;if(pendingChange&&live){pendingChange=false;run({type:'canopy:notifications-changed'})}}
   }
@@ -664,7 +664,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
    window.removeEventListener('focus',run);
    document.removeEventListener('visibilitychange',run);
   };
- },[viewer?.session?.access_token]);
+ },[viewer?.session?.access_token,adminCohort?.cohort_key,viewer?.runtimeCohort?.cohort_key]);
  // Warm only the authorized Asia recruitment JavaScript while the admin is idle.
  useEffect(()=>{
   if(!manager||viewer?.profile?.role!=='admin'||adminCohort?.cohort_key!=='she-leads-asia-c1-2027')return;
@@ -1742,7 +1742,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(!active&&!['/canopy/profile','/canopy/notifications','/canopy/help','/canopy/certificate','/canopy/rollover','/canopy/graduate-opportunities','/canopy/alumni-checkin'].includes(path))content=<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>;
  else if(path==='/canopy/course/she-leads')content=<CourseOverview progress={progress} tester={tester}/>;
  else if(path==='/canopy/canvas')content=<CanopyCanvas viewer={viewer}/>;
- else if(path==='/canopy/notifications')content=<CanopyNotifications viewer={viewer}/>;
+ else if(path==='/canopy/notifications')content=<CanopyNotifications viewer={viewer} cohortKey={viewer?.profile?.role==='admin'?adminCohortKey:(viewer?.runtimeCohort?.cohort_key||null)}/>;
  else if(path==='/canopy/graduate-opportunities')content=<CanopyGraduateOpportunities viewer={viewer} tester={tester}/>;
  else if(path==='/canopy/rollover')content=<CanopyRolloverOffer viewer={viewer}/>;
  else if(path==='/canopy/help')content=<Suspense fallback={<main className="canopyHelp"><div className="canopyHelpLazyState">Opening Help & complaints…</div></main>}><CanopyHelp viewer={viewer}/></Suspense>;

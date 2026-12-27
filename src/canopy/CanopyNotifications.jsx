@@ -17,15 +17,35 @@ function notificationTone(n){
 }
 function shortMessage(body){const full=String(body||'').trim();const compact=full.replace(/\s+/g,' ');if(compact.length<=135)return {full,preview:compact,long:/[\r\n]/.test(full)};const slice=compact.slice(0,135);const boundary=slice.lastIndexOf(' ');return {full,preview:(boundary>85?slice.slice(0,boundary):slice)+'…',long:true};}
 
-export default function CanopyNotifications({viewer}){
+export default function CanopyNotifications({viewer,cohortKey=null}){
   const[items,setItems]=useState([]);const [loading,setLoading]=useState(true);const seq=useRef(0);
   const[busy,setBusy]=useState(false);const[next,setNext]=useState(null);const[totalUnread,setTotalUnread]=useState(null);
   const[msg,setMsg]=useState('');const[loadFailed,setLoadFailed]=useState(false);
-  async function load(refresh=false,append=false){const id=++seq.current;try{if(refresh&&!viewer?.runtimeCohort?.cohort_key){try{await refreshLearningAutomation(viewer.session)}catch{}}const page=await getCanopyNotificationPage(viewer.session,append?next:null);if(id===seq.current){setItems(previous=>append?[...previous,...page.items.filter(row=>!previous.some(x=>x.id===row.id))]:page.items);setNext(page.next);setLoadFailed(false);setMsg('')}if(!append)try{const count=await getUnreadNotificationCount(viewer.session);if(id===seq.current)setTotalUnread(count)}catch{if(id===seq.current)setTotalUnread(null)}}catch(e){if(id===seq.current){setLoadFailed(true);setMsg(e?.message||'Unable to load notifications.')}}finally{if(id===seq.current)setLoading(false)}}
-  useEffect(()=>{setItems([]);setNext(null);setTotalUnread(null);setExpanded({});setFullMessages({});setFilter('all');setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,viewer?.runtimeCohort?.cohort_key,viewer?.session?.access_token]);
+  async function load(refresh=false,append=false){const id=++seq.current;try{if(refresh&&!viewer?.runtimeCohort?.cohort_key){try{await refreshLearningAutomation(viewer.session)}catch{}}const page=await getCanopyNotificationPage(viewer.session,append?next:null,cohortKey);if(id===seq.current){setItems(previous=>append?[...previous,...page.items.filter(row=>!previous.some(x=>x.id===row.id))]:page.items);setNext(page.next);setLoadFailed(false);setMsg('')}if(!append)try{const count=await getUnreadNotificationCount(viewer.session,cohortKey);if(id===seq.current)setTotalUnread(count)}catch{if(id===seq.current)setTotalUnread(null)}}catch(e){if(id===seq.current){setLoadFailed(true);setMsg(e?.message||'Unable to load notifications.')}}finally{if(id===seq.current)setLoading(false)}}
+  useEffect(()=>{setItems([]);setNext(null);setTotalUnread(null);setExpanded({});setFullMessages({});setFilter('all');setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,cohortKey,viewer?.session?.access_token]);
   async function markRead(n){if(n.read_at)return;await markNotificationRead(viewer.session,n.id,{minimal:true});setItems(v=>v.map(x=>x.id===n.id?{...x,read_at:new Date().toISOString()}:x));setTotalUnread(v=>v===null?null:Math.max(0,v-1))}
   async function markOne(n){setBusy(true);setMsg('');try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}finally{setBusy(false)}}
-  async function open(n){try{await markRead(n);if(n.link&&String(n.link).startsWith('/canopy/')){window.history.pushState({},'',n.link);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:n.link}}));window.scrollTo({top:0,behavior:'smooth'})}else if(n.link){const u=new URL(n.link,window.location.origin);if(u.protocol!=='https:')throw Error('This notification link is not supported.');window.location.assign(u.href)}else await load()}catch(e){setMsg(e?.message||'Unable to update this notification.')}}
+  async function open(n){
+    setMsg('');
+    const target=String(n.link||'').trim();
+    // A notification without a destination is still a message: show its full content.
+    if(!target||target==='/canopy/notifications'||target==='/canopy/notifications/'){setFullMessages(v=>({...v,[n.id]:true}));setExpanded(v=>({...v,[n.id]:true}));try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}return;}
+    try{
+      const u=new URL(target,window.location.origin);
+      if(!['http:','https:'].includes(u.protocol))throw Error('Unsupported notification link.');
+      // Only same-origin CANOPY links are handled by the in-app router.
+      if(u.origin===window.location.origin&&u.pathname.startsWith('/canopy')){
+        const destination=u.pathname+u.search+u.hash;
+        const current=window.location.pathname+window.location.search+window.location.hash;
+        if(current!==destination)window.history.pushState({},'',destination);
+        window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path:destination}}));
+        window.scrollTo({top:0,left:0,behavior:'auto'});
+      }else if(u.origin===window.location.origin){window.location.assign(u.href)}
+      else if(u.protocol==='https:'){window.location.assign(u.href)}
+      else throw Error('External notification links must use HTTPS.');
+      try{await markRead(n)}catch{} // Never block navigation because read acknowledgement failed.
+    }catch(e){setMsg(e?.message||'Unable to open notification.');setFullMessages(v=>({...v,[n.id]:true}));}
+  }
   async function markAll(){setBusy(true);setMsg('');try{await markAllNotificationsRead(viewer.session,{minimal:true});const readAt=new Date().toISOString();setItems(v=>v.map(n=>n.read_at?n:{...n,read_at:readAt}));setTotalUnread(0);setMsg('All notifications marked as read.')}catch(e){setMsg(e?.message||'Unable to mark notifications as read.')}finally{setBusy(false)}}
   async function clearOne(e,n){e.stopPropagation();if(!await confirmCanopy('This notification will be removed from your list.',{title:'Clear notification?',confirmLabel:'Clear notification',tone:'danger'}))return;setBusy(true);setMsg('');try{await clearNotification(viewer.session,n.id,{minimal:true});setItems(v=>v.filter(x=>x.id!==n.id));if(!n.read_at)setTotalUnread(v=>v===null?null:Math.max(0,v-1));setMsg('Notification cleared.')}catch(err){setMsg(err?.message||'Unable to clear this notification.')}finally{setBusy(false)}}
   async function clearAll(){if(!items.length)return;if(!await confirmCanopy('All notifications will be removed from your list, including unread notifications.',{title:'Clear all notifications?',confirmLabel:'Clear all',tone:'danger'}))return;setBusy(true);setMsg('');try{await clearAllNotifications(viewer.session,{minimal:true});setItems([]);setNext(null);setTotalUnread(0);setMsg('All notifications cleared.')}catch(err){setMsg(err?.message||'Unable to clear notifications.')}finally{setBusy(false)}}
@@ -41,7 +61,7 @@ export default function CanopyNotifications({viewer}){
   const formatTime=value=>{const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):''};
   return <main className="canopyInbox" aria-label="Notifications">
    <header className="canopyInboxHead">
-    <div><h1>Notifications</h1><p>{loading?'Checking for updates…':loadFailed?'Unable to refresh notifications.':(totalUnread??unread)?(totalUnread??unread)+' unread notification'+((totalUnread??unread)===1?'':'s'):(next?'No unread notifications in loaded results.':'You’re all caught up.')}</p></div>
+    <div><h1>Notifications{cohortKey==='she-leads-asia-c1-2027'?' · She Leads Asia':cohortKey==='she-leads-climate-c3-2027'?' · Africa Cohort 3':cohortKey==='2026'||cohortKey==='she-leads-climate-c2-2026'?' · Africa Cohort 2':''}</h1><p>{loading?'Checking for updates…':loadFailed?'Unable to refresh notifications.':(totalUnread??unread)?(totalUnread??unread)+' unread notification'+((totalUnread??unread)===1?'':'s'):(next?'No unread notifications in loaded results.':'You’re all caught up.')}</p></div>
     <button type="button" className="canopyInboxRefresh" disabled={loading||busy} onClick={()=>{setLoading(true);load()}}><RefreshCw size={16}/> Refresh</button>
    </header>
    <div className="canopyInboxToolbar">
