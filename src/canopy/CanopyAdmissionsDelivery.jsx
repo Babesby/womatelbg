@@ -43,9 +43,9 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
  };
  const resend=async row=>{
   if(tester||busy||loading||row.template_key!=='selected'||!['sent','failed','cancelled'].includes(row.status))return;
-  if(!await confirmCanopy('Queue a manual resend of the existing selection offer to '+row.recipient_email+'? The official WOMATE Gmail worker will send it when available.'))return;
+  if(!await confirmCanopy('Send a fresh email copy (with a new subject so Gmail can show a separate conversation) of the existing selection offer to '+row.recipient_email+'? The official WOMATE Gmail worker will send it when available.'))return;
   setBusy('resend:'+row.id);setNotice('');
-  try{const result=await resendSelectionOffer(cohortKey,row.id,viewer.session);if(!result?.ok||!result.queued)throw Error('Resend could not be confirmed.');setNotice('Selection offer queued for resend to '+row.recipient_email+'. Refresh to check delivery status.');await load()}
+  try{const result=await resendSelectionOffer(cohortKey,row.id,viewer.session);if(!result?.ok||!result.queued)throw Error('Resend could not be confirmed.');setNotice('Fresh selection email copy queued for '+row.recipient_email+'. New subject: '+result.new_subject+'. The Gmail worker will send it; check delivery status after processing.');await load()}
   catch(e){setNotice(e.message||'Unable to queue the resend.')}finally{setBusy('')}
  };
  const enabled=Boolean(worker?.enabled&&worker?.worker_job_active);
@@ -73,7 +73,7 @@ export default function CanopyAdmissionsDelivery({cohortKey,viewer,tester=false}
    <button type="button" className="co-button" disabled={loading||Boolean(busy)} aria-expanded={showArchive} onClick={()=>setShowArchive(v=>!v)}><RotateCcw size={16}/> {showArchive?'Hide archive':'View archive'} ({mail?.archived_count||0})</button>
   </div>
 
-  <AdminMailList rows={mail?.latest||[]} busy={loading||Boolean(busy)} selected={selected} onSelectionChange={setSelected} renderAction={row=>row.template_key==='selected'?<button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!['sent','failed','cancelled'].includes(row.status)} onClick={()=>resend(row)} title="Queue this existing selection offer for manual email resend"><RotateCcw size={15}/> {busy==='resend:'+row.id?'Queuing…':'Resend email'}</button>:null}/>
+  <AdminMailList rows={mail?.latest||[]} busy={loading||Boolean(busy)} selected={selected} onSelectionChange={setSelected} renderAction={row=>row.template_key==='selected'?<button type="button" className="co-button" disabled={tester||loading||Boolean(busy)||!['sent','failed','cancelled'].includes(row.status)} onClick={()=>resend(row)} title="Queue a fresh email with a distinct subject, keeping the same selection offer"><RotateCcw size={15}/> {busy==='resend:'+row.id?'Queuing…':'Resend email'}</button>:null}/>
   {showArchive&&<section className="c27-archivePanel" aria-label="Archived admissions delivery records">
    <div className="c27-archiveHeader"><div><h2>Archived delivery records</h2><p>Manage archived email delivery records for this cohort.</p></div><span className="c27-total">{(mail?.archived_latest||[]).length} of {mail?.archived_count||0}</span></div>
    <div className="co-actions c27-mailActions c27-archiveActions">
