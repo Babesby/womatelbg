@@ -16,3 +16,13 @@ Essential read-only review completed with no demonstrated critical blocker. Pres
 
 ## Next planned master checkpoint
 03.006 — MFA, account takeover prevention and session security. Reuse existing auth implementation; inspect essential login, logout, recovery and session behavior, only address concrete blockers. No unrelated changes.
+
+## Sequential owner QA ledger (master 03.005 — six tests)
+
+| Test | Status | Evidence | Next action |
+|---|---|---|---|
+| 1 — Access and cohort isolation | **PASS (owner-reported, 27 Dec 2026)** | User confirmed normal participant can access assigned cohort and cannot access another cohort's private assignments/participant records. No additional feedback supplied. No independent browser evidence attached. | Present Test 2 only. |
+| 2 — Correct-role staff/admin access | Not yet tested | — | Await owner result. |
+| 3–6 | Not yet tested | — | Present sequentially after prior Pass. |
+
+Do not mark 03.005 closed until all six owner tests pass and explicit closure approval is recorded. No production changes made for Test 1.
