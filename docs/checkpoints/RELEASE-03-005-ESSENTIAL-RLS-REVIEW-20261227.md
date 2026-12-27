@@ -17,13 +17,16 @@ Essential read-only review completed with no demonstrated critical blocker. Pres
 ## Next planned master checkpoint
 03.006 — MFA, account takeover prevention and session security. Reuse existing auth implementation; inspect essential login, logout, recovery and session behavior, only address concrete blockers. No unrelated changes.
 
-## Sequential owner QA ledger (master 03.005 — six tests)
+## Closed owner QA tests — archive, do not retest
 
-| Test | Status | Evidence | Next action |
-|---|---|---|---|
-| 1 — Access and cohort isolation | **PASS (owner-reported, 27 Dec 2026)** | User confirmed normal participant can access assigned cohort and cannot access another cohort's private assignments/participant records. No additional feedback supplied. No independent browser evidence attached. | Present Test 2 only. |
-| 2 — Correct-role staff/admin access | **PASS (owner-reported, 27 Dec 2026)** | User confirmed authorised staff/admin access and participant exclusion. No additional feedback or independent browser evidence supplied. | Present Test 3 only. |
-| 3 — Cross-cohort data boundaries | Not yet tested | — | Await owner result. |
-| 4–6 | Not yet tested | — | Present sequentially after prior Pass. |
+- **03.005 Test 1 — Access and cohort isolation: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot.
+- **03.005 Test 2 — Staff and administrator permissions: CLOSED / PASS**, owner reported 27 Dec 2026; no additional feedback or independent screenshot.
 
-Do not mark 03.005 closed until all six owner tests pass and explicit closure approval is recorded. No production changes made for Test 1.
+## Active owner QA steps (only unfinished)
+
+- **Test 3 — Cross-cohort data boundaries: Not yet tested.**
+- **Test 4: Not yet tested.**
+- **Test 5: Not yet tested.**
+- **Test 6: Not yet tested.**
+
+Do not reopen Tests 1 or 2 absent a concrete regression. The parent 03.005 release stays open until its remaining tests are accepted and the owner approves closure.
