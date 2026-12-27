@@ -93,7 +93,7 @@ export default function CanopyAdmissionsAdmin({viewer,cohort}){
    </div>
    <div className="c27-listTableWrap"><table className="c27-listTable co-admissionsTable"><thead><tr><th>Applicant</th><th>Country</th><th>Submitted</th><th>Status</th><th>Score</th><th className="c27-actionHeader">Action</th></tr></thead><tbody>
     {!visible.length&&<tr className="c27-emptyRow"><td colSpan={6}><div className="c27-empty"><strong>{loading?'Loading applications…':rows.length?'No matching applications':'No applications yet'}</strong></div></td></tr>}
-    {visible.map(x=>{const d=draft(x),r=rubric(x),total=rubricTotal(x),open=expanded===x.id;return <React.Fragment key={x.id}>
+    {visible.map(x=>{const d=draft(x),open=expanded===x.id;return <React.Fragment key={x.id}>
      <tr className={open?'is-open':''}><td><strong>{x.full_name}</strong><small>{x.reference}</small></td><td>{x.country||'—'}</td><td>{dateText(x.submitted_at)}</td><td><span className={'c27-badge c27-badge-'+statusTone(x)}>{labels[x.status]||x.status}</span></td><td>{x.review_score??'—'}</td><td className="c27-rowAction"><button type="button" aria-expanded={open} onClick={()=>{setExpanded(open?'':x.id);setDetail('application')}}>{open?'Close':editable(x)?'Review':'View'} <ChevronDown size={15} className={open?'rotated':''}/></button></td></tr>
      {open&&<tr className="c27-expandedRow"><td colSpan={6}><div className="co-appDetail">
       <div className="co-sectionHead"><div><h3>{x.full_name}</h3><p>{x.email} · {x.reference}</p></div><span className={'c27-badge c27-badge-'+statusTone(x)}>{labels[x.status]||x.status}</span></div>
