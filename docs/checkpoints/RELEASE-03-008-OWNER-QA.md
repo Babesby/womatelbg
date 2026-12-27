@@ -15,10 +15,16 @@
 
 - **Test 5 — Private upload ownership and cross-account isolation: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted private upload ownership and isolation between unrelated test accounts, including denial of access to another account's authenticated document page. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
 
+- **Test 6 — Private upload persistence and safe retrieval after refresh: CLOSED / PASS (owner-reported, 27 Dec 2026).** Owner accepted persistence and intact retrieval of existing private test uploads after refresh and navigation. Feedback: none provided. No independent browser verification or screenshots supplied; no application changes made. Do not reopen without demonstrated regression.
+
 ## Active test queue — unfinished only
 
-- **Test 6 — Private upload persistence and safe retrieval after refresh: NOT YET TESTED.**
+None. All six tests are individually CLOSED / PASS. **Release 03.008 remains OPEN pending explicit owner approval for formal closure.**
 
 ## Acceptance discipline
 
 Archive each owner-reported PASS immediately and remove it from active testing. Investigate only reported failures; use test data and avoid destructive changes. Keep 03.008 OPEN until explicit release-level owner approval. Preserve earlier closed releases.
+
+## Release closure gate
+
+All six owner-reported PASS results are individually archived and removed from active testing. **Release 03.008 remains OPEN.** Do not update the master closure ledger, remove the release section from the master active checklist, or advance to 03.009 until the owner explicitly approves formal release closure. Preserve earlier closed work.
