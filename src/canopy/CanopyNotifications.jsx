@@ -17,12 +17,12 @@ function notificationTone(n){
 }
 function shortMessage(body){const full=String(body||'').trim();const compact=full.replace(/\s+/g,' ');if(compact.length<=135)return {full,preview:compact,long:/[\r\n]/.test(full)};const slice=compact.slice(0,135);const boundary=slice.lastIndexOf(' ');return {full,preview:(boundary>85?slice.slice(0,boundary):slice)+'…',long:true};}
 
-export default function CanopyNotifications({viewer}){
+export default function CanopyNotifications({viewer,cohortKey=null}){
   const[items,setItems]=useState([]);const [loading,setLoading]=useState(true);const seq=useRef(0);
   const[busy,setBusy]=useState(false);const[next,setNext]=useState(null);const[totalUnread,setTotalUnread]=useState(null);
   const[msg,setMsg]=useState('');const[loadFailed,setLoadFailed]=useState(false);
-  async function load(refresh=false,append=false){const id=++seq.current;try{if(refresh&&!viewer?.runtimeCohort?.cohort_key){try{await refreshLearningAutomation(viewer.session)}catch{}}const page=await getCanopyNotificationPage(viewer.session,append?next:null);if(id===seq.current){setItems(previous=>append?[...previous,...page.items.filter(row=>!previous.some(x=>x.id===row.id))]:page.items);setNext(page.next);setLoadFailed(false);setMsg('')}if(!append)try{const count=await getUnreadNotificationCount(viewer.session);if(id===seq.current)setTotalUnread(count)}catch{if(id===seq.current)setTotalUnread(null)}}catch(e){if(id===seq.current){setLoadFailed(true);setMsg(e?.message||'Unable to load notifications.')}}finally{if(id===seq.current)setLoading(false)}}
-  useEffect(()=>{setItems([]);setNext(null);setTotalUnread(null);setExpanded({});setFullMessages({});setFilter('all');setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,viewer?.runtimeCohort?.cohort_key,viewer?.session?.access_token]);
+  async function load(refresh=false,append=false){const id=++seq.current;try{if(refresh&&!viewer?.runtimeCohort?.cohort_key){try{await refreshLearningAutomation(viewer.session)}catch{}}const page=await getCanopyNotificationPage(viewer.session,append?next:null,cohortKey);if(id===seq.current){setItems(previous=>append?[...previous,...page.items.filter(row=>!previous.some(x=>x.id===row.id))]:page.items);setNext(page.next);setLoadFailed(false);setMsg('')}if(!append)try{const count=await getUnreadNotificationCount(viewer.session,cohortKey);if(id===seq.current)setTotalUnread(count)}catch{if(id===seq.current)setTotalUnread(null)}}catch(e){if(id===seq.current){setLoadFailed(true);setMsg(e?.message||'Unable to load notifications.')}}finally{if(id===seq.current)setLoading(false)}}
+  useEffect(()=>{setItems([]);setNext(null);setTotalUnread(null);setExpanded({});setFullMessages({});setFilter('all');setLoadFailed(false);setLoading(true);load(true);return()=>{seq.current++}},[viewer?.user?.id,cohortKey,viewer?.session?.access_token]);
   async function markRead(n){if(n.read_at)return;await markNotificationRead(viewer.session,n.id,{minimal:true});setItems(v=>v.map(x=>x.id===n.id?{...x,read_at:new Date().toISOString()}:x));setTotalUnread(v=>v===null?null:Math.max(0,v-1))}
   async function markOne(n){setBusy(true);setMsg('');try{await markRead(n)}catch(e){setMsg(e?.message||'Unable to mark notification as read.')}finally{setBusy(false)}}
   async function open(n){
@@ -61,7 +61,7 @@ export default function CanopyNotifications({viewer}){
   const formatTime=value=>{const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):''};
   return <main className="canopyInbox" aria-label="Notifications">
    <header className="canopyInboxHead">
-    <div><h1>Notifications</h1><p>{loading?'Checking for updates…':loadFailed?'Unable to refresh notifications.':(totalUnread??unread)?(totalUnread??unread)+' unread notification'+((totalUnread??unread)===1?'':'s'):(next?'No unread notifications in loaded results.':'You’re all caught up.')}</p></div>
+    <div><h1>Notifications{cohortKey==='she-leads-asia-c1-2027'?' · She Leads Asia':cohortKey==='she-leads-climate-c3-2027'?' · Africa Cohort 3':cohortKey==='2026'||cohortKey==='she-leads-climate-c2-2026'?' · Africa Cohort 2':''}</h1><p>{loading?'Checking for updates…':loadFailed?'Unable to refresh notifications.':(totalUnread??unread)?(totalUnread??unread)+' unread notification'+((totalUnread??unread)===1?'':'s'):(next?'No unread notifications in loaded results.':'You’re all caught up.')}</p></div>
     <button type="button" className="canopyInboxRefresh" disabled={loading||busy} onClick={()=>{setLoading(true);load()}}><RefreshCw size={16}/> Refresh</button>
    </header>
    <div className="canopyInboxToolbar">
