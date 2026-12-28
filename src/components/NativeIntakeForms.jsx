@@ -2,7 +2,7 @@ import React,{useState} from 'react';
 import './NativeIntakeForms.css';
 const API=(import.meta.env.VITE_CANOPY_SUPABASE_URL||'').replace(/\/$/,'');
 const KEY=import.meta.env.VITE_CANOPY_SUPABASE_ANON_KEY||'';
-async function submit(kind,data){if(!API||!KEY)throw Error('Application service is temporarily unavailable.');const r=await fetch(API+'/rest/v1/rpc/womate_submit_public_intake',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_payload:data,p_website:data.website||''})});const json=await r.json().catch(()=>null);if(!r.ok)throw Error(json?.message||'Submission failed. Please try again.');return json}
+export async function submitNativeIntake(kind,data){if(!API||!KEY)throw Error('Application service is temporarily unavailable.');const r=await fetch(API+'/rest/v1/rpc/womate_submit_public_intake',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_payload:data,p_website:data.website||''})});const json=await r.json().catch(()=>null);if(!r.ok)throw Error(json?.message||'Submission failed. Please try again.');return json}
 function Field({label,name,required=true,children,help}){return <label className="nativeIntakeField"><span>{label}{required?' *':''}</span>{children}{help&&<small>{help}</small>}</label>}
 function Text({name,required=true,type='text',placeholder='',maxLength=4000}){return <input name={name} required={required} type={type} placeholder={placeholder} maxLength={maxLength}/>}
 function Area({name,required=true,rows=4,maxLength=8000}){return <textarea name={name} required={required} rows={rows} maxLength={maxLength}/>}
@@ -10,7 +10,7 @@ function Select({name,options,required=true}){return <select name={name} require
 const roles=['Graphic Designer','Web developer','Community engagement coordinator','Social media manager','Video Editor','Other'];
 export function VolunteerApplication({onClose}){
  const[busy,setBusy]=useState(false),[error,setError]=useState(''),[reference,setReference]=useState('');
- const send=async e=>{e.preventDefault();const form=e.currentTarget;const data=Object.fromEntries(new FormData(form));setBusy(true);setError('');try{setReference(await submit('womateer',data));form.reset()}catch(err){setError(err.message)}finally{setBusy(false)}};
+ const send=async e=>{e.preventDefault();const form=e.currentTarget;const data=Object.fromEntries(new FormData(form));setBusy(true);setError('');try{setReference(await submitNativeIntake('womateer',data));form.reset()}catch(err){setError(err.message)}finally{setBusy(false)}};
  return <div className="nativeIntake"><header><h2>WOMATE Volunteer Recruitment Form</h2><p><strong>Apply to become a WOMATEER and turn your skills into meaningful impact.</strong></p><p>At WOMATE, we believe real change happens when purpose-driven people apply their expertise to causes that matter. As a WOMATEER, you will contribute your time, talent, and insight to initiatives that empower women, strengthen communities, and drive sustainable social and climate change.</p><p>Join a collaborative, values-led team where your work creates visibility, access, and opportunity. Together, we are building solutions that extend beyond intention into lasting impact.</p></header>
  {reference?<div role="status" className="nativeIntakeSuccess"><h3>Application received</h3><p>Thank you for volunteering with WOMATE. Your reference is <strong>{reference}</strong>.</p><button type="button" onClick={onClose}>Close</button></div>:<form onSubmit={send}>
  <Field label="Full name" name="full_name"><Text name="full_name" maxLength={180}/></Field>
@@ -35,7 +35,7 @@ const steps=['Nominee details','Story & evidence','Declarations'];
 export function HonoursNomination({onClose}){
  const[step,setStep]=useState(0),[data,setData]=useState({nomination_type:'another woman'}),[busy,setBusy]=useState(false),[error,setError]=useState(''),[reference,setReference]=useState('');
  const next=e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;setData(x=>({...x,...Object.fromEntries(new FormData(form))}));setError('');setStep(v=>Math.min(2,v+1))};
- const send=async e=>{e.preventDefault();const merged={...data,...Object.fromEntries(new FormData(e.currentTarget))};setBusy(true);setError('');try{setReference(await submit('honours',merged))}catch(err){setError(err.message)}finally{setBusy(false)}};
+ const send=async e=>{e.preventDefault();const merged={...data,...Object.fromEntries(new FormData(e.currentTarget))};setBusy(true);setError('');try{setReference(await submitNativeIntake('honours',merged))}catch(err){setError(err.message)}finally{setBusy(false)}};
  const F=({label,name,required=true,children,help})=><Field label={label} name={name} required={required} help={help}>{children}</Field>;
  const field=(name,type='text',required=true)=> <input name={name} type={type} required={required} defaultValue={data[name]||''}/>;
  const area=(name,required=true,rows=4)=> <textarea name={name} required={required} rows={rows} defaultValue={data[name]||''}/>;
@@ -70,7 +70,7 @@ export function HonoursNomination({onClose}){
  <F label="Awards and recognitions" required={false}>{area('awards',false)}</F>
  <F label="Professional reference 1">{area('reference_one')}</F>
  <F label="Professional reference 2">{area('reference_two')}</F>
- <p className="nativeIntakeNote">Supporting PDF/DOC/DOCX and headshot uploads are being prepared. Do not include private files in public links.</p>
+ <F label="Supporting PDF, DOC or DOCX link (Google Drive, OneDrive or Dropbox)">{field("supporting_document_url","url")}</F><F label="Headshot image link (Google Drive, OneDrive or Dropbox)">{field("headshot_url","url")}</F><p className="nativeIntakeNote">Share viewable links only. No direct file uploads. Please verify that WOMATE can open both files.</p>
  </>}
  {step===2&&<>
  {data.nomination_type!=='Myself'&&<><F label="Nominator full name">{field('nominator_name')}</F><F label="Nominator email">{field('nominator_email','email')}</F><F label="Relationship to nominee">{field('nominator_relationship')}</F></>}
