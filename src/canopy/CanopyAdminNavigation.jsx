@@ -3,7 +3,7 @@ import {Search,ChevronRight,ClipboardCheck,BookOpen,GraduationCap,UsersRound,Glo
 import './CanopyAdminNavigation.css';
 const groups=[
  ['Programme operations',ClipboardCheck,['','admissions','schedule-2027','access']],
- ['Academic management',BookOpen,['reviews','attendance','communications','inactivity']],
+ ['Academic management',BookOpen,['reviews','attendance','evaluation-responses','communications','inactivity']],
  ['Graduation & alumni',GraduationCap,['certificates','credentials','graduation','alumni-checkins','graduate-placements']],
  ['Talent Discovery',UsersRound,['talent','talent-collaborations','talent-finance','spotlight']],
  ['Climate Missions',Globe2,['missions','mission-mentorship']],

@@ -14,13 +14,14 @@ import {AdminList,AdminResourceList,AdminMailList} from './Canopy2027AdminTables
 import {canopyPost2026Runtime} from './canopyCohortRuntime2027';
 import './Canopy2027Learning.css';
 import Canopy2027GraduationAdmin from './Canopy2027GraduationAdmin';
+import {GraduationFeedbackAdmin} from './CanopyGraduationFeedback';
 import {Canopy2027SupportAdmin} from './Canopy2027Support';
 import Canopy2027ScheduleAdmin from './Canopy2027Schedule';
 import Canopy2027GraduateRegistry from './Canopy2027GraduateRegistry';
 import './canopyGraduationAdmin2027.css';
 
 const go=path=>{const current=window.location.pathname+window.location.search+window.location.hash;if(current!==path)window.history.pushState({},'',path);window.dispatchEvent(new CustomEvent('womate:navigate',{detail:{path}}));window.scrollTo({top:0,behavior:'smooth'})};
-const adminTabs=[['overview','Operations'],['schedule','Weekly sessions'],['access','Learner access'],['reviews','Review assignments'],['attendance','Live attendance'],['certificates','Certificates'],['registry','Graduate registry'],['graduation','Graduation'],['reports','Reports'],['communications','Communications'],['inactivity','Inactivity review'],['mission','Mission groups'],['funding','Funding']];
+const adminTabs=[['overview','Operations'],['schedule','Weekly sessions'],['access','Learner access'],['reviews','Review assignments'],['attendance','Live attendance'],['certificates','Certificates'],['registry','Graduate registry'],['graduation','Graduation'],['evaluation-responses','Evaluation responses'],['reports','Reports'],['communications','Communications'],['inactivity','Inactivity review'],['mission','Mission groups'],['funding','Funding']];
 const validate=x=>String(x||'').trim().length>=12;
 export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',tester=false,staffMode=false}){
  const loadSeq=useRef(0);const key=cohort?.cohort_key||'';const [commFilter,setCommFilter]=useState(()=>staffMode?'warnings':communicationCategory());
@@ -134,6 +135,7 @@ export default function Canopy2027AdminWorkspace({viewer,cohort,view='overview',
   {selected==='certificates'&&<Canopy2027CertificateAdmin key={key+'-certificates'} viewer={viewer} cohortKey={key} progress={progress} members={members} busy={busy} loading={loading} tester={tester} requirements={requirements} notes={notes} urls={urls} onApprove={onApprove} onIssue={onIssue} update={updateField} onRefresh={load}/>}
   {selected==='registry'&&<Canopy2027GraduateRegistry loading={loading} onRefresh={load} viewer={viewer} cohort={cohort} members={members} progress={progress} requirements={requirements} tester={tester}/>}
   {selected==='graduation'&&(tester?<section className="c27-gradAdmin"><h2>Graduation & reflection wall</h2><p>Tester preview: milestone criteria, eligibility approval and moderated reflection queue will appear here for the administrator. No real learner records are shown.</p></section>:<Canopy2027GraduationAdmin viewer={viewer} cohort={cohort} progress={progress} members={members} requirements={requirements} onRefresh={load}/>)}
+  {selected==='evaluation-responses'&&(tester?<section className="co-compactWorkspace"><h2>Programme evaluation responses</h2><p>Tester preview · no responses are stored. The evaluation register is available before submissions open.</p><p>Responses: 0 · Awaiting feedback: 0</p></section>:<GraduationFeedbackAdmin key={key+'-evaluation-responses'} viewer={viewer} cohortKey={key}/>)}
   {selected==='reports'&&<Canopy2027EvidenceReport cohort={cohort} members={members} submissions={subs} progress={progress} requirements={requirements}/>}
   {selected==='communications'&&<CommunicationTabs value={commFilter} admissions={!staffMode} onChange={id=>{setCommFilter(id);if(!staffMode)window.history.replaceState({},'', '/canopy/manage/communications'+(id==='warnings'?'':'#'+id))}}/>}
   {selected==='communications'&&commFilter==='admissions'&&<CanopyAdmissionsDelivery key={key} cohortKey={key} viewer={viewer} tester={tester}/>}
