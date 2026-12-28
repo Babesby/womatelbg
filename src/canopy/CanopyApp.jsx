@@ -516,7 +516,7 @@ const manager=canManageCanopy(viewer);
  // Admissions is an additional workflow for 2027, not a replacement for existing operations.
  if(selectedAdminKey==='she-leads-asia-c1-2027'&&viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/asia-team-recruitment','Team recruitment',UsersRound],['/canopy/manage/staff-handbooks','Programme documentation',BookOpen],['/canopy/manage/asia-staff-preview','Staff dashboard preview',Eye]);
  if(!adminIsLegacy&&viewer?.profile?.role==='admin')managerItems.splice(1,0,['/canopy/manage/admissions','Applications & selection',FileText]);
- if(viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/selection-codes','Selection codes',Award],['/canopy/manage/graduate-placements','Graduate placements',BriefcaseBusiness],['/canopy/manage/recruitment','WOMATE recruitment',UsersRound]);
+ if(viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/selection-codes','Selection codes',Award],['/canopy/manage/graduate-placements','Graduate placements',BriefcaseBusiness],['/canopy/manage/recruitment','WOMATE recruitment',UsersRound],['/canopy/manage/public-intake','Public applications & inquiries',FileText]);
  if(viewer?.profile?.role==='admin'&&adminIsLegacy)managerItems.push(['/canopy/manage/rollover-2027','2027 rollover',UsersRound]);
 
  if(viewer?.profile?.role==='admin'&&selectedAdminKey==='she-leads-asia-c1-2027')managerItems.push(['/canopy/manage/mission-mentorship','Mission mentorship',Heart]);
