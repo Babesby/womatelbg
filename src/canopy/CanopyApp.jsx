@@ -1,3 +1,4 @@
+import CanopyPublicIntakeAdmin from './CanopyPublicIntakeAdmin.jsx';
 import {deleteCanopyCorrespondence} from './canopyLearningApi';
 import useCanopyInlineFeedback from './useCanopyInlineFeedback';
 import {isLongLesson} from './canopyLessonAudio.js';
@@ -1696,6 +1697,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/talent-collaborations')content=<CanopyCollaborationOversight key={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} cohortKey={selectedAdminCohort?.cohort_key||LEGACY_CANOPY_COHORT} session={viewer.session}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/talent-finance')content=<CanopyTalentFinance session={viewer.session}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/admissions'&&selectedAdminCohort?.cohort_year>=2027)content=<CanopyAdmissionsAdmin key={selectedAdminCohort?.cohort_key} viewer={viewer} cohort={selectedAdminCohort}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/public-intake')content=<CanopyPublicIntakeAdmin viewer={viewer}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/recruitment')content=<CanopyGraduatePlacementAdmin key="womate-recruitment" viewer={viewer} recruitment/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduate-placements')content=<CanopyGraduatePlacementAdmin key={selectedAdminCohort?.cohort_key} viewer={viewer} cohortKey={selectedAdminCohort?.cohort_key}/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/rollover-2027')content=<CanopyRolloverAdmin viewer={viewer}/>;
