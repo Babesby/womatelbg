@@ -394,3 +394,41 @@ body:has(.hero-home) .heroCopy .statbar span{font-family:Manrope,Arial,sans-seri
  body:has(.hero-home) .heroCopy .statbar>div:nth-child(2){border-right:0}
  body:has(.hero-home) .heroCopy .statbar>div:nth-child(3){padding-left:0}
 }
+
+/* Public homepage editorial manifesto and six-programme refinement. */
+body:has(.hero-home) .manifesto{position:relative;max-width:1390px;padding:clamp(80px,9vw,132px) clamp(22px,5vw,72px) clamp(78px,8vw,120px);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(36px,7vw,110px)}
+body:has(.hero-home) .manifesto::before{content:"";position:absolute;top:clamp(50px,6vw,90px);left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);height:1px;background:rgba(8,59,54,.16)}
+body:has(.hero-home) .manifesto h3{font-size:clamp(35px,3.7vw,53px);font-weight:600;line-height:1.19;letter-spacing:-.038em;max-width:690px;text-wrap:pretty}
+body:has(.hero-home) .manifesto>div:last-child{border-top:0;padding-top:0;max-width:500px}
+body:has(.hero-home) .manifesto .lead{font-size:clamp(16px,1.35vw,19px)!important;font-weight:450;line-height:1.85;letter-spacing:-.01em}
+body:has(.hero-home) .pulseLine{margin-top:30px;padding-top:20px;border-top:1px solid rgba(8,59,54,.14);font-size:10px;font-weight:700;line-height:1.75;letter-spacing:.075em}
+body:has(.hero-home) .pulseLine span{width:20px;min-width:20px;height:2px}
+body:has(.hero-home) .programGrid{max-width:1390px;padding-inline:clamp(22px,5vw,72px);gap:clamp(13px,1.5vw,21px);grid-template-columns:repeat(3,minmax(0,1fr))}
+body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){height:clamp(335px,29vw,415px);border-radius:8px;box-shadow:none}
+body:has(.hero-home) .program:hover{transform:translateY(-3px);box-shadow:0 15px 36px rgba(8,47,41,.12)}
+body:has(.hero-home) .programTop{padding:23px}
+body:has(.hero-home) .programTop>span{font-size:11px;letter-spacing:.12em;opacity:.85}
+body:has(.hero-home) .program .ico{width:39px;height:39px;border-radius:7px}
+body:has(.hero-home) .program .ico svg{width:19px;height:19px}
+body:has(.hero-home) .programCopy{left:clamp(21px,2vw,29px);right:clamp(21px,2vw,29px);bottom:clamp(23px,2vw,31px)}
+body:has(.hero-home) .program h4{font-size:clamp(24px,2vw,30px);font-weight:600;line-height:1.15;margin-bottom:9px}
+body:has(.hero-home) .program p{font-size:12px;line-height:1.65;opacity:.9}
+body:has(.hero-home) .program .go{width:19px;height:19px}
+body:has(.hero-home) .impactPhoto{border-radius:8px}
+@media(min-width:701px) and (max-width:1100px){
+ body:has(.hero-home) .manifesto{grid-template-columns:1fr;gap:20px;padding-block:95px 85px}
+ body:has(.hero-home) .manifesto>div:last-child{max-width:760px}
+ body:has(.hero-home) .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){height:clamp(350px,42vw,440px)}
+}
+@media(max-width:700px){
+ body:has(.hero-home) .manifesto{display:block;padding:80px 22px 75px}
+ body:has(.hero-home) .manifesto::before{top:47px;left:22px;right:22px}
+ body:has(.hero-home) .manifesto h3{font-size:clamp(30px,7.7vw,42px);line-height:1.2}
+ body:has(.hero-home) .manifesto>div:last-child{margin-top:24px}
+ body:has(.hero-home) .manifesto .lead{font-size:15px!important;line-height:1.78}
+ body:has(.hero-home) .pulseLine{margin-top:24px;padding-top:18px;font-size:9px;letter-spacing:.045em}
+ body:has(.hero-home) .programGrid{grid-template-columns:minmax(0,1fr);gap:14px;padding-inline:18px}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){height:clamp(340px,90vw,415px)}
+ body:has(.hero-home) .program h4{font-size:clamp(25px,6.9vw,30px)}
+}
