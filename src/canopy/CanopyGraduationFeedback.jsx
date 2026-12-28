@@ -25,7 +25,7 @@ export function FeedbackForm({viewer,cohortKey,tester=false,onComplete=()=>{}}){
  <div className="cfb-ratings">{questions.map(([key,label])=><fieldset key={key}><legend>{label}</legend><div className="cfb-rating">{[1,2,3,4,5].map(n=><label key={n}><input type="radio" name={key} value={n} required checked={Number(form[key])===n} onChange={()=>update(key,String(n))}/><span>{n}</span></label>)}</div><div className="cfb-ratingScale"><span>Very low</span><span>Excellent</span></div></fieldset>)}</div>
  <label>What was most useful to you?<textarea rows={3} maxLength={3000} required value={form.most_useful} onChange={e=>update('most_useful',e.target.value)}/></label>
  <label>What could WOMATE improve?<textarea rows={3} maxLength={3000} required value={form.improvements} onChange={e=>update('improvements',e.target.value)}/></label>
- <label>Video testimonial URL (optional)<input type="url" inputMode="url" maxLength={4096} placeholder="https://..." value={form.video_testimonial_url} onChange={e=>update('video_testimonial_url',e.target.value)}/><small>Share a Google Drive, YouTube, Dropbox, OneDrive or any other web link. You may leave this blank. Sharing a link does not grant permission to publish the video.</small></label>
+ <label>Video testimonial URL (optional)<input type="url" inputMode="url" maxLength={4096} placeholder="https://..." value={form.video_testimonial_url} onChange={e=>update('video_testimonial_url',e.target.value)}/><small>Share a Google Drive, YouTube, Dropbox, OneDrive or any other web link.</small></label>
  {error&&<p role="alert">{error}</p>}<button type="submit" className="cfb-submit" disabled={!ready||busy}>{busy?'Submitting…':tester?'Submit preview feedback':'Submit evaluation'}</button>
  </form>
 }
