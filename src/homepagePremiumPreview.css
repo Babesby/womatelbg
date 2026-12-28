@@ -1,0 +1,434 @@
+/* WOMATE homepage premium editorial preview.
+   Visual-only: preserves existing DOM, text, assets, links, admissions and handlers.
+   Scoped to the home route to avoid redesigning other pages before approval. */
+:root{--wm-editorial-ivory:#f8f8f3;--wm-editorial-forest:#0b403a;--wm-editorial-ink:#113c37;--wm-editorial-lime:#c6ff52}
+.hero-home{background:radial-gradient(circle at 76% 18%,rgba(198,255,82,.12),transparent 32%),linear-gradient(125deg,#0a3b37,#0b4943 75%,#0a3531);min-height:min(820px,100svh);padding-top:clamp(130px,13vw,170px);padding-bottom:75px}
+.hero-home .heroTop{max-width:1500px;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(22px,4vw,75px)}
+.hero-home .heroCopy{padding:clamp(10px,2vw,30px) 0;position:relative}
+
+.hero-home h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(50px,6.4vw,103px);font-weight:600;letter-spacing:-.052em;line-height:1.035;max-width:840px;text-wrap:balance}
+.hero-home .actions{margin-top:37px;gap:13px;flex-wrap:wrap}
+.hero-home .actions .pill{min-height:50px;padding:15px 23px;border-radius:6px;font-size:12px;letter-spacing:.005em;transition:transform .2s ease,box-shadow .2s ease}
+.hero-home .actions .pill:hover{transform:translateY(-2px)}
+.hero-home .actions .pill:focus-visible{outline:3px solid #c6ff52;outline-offset:4px}
+.hero-home .heroVisual{height:clamp(420px,45vw,650px)}
+.hero-home .heroCharacter{max-height:630px}
+.hero-home .communityOverlay{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body:has(.hero-home){background:var(--wm-editorial-ivory)}
+body:has(.hero-home) .globalHeader{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.18)}
+body:has(.hero-home) .globalHeader .brand img{width:clamp(120px,11vw,152px)}
+body:has(.hero-home) .statbar{border:1px solid rgba(14,77,74,.1);border-radius:9px;box-shadow:0 25px 65px rgba(7,43,37,.09)}
+body:has(.hero-home) .manifesto{padding-top:clamp(85px,10vw,145px);padding-bottom:clamp(65px,8vw,115px)}
+body:has(.hero-home) .manifesto h3,
+body:has(.hero-home) .programmeIntro h3,
+body:has(.hero-home) .impactCopy h3,
+body:has(.hero-home) .voices h3,
+body:has(.hero-home) .partner h3,
+body:has(.hero-home) .ctaBand h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.038em;line-height:1.1;text-wrap:balance}
+body:has(.hero-home) .manifesto h3{font-size:clamp(40px,5.2vw,74px)}
+body:has(.hero-home) .manifesto .lead{line-height:1.9}
+body:has(.hero-home) .programGrid{gap:18px}
+body:has(.hero-home) .program{border-radius:9px;box-shadow:0 10px 34px rgba(7,43,37,.07);transition:transform .25s ease,box-shadow .25s ease}
+body:has(.hero-home) .program:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(7,43,37,.15)}
+body:has(.hero-home) .program h4{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.03em}
+body:has(.hero-home) .impactPhoto{border-radius:10px}
+body:has(.hero-home) .globalFooter{background-color:#082d29}
+body:has(.hero-home) :is(a,button,input,select,textarea):focus-visible{outline:3px solid #7bba2c;outline-offset:4px}
+@media(max-width:900px){
+ .hero-home{min-height:0;padding-top:125px;padding-bottom:55px}
+ .hero-home .heroTop{grid-template-columns:minmax(0,1fr);gap:20px}
+ .hero-home .heroCopy{padding:0}
+ .hero-home h1{font-size:clamp(48px,8.2vw,76px)}
+ .hero-home .heroVisual{height:clamp(310px,55vw,510px)}
+ body:has(.hero-home) .programGrid{gap:13px}
+}
+@media(max-width:600px){
+ .hero-home{padding:112px 20px 42px}
+
+ .hero-home h1{font-size:clamp(43px,12vw,64px);line-height:1.07}
+ .hero-home .actions{margin-top:25px;gap:9px}
+ .hero-home .actions .pill{min-height:48px;padding:12px 15px;font-size:11px}
+ .hero-home .heroVisual{height:340px;min-width:0}
+ body:has(.hero-home) .manifesto{padding-top:75px;padding-bottom:60px}
+ body:has(.hero-home) .program{border-radius:8px}
+ body:has(.hero-home) .statbar{border-radius:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-home .actions .pill,body:has(.hero-home) .program{transition:none!important;transform:none!important}
+}
+
+/* Owner review refinements: fuller editorial weight, no generated hero eyebrow. */
+@media(min-width:601px) and (max-width:1100px){.hero-home{padding-top:clamp(115px,12vw,145px)}.hero-home .heroTop{gap:clamp(18px,3vw,36px)}.hero-home h1{font-size:clamp(46px,6.5vw,72px)}.hero-home .heroVisual{height:clamp(370px,45vw,510px)}body:has(.hero-home) .programGrid{gap:12px}}
+@media(max-width:600px){.hero-home .heroTop{width:100%;min-width:0}.hero-home .heroCopy,.hero-home .actions{max-width:100%;min-width:0}.hero-home h1{font-weight:600;overflow-wrap:break-word}.hero-home .actions .pill{max-width:100%;white-space:normal;text-align:center}.hero-home .heroVisual{max-width:100%;overflow:hidden}}
+@media(max-width:375px){.hero-home{padding-left:16px;padding-right:16px}.hero-home h1{font-size:clamp(38px,11vw,44px)}.hero-home .actions{align-items:stretch}.hero-home .actions .pill{width:100%;justify-content:center}}
+
+/* Consolidated premium public-site design candidate. No content, routes or forms changed. */
+body:has(.hero-home){--wm-space-lg:clamp(64px,8vw,128px)}
+body:has(.hero-home) :is(h1,h2,h3,h4,h5,h6){font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em;font-weight:600}
+body:has(.hero-home) :is(p,li,small,button,a,input,textarea,select){font-family:Manrope,Arial,sans-serif}
+body:has(.hero-home) .globalHeader{height:90px;padding-inline:clamp(20px,4vw,72px);gap:clamp(15px,2vw,32px);background:linear-gradient(180deg,rgba(4,37,34,.72),rgba(4,37,34,.2));box-shadow:0 1px 0 rgba(255,255,255,.12)}
+body:has(.hero-home) .desktopNav{gap:clamp(12px,1.8vw,28px)}
+body:has(.hero-home) .desktopNav :is(a,button){letter-spacing:.015em}
+body:has(.hero-home) .desktopNav :is(a,button):focus-visible{outline:3px solid #c6ff52;outline-offset:4px}
+.hero-home .heroTop{width:100%;padding-inline:clamp(16px,3vw,46px)}
+.hero-home .heroCopy{min-width:0}
+.hero-home .wmHeroLine{display:block;white-space:nowrap}
+.hero-home h1{font-size:clamp(43px,5.2vw,80px);line-height:1.11;font-weight:600;letter-spacing:-.052em}
+.hero-home .heroVisual{border-radius:12px;isolation:isolate;overflow:hidden}
+.hero-home .heroVisual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,53,48,.15),transparent 50%)}
+body:has(.hero-home) .statbar{max-width:1350px;margin-inline:auto}
+body:has(.hero-home) .manifesto{max-width:1370px;margin-inline:auto;column-gap:clamp(24px,5vw,90px)}
+body:has(.hero-home) .manifesto h3{max-width:850px;line-height:1.12}
+body:has(.hero-home) .programGrid{max-width:1390px;padding-inline:clamp(18px,4vw,54px);padding-bottom:clamp(70px,9vw,145px);grid-auto-flow:row}
+body:has(.hero-home) .program{height:clamp(320px,32vw,445px);border-radius:12px}
+body:has(.hero-home) .programCopy{padding:clamp(20px,2.5vw,35px)}
+body:has(.hero-home) .program h4{font-size:clamp(26px,2.4vw,39px);line-height:1.12}
+body:has(.hero-home) .impactScene{max-width:1390px;gap:clamp(25px,5vw,80px);margin-bottom:clamp(70px,10vw,150px);padding-inline:clamp(18px,4vw,54px)}
+body:has(.hero-home) .impactPhoto{height:clamp(360px,46vw,600px);border-radius:12px}
+body:has(.hero-home) .impactCopy h3{line-height:1.15}
+body:has(.hero-home) .footerLead{gap:clamp(30px,5vw,100px);padding-top:clamp(55px,7vw,100px)}
+body:has(.hero-home) .footerIdentity h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.1;letter-spacing:-.04em}
+body:has(.hero-home) .globalFooter a{transition:opacity .18s ease}
+body:has(.hero-home) .globalFooter a:hover{opacity:.8}
+body:has(.hero-home) .globalFooter a:focus-visible{outline-color:#c6ff52}
+@media(min-width:601px) and (max-width:1100px){
+ body:has(.hero-home) .globalHeader{height:80px}
+ .hero-home{padding-top:112px}
+ .hero-home .heroTop{grid-template-columns:1fr;gap:25px;padding-inline:clamp(12px,3vw,32px)}
+ .hero-home h1{font-size:clamp(52px,8vw,80px)}
+ .hero-home .heroVisual{height:clamp(360px,52vw,520px)}
+ body:has(.hero-home) .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.hero-home) .impactScene{grid-template-columns:1fr;gap:30px}
+ body:has(.hero-home) .impactPhoto{height:clamp(380px,52vw,540px)}
+ body:has(.hero-home) .footerLead{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:600px){
+ body:has(.hero-home) .globalHeader{height:76px;padding-inline:17px}
+ .hero-home{padding-top:96px;padding-bottom:30px}
+ .hero-home .heroTop{padding:0;gap:23px}
+ .hero-home h1{font-size:clamp(32px,8.9vw,52px);line-height:1.13;letter-spacing:-.045em}
+ .hero-home .wmHeroLine{white-space:nowrap}
+ .hero-home .heroVisual{height:clamp(280px,85vw,400px);border-radius:9px}
+ body:has(.hero-home) .programGrid{grid-template-columns:1fr;gap:14px;padding-inline:17px}
+ body:has(.hero-home) .program{height:360px}
+ body:has(.hero-home) .programCopy{padding:22px}
+ body:has(.hero-home) .impactScene{grid-template-columns:1fr;gap:27px;padding-inline:17px}
+ body:has(.hero-home) .impactPhoto{height:380px;border-radius:9px}
+ body:has(.hero-home) .footerLead{grid-template-columns:1fr;gap:30px}
+ body:has(.hero-home) .footerAction{padding-left:0;border-left:0}
+ body:has(.hero-home) .footerIdentity h3{font-size:clamp(34px,9vw,48px)}
+}
+@media(max-width:340px){.hero-home h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){body:has(.hero-home) .globalFooter a{transition:none}}
+
+/* Site-wide WOMATE public editorial typography; exclude standalone Canopy UI. */
+body:has(.globalHeader) :is(h1,h2,h3,h4,h5,h6),
+.globalHeader .megaIntro strong,
+.globalFooter :is(h1,h2,h3,h4,h5,h6),
+.globalFooter .footerDirectory strong{
+ font-family:Georgia,"Times New Roman",serif;
+ font-weight:600;
+ letter-spacing:-.035em;
+}
+body:has(.globalHeader) :is(p,li,a,button,input,textarea,select),
+.globalHeader :is(a,button),
+.globalFooter :is(a,p,span,button){
+ font-family:Manrope,Arial,sans-serif;
+}
+.globalHeader .megaMenu :is(a,button){font-family:Manrope,Arial,sans-serif}
+.globalFooter .footerDirectory strong{font-size:clamp(17px,1.5vw,21px);line-height:1.25}
+.globalFooter .footerIdentity h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+body:has(.globalHeader) :is(h1,h2,h3,h4,h5,h6){text-wrap:balance}
+/* Restore unboxed, integrated hero art across public routes. */
+body:has(.globalHeader) .heroVisual,
+.hero-home .heroVisual{
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ background:transparent;
+ overflow:visible;
+ isolation:auto;
+}
+.hero-home .heroVisual::after{content:none}
+body:has(.globalHeader) .heroCharacter{border-radius:0;box-shadow:none}
+@media(max-width:600px){
+ .hero-home .heroVisual{border-radius:0}
+ .globalFooter .footerDirectory strong{font-size:18px}
+}
+
+/* Public experience V3: institutional editorial refinement. Keep existing content/flows. */
+:root{--wm-premium-radius:12px;--wm-premium-focus:#c6ff52;--wm-premium-ease:cubic-bezier(.2,.75,.25,1)}
+body:has(.globalHeader){-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body:has(.globalHeader) :is(h1,h2,h3,h4,h5,h6){line-height:1.14;overflow-wrap:normal}
+body:has(.globalHeader) :is(p,li){line-height:1.7}
+body:has(.globalHeader) :is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--wm-premium-focus);outline-offset:3px}
+body:has(.globalHeader) :is(button,a){-webkit-tap-highlight-color:rgba(198,255,82,.22)}
+.globalHeader{min-height:84px;gap:clamp(16px,2vw,32px)}
+.globalHeader .brand img{max-width:clamp(110px,10vw,144px);height:auto}
+.globalHeader .navGroup{position:relative}
+.globalHeader .megaMenu{box-shadow:0 22px 65px rgba(0,29,25,.16);border:1px solid rgba(14,77,74,.1)}
+.globalHeader .megaMenu :is(a,button){transition:background-color .18s ease,color .18s ease}
+.globalHeader .headerJoin{white-space:nowrap}
+body:has(.globalHeader) .hero:not(.hero-home) .heroCopy h1{font-size:clamp(43px,6.4vw,92px);line-height:1.06;letter-spacing:-.05em}
+body:has(.globalHeader) .hero:not(.hero-home) .heroTop{column-gap:clamp(24px,4vw,65px)}
+body:has(.globalHeader) .hero:not(.hero-home) .heroVisual{min-width:0}
+.sia-hero .heroCopy h1{white-space:nowrap!important;font-size:clamp(33px,5.8vw,78px)!important;letter-spacing:-.045em!important}
+.sia-hero .sheRegionAccent{white-space:nowrap}
+body:has(.globalHeader) .programGrid{gap:clamp(12px,1.6vw,22px)}
+body:has(.globalHeader) .program{transition:transform .3s var(--wm-premium-ease),box-shadow .3s var(--wm-premium-ease);border-radius:var(--wm-premium-radius)}
+body:has(.globalHeader) .program:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(0,39,33,.14)}
+body:has(.globalHeader) .program:focus-visible{outline:3px solid var(--wm-premium-focus);outline-offset:5px}
+body:has(.globalHeader) .programCopy h4{line-height:1.18}
+body:has(.globalHeader) :is(.impactScene,.honours,.manifesto){scroll-margin-top:100px}
+body:has(.globalHeader) .impactPhoto{border-radius:var(--wm-premium-radius)}
+body:has(.globalHeader) .globalFooter{background:#052e2c}
+body:has(.globalHeader) .footerDirectory{column-gap:clamp(22px,4vw,60px);row-gap:30px}
+body:has(.globalHeader) .footerDirectory a{line-height:1.55;min-height:24px}
+body:has(.globalHeader) .footerDirectory a:hover{text-decoration:underline;text-underline-offset:4px}
+body:has(.globalHeader) :is(.pill,.footerCta){transition:background-color .2s ease,color .2s ease,transform .2s ease}
+body:has(.globalHeader) :is(.pill,.footerCta):hover{transform:translateY(-2px)}
+body:has(.globalHeader) :is(input,textarea,select){max-width:100%;min-height:44px}
+body:has(.globalHeader) :is(input,textarea,select):focus-visible{outline-color:#0e4d4a}
+@media(max-width:1080px){
+ .globalHeader .menu{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+ .globalHeader .mobileNav{max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}
+ .globalHeader .mobileNav a{min-height:48px;align-items:center}
+ body:has(.globalHeader) .footerDirectory{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+}
+@media(max-width:600px){
+ body:has(.globalHeader) :is(h1,h2,h3,h4,h5,h6){hyphens:none}
+ body:has(.globalHeader) .hero:not(.hero-home) .heroCopy h1{font-size:clamp(35px,9vw,52px)}
+ .sia-hero .heroCopy h1{font-size:clamp(29px,8.4vw,46px)!important;white-space:nowrap!important}
+ .sia-hero .heroCopy{min-width:0}
+ body:has(.globalHeader) .heroTop{min-width:0}
+ body:has(.globalHeader) .actions{flex-wrap:wrap}
+ body:has(.globalHeader) .programGrid{grid-template-columns:1fr}
+ body:has(.globalHeader) .program{min-width:0}
+ body:has(.globalHeader) .footerDirectory{grid-template-columns:1fr 1fr;gap:25px 18px;padding-block:40px}
+ body:has(.globalHeader) .footerDirectory a{min-height:34px}
+ body:has(.globalHeader) .footerLead{padding-block:54px 40px}
+}
+@media(max-width:360px){
+ .sia-hero .heroCopy h1{font-size:clamp(26px,8vw,31px)!important}
+ body:has(.globalHeader) .footerDirectory{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.globalHeader) *,body:has(.globalHeader) *::before,body:has(.globalHeader) *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* PUBLIC SITE DESIGN PASS 04 — visual composition, not a typography-only patch.
+   Existing WOMATE content, art, navigation destinations and Canopy are unchanged. */
+:root{--wm-page-max:1440px;--wm-gutter:clamp(20px,5vw,86px);--wm-cream:#f7f7f0;--wm-forest:#083b36;--wm-soft:#e9f1e9}
+body:has(.globalHeader){background:var(--wm-cream)}
+/* Institutional navigation: precise horizontal rhythm and intentional dropdown architecture. */
+.globalHeader{padding-inline:var(--wm-gutter);border-bottom:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(4,38,35,.86),rgba(4,38,35,.34));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.globalHeader .desktopNav{gap:clamp(16px,2vw,34px)}
+.globalHeader .desktopNav :is(.navTrigger,.desktopDirect){min-height:48px;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.015em}
+.globalHeader .navTrigger svg{transition:transform .2s ease}
+.globalHeader .navGroup:hover .navTrigger svg,.globalHeader .navGroup:focus-within .navTrigger svg{transform:rotate(180deg)}
+.globalHeader .megaMenu{padding:clamp(25px,3vw,44px);gap:clamp(22px,3vw,46px);border-radius:0 0 14px 14px;box-shadow:0 32px 90px rgba(0,24,22,.23)}
+.globalHeader .megaLinks{gap:clamp(18px,2vw,36px)}
+.globalHeader .megaLinks a{padding-block:10px;border-bottom:1px solid rgba(10,67,59,.09);border-radius:0}
+.globalHeader .megaLinks a:hover{background:rgba(15,77,65,.045)}
+.globalHeader .megaLinks b{font-size:14px;line-height:1.35}
+.globalHeader .megaLinks small{line-height:1.55}
+/* Hero is a deliberate editorial spread; imagery remains integrated and unboxed. */
+.hero-home{min-height:clamp(680px,82svh,920px);padding:clamp(150px,13vw,205px) var(--wm-gutter) clamp(100px,10vw,160px);background:radial-gradient(ellipse at 87% 44%,rgba(134,194,131,.19),transparent 46%),linear-gradient(115deg,#062f2c 3%,#0b4840 72%,#0c5247)}
+.hero-home::before{width:52vw;height:52vw;top:8%;right:-12%;background:radial-gradient(circle,rgba(198,255,82,.085),transparent 68%)}
+.hero-home .heroTop{max-width:var(--wm-page-max);padding-inline:0;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(10px,2vw,34px);align-items:center}
+.hero-home .heroCopy{z-index:2}
+.hero-home h1{font-size:clamp(48px,6.1vw,94px);line-height:1.06;letter-spacing:-.055em;max-width:none}
+.hero-home .heroVisual{height:clamp(430px,48vw,710px);margin-block:-60px -110px;overflow:visible;min-width:0;align-self:end}
+.hero-home .heroCharacter{max-height:700px;object-fit:contain;filter:drop-shadow(0 25px 28px rgba(0,24,20,.18))}
+.hero-home .actions{margin-top:clamp(28px,3vw,45px)}
+.hero-home .actions .pill{border-radius:100px;min-height:54px;padding:15px 26px;font-size:13px}
+.hero-home .actions .pill.lime{box-shadow:0 10px 26px rgba(0,0,0,.11)}
+/* Impact numbers become a quiet, horizontal institutional scorecard. */
+body:has(.hero-home) .statbar{max-width:calc(var(--wm-page-max) - 80px);margin-top:-68px;padding:clamp(25px,3vw,44px) clamp(15px,3vw,52px);border-radius:4px;box-shadow:0 24px 70px rgba(8,42,35,.1);border:1px solid rgba(9,66,55,.075);gap:0}
+body:has(.hero-home) .statbar>div{padding-inline:clamp(12px,2vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+body:has(.hero-home) .statbar strong{font-size:clamp(38px,4.3vw,67px);font-weight:600;line-height:1.05;letter-spacing:-.065em;color:#103e38}
+body:has(.hero-home) .statbar span{font-size:10px;letter-spacing:.15em;color:#4b6960;opacity:1}
+/* The manifesto uses a genuine editorial split with visual rule and offset rhythm. */
+body:has(.hero-home) .manifesto{max-width:var(--wm-page-max);padding:clamp(110px,12vw,180px) var(--wm-gutter) clamp(100px,10vw,150px);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(36px,7vw,115px);align-items:end}
+body:has(.hero-home) .manifesto>div:last-child{border-top:1px solid rgba(9,64,56,.25);padding-top:28px}
+body:has(.hero-home) .manifesto h3{font-size:clamp(46px,5.8vw,87px);line-height:1.08}
+body:has(.hero-home) .manifesto .lead{font-size:clamp(16px,1.4vw,20px)!important;font-weight:500;line-height:1.85}
+/* Programme discovery: asymmetrical, image-led editorial mosaic instead of uniform tiles. */
+body:has(.hero-home) .programGrid{max-width:var(--wm-page-max);padding:0 var(--wm-gutter) clamp(110px,12vw,190px);grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row dense;gap:clamp(13px,1.6vw,24px)}
+body:has(.hero-home) .program{grid-column:span 2;height:clamp(360px,35vw,490px);border-radius:5px;box-shadow:none;outline-offset:5px}
+body:has(.hero-home) .program:nth-child(1),body:has(.hero-home) .program:nth-child(4){grid-column:span 3;height:clamp(430px,44vw,610px)}
+body:has(.hero-home) .program:nth-child(2),body:has(.hero-home) .program:nth-child(3){grid-column:span 3;height:clamp(430px,44vw,610px)}
+body:has(.hero-home) .programArt{transition:transform .6s cubic-bezier(.2,.75,.25,1),filter .4s ease}
+body:has(.hero-home) .program:hover .programArt{transform:scale(1.045)}
+body:has(.hero-home) .programShade{background:linear-gradient(180deg,rgba(0,28,24,.17) 0%,rgba(0,29,24,.05) 30%,rgba(0,29,24,.83) 100%)}
+body:has(.hero-home) .programTop{padding:clamp(20px,2.4vw,36px)}
+body:has(.hero-home) .program .ico{width:48px;height:48px;border-radius:8px}
+body:has(.hero-home) .programCopy{left:clamp(22px,3vw,43px);right:clamp(22px,3vw,43px);bottom:clamp(24px,3vw,44px);padding:0}
+body:has(.hero-home) .program h4{font-size:clamp(30px,3vw,48px);line-height:1.06}
+body:has(.hero-home) .program p{font-size:13px;line-height:1.7;max-width:360px;opacity:.88}
+body:has(.hero-home) .program .go{width:24px;height:24px;bottom:4px}
+/* Storytelling: photographic field evidence takes the lead. */
+body:has(.hero-home) .impactScene{max-width:var(--wm-page-max);padding:0 var(--wm-gutter);grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(50px,8vw,140px);margin-bottom:clamp(120px,12vw,190px)}
+body:has(.hero-home) .impactPhoto{height:clamp(490px,54vw,740px);border-radius:3px}
+body:has(.hero-home) .impactPhoto>img{filter:saturate(.93) contrast(1.03)}
+body:has(.hero-home) .impactCopy{padding-block:30px}
+body:has(.hero-home) .impactCopy h3{font-size:clamp(40px,4.2vw,68px);line-height:1.13}
+body:has(.hero-home) .impactCopy p{max-width:520px;font-size:16px;line-height:1.9}
+body:has(.hero-home) .honours{gap:clamp(50px,7vw,110px);padding-block:clamp(100px,11vw,160px);background:linear-gradient(125deg,#062f2c,#0d4c43)}
+body:has(.hero-home) .honourWall{transform:none;gap:15px}
+body:has(.hero-home) .honourWall img{border-radius:3px}
+body:has(.hero-home) .voices{padding-block:clamp(95px,10vw,150px);background:#eaf0e9}
+body:has(.hero-home) .globalFooter{background:#062d29}
+body:has(.hero-home) .footerLead{padding-block:clamp(85px,9vw,130px)}
+body:has(.hero-home) .footerIdentity h3{font-size:clamp(44px,5.4vw,83px)}
+/* Other public routes: consistent editorial section cadence and refined imagery. */
+body:has(.globalHeader):not(:has(.hero-home)) .hero{padding-inline:var(--wm-gutter)}
+body:has(.globalHeader):not(:has(.hero-home)) .heroTop{max-width:var(--wm-page-max)}
+body:has(.globalHeader):not(:has(.hero-home)) .heroVisual{overflow:visible}
+body:has(.globalHeader) :is(.programmeIntro,.voices,.honours,.impactScene){scroll-margin-top:110px}
+body:has(.globalHeader) .globalFooter .footerLead{max-width:var(--wm-page-max)}
+body:has(.globalHeader) .globalFooter .footerDirectory{max-width:var(--wm-page-max)}
+/* Responsive composition, not simply scaled-down desktop. */
+@media(min-width:701px) and (max-width:1100px){
+ .hero-home{min-height:0;padding-top:135px;padding-bottom:85px}
+ .hero-home .heroTop{grid-template-columns:1fr;gap:30px}
+ .hero-home h1{font-size:clamp(55px,8vw,88px)}
+ .hero-home .heroVisual{margin:0;height:clamp(390px,51vw,570px)}
+ body:has(.hero-home) .manifesto{grid-template-columns:1fr;gap:26px}
+ body:has(.hero-home) .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){grid-column:span 1;height:clamp(360px,47vw,500px)}
+ body:has(.hero-home) .impactScene{grid-template-columns:1fr;gap:36px}
+ body:has(.hero-home) .impactPhoto{height:clamp(440px,62vw,650px)}
+}
+@media(max-width:700px){
+ .globalHeader{padding-inline:18px}
+ .hero-home{padding:clamp(116px,24vw,145px) 20px 70px;min-height:0}
+ .hero-home .heroTop{display:flex;flex-direction:column;align-items:stretch;gap:25px}
+ .hero-home h1{font-size:clamp(33px,8.7vw,60px);line-height:1.12}
+ .hero-home .heroVisual{margin:0;height:clamp(310px,85vw,460px);overflow:visible}
+ .hero-home .actions{margin-top:30px}
+ body:has(.hero-home) .statbar{margin:-34px 17px 0;grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 12px;gap:0}
+ body:has(.hero-home) .statbar>div{padding:17px 14px;border-bottom:1px solid rgba(8,59,54,.12)}
+ body:has(.hero-home) .statbar>div:nth-child(2){border-right:0}
+ body:has(.hero-home) .statbar>div:nth-child(n+3){border-bottom:0}
+ body:has(.hero-home) .statbar strong{font-size:clamp(34px,10vw,51px)}
+ body:has(.hero-home) .manifesto{display:block;padding:88px 22px 95px}
+ body:has(.hero-home) .manifesto h3{font-size:clamp(38px,9.6vw,61px)}
+ body:has(.hero-home) .manifesto>div:last-child{margin-top:34px}
+ body:has(.hero-home) .programGrid{display:grid;grid-template-columns:1fr;gap:16px;padding:0 18px 100px}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){grid-column:1;height:clamp(370px,100vw,500px)}
+ body:has(.hero-home) .program h4{font-size:clamp(32px,9vw,44px)}
+ body:has(.hero-home) .impactScene{display:flex;flex-direction:column;gap:42px;padding-inline:20px;margin-bottom:110px}
+ body:has(.hero-home) .impactPhoto{height:clamp(400px,115vw,580px);width:100%}
+ body:has(.hero-home) .impactCopy h3{font-size:clamp(38px,9vw,55px)}
+ body:has(.hero-home) .honours{grid-template-columns:1fr;gap:40px;padding:80px 22px}
+ body:has(.hero-home) .voices{padding-block:75px}
+ .sia-hero .heroCopy h1{white-space:nowrap!important;font-size:clamp(27px,8.4vw,48px)!important}
+}
+@media(max-width:370px){.sia-hero .heroCopy h1{font-size:clamp(25px,8vw,30px)!important}}
+@media(prefers-reduced-motion:reduce){
+ body:has(.hero-home) .programArt{transition:none!important}
+ body:has(.hero-home) .program:hover .programArt{transform:none!important}
+}
+
+/* PUBLIC VISUAL CONSISTENCY REVIEW — type scale, buttons and six equal programme cards.
+   Only public pages with the WOMATE global header; no CANOPY or form changes. */
+body:has(.globalHeader){--wm-control-radius:8px;--wm-card-radius:10px}
+body:has(.globalHeader) :is(.manifesto h3,.programmeIntro h3,.impactCopy h3,.voices h3,.honours h3,.partner h3,.ctaBand h3){font-size:clamp(31px,3.5vw,54px);line-height:1.16;letter-spacing:-.038em}
+body:has(.hero-home) .manifesto h3{font-size:clamp(36px,4.2vw,62px);line-height:1.13}
+body:has(.hero-home) .impactCopy h3{font-size:clamp(33px,3.6vw,54px);line-height:1.17}
+body:has(.hero-home) .footerIdentity h3{font-size:clamp(37px,4.2vw,64px)}
+body:has(.hero-home) .heroCopy h1{font-size:clamp(45px,5.3vw,79px);line-height:1.08}
+body:has(.globalHeader) :is(.pill,.footerCta,.co-button,.textlink){border-radius:var(--wm-control-radius);transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+body:has(.globalHeader) :is(.pill,.footerCta,.co-button){min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+body:has(.globalHeader) :is(.pill,.footerCta,.co-button):focus-visible{outline:3px solid #c6ff52;outline-offset:3px}
+.hero-home .actions .pill{border-radius:var(--wm-control-radius);min-height:48px;padding:13px 22px}
+body:has(.hero-home) .programGrid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;gap:clamp(14px,1.6vw,23px)}
+body:has(.hero-home) .program,
+body:has(.hero-home) .program:nth-child(n){grid-column:auto;grid-row:auto;height:clamp(350px,32vw,440px);min-width:0;border-radius:var(--wm-card-radius)}
+body:has(.hero-home) .programCopy{left:clamp(20px,2vw,30px);right:clamp(20px,2vw,30px);bottom:clamp(22px,2vw,30px)}
+body:has(.hero-home) .program h4{font-size:clamp(25px,2.1vw,32px);line-height:1.13;letter-spacing:-.03em}
+body:has(.hero-home) .program p{font-size:13px;line-height:1.6;max-width:calc(100% - 30px)}
+body:has(.hero-home) .programTop{padding:clamp(18px,2vw,27px)}
+body:has(.hero-home) .program .ico{border-radius:var(--wm-control-radius)}
+body:has(.hero-home) .impactPhoto{border-radius:var(--wm-card-radius)}
+body:has(.hero-home) .honourWall img{border-radius:var(--wm-card-radius)}
+@media(min-width:701px) and (max-width:1100px){
+ body:has(.hero-home) .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){height:clamp(340px,44vw,440px)}
+ body:has(.hero-home) .heroCopy h1{font-size:clamp(44px,6.6vw,70px)}
+}
+@media(max-width:700px){
+ body:has(.hero-home) .programGrid{grid-template-columns:minmax(0,1fr)}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){grid-column:auto;height:clamp(340px,94vw,420px)}
+ body:has(.hero-home) .program h4{font-size:clamp(27px,7.2vw,33px)}
+ body:has(.hero-home) .heroCopy h1{font-size:clamp(32px,8.3vw,49px)}
+ body:has(.hero-home) .manifesto h3{font-size:clamp(33px,8.5vw,46px)}
+ body:has(.hero-home) .impactCopy h3{font-size:clamp(32px,8vw,43px)}
+ body:has(.globalHeader) :is(.pill,.footerCta,.co-button){min-height:44px}
+}
+
+/* Public homepage hero impact: transparent integrated data, no floating scorecard. */
+.hero-home{padding-bottom:clamp(78px,9vw,120px)}
+.hero-home .heroCopy{align-self:center}
+.hero-home .heroCopy .statbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(100%,680px);max-width:100%;margin:clamp(38px,4vw,60px) 0 0;padding:23px 0 0;background:transparent;border:0;border-top:1px solid rgba(229,248,234,.26);border-radius:0;box-shadow:none;position:static;color:#fff}
+body:has(.hero-home) .heroCopy .statbar>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 clamp(8px,1.2vw,18px);border:0;border-right:1px solid rgba(229,248,234,.2);background:transparent}
+body:has(.hero-home) .heroCopy .statbar>div:first-child{padding-left:0}
+body:has(.hero-home) .heroCopy .statbar>div:last-child{padding-right:0;border-right:0}
+body:has(.hero-home) .heroCopy .statbar strong{font-family:Manrope,Arial,sans-serif;font-size:clamp(27px,2.65vw,40px);font-weight:600;letter-spacing:-.055em;line-height:1.1;color:#fff}
+body:has(.hero-home) .heroCopy .statbar span{font-family:Manrope,Arial,sans-serif;font-size:clamp(9px,.85vw,11px);line-height:1.35;font-weight:600;letter-spacing:.025em;text-transform:none;color:rgba(239,251,242,.8);opacity:1}
+.hero-home .heroCopy .statbar .impactMetricIcon{display:none}
+@media(min-width:701px) and (max-width:1100px){
+ .hero-home .heroCopy .statbar{width:min(100%,680px);margin-top:38px}
+ body:has(.hero-home) .heroCopy .statbar strong{font-size:clamp(30px,4vw,39px)}
+}
+@media(max-width:700px){
+ .hero-home .heroCopy .statbar{grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 0;padding-top:20px;gap:0}
+ body:has(.hero-home) .heroCopy .statbar>div{padding:0 7px;border-bottom:0}
+ body:has(.hero-home) .heroCopy .statbar>div:first-child{padding-left:0}
+ body:has(.hero-home) .heroCopy .statbar strong{font-size:clamp(22px,6.3vw,33px)}
+ body:has(.hero-home) .heroCopy .statbar span{font-size:clamp(8px,2.35vw,10px)}
+}
+@media(max-width:350px){
+ .hero-home .heroCopy .statbar{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ body:has(.hero-home) .heroCopy .statbar>div:nth-child(2){border-right:0}
+ body:has(.hero-home) .heroCopy .statbar>div:nth-child(3){padding-left:0}
+}
+
+/* Public homepage editorial manifesto and six-programme refinement. */
+body:has(.hero-home) .manifesto{position:relative;max-width:1390px;padding:clamp(80px,9vw,132px) clamp(22px,5vw,72px) clamp(78px,8vw,120px);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(36px,7vw,110px)}
+body:has(.hero-home) .manifesto::before{content:"";position:absolute;top:clamp(50px,6vw,90px);left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);height:1px;background:rgba(8,59,54,.16)}
+body:has(.hero-home) .manifesto h3{font-size:clamp(35px,3.7vw,53px);font-weight:600;line-height:1.19;letter-spacing:-.038em;max-width:690px;text-wrap:pretty}
+body:has(.hero-home) .manifesto>div:last-child{border-top:0;padding-top:0;max-width:500px}
+body:has(.hero-home) .manifesto .lead{font-size:clamp(16px,1.35vw,19px)!important;font-weight:450;line-height:1.85;letter-spacing:-.01em}
+body:has(.hero-home) .pulseLine{margin-top:30px;padding-top:20px;border-top:1px solid rgba(8,59,54,.14);font-size:10px;font-weight:700;line-height:1.75;letter-spacing:.075em}
+body:has(.hero-home) .pulseLine span{width:20px;min-width:20px;height:2px}
+body:has(.hero-home) .programGrid{max-width:1390px;padding-inline:clamp(22px,5vw,72px);gap:clamp(13px,1.5vw,21px);grid-template-columns:repeat(3,minmax(0,1fr))}
+body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){height:clamp(335px,29vw,415px);border-radius:8px;box-shadow:none}
+body:has(.hero-home) .program:hover{transform:translateY(-3px);box-shadow:0 15px 36px rgba(8,47,41,.12)}
+body:has(.hero-home) .programTop{padding:23px}
+body:has(.hero-home) .programTop>span{font-size:11px;letter-spacing:.12em;opacity:.85}
+body:has(.hero-home) .program .ico{width:39px;height:39px;border-radius:7px}
+body:has(.hero-home) .program .ico svg{width:19px;height:19px}
+body:has(.hero-home) .programCopy{left:clamp(21px,2vw,29px);right:clamp(21px,2vw,29px);bottom:clamp(23px,2vw,31px)}
+body:has(.hero-home) .program h4{font-size:clamp(24px,2vw,30px);font-weight:600;line-height:1.15;margin-bottom:9px}
+body:has(.hero-home) .program p{font-size:12px;line-height:1.65;opacity:.9}
+body:has(.hero-home) .program .go{width:19px;height:19px}
+body:has(.hero-home) .impactPhoto{border-radius:8px}
+@media(min-width:701px) and (max-width:1100px){
+ body:has(.hero-home) .manifesto{grid-template-columns:1fr;gap:20px;padding-block:95px 85px}
+ body:has(.hero-home) .manifesto>div:last-child{max-width:760px}
+ body:has(.hero-home) .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){height:clamp(350px,42vw,440px)}
+}
+@media(max-width:700px){
+ body:has(.hero-home) .manifesto{display:block;padding:80px 22px 75px}
+ body:has(.hero-home) .manifesto::before{top:47px;left:22px;right:22px}
+ body:has(.hero-home) .manifesto h3{font-size:clamp(30px,7.7vw,42px);line-height:1.2}
+ body:has(.hero-home) .manifesto>div:last-child{margin-top:24px}
+ body:has(.hero-home) .manifesto .lead{font-size:15px!important;line-height:1.78}
+ body:has(.hero-home) .pulseLine{margin-top:24px;padding-top:18px;font-size:9px;letter-spacing:.045em}
+ body:has(.hero-home) .programGrid{grid-template-columns:minmax(0,1fr);gap:14px;padding-inline:18px}
+ body:has(.hero-home) .program,body:has(.hero-home) .program:nth-child(n){height:clamp(340px,90vw,415px)}
+ body:has(.hero-home) .program h4{font-size:clamp(25px,6.9vw,30px)}
+}
