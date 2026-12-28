@@ -8,7 +8,7 @@ const groups=[
  ['Talent Discovery',UsersRound,['talent','talent-collaborations','talent-finance','spotlight']],
  ['Climate Missions',Globe2,['missions','mission-mentorship']],
  ['Opportunities & funding',BriefcaseBusiness,['opportunities','funding']],
- ['Team management',ShieldCheck,['team-access','asia-team-recruitment','recruitment','selection-codes']],
+ ['Team management',ShieldCheck,['team-access','asia-team-recruitment','recruitment','public-intake','selection-codes']],
  ['Programme transitions',Layers,['rollover-2027']],
  ['Reports',BarChart3,['reports']]
 ];
