@@ -61,3 +61,62 @@ body:has(.hero-home) :is(a,button,input,select,textarea):focus-visible{outline:3
 @media(min-width:601px) and (max-width:1100px){.hero-home{padding-top:clamp(115px,12vw,145px)}.hero-home .heroTop{gap:clamp(18px,3vw,36px)}.hero-home h1{font-size:clamp(46px,6.5vw,72px)}.hero-home .heroVisual{height:clamp(370px,45vw,510px)}body:has(.hero-home) .programGrid{gap:12px}}
 @media(max-width:600px){.hero-home .heroTop{width:100%;min-width:0}.hero-home .heroCopy,.hero-home .actions{max-width:100%;min-width:0}.hero-home h1{font-weight:600;overflow-wrap:break-word}.hero-home .actions .pill{max-width:100%;white-space:normal;text-align:center}.hero-home .heroVisual{max-width:100%;overflow:hidden}}
 @media(max-width:375px){.hero-home{padding-left:16px;padding-right:16px}.hero-home h1{font-size:clamp(38px,11vw,44px)}.hero-home .actions{align-items:stretch}.hero-home .actions .pill{width:100%;justify-content:center}}
+
+/* Consolidated premium public-site design candidate. No content, routes or forms changed. */
+body:has(.hero-home){--wm-space-lg:clamp(64px,8vw,128px)}
+body:has(.hero-home) :is(h1,h2,h3,h4,h5,h6){font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em;font-weight:600}
+body:has(.hero-home) :is(p,li,small,button,a,input,textarea,select){font-family:Manrope,Arial,sans-serif}
+body:has(.hero-home) .globalHeader{height:90px;padding-inline:clamp(20px,4vw,72px);gap:clamp(15px,2vw,32px);background:linear-gradient(180deg,rgba(4,37,34,.72),rgba(4,37,34,.2));box-shadow:0 1px 0 rgba(255,255,255,.12)}
+body:has(.hero-home) .desktopNav{gap:clamp(12px,1.8vw,28px)}
+body:has(.hero-home) .desktopNav :is(a,button){letter-spacing:.015em}
+body:has(.hero-home) .desktopNav :is(a,button):focus-visible{outline:3px solid #c6ff52;outline-offset:4px}
+.hero-home .heroTop{width:100%;padding-inline:clamp(16px,3vw,46px)}
+.hero-home .heroCopy{min-width:0}
+.hero-home .wmHeroLine{display:block;white-space:nowrap}
+.hero-home h1{font-size:clamp(43px,5.2vw,80px);line-height:1.11;font-weight:600;letter-spacing:-.052em}
+.hero-home .heroVisual{border-radius:12px;isolation:isolate;overflow:hidden}
+.hero-home .heroVisual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,53,48,.15),transparent 50%)}
+body:has(.hero-home) .statbar{max-width:1350px;margin-inline:auto}
+body:has(.hero-home) .manifesto{max-width:1370px;margin-inline:auto;column-gap:clamp(24px,5vw,90px)}
+body:has(.hero-home) .manifesto h3{max-width:850px;line-height:1.12}
+body:has(.hero-home) .programGrid{max-width:1390px;padding-inline:clamp(18px,4vw,54px);padding-bottom:clamp(70px,9vw,145px);grid-auto-flow:row}
+body:has(.hero-home) .program{height:clamp(320px,32vw,445px);border-radius:12px}
+body:has(.hero-home) .programCopy{padding:clamp(20px,2.5vw,35px)}
+body:has(.hero-home) .program h4{font-size:clamp(26px,2.4vw,39px);line-height:1.12}
+body:has(.hero-home) .impactScene{max-width:1390px;gap:clamp(25px,5vw,80px);margin-bottom:clamp(70px,10vw,150px);padding-inline:clamp(18px,4vw,54px)}
+body:has(.hero-home) .impactPhoto{height:clamp(360px,46vw,600px);border-radius:12px}
+body:has(.hero-home) .impactCopy h3{line-height:1.15}
+body:has(.hero-home) .footerLead{gap:clamp(30px,5vw,100px);padding-top:clamp(55px,7vw,100px)}
+body:has(.hero-home) .footerIdentity h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.1;letter-spacing:-.04em}
+body:has(.hero-home) .globalFooter a{transition:opacity .18s ease}
+body:has(.hero-home) .globalFooter a:hover{opacity:.8}
+body:has(.hero-home) .globalFooter a:focus-visible{outline-color:#c6ff52}
+@media(min-width:601px) and (max-width:1100px){
+ body:has(.hero-home) .globalHeader{height:80px}
+ .hero-home{padding-top:112px}
+ .hero-home .heroTop{grid-template-columns:1fr;gap:25px;padding-inline:clamp(12px,3vw,32px)}
+ .hero-home h1{font-size:clamp(52px,8vw,80px)}
+ .hero-home .heroVisual{height:clamp(360px,52vw,520px)}
+ body:has(.hero-home) .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.hero-home) .impactScene{grid-template-columns:1fr;gap:30px}
+ body:has(.hero-home) .impactPhoto{height:clamp(380px,52vw,540px)}
+ body:has(.hero-home) .footerLead{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:600px){
+ body:has(.hero-home) .globalHeader{height:76px;padding-inline:17px}
+ .hero-home{padding-top:96px;padding-bottom:30px}
+ .hero-home .heroTop{padding:0;gap:23px}
+ .hero-home h1{font-size:clamp(32px,8.9vw,52px);line-height:1.13;letter-spacing:-.045em}
+ .hero-home .wmHeroLine{white-space:nowrap}
+ .hero-home .heroVisual{height:clamp(280px,85vw,400px);border-radius:9px}
+ body:has(.hero-home) .programGrid{grid-template-columns:1fr;gap:14px;padding-inline:17px}
+ body:has(.hero-home) .program{height:360px}
+ body:has(.hero-home) .programCopy{padding:22px}
+ body:has(.hero-home) .impactScene{grid-template-columns:1fr;gap:27px;padding-inline:17px}
+ body:has(.hero-home) .impactPhoto{height:380px;border-radius:9px}
+ body:has(.hero-home) .footerLead{grid-template-columns:1fr;gap:30px}
+ body:has(.hero-home) .footerAction{padding-left:0;border-left:0}
+ body:has(.hero-home) .footerIdentity h3{font-size:clamp(34px,9vw,48px)}
+}
+@media(max-width:340px){.hero-home h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){body:has(.hero-home) .globalFooter a{transition:none}}
