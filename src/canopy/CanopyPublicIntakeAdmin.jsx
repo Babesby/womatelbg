@@ -10,7 +10,7 @@ const label=s=>String(s||'').replaceAll('_',' ').replace(/^./,c=>c.toUpperCase()
 const date=v=>v?new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
 const formatValue=(v)=>v===null||v===undefined||v===''?'—':typeof v==='object'?JSON.stringify(v):String(v);
 const safeLink=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:null}catch{return null}};
-const csvCell=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,'\'$&').replaceAll('"','""')+'"';
+const csvCell=v=>'"'+String(v??'').replace(/^[=+@\\-\\t\\r]/,m=>"'"+m).replaceAll('"','""')+'"';
 export default function CanopyPublicIntakeAdmin({viewer}){
  const[kind,setKind]=useState('womateer'),[rows,setRows]=useState([]),[busy,setBusy]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[search,setSearch]=useState(''),[status,setStatus]=useState('all'),[page,setPage]=useState(0),[selected,setSelected]=useState(null),[revision,setRevision]=useState(0);
  const token=viewer?.session?.access_token;
