@@ -367,3 +367,30 @@ body:has(.hero-home) .honourWall img{border-radius:var(--wm-card-radius)}
  body:has(.hero-home) .impactCopy h3{font-size:clamp(32px,8vw,43px)}
  body:has(.globalHeader) :is(.pill,.footerCta,.co-button){min-height:44px}
 }
+
+/* Public homepage hero impact: transparent integrated data, no floating scorecard. */
+.hero-home{padding-bottom:clamp(78px,9vw,120px)}
+.hero-home .heroCopy{align-self:center}
+.hero-home .heroCopy .statbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(100%,680px);max-width:100%;margin:clamp(38px,4vw,60px) 0 0;padding:23px 0 0;background:transparent;border:0;border-top:1px solid rgba(229,248,234,.26);border-radius:0;box-shadow:none;position:static;color:#fff}
+body:has(.hero-home) .heroCopy .statbar>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 clamp(8px,1.2vw,18px);border:0;border-right:1px solid rgba(229,248,234,.2);background:transparent}
+body:has(.hero-home) .heroCopy .statbar>div:first-child{padding-left:0}
+body:has(.hero-home) .heroCopy .statbar>div:last-child{padding-right:0;border-right:0}
+body:has(.hero-home) .heroCopy .statbar strong{font-family:Manrope,Arial,sans-serif;font-size:clamp(27px,2.65vw,40px);font-weight:600;letter-spacing:-.055em;line-height:1.1;color:#fff}
+body:has(.hero-home) .heroCopy .statbar span{font-family:Manrope,Arial,sans-serif;font-size:clamp(9px,.85vw,11px);line-height:1.35;font-weight:600;letter-spacing:.025em;text-transform:none;color:rgba(239,251,242,.8);opacity:1}
+.hero-home .heroCopy .statbar .impactMetricIcon{display:none}
+@media(min-width:701px) and (max-width:1100px){
+ .hero-home .heroCopy .statbar{width:min(100%,680px);margin-top:38px}
+ body:has(.hero-home) .heroCopy .statbar strong{font-size:clamp(30px,4vw,39px)}
+}
+@media(max-width:700px){
+ .hero-home .heroCopy .statbar{grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 0;padding-top:20px;gap:0}
+ body:has(.hero-home) .heroCopy .statbar>div{padding:0 7px;border-bottom:0}
+ body:has(.hero-home) .heroCopy .statbar>div:first-child{padding-left:0}
+ body:has(.hero-home) .heroCopy .statbar strong{font-size:clamp(22px,6.3vw,33px)}
+ body:has(.hero-home) .heroCopy .statbar span{font-size:clamp(8px,2.35vw,10px)}
+}
+@media(max-width:350px){
+ .hero-home .heroCopy .statbar{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ body:has(.hero-home) .heroCopy .statbar>div:nth-child(2){border-right:0}
+ body:has(.hero-home) .heroCopy .statbar>div:nth-child(3){padding-left:0}
+}
