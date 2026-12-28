@@ -92,7 +92,7 @@ const Canopy2027AdminWorkspace = canopyDeferred(() => import('./Canopy2027AdminW
 const CanopyGraduatePlacementAdmin = canopyDeferred(() => import('./CanopyGraduatePlacementAdmin'));
 
 import React,{lazy,Suspense,useEffect,useMemo,useRef,useState}from'react';
-import {FeedbackPreview,GraduationFeedbackGate} from './CanopyGraduationFeedback';
+import {FeedbackPreview,GraduationFeedbackGate,GraduationFeedbackAdmin} from './CanopyGraduationFeedback';
 import {Helmet}from'react-helmet-async';
 const CanopyAssignmentsV2=canopyDeferred(()=>import('./CanopyAssignmentsV2'));
 const Spotlight2027Admin=canopyDeferred(()=>import('./Spotlight2027').then(m=>({default:m.Spotlight2027Admin})));
@@ -510,7 +510,7 @@ const manager=canManageCanopy(viewer);
  // Preserve the established 2026 sidebar for every cohort; only the data scope changes.
  // These historical entries remain explicitly labelled 2026 and operate on 2026 records.
  managerItems.splice(7,0,['/canopy/manage/credentials','Graduate registry',ShieldCheck],['/canopy/manage/alumni-checkins','Alumni check-ins',Heart],['/canopy/manage/graduation','Graduation',GraduationCap],['/canopy/manage/inactivity','Inactivity',ShieldAlert]);
- if(viewer?.profile?.role==='admin'&&!adminIsLegacy)managerItems.splice(1,0,['/canopy/manage/schedule-2027','Weekly sessions & speakers',CalendarDays]);
+ if(viewer?.profile?.role==='admin'&&!adminIsLegacy)managerItems.splice(1,0,['/canopy/manage/schedule-2027','Weekly sessions & speakers',CalendarDays],['/canopy/manage/evaluations','Programme evaluations',MessageSquare]);
  if(viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/talent-collaborations','Collaboration management',Handshake],['/canopy/manage/talent-finance','Deals, invoices & reports',BarChart3],['/canopy/manage/spotlight','Canopy Spotlight',Sparkles],['/canopy/manage/team-access','Team Access',UserRound]);
  // Admissions is an additional workflow for 2027, not a replacement for existing operations.
  if(selectedAdminKey==='she-leads-asia-c1-2027'&&viewer?.profile?.role==='admin')managerItems.push(['/canopy/manage/asia-team-recruitment','Team recruitment',UsersRound],['/canopy/manage/staff-handbooks','Programme documentation',BookOpen],['/canopy/manage/asia-staff-preview','Staff dashboard preview',Eye]);
@@ -1674,6 +1674,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(manager&&path==='/canopy/manage/role-preview')content=legacyAdmin?<CanopyAdminRolePreview viewer={viewer}/>:<ManagerOperations {...managerSnapshotProps("overview")}/>;
 
  else if(tester&&path==='/canopy/test/cohort-workspace')content=viewer.selectionPreviewCohort?<CanopyRedirect to="/canopy/classroom" replace/>:<CanopyTesterRuntimeRouter viewer={viewer}/>;
+ else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/evaluations'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<main className="canopyEvaluationAdmin"><header><h1>Programme evaluations</h1><p>Mandatory evaluation responses for the selected cohort. Tester preview submissions are not stored.</p></header><GraduationFeedbackAdmin key={selectedAdminCohort?.cohort_key} viewer={viewer} cohortKey={selectedAdminCohort.cohort_key}/></main>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation'&&isPost2026RuntimeCohort(selectedAdminCohort?.cohort_key))content=<Canopy2027AdminWorkspace key={selectedAdminCohort?.cohort_key+':'+path} viewer={viewer} cohort={selectedAdminCohort} view="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/graduation'&&selectedAdminCohort?.cohort_key===LEGACY_CANOPY_COHORT)content=<CanopyAdminClosing viewer={viewer} area="graduation"/>;
  else if(manager&&viewer?.profile?.role==='admin'&&path==='/canopy/manage/inactivity'&&selectedAdminCohort?.cohort_key===LEGACY_CANOPY_COHORT)content=<CanopySimpleInactivity viewer={viewer}/>;
