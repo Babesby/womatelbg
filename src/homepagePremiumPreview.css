@@ -120,3 +120,38 @@ body:has(.hero-home) .globalFooter a:focus-visible{outline-color:#c6ff52}
 }
 @media(max-width:340px){.hero-home h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){body:has(.hero-home) .globalFooter a{transition:none}}
+
+/* Site-wide WOMATE public editorial typography; exclude standalone Canopy UI. */
+body:has(.globalHeader) :is(h1,h2,h3,h4,h5,h6),
+.globalHeader .megaIntro strong,
+.globalFooter :is(h1,h2,h3,h4,h5,h6),
+.globalFooter .footerDirectory strong{
+ font-family:Georgia,"Times New Roman",serif;
+ font-weight:600;
+ letter-spacing:-.035em;
+}
+body:has(.globalHeader) :is(p,li,a,button,input,textarea,select),
+.globalHeader :is(a,button),
+.globalFooter :is(a,p,span,button){
+ font-family:Manrope,Arial,sans-serif;
+}
+.globalHeader .megaMenu :is(a,button){font-family:Manrope,Arial,sans-serif}
+.globalFooter .footerDirectory strong{font-size:clamp(17px,1.5vw,21px);line-height:1.25}
+.globalFooter .footerIdentity h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+body:has(.globalHeader) :is(h1,h2,h3,h4,h5,h6){text-wrap:balance}
+/* Restore unboxed, integrated hero art across public routes. */
+body:has(.globalHeader) .heroVisual,
+.hero-home .heroVisual{
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ background:transparent;
+ overflow:visible;
+ isolation:auto;
+}
+.hero-home .heroVisual::after{content:none}
+body:has(.globalHeader) .heroCharacter{border-radius:0;box-shadow:none}
+@media(max-width:600px){
+ .hero-home .heroVisual{border-radius:0}
+ .globalFooter .footerDirectory strong{font-size:18px}
+}
