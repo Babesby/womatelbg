@@ -59,17 +59,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
-### 04.002 — Admin/staff journey.
-
-- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
 ### 04.003 — Assignment submission, grading and revision.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
@@ -1890,6 +1879,7 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 | ID | Owner-confirmed closure date | Evidence | Notes |
 |---|---|---|---|
+| 04.002 | 29 Dec 2026 | Owner reported Pass on all five Master MD steps (Open, Normal case, Boundary case, Persistence and feedback, Review), with no defects or feedback; owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** Actual route/role, environment, dated screenshots and execution evidence not supplied. Current deployment parity and authenticated end-to-end behaviour not independently verified. No production, code or database changes associated with QA approval. Next active checkpoint 04.003. |
 | 03.008 | 27 Dec 2026 | Explicit owner approval after all six individually archived PASS results; `docs/checkpoints/RELEASE-03-008-OWNER-QA.md` | **CLOSED.** Tests 1–6 removed from active testing; evidence preserved. Owner-reported acceptance, no independent browser verification claimed. Reopen only for demonstrated regression. |
 | 03.007 | 27 Dec 2026 | Explicit owner approval after all six individually archived PASS results; `docs/checkpoints/RELEASE-03-007-OWNER-QA.md` | **CLOSED.** Tests 1–6 removed from active testing; checkpoint evidence preserved. Owner-reported acceptance only, no independent browser verification claimed. Reopen only for demonstrated regression. |
 | 03.006 | 27 Dec 2026 | Owner explicitly approved formal closure after six individually archived PASS results; `docs/checkpoints/RELEASE-03-006-OWNER-QA.md` | **CLOSED.** Tests 1–6 removed from active testing. Owner-reported functional acceptance; no independent browser verification claimed. Reopen only for demonstrated regression. |
