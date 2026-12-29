@@ -13,7 +13,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(90deg, rgba(7, 47, 43, .65) 0%, rgba(7, 47, 43, .43) 52%, rgba(7, 47, 43, .60) 100%);
+  background: linear-gradient(90deg, rgba(7, 47, 43, .54) 0%, rgba(7, 47, 43, .35) 52%, rgba(7, 47, 43, .50) 100%);
 }
 .hero-home .wmHeroBackdropSlide {
   position: absolute;
@@ -29,8 +29,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center 45%;
-  opacity: .19;
-  filter: saturate(.64) contrast(.85);
+  opacity: .43;
+  filter: saturate(.72) contrast(.92);
 }
 .hero-home .wmHeroBackdropSlide--dissolve img { object-position: center 48%; }
 .hero-home .wmHeroBackdropSlide--breathe img { object-position: center 35%; }
@@ -44,8 +44,8 @@
 @keyframes wmHeroDrift { from { transform: scale(1.045) translateX(-.7%); } to { transform: scale(1.045) translateX(.7%); } }
 @keyframes wmHeroRise { from { transform: scale(1.045) translateY(.6%); } to { transform: scale(1.045) translateY(-.6%); } }
 @media (max-width: 700px) {
-  .hero-home .wmHeroBackdropSlide img { opacity: .13; object-position: 58% center; }
-  .hero-home > .wmHeroBackdrop::after { background: rgba(7, 47, 43, .70); }
+  .hero-home .wmHeroBackdropSlide img { opacity: .32; object-position: 58% center; }
+  .hero-home > .wmHeroBackdrop::after { background: rgba(7, 47, 43, .57); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-home .wmHeroBackdropSlide { transition: none; }
