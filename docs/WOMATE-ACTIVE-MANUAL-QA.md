@@ -16,6 +16,12 @@
 6. Future capability items are **planning/acceptance gates**, not assertions that a feature already exists and not blockers for Asia programme launch unless explicitly approved as such.
 7. Design references: Apple (clarity and restraint), Tesla (technical polish), Airbnb (human-centred journeys), international institutions (authority), luxury editorial design (materiality and typography). Preserve WOMATE's existing brand identity; no imitation or automatic redesign.
 
+## Mandatory implementation-first gate — every release and checkpoint
+
+**Before any owner testing, technically verify whether the named release/checkpoint and each relevant UI/functionality are actually implemented.** Inspect the current `main` source, routes/components, database/schema/RPCs and relevant deployment evidence, using bounded read-only checks. Distinguish **Implemented and technically evidenced**, **Partially implemented**, **Not implemented**, and **Unable to verify**; cite exact files/routes and do not infer implementation from a roadmap, placeholder, mockup, historical QA approval or a working unrelated page. Check live/deployed parity when feasible without invasive actions.
+
+**Only test implemented capabilities.** If absent or unverifiable, do **not** present a functional Pass/Fail checklist as though the feature exists. Instead, record the implementation gap, brainstorm ambitious yet achievable UI, user journeys, states, accessibility, responsive and functional ideas aligned with WOMATE's premium institutional credibility, established brand and approved requirements; then propose a scoped implementation plan and seek owner approval **before** changing code or production. For partial implementation, test only confirmed working parts and separately plan missing parts. After approved implementation and technical confirmation, issue the normal owner checklist (Where / What / Why / Pass / Not yet tested / Failed / feedback / Submit). No automatic closure, admissions activation, or reopening of previously approved work. Preserve free-tier constraints, privacy, existing role controls, inline feedback conventions and functional behaviour.
+
 ## Execution instructions — complete each checkbox under each numbered checkpoint
 
 For every active checkpoint, record: actual URL and role; step-by-step clicks and data entered; positive and negative results; expected vs actual; desktop/mobile evidence; defect reference and retest; explicit owner closure. The seven subchecks beneath each item are a **minimum**, not a substitute for testing every relevant screen or subfeature. Once fully approved, remove only that numbered checkpoint from the active list and record it in the closure ledger.
@@ -153,6 +159,29 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
 ## Release 05 — Global programme expansion and institutional infrastructure (future)
+
+### Release 05 strategic direction — Women, Climate, Intelligence (proposed; not implemented or approved for launch)
+
+**Institutional opportunity:** Position WOMATE at the intersection of women's leadership, climate action, AI and responsible technology. Working narrative: **Women. Climate. Intelligence.** / **Preparing Women to Lead the Future of Climate and Technology.** Preserve WOMATE's climate-leadership mission; treat this as a proposed strategic expansion, not a claim that programmes, products or AI capabilities already exist.
+
+**Five strategic workstreams (discovery and owner decision first):**
+1. **AI and climate leadership:** AI literacy, analytics, climate intelligence, predictive modelling, environmental monitoring, technology governance and responsible adoption, grounded in African community needs.
+2. **Curriculum integration before programme proliferation:** Consider AI Fundamentals, AI for Climate Action, Climate Data Intelligence, AI Governance, AI for Social Impact and Women in Emerging Technologies within existing She Leads learning. Maintain approved curriculum unless owner authorises changes.
+3. **AI for Climate Innovation Fellowship (future option):** Explore women-led prototypes for agricultural advice, flood-risk intelligence, climate information access, waste, energy, environmental data and climate education; partner with researchers, climate experts, developers and funders instead of assuming WOMATE builds every system.
+4. **Women, AI Governance and Climate Leadership:** Explore roundtables, research, policy dialogue and partnerships addressing accountability, inclusion, data ownership, transparency and African participation in technology decisions.
+5. **AI-enabled WOMATE ecosystem:** Explore carefully governed programme operations, application categorisation (human review and fairness), learning support, research, knowledge discovery, partnerships, impact analysis and multilingual communication; no automated consequential admissions decisions without approved safeguards.
+
+**Suggested priority:** (1) integrate literacy in existing programmes; (2) establish informed thought leadership; (3) develop strategic technology partnerships; (4) assess an innovation fellowship; (5) assess a WOMATE knowledge and collaboration platform. Consider human, data and institutional capacity, not building an in-house foundation model.
+
+**WOMATE Publishing (proposed):** Research-informed editorial programme spanning AI/technology/climate innovation, women/leadership/climate policy, green economy/careers and WOMATE institutional thought leadership. Aim for 2–4 high-quality publications per month only after editorial capacity and approvals are confirmed. Example topics: AI's role in African climate action; women and AI governance; climate data for decisions; the gender gap in climate finance; green careers; community resilience. Preserve evidence, authorship and editorial review.
+
+**WOMATE Academy (proposed paid technical portfolio):** Four academies: **AI & Digital Intelligence** (Artificial Intelligence for Climate Action; Python for Climate Data Science; AI Governance, Ethics and Responsible Technology); **Climate Science & Intelligence** (GIS and Remote Sensing; Climate Risk Assessment and Modelling); **Green Economy & Finance** (Carbon Accounting and GHG Reporting; Climate Finance and Carbon Markets); **Climate Technology & Innovation** (Climate Technology and Digital Innovation). Prioritise feasibility for the first four: AI for Climate Action, Python for Climate Data Science, GIS and Remote Sensing, and Carbon Accounting. Proposed course design: instructor expertise, structured modules, materials, assignments, live sessions where applicable, capstone, assessment, feedback and certificates; evaluate self-paced, instructor-led and professional-cohort delivery. No paid checkout, certification promise or course publication without explicit approval and verification.
+
+**Connected ecosystem concept:** WOMATE Publishing → Academy → Community: **awareness → learning → competence → collaboration → impact**. Consider a future climate knowledge platform linking research, funding opportunities, learning, community and relevant responsible AI tools. Explore open professional course enrolment where appropriate while preserving the women-centred institutional mission.
+
+**Release 05 implementation-first acceptance:** For every proposed stream or module, first inventory existing routes, UI, database, access controls, content, payments (if relevant), staffing and policies. Mark **implemented / partial / absent / unverified**. If absent, prepare premium UI and functionality concepts, user journeys, accessibility/privacy and phased delivery options for owner approval; only then implement and conduct owner QA. These ideas do not automatically expand launch scope or block existing Asia admissions.
+
+
 
 ### 05.001 — Centralised programme/cohort creation engine.
 
