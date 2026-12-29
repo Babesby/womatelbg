@@ -43,7 +43,6 @@ export default function LearnerTestimonials() {
   const [swiper, setSwiper] = useState(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hover, setHover] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
 
@@ -75,10 +74,10 @@ export default function LearnerTestimonials() {
   }, [desktop, swiper]);
 
   useEffect(() => {
-    if (!swiper || swiper.destroyed || paused || reduced || hover || focused || !visible) return;
-    const timer = window.setTimeout(() => swiper.slideNext(), 6500);
+    if (!swiper || swiper.destroyed || paused || reduced || focused || !visible) return;
+    const timer = window.setTimeout(() => swiper.slideNext(), 30000);
     return () => window.clearTimeout(timer);
-  }, [swiper, active, paused, reduced, hover, focused, visible]);
+  }, [swiper, active, paused, reduced, focused, visible]);
 
   return <section className="learner-stories" aria-labelledby="learner-title">
     <div className="learner-intro">
@@ -90,7 +89,6 @@ export default function LearnerTestimonials() {
       <a className="textlink" href="/voices-impact">Explore more learner stories</a>
     </div>
     <div className="learner-panel" ref={panel} role="region" aria-label="Learner stories" aria-roledescription="carousel"
-      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       onFocusCapture={() => setFocused(true)} onBlurCapture={event => setFocused(event.currentTarget.contains(event.relatedTarget))}>
       <Swiper key={desktop ? 'stack' : 'rail'} modules={[EffectCreative]} direction={desktop ? 'vertical' : 'horizontal'}
         effect={desktop ? 'creative' : 'slide'} creativeEffect={stack} slidesPerView={desktop ? 1 : 1.15}
