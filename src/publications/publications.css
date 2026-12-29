@@ -172,3 +172,23 @@
 .wpubHeroVisual img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center center;border-radius:0}
 @media(max-width:850px){.wpubHeroVisual{width:100%;max-width:620px;aspect-ratio:5/4;max-height:480px}}
 @media(max-width:640px){.wpubHeroVisual{width:100%;max-width:none;aspect-ratio:4/3;max-height:none}}
+
+/* Existing and newly verified contributors share the same editorial presentation. */
+.wpubAuthorGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,38px);margin:32px 0 45px}
+.wpubAuthorGallery .wpubAuthorTile{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid rgba(10,68,52,.13);background:rgba(255,255,255,.5);color:#103e35;text-decoration:none;min-width:0}
+.wpubAuthorTileVisual{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;background:#e6eee6}
+.wpubAuthorTileVisual img{width:100%;height:100%;object-fit:cover}
+.wpubAuthorAvatar{display:grid;place-items:center;flex:none;width:96px;height:96px;border-radius:50%;background:#d6e6d9;color:#0b5142;font-size:40px;font-family:Georgia,serif;font-weight:500}
+.wpubAuthorTileCopy{padding:22px 23px 25px;display:flex;flex:1;flex-direction:column;gap:10px}
+.wpubAuthorTileCopy h3{font-family:Georgia,serif;font-size:clamp(24px,2.4vw,35px);line-height:1.13;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.wpubAuthorTileCopy p{font-size:12px;line-height:1.6;color:#61796e;margin:0}
+.wpubAuthorTileCopy>span{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:18px;font-size:12px;font-weight:750}
+.wpubArticleContributors{margin:clamp(50px,7vw,90px) 0 30px;padding-top:25px;border-top:1px solid #cddbd0}
+.wpubArticleContributors>h2{font-size:clamp(29px,3vw,45px);letter-spacing:-.05em;margin:15px 0 25px}
+.wpubContributorLegacy{align-items:center;gap:25px}
+.wpubContributorLegacy .wpubAuthorAvatar{width:115px;height:115px;font-size:49px}
+.wpubContributorLegacy h3{font-family:Georgia,serif;font-size:clamp(25px,3vw,37px);letter-spacing:-.035em}
+.wpubContributorRole{font-weight:650}
+.wpubContributorContext{font-size:13px}
+@media(max-width:900px){.wpubAuthorGallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wpubAuthorGallery{grid-template-columns:1fr}.wpubAuthorTileVisual{aspect-ratio:5/3}.wpubContributorLegacy{align-items:flex-start}.wpubContributorLegacy .wpubAuthorAvatar{width:68px;height:68px;font-size:30px}.wpubAuthorTileCopy{padding:20px}}
