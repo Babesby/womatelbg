@@ -1691,3 +1691,52 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
  .shePage .shePrestige .prestigeProof,
  .sia-page .sia-prestige .prestigeProof { font-size:14px; }
 }
+
+
+/* Refined editorial certificate presentation: more intentional hierarchy and whitespace. */
+.shePage .shePrestige,
+.sia-page .sia-prestige {
+ grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+ gap:clamp(35px,5vw,90px);
+ padding:clamp(40px,6vw,88px) clamp(18px,4vw,56px);
+ align-items:center;
+}
+.shePage .shePrestige .prestigeCopy,
+.sia-page .sia-prestige .prestigeCopy { min-width:0; }
+.shePage .shePrestige .prestigeCopy h2,
+.sia-page .sia-prestige .prestigeCopy h2 {
+ font-size:clamp(40px,5.2vw,76px);
+ line-height:1.02;
+ letter-spacing:-.055em;
+ max-width:650px;
+ margin:0;
+}
+.shePage .shePrestige .prestigeProof,
+.sia-page .sia-prestige .prestigeProof {
+ margin-top:clamp(24px,3.2vw,42px);
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:10px 12px;
+ font-size:clamp(13px,1.05vw,16px);
+ font-weight:600;
+ line-height:1.5;
+}
+.shePage .shePrestige .prestigeCert,
+.sia-page .sia-prestige .prestigeCert { justify-self:center;max-width:560px; }
+.shePage .shePrestige .prestigeCert img,
+.sia-page .sia-prestige .prestigeCert img {
+ display:block;
+ max-height:540px;
+ filter:drop-shadow(0 22px 32px rgba(6,51,43,.12));
+}
+@media(max-width:800px){
+ .shePage .shePrestige,
+ .sia-page .sia-prestige {grid-template-columns:1fr;gap:30px;text-align:center}
+ .shePage .shePrestige .prestigeCopy h2,
+ .sia-page .sia-prestige .prestigeCopy h2 {margin-inline:auto;font-size:clamp(36px,8vw,58px)}
+ .shePage .shePrestige .prestigeProof,
+ .sia-page .sia-prestige .prestigeProof {justify-content:center}
+ .shePage .shePrestige .prestigeCert,
+ .sia-page .sia-prestige .prestigeCert {width:min(100%,490px)}
+}
