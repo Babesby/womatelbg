@@ -73,11 +73,17 @@ export default function LearnerTestimonials() {
     return () => observer.disconnect();
   }, [desktop, swiper]);
 
+  // Keep a stable cadence. Focus and pointer interaction must not silently
+  // suppress rotation for the rest of the visitor's session.
   useEffect(() => {
-    if (!swiper || swiper.destroyed || paused || reduced || focused || !visible) return;
-    const timer = window.setTimeout(() => swiper.slideNext(), 30000);
-    return () => window.clearTimeout(timer);
-  }, [swiper, active, paused, reduced, focused, visible]);
+    if (!swiper || swiper.destroyed || paused || !visible || stories.length < 2) return;
+    const timer = window.setInterval(() => {
+      if (!swiper.destroyed && !swiper.animating) {
+        swiper.slideToLoop((swiper.realIndex + 1) % stories.length);
+      }
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, [swiper, paused, visible]);
 
   return <section className="learner-stories" aria-labelledby="learner-title">
     <div className="learner-intro">
