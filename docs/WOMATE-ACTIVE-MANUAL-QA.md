@@ -36,21 +36,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 ## Release 04 — Production acceptance and launch
 
-### 04.007 — Performance and infrastructure optimisation.
-
-**Purpose:** Verify that existing WOMATE and CANOPY experiences remain responsive, reliable and resource-efficient under approved normal and boundary workflows without compromising privacy, access control or existing functionality.
-
-**Owner QA submission — 29 Dec 2026:** Open PASS; Normal case PASS; Boundary case PASS; Persistence and feedback PASS; Review PASS. No written feedback supplied for any test. The environment/routes field contained a Release 06 UI/UX request rather than test routes, role, device or environment; those details and independent evidence remain unrecorded. **Status: owner-reported 5/5 PASS, pending explicit owner closure. Do not remove from active checklist or enter as CLOSED.**
-
-- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
 ### 04.008 — Backup, recovery and restoration.
 
 - [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
@@ -1867,6 +1852,7 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 | ID | Owner-confirmed closure date | Evidence | Notes |
 |---|---|---|---|
+| 04.007 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No failures or written feedback. Owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** The environment/routes submission instead requested Release 06 UI/UX work; actual test URLs, roles, devices, environment and dated screenshots/logs were not supplied. Independent live performance, infrastructure, boundary, persistence and deployed parity verification was not completed; owner-reported results must not be presented as independently verified. No code, database or production changes. Next active checkpoint 04.008 — Backup, recovery and restoration. |
 | 04.006 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No defects reported; owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** Actual routes, roles, devices, date/environment and dated evidence not supplied; independent live authenticated testing, accessibility compliance and deployed visual parity unverified. Prior closures and premium design approval preserved; admissions inactive. No application/database/production changes. |
 | 04.005 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No defects or feedback reported. Explicit owner closure approval. | **CLOSED / OWNER APPROVED.** Routes, roles, cohort identifiers, environment/device and dated evidence not supplied. Independent authenticated cross-cohort testing, deployed parity and historical isolation not independently verified. Earlier closures and premium design approval retained; admissions inactive; no application/database/production changes. |
 | 04.004 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No defects or feedback reported. Owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** Actual route/role, environment/device, dated screenshots and test evidence not supplied; independent authenticated end-to-end testing and live deployment parity remain unverified. Earlier closures retained; admissions inactive; no code, database or production changes. |
