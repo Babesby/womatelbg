@@ -199,3 +199,12 @@
 .wpub .wpubHero .wpubHeroVisual>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;filter:none!important;transform:none!important;border-radius:0!important}
 @media(max-width:850px){.wpub .wpubHero .wpubHeroVisual{aspect-ratio:5/4!important;max-width:620px!important}}
 @media(max-width:640px){.wpub .wpubHero .wpubHeroVisual{aspect-ratio:4/3!important;max-width:100%!important}}
+
+/* Approved contributor portraits and research lead details */
+.wpubContributorLegacy .wpubContributorPortrait{width:clamp(110px,18vw,210px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;flex-shrink:0;border-radius:3px}
+.wpubContributorLead{margin-top:14px}
+.wpubContributorLead>span{display:block;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:#53776b}
+.wpubContributorLead h4{font-family:Georgia,serif;font-size:clamp(20px,2.3vw,28px);margin:9px 0}
+.wpubContributorLead p{margin:7px 0;line-height:1.65}
+.wpubContributorLead a{display:inline-flex;align-items:center;gap:7px;color:#0b5142;font-weight:700;margin-top:12px;text-underline-offset:4px}
+@media(max-width:600px){.wpubContributorLegacy .wpubContributorPortrait{width:100px}.wpubContributorLegacy{gap:15px}}
