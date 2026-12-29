@@ -1,0 +1,53 @@
+/* Decorative homepage-only photographic wash. The existing forest-green hero stays dominant. */
+.hero-home { isolation: isolate; }
+.hero-home > .wmHeroBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+.hero-home > .wmHeroBackdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(7, 47, 43, .65) 0%, rgba(7, 47, 43, .43) 52%, rgba(7, 47, 43, .60) 100%);
+}
+.hero-home .wmHeroBackdropSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1800ms ease-in-out;
+  will-change: opacity;
+}
+.hero-home .wmHeroBackdropSlide.is-active { opacity: 1; }
+.hero-home .wmHeroBackdropSlide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: .19;
+  filter: saturate(.64) contrast(.85);
+}
+.hero-home .wmHeroBackdropSlide--dissolve img { object-position: center 48%; }
+.hero-home .wmHeroBackdropSlide--breathe img { object-position: center 35%; }
+.hero-home .wmHeroBackdropSlide--drift img { object-position: center 43%; }
+.hero-home .wmHeroBackdropSlide--rise img { object-position: center 52%; }
+.hero-home .wmHeroBackdropSlide--breathe.is-active img { animation: wmHeroBreathe 9s ease-out both; }
+.hero-home .wmHeroBackdropSlide--drift.is-active img { animation: wmHeroDrift 9s ease-out both; }
+.hero-home .wmHeroBackdropSlide--rise.is-active img { animation: wmHeroRise 9s ease-out both; }
+.hero-home > .heroTop { position: relative; z-index: 3; }
+@keyframes wmHeroBreathe { from { transform: scale(1); } to { transform: scale(1.045); } }
+@keyframes wmHeroDrift { from { transform: scale(1.045) translateX(-.7%); } to { transform: scale(1.045) translateX(.7%); } }
+@keyframes wmHeroRise { from { transform: scale(1.045) translateY(.6%); } to { transform: scale(1.045) translateY(-.6%); } }
+@media (max-width: 700px) {
+  .hero-home .wmHeroBackdropSlide img { opacity: .13; object-position: 58% center; }
+  .hero-home > .wmHeroBackdrop::after { background: rgba(7, 47, 43, .70); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-home .wmHeroBackdropSlide { transition: none; }
+  .hero-home .wmHeroBackdropSlide img { animation: none !important; transform: none !important; }
+}
