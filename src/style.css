@@ -1543,3 +1543,12 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
 .sia-tabs>a.active .sia-tabMeta{color:#c6ff52}
 @media(max-width:620px){.sia-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 16px}.sia-tabs>a{width:100%;flex-direction:column;gap:3px;padding:10px 8px;text-align:center;border-radius:18px}.sia-tabs>a .sia-tabLabel{font-size:clamp(11px,3.2vw,13px)}.sia-tabs>a .sia-tabMeta{font-size:10px}}
 @media(max-width:350px){.sia-tabs{grid-template-columns:1fr}.sia-tabs>a{min-height:44px}}
+
+/* Leadership typography refinement — scoped to /leadership sections. */
+.leadershipMandate h2,.leadershipSectionHead h2,.leadershipImpact h2,.leadershipPartner h2{font-size:clamp(1.85rem,3.1vw,3.55rem);line-height:1.12;letter-spacing:-.045em}
+.leadershipProfileCopy h3{font-size:clamp(1.45rem,1.85vw,2.2rem);line-height:1.12;letter-spacing:-.035em;margin:.55rem 0 .8rem}
+.leadershipProfileCopy{padding:clamp(1.1rem,2vw,1.8rem)}
+.leadershipProfileCopy p{font-size:clamp(.85rem,.95vw,.96rem);line-height:1.65}
+.leadershipSectionHead p,.leadershipMandate p{font-size:clamp(.9rem,1.05vw,1rem);line-height:1.7}
+.leadershipDisciplines h3{font-size:clamp(1.15rem,1.55vw,1.6rem)}
+@media(max-width:640px){.leadershipMandate h2,.leadershipSectionHead h2,.leadershipImpact h2,.leadershipPartner h2{font-size:clamp(1.75rem,7vw,2.35rem)}.leadershipProfileCopy h3{font-size:1.55rem}}
