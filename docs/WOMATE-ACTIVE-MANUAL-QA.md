@@ -1,6 +1,6 @@
 # WOMATE & CANOPY — ONE ACTIVE MASTER MANUAL QA CHECKLIST
 
-**Reorganized:** 22 December 2026. **START: 03.010. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
+**Reorganized:** 22 December 2026. **START: Pre-launch design gate (premium global UI/UX transformation), then 04.001. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
 
 ## Read this first
 
@@ -27,17 +27,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 ## Release 02 — Academic, creative, recruitment and operational readiness
 
 ## Release 03 — Cybersecurity, privacy and intellectual property
-
-### 03.010 — Authorised penetration testing, remediation and deployment.
-
-- [ ] **Where:** Supabase dashboard (Auth, Database, Storage, Security Advisor), application access controls and authorised staging/browser test accounts.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
 ### Pre-launch design gate — Premium global UI/UX transformation (owner-requested; must precede admissions launch)
 
@@ -1896,6 +1885,8 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 | 03.004 | 28 Dec 2026 | API authentication, rate limiting and input validation: owner submitted 6/6 PASS, zero failures, zero untested, no feedback. Bounded read-only review found public-table RLS enabled, basic API input-size/field validation, bearer auth and course completion checks for protected feedback, and documented meeting API authentication. No confirmed critical defect. Comprehensive rate-limit behavior, individual privileged RPC role/ownership authorization, deployed revision parity and negative staging probes were not independently verified; retain as residual assurance limitations, not passed technical tests. No production/code/database changes. | CLOSED / OWNER APPROVED explicitly 28 Dec 2026. Do not reopen without demonstrated issue. Next active master checkpoint 03.009. |
 
 | 03.009 | 28 Dec 2026 | Monitoring, backups and incident response: owner submitted 6/6 PASS, zero failed or untested, final feedback none. Owner observed Supabase 28 Dec 20:55:40 POST /rest/v1/rpc/canopy_get_my_opportunities HTTP 400 / P0001 'Learner access required.' Read-only inspection confirmed RPC intentionally rejects authenticated profiles without learner role; triggering account/role not independently established, so this is not a confirmed defect. Supabase project ACTIVE_HEALTHY and health advisor had no warning-or-higher issues at inspection. Vercel logs, backups/recovery availability, rollback, and incident ownership were owner-reported passes; actual restoration, incident drill, and rollback were not independently exercised. No production changes. | CLOSED / OWNER APPROVED explicitly 28 Dec 2026. Preserve limitations and log observation; do not reopen without demonstrated issue. Next active master checkpoint 03.010. |
+
+| 03.010 | 29 Dec 2026 | Authorised penetration testing, remediation and deployment: owner submitted 6/6 PASS (authorisation boundaries; existing findings/remediation; input handling; deployment/rollback readiness; secrets/permissions/storage; release acceptance), zero failures, zero untested, final feedback none. Bounded read-only review: Supabase project ACTIVE_HEALTHY, health advisor no warning-or-higher findings, security advisor no critical findings. No invasive or comprehensive penetration test; no executed rollback; privileged RPC authorisation not exhaustively tested; production secrets/storage permissions not independently audited in full. These are residual assurance limits, not verified passes or reported failures. No production changes. | CLOSED / OWNER APPROVED explicitly 29 Dec 2026. Do not reopen without demonstrated issue. Next active: owner-requested pre-launch premium global UI/UX design gate, preceding Release 04.001. |
 
 ## Safe test-account cleanup — pending identification
 
