@@ -70,7 +70,7 @@ const seo={
 '/terms':{title:'Terms of Service | WOMATE',description:'Read the terms that govern use of WOMATE websites, programmes, communities, applications, payments and digital services.'}
 };
 
-const WOMATE_OG_IMAGE='https://www.womate.org/assets/social/women-leading-climate-action.png?v=20261228-2';
+const WOMATE_OG_IMAGE='https://www.womate.org/og-womate.png?v=20261229-1';
 
 const organizationSchema={
 '@id':'https://www.womate.org/#organization',
