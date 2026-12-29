@@ -1813,3 +1813,99 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
  .slCombinedVoices .vix-card {min-height:260px}
  .slCombinedVoices .vix-showcase-footer {align-items:flex-start}
 }
+
+
+/* WOMATE She Leads: editorial desktop hierarchy and clean mobile stacking. */
+@media(min-width:961px){
+ .slCombinedVoices .vix-showcase{order:1}
+ .slCombinedVoices .slStoryFilm{order:2}
+}
+.sheAfricaClosing{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:clamp(28px,4vw,70px);
+ max-width:1400px;
+ margin:clamp(72px,8vw,120px) auto;
+ padding:0 clamp(20px,4vw,64px);
+ align-items:center;
+}
+.sheAfricaClosing .shePrestige{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ text-align:center;
+ gap:clamp(20px,3vw,40px);
+ width:100%;
+ max-width:none;
+ margin:0;
+ padding:0;
+ background:transparent;
+}
+.sheAfricaClosing .prestigeCopy h2{font-size:clamp(35px,3.6vw,56px);max-width:18ch;margin-inline:auto}
+.sheAfricaClosing .prestigeProof{justify-content:center}
+.sheAfricaClosing .prestigeCert{width:min(100%,520px);margin-inline:auto}
+.sheAfricaClosing .sheFellows{
+ display:flex;
+ flex-direction:column;
+ gap:clamp(22px,3vw,38px);
+ width:100%;
+ max-width:none;
+ margin:0;
+ padding:0;
+ align-items:stretch;
+}
+.sheAfricaClosing .sheFellows figure{width:100%;margin:0;box-sizing:border-box}
+.sheAfricaClosing .sheFellows h2{font-size:clamp(33px,3.3vw,53px);line-height:1.12}
+.sia-page .sia-prestige{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ text-align:center;
+ gap:clamp(25px,4vw,48px);
+ max-width:1100px;
+ margin:clamp(68px,7vw,108px) auto;
+}
+.sia-page .sia-prestige .prestigeCopy h2{margin-inline:auto}
+.sia-page .sia-prestige .prestigeProof{justify-content:center}
+.sia-page .sia-prestige .prestigeCert{width:min(100%,570px);margin-inline:auto}
+.sia-page .siaJourneySplit{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:clamp(24px,4vw,64px);
+ align-items:start;
+ max-width:1400px;
+ margin:clamp(65px,7vw,110px) auto;
+ padding:0 clamp(20px,5vw,72px);
+}
+.sia-page .siaJourneySplit .sia-experience,
+.sia-page .siaJourneySplit .sia-recruitInfo{
+ display:block;
+ width:100%;
+ min-width:0;
+ padding:0;
+ margin:0;
+}
+.sia-page .siaJourneySplit .sia-features{margin-top:28px}
+.sia-page .siaJourneySplit .sia-recruitInfo--dates{
+ border-left:1px solid rgba(14,77,74,.16);
+ padding-left:clamp(22px,3vw,50px);
+}
+.sia-page .sia-recruitInfo--faq{
+ display:block;
+ max-width:1000px;
+ margin:0 auto clamp(65px,7vw,110px);
+ padding:clamp(30px,4vw,55px) clamp(20px,5vw,72px);
+}
+.sia-page .sia-recruitInfo--faq>div{max-width:100%;min-width:0}
+@media(max-width:960px){
+ .sheAfricaClosing{grid-template-columns:1fr;gap:70px;max-width:750px}
+ .sia-page .siaJourneySplit{grid-template-columns:1fr;gap:55px;max-width:750px}
+ .sia-page .siaJourneySplit .sia-recruitInfo--dates{border-left:0;border-top:1px solid rgba(14,77,74,.16);padding:32px 0 0}
+}
+@media(max-width:650px){
+ .sheAfricaClosing{gap:55px;margin:60px auto;padding:0 18px}
+ .sheAfricaClosing .shePrestige{padding:0}
+ .sheAfricaClosing .sheFellows{padding:0;margin:0}
+ .sia-page .sia-prestige{width:calc(100% - 36px);padding:20px 0}
+ .sia-page .siaJourneySplit{padding:0 18px}
+}
