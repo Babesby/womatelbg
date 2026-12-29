@@ -94,7 +94,7 @@ export default function LearnerTestimonials() {
       onFocusCapture={() => setFocused(true)} onBlurCapture={event => setFocused(event.currentTarget.contains(event.relatedTarget))}>
       <Swiper key={desktop ? 'stack' : 'rail'} modules={[Autoplay, EffectCreative]} direction={desktop ? 'vertical' : 'horizontal'}
         effect={desktop ? 'creative' : 'slide'} creativeEffect={stack} slidesPerView={desktop ? 1 : 1.15}
-        spaceBetween={desktop ? 0 : 16} speed={reduced ? 0 : 500} autoplay={{delay: 30000, disableOnInteraction: false, pauseOnMouseEnter: false, waitForTransition: false}} loop loopAdditionalSlides={desktop ? 1 : 0} initialSlide={active}
+        spaceBetween={desktop ? 0 : 16} speed={reduced ? 0 : 500} autoplay={{delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: false, waitForTransition: false}} loop loopAdditionalSlides={desktop ? 1 : 0} initialSlide={active}
         onSwiper={setSwiper} onSlideChange={instance => setActive(instance.realIndex)}
         >
         {stories.map(({voice, excerpt}, index) => <SwiperSlide key={voice.profileSlug} aria-hidden={index !== active}>
