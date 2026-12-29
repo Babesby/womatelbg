@@ -1615,3 +1615,30 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
   .shePage .shePrestige .prestigeProof svg { margin-top:1px; }
   .shePage .shePrestige .prestigeProof span + span::before { margin-right:10px; }
 }
+
+
+/* Five learning pillars share one glass panel; individual tiles are unboxed. */
+.shePage .shePillarTray,
+.sia-page .sia-pillarShell {
+ background:rgba(255,255,255,.28);
+ border:1px solid rgba(14,77,74,.12);
+ border-radius:clamp(20px,3vw,34px);
+ box-shadow:0 16px 50px rgba(7,59,57,.045);
+}
+.shePage .shePillarCard,
+.sia-page .sia-pillarCard,
+.shePage .shePillarCard:hover,
+.shePage .shePillarCard:focus-visible,
+.sia-page .sia-pillarCard:hover,
+.sia-page .sia-pillarCard:focus-visible {
+ background:transparent;
+ border:0;
+ box-shadow:none;
+}
+.shePage .shePillarCard:hover,
+.shePage .shePillarCard:focus-visible,
+.sia-page .sia-pillarCard:hover,
+.sia-page .sia-pillarCard:focus-visible {
+ outline:2px solid rgba(14,77,74,.45);
+ outline-offset:-3px;
+}
