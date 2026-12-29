@@ -38,6 +38,10 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 ### 04.007 — Performance and infrastructure optimisation.
 
+**Purpose:** Verify that existing WOMATE and CANOPY experiences remain responsive, reliable and resource-efficient under approved normal and boundary workflows without compromising privacy, access control or existing functionality.
+
+**Owner QA submission — 29 Dec 2026:** Open PASS; Normal case PASS; Boundary case PASS; Persistence and feedback PASS; Review PASS. No written feedback supplied for any test. The environment/routes field contained a Release 06 UI/UX request rather than test routes, role, device or environment; those details and independent evidence remain unrecorded. **Status: owner-reported 5/5 PASS, pending explicit owner closure. Do not remove from active checklist or enter as CLOSED.**
+
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
 - [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
 - [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
@@ -326,6 +330,57 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 - [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
 - [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
 - [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
+
+### 06.011 — Donate page premium UI/UX review and improvement.
+
+**Purpose:** Make WOMATE's donation experience credible, transparent, accessible and easy to understand, so supporters can see why their contribution matters and navigate the intended giving journey confidently.
+
+**Public route:** https://www.womate.org/donate
+
+**Status:** Newly requested UI/UX work; implementation-first inspection and owner design approval pending. Do not infer payment functionality or run real transactions.
+
+- [ ] **Where:** Public Donate page, reached from live WOMATE navigation; test desktop and mobile.
+- [ ] **Step 1 — Open:** Inspect the actual implemented page, source and deployment parity; document hero, content hierarchy, donation CTAs, trust signals and responsive behaviour.
+- [ ] **Step 2 — Normal case:** Review the supported giving journey and CTA destinations using safe, non-transactional navigation; check clarity and feedback.
+- [ ] **Step 3 — Boundary case:** Inspect narrow screens, keyboard navigation, incomplete states and unavailable payment options without processing payments.
+- [ ] **Step 4 — Persistence and feedback:** Verify visible state, loading/error feedback and back-navigation where implemented; do not create financial records.
+- [ ] **Step 5 — Review:** Propose premium, WOMATE-branded hierarchy, typography, contrast, spacing, accessibility and conversion improvements for owner approval before implementation.
+- [ ] **Expected:** A polished, accessible, trustworthy donation journey consistent with actual implemented capabilities; no fabricated payment or impact claims.
+- [ ] **Evidence / closure:** Record device, URL, dated screenshots, implementation inventory, design proposal, owner decision, approved changes, retest and explicit owner closure.
+
+### 06.012 — Talent Discovery page premium UI/UX review and improvement.
+
+**Purpose:** Present WOMATE's talent opportunities and participant value clearly, enabling visitors and potential partners to understand the offering and find legitimate next steps without confusion or unsupported promises.
+
+**Public route:** https://www.womate.org/talent-discovery
+
+**Status:** Newly requested UI/UX work, distinct from future advanced Talent Discovery checkpoint 06.001; implementation-first inspection and owner design approval pending.
+
+- [ ] **Where:** Public Talent Discovery page, reached from WOMATE navigation; desktop and mobile.
+- [ ] **Step 1 — Open:** Inventory live sections, opportunities, cards, forms, links, navigation and implemented functionality; verify source and deployment parity.
+- [ ] **Step 2 — Normal case:** Follow existing discovery and application/interest CTAs using approved safe test data only where an actual workflow exists.
+- [ ] **Step 3 — Boundary case:** Check empty states, absent opportunities, invalid form input, narrow layouts and keyboard accessibility where relevant.
+- [ ] **Step 4 — Persistence and feedback:** Review navigation, error and success messages, and state preservation for implemented interactions only.
+- [ ] **Step 5 — Review:** Develop a premium responsive editorial layout, clearer value proposition, restrained cards, hierarchy, accessible CTAs and authentic talent storytelling for owner approval.
+- [ ] **Expected:** Clear, coherent, responsive talent discovery without inventing jobs, verification or employer functionality.
+- [ ] **Evidence / closure:** Record device, URL, screenshots, implementation status, owner-approved UI scope, functional retest and explicit closure.
+
+### 06.013 — Voices & Impact page premium UI/UX review and improvement.
+
+**Purpose:** Showcase authentic WOMATE participant voices and verifiable programme impact in a compelling, readable and accessible format that builds institutional credibility and makes stories easy to explore.
+
+**Public route:** https://www.womate.org/voices-impact
+
+**Status:** Newly requested UI/UX work; implementation-first inspection and owner design approval pending.
+
+- [ ] **Where:** Public Voices & Impact page, reached from WOMATE navigation; desktop and mobile.
+- [ ] **Step 1 — Open:** Inventory live testimonial content, carousels, images, media, impact figures, source attribution, navigation and responsive implementation.
+- [ ] **Step 2 — Normal case:** Navigate real stories, filters and media where implemented; verify controls, legibility and interaction.
+- [ ] **Step 3 — Boundary case:** Check long quotations, absent media, reduced motion, touch and keyboard controls, small screens and loading states.
+- [ ] **Step 4 — Persistence and feedback:** Check implemented carousel state, media behaviour and user-facing feedback without altering participant records.
+- [ ] **Step 5 — Review:** Propose an editorial, premium and restrained visual hierarchy with accessible storytelling, authentic attribution and only substantiated impact metrics; seek owner approval before code changes.
+- [ ] **Expected:** Engaging, readable, responsive and accessible storytelling without fabricated participant claims or metrics.
+- [ ] **Evidence / closure:** Record device, URL, screenshots, source verification, owner design approval, retest and explicit closure.
 
 ## Release 07 — Responsible AI, research and global impact intelligence (future)
 
