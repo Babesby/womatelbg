@@ -1740,3 +1740,76 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
  .shePage .shePrestige .prestigeCert,
  .sia-page .sia-prestige .prestigeCert {width:min(100%,490px)}
 }
+
+
+/* She Leads: the learning pillars are five open, interactive items on the section canvas. */
+.shePage .shePillarTray,
+.sia-page .sia-pillarShell {
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ padding:0!important;
+}
+.shePage .shePillarCard,
+.sia-page .sia-pillarCard {
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+.shePage .shePillarCard:hover,
+.sia-page .sia-pillarCard:hover {
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+/* One shared editorial testimonial stage: portrait film + written carousel. */
+.slCombinedVoices {
+ display:grid;
+ grid-template-columns:minmax(300px,.85fr) minmax(0,1.4fr);
+ align-items:center;
+ gap:clamp(24px,3vw,56px);
+ padding:clamp(64px,7vw,110px) clamp(20px,5vw,86px);
+ background:radial-gradient(ellipse at 85% 15%,#14594d 0,transparent 40%),#073b39;
+ color:#fff;
+}
+.slCombinedVoices > * { min-width:0; }
+.slCombinedVoices .slStoryFilm {
+ padding:0;
+ background:transparent;
+ align-self:center;
+}
+.slCombinedVoices .slStoryFilmIntro {max-width:480px;margin-bottom:22px}
+.slCombinedVoices .slStoryFilmIntro h2 {font-size:clamp(25px,2.6vw,40px);line-height:1.16}
+.slCombinedVoices .slStoryFilmFrame {width:min(100%,350px);margin-inline:auto}
+.slCombinedVoices .vix-showcase {
+ padding:0;
+ background:transparent;
+ overflow:visible;
+}
+.slCombinedVoices .vix-showcase-head {display:block;margin-bottom:22px}
+.slCombinedVoices .vix-showcase-head h2 {font-size:clamp(35px,3.7vw,56px);margin:0 0 12px}
+.slCombinedVoices .vix-showcase-head p {font-size:clamp(13px,1vw,16px);line-height:1.55}
+.slCombinedVoices .vix-showcase-index {display:none}
+.slCombinedVoices .vix-chips {gap:6px;margin-bottom:18px}
+.slCombinedVoices .vix-chips button {min-height:36px;padding:7px 11px;font-size:11px}
+.slCombinedVoices .vix-cards {grid-template-columns:minmax(0,1fr);gap:0}
+.slCombinedVoices .vix-stack {display:none}
+.slCombinedVoices .vix-card {min-height:280px;padding:clamp(20px,2.6vw,34px)}
+.slCombinedVoices .vix-showcase-footer {margin-top:18px}
+.slCombinedVoices .vix-showcase-links {gap:12px}
+@media(max-width:960px){
+ .slCombinedVoices {grid-template-columns:1fr;gap:50px;padding:64px clamp(16px,5vw,36px)}
+ .slCombinedVoices .slStoryFilmFrame {width:min(100%,390px)}
+ .slCombinedVoices .vix-showcase {width:100%;max-width:760px;margin-inline:auto}
+ .slCombinedVoices .vix-showcase-head h2 {font-size:clamp(36px,7vw,56px)}
+}
+@media(max-width:550px){
+ .slCombinedVoices {gap:42px;padding:58px 16px}
+ .slCombinedVoices .slStoryFilmIntro h2 {font-size:clamp(26px,7vw,34px)}
+ .slCombinedVoices .slStoryFilmFrame {width:min(100%,340px)}
+ .slCombinedVoices .vix-card {min-height:260px}
+ .slCombinedVoices .vix-showcase-footer {align-items:flex-start}
+}
