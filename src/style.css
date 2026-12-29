@@ -1642,3 +1642,52 @@ body.reportOpen{overflow:hidden}.impactReportLaunch{max-width:1260px;margin:26px
  outline:2px solid rgba(14,77,74,.45);
  outline-offset:-3px;
 }
+
+
+/* Shared She Leads prestige section: no green container/card, clean white canvas. */
+.shePage .shePrestige,
+.sia-page .sia-prestige {
+ background:#fff;
+ color:#0e4d4a;
+ box-shadow:none;
+ border:0;
+ border-radius:0;
+ max-width:1260px;
+ width:calc(100% - 40px);
+ box-sizing:border-box;
+ margin:clamp(60px,7vw,110px) auto;
+ padding:clamp(24px,4vw,56px) clamp(16px,3vw,44px);
+ gap:clamp(28px,5vw,70px);
+}
+.shePage .shePrestige .prestigeCopy h2,
+.sia-page .sia-prestige .prestigeCopy h2 { color:#0e4d4a; }
+.shePage .shePrestige .prestigeProof,
+.sia-page .sia-prestige .prestigeProof { color:#35675a; }
+.shePage .shePrestige .prestigeProof svg,
+.sia-page .sia-prestige .prestigeProof svg { color:#0e4d4a; }
+.shePage .shePrestige .prestigeProof span + span::before,
+.sia-page .sia-prestige .prestigeProof span + span::before { background:#619b81; }
+.shePage .shePrestige .prestigeCert,
+.sia-page .sia-prestige .prestigeCert {
+ background:transparent;
+ box-shadow:none;
+ border:0;
+ border-radius:0;
+ padding:0;
+ transform:none;
+ width:100%;
+ max-width:650px;
+}
+.shePage .shePrestige .prestigeCert img,
+.sia-page .sia-prestige .prestigeCert img {
+ width:100%;
+ max-height:500px;
+ height:auto;
+ object-fit:contain;
+}
+@media(max-width:650px){
+ .shePage .shePrestige,
+ .sia-page .sia-prestige { width:calc(100% - 32px);margin:54px auto;padding:22px 0;gap:28px; }
+ .shePage .shePrestige .prestigeProof,
+ .sia-page .sia-prestige .prestigeProof { font-size:14px; }
+}
