@@ -34,30 +34,7 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 ## Release 03 — Cybersecurity, privacy and intellectual property
 
-### Pre-launch design gate — Premium global UI/UX transformation (owner-requested; must precede admissions launch)
-
-**Purpose:** Elevate the existing WOMATE public website, CANOPY participant and staff journeys, and application/onboarding screens to a coherent premium, luxurious, internationally credible design **before public applications are activated**. This is a design/implementation and owner-acceptance gate, **not** a claim that the upgrade has been delivered. Do not renumber existing checkpoints or reopen approved content merely to change appearance.
-
-**Design benchmark references:** Apple (clarity, restraint and excellent typography), Google (intuitive information architecture and accessibility), Tesla (precision and product polish), Amazon (reliable, frictionless task completion), Airbnb (warmth and human-centred flows), leading international institutions (trust), and luxury editorial design (finesse, materiality, sophisticated layouts). These are quality benchmarks, not templates to imitate. Preserve WOMATE brand identity, approved programme content, and existing working features.
-
-**Scope:** Premium visual hierarchy, brand consistency, type, spacing, imagery, iconography, micro-interactions, responsive mobile/tablet/desktop layouts, light/dark modes, accessibility, navigation, application and onboarding forms, error/loading/empty states, and public-to-Canopy journey continuity. Protect performance and core functionality; no unrelated backend rewrites.
-
-**Acceptance:** Work through one numbered design test at a time with Where / What / Why and explicit Pass, Not yet tested, Failed plus feedback. Owner approves each test; close this gate only on explicit owner approval. Before activating admissions, confirm premium design gate closure plus existing functional launch requirements. Keep 08.005 and 10.012 as later regression/brand-audit checks, not substitutes for this pre-launch upgrade.
-
-**Sequencing:** 03.005 is fully closed on owner approval (27 Dec 2026). Continue remaining Release 03 checkpoints sequentially; Plan the premium design implementation and acceptance ahead of Release 04 launch/admissions; do not activate applications until this gate is explicitly approved.
-
 ## Release 04 — Production acceptance and launch
-
-### 04.001 — Full participant journey.
-
-- [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
 
 ### 04.003 — Assignment submission, grading and revision.
 
@@ -1879,6 +1856,8 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 | ID | Owner-confirmed closure date | Evidence | Notes |
 |---|---|---|---|
+| Pre-launch premium design gate | 29 Dec 2026 | Owner confirmed premium global UI/UX design gate complete, with 10/10 owner-approved design tests. | **CLOSED / OWNER APPROVED.** Design acceptance is owner-reported; independent deployed visual/functional verification and dated evidence are not claimed. Admissions remain inactive pending separate launch authorisation. Removed from active checklist; later 08.005 and 10.012 remain active as specified. |
+| 04.001 | 29 Dec 2026 | Owner confirmed full participant journey complete, 21/21 owner-approved tests, and explicitly requested removal from active Master MD. | **CLOSED / OWNER APPROVED.** Actual route, environment, screenshots and independent authenticated end-to-end verification not supplied in this closure action; preserve assurance limits. No application code, production or database changes. Next active checkpoint 04.003. |
 | 04.002 | 29 Dec 2026 | Owner reported Pass on all five Master MD steps (Open, Normal case, Boundary case, Persistence and feedback, Review), with no defects or feedback; owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** Actual route/role, environment, dated screenshots and execution evidence not supplied. Current deployment parity and authenticated end-to-end behaviour not independently verified. No production, code or database changes associated with QA approval. Next active checkpoint 04.003. |
 | 03.008 | 27 Dec 2026 | Explicit owner approval after all six individually archived PASS results; `docs/checkpoints/RELEASE-03-008-OWNER-QA.md` | **CLOSED.** Tests 1–6 removed from active testing; evidence preserved. Owner-reported acceptance, no independent browser verification claimed. Reopen only for demonstrated regression. |
 | 03.007 | 27 Dec 2026 | Explicit owner approval after all six individually archived PASS results; `docs/checkpoints/RELEASE-03-007-OWNER-QA.md` | **CLOSED.** Tests 1–6 removed from active testing; checkpoint evidence preserved. Owner-reported acceptance only, no independent browser verification claimed. Reopen only for demonstrated regression. |
