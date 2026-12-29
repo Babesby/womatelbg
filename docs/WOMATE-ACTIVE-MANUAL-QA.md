@@ -36,17 +36,6 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 ## Release 04 — Production acceptance and launch
 
-### 04.006 — Mobile, accessibility and visual acceptance.
-
-- [ ] **Where:** WOMATE public site and CANOPY page in desktop, tablet and mobile viewport; compare against existing approved baseline.
-- [ ] **Step 1 — Open:** Navigate to the relevant screen with the correct role, cohort and device. Record the actual route; if absent, mark **Not implemented**, not Passed.
-- [ ] **Step 2 — Normal case:** Perform the named action with approved test data. Record what actually happened.
-- [ ] **Step 3 — Boundary case:** Try an invalid, incomplete, expired, wrong-role or wrong-cohort case as appropriate, without touching real records.
-- [ ] **Step 4 — Persistence and feedback:** Refresh or sign out/in where applicable; check saved state, error handling, messages and audit evidence.
-- [ ] **Step 5 — Review:** Check usability, copy, responsiveness, privacy and permissions relevant to this checkpoint; record any fix separately.
-- [ ] **Expected:** The named feature behaves according to the approved requirements; no unauthorized access, incorrect cross-cohort effect, hidden failure or unintended side effect.
-- [ ] **Evidence / closure:** Capture dated screenshot or recording, role and environment, test data reference, expected vs actual, defect ID if needed, retest outcome and explicit owner closure.
-
 ### 04.007 — Performance and infrastructure optimisation.
 
 - [ ] **Where:** Relevant public WOMATE page or authorised CANOPY role dashboard; locate the exact live route from navigation.
@@ -1823,6 +1812,7 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 | ID | Owner-confirmed closure date | Evidence | Notes |
 |---|---|---|---|
+| 04.006 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No defects reported; owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** Actual routes, roles, devices, date/environment and dated evidence not supplied; independent live authenticated testing, accessibility compliance and deployed visual parity unverified. Prior closures and premium design approval preserved; admissions inactive. No application/database/production changes. |
 | 04.005 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No defects or feedback reported. Explicit owner closure approval. | **CLOSED / OWNER APPROVED.** Routes, roles, cohort identifiers, environment/device and dated evidence not supplied. Independent authenticated cross-cohort testing, deployed parity and historical isolation not independently verified. Earlier closures and premium design approval retained; admissions inactive; no application/database/production changes. |
 | 04.004 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No defects or feedback reported. Owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** Actual route/role, environment/device, dated screenshots and test evidence not supplied; independent authenticated end-to-end testing and live deployment parity remain unverified. Earlier closures retained; admissions inactive; no code, database or production changes. |
 | 04.003 | 29 Dec 2026 | Five owner-reported PASS results: Open, Normal case, Boundary case, Persistence and feedback, Review. No feedback or defects reported. Owner explicitly approved closure. | **CLOSED / OWNER APPROVED.** Actual URL/role, date/environment/device and screenshots/evidence not supplied. Independent authenticated end-to-end testing and deployed parity unverified. No application, production or database changes. Next active checkpoint 04.004. |
