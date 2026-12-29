@@ -8,7 +8,7 @@ const THUMBNAIL=`https://drive.google.com/thumbnail?id=${VIDEO_ID}&sz=w1600`;
 export default function SheLeadsStoryFilm(){
  const [playing,setPlaying]=useState(false);
  return <section className="slStoryFilm" aria-labelledby="sl-story-film-title">
-  <div className="slStoryFilmIntro"><h2 id="sl-story-film-title">A voice from our community.</h2><p>Meet Christina Milanda from Cohort 2 (Africa)</p></div>
+  <div className="slStoryFilmIntro"><h2 id="sl-story-film-title">Meet Christina Milanda from Cohort 2 (Africa)</h2></div>
   <div className="slStoryFilmFrame">
    {playing?<iframe src={`https://drive.google.com/file/d/${VIDEO_ID}/preview`} title="Christina Milanda — She Leads Africa Cohort 2" allow="autoplay; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:
    <button className="slStoryFilmPoster" type="button" onClick={()=>setPlaying(true)} aria-label="Play Christina Milanda's video">
