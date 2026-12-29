@@ -1,11 +1,5 @@
 # WOMATE & CANOPY — ONE ACTIVE MASTER MANUAL QA CHECKLIST
 
-**Reorganized:** 22 December 2026. **START: Pre-launch design gate (premium global UI/UX transformation), then 04.001. END: 10.012. This is the only active testing checklist.** Historical roadmap and acceptance evidence are archival sources, not competing task lists. Do not edit application code as part of this register.
-
-## Read this first
-
-**Do not resume historical Release 07.001.** The old 07–15 development/testing labels were consolidated and renumbered as Releases 01–09, and remaining launch acceptance checks as Release 10. The original source IDs are historical only. Every active item is open until the owner explicitly approves it. Approved 14.01–14.06 and 07.1 remain excluded. Do not confuse this checklist's Release 07 with historical Release 07.
-
 ## Operating rules
 
 1. Only unfinished checks appear here. A check disappears from this active file **only when the owner explicitly confirms it is fully tested and closed**. Record completion in the closure ledger at the bottom; do not erase evidence.
@@ -62,6 +56,12 @@ For every active checkpoint, record: actual URL and role; step-by-step clicks an
 
 
 ### 05.001 — Centralised programme/cohort creation engine.
+**Owner instruction — 29 Dec 2026:** Approved read-only source/database inspection, requested review of proposed functionality before any implementation, and explicitly requested removal of the outdated introductory reorganisation notice and historical Release 07 warning. Those two introductory passages were removed; operating rules, implementation-first gate, approved educational handbooks, active checklist items and closure ledger remain intact.
+
+**Read-only implementation inventory — 29 Dec 2026: PARTIALLY IMPLEMENTED (data model and cohort operations), NOT VERIFIED AS A REUSABLE CREATION ENGINE.** Current `src/canopy/CanopyApp.jsx` includes preconfigured cohort keys for Asia 2027, Africa 2026 and Africa 2027, administrator cohort selection and `/canopy/manage/access`; `src/canopy/CanopyAdminNavigation.jsx` groups programme operations and access management, but does not establish a generic programme/cohort creation screen. Supabase public tables `canopy_programmes` and `canopy_programme_cohorts` exist, with structured programme keys, names, access models and cohort year/region/status, dates, timezone, capacity, admission/fee settings, audience and delivery rules. Existing public RPCs include `canopy_admin_cohort_catalog`, `canopy_admin_set_cohort_membership` and cohort-specific action/attendance methods. These support catalogue and management concepts, but **no authorised generic create-programme/create-cohort RPC or complete admin creation journey has been established** by this inspection. No inserts, mutations or authenticated browser tests were performed. Do not conflate existing catalogue or cohort action RPCs with creating a new cohort.
+
+**Proposed owner-review scope (not implemented/approved for build):** Admin-only programme catalogue with create/edit/draft/archive; cohort creation wizard selecting programme, region, year, timezone, dates, capacity, access/admissions model, fees (where applicable), eligibility, delivery rules, owners and staff; preview/validation and explicit publish/activate confirmation; isolated default-DRAFT state with no automatic applications or notifications; scoped role permissions, duplicate prevention, change audit, safe rollback/archive and mobile-accessible status/inline feedback. Reuse current programme/cohort schema where safe; separately assess missing authorised server/RPC paths and RLS. Existing 2026/2027 cohorts and approved curriculum must remain unchanged. Owner must approve scoped implementation plan before code/schema changes. **05.001 remains ACTIVE; no functional QA or closure authorised.**
+
 **Implementation-first preliminary inspection — 29 Dec 2026:** This is a future-capability planning gate, not evidence that a general programme/cohort creation engine exists. Initial GitHub searches for `createCohort`, `createProgramme` and `cohort create` yielded no matches; this is **insufficient to prove absence**. Classification: **UNABLE TO VERIFY COMPLETE ENGINE / REQUIRES SOURCE AND SCHEMA INVENTORY**. Inspect actual admin programme/cohort management routes, components, role/cohort permissions and existing database/RPC configuration before owner functional QA. Do not mistake preconfigured Asia/Africa cohorts or access switching for reusable programme creation. No new programme, admission activation, schema or application changes authorised.
 
 
