@@ -192,3 +192,10 @@
 .wpubContributorContext{font-size:13px}
 @media(max-width:900px){.wpubAuthorGallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.wpubAuthorGallery{grid-template-columns:1fr}.wpubAuthorTileVisual{aspect-ratio:5/3}.wpubContributorLegacy{align-items:flex-start}.wpubContributorLegacy .wpubAuthorAvatar{width:68px;height:68px;font-size:30px}.wpubAuthorTileCopy{padding:20px}}
+
+/* Corrective override: the hero artwork must remain fully visible, not cropped.
+   Position it independently of legacy flex/min-height/image constraints. */
+.wpub .wpubHero .wpubHeroVisual{position:relative!important;display:block!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;aspect-ratio:4/5!important;overflow:hidden!important;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.16);border-radius:6px!important;background:#0b4d40!important}
+.wpub .wpubHero .wpubHeroVisual>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;filter:none!important;transform:none!important;border-radius:0!important}
+@media(max-width:850px){.wpub .wpubHero .wpubHeroVisual{aspect-ratio:5/4!important;max-width:620px!important}}
+@media(max-width:640px){.wpub .wpubHero .wpubHeroVisual{aspect-ratio:4/3!important;max-width:100%!important}}
