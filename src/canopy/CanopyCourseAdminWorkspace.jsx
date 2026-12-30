@@ -58,13 +58,45 @@ const ACADEMY_COURSES=[
  {code:'WMC-541',title:'Carbon Accounting and GHG Reporting',modules:['Accounting principles','Boundaries and scopes','Scope 1 and 2','Scope 3','Reporting and assurance','Capstone']}
 ];
 const courseDashboardPath=code=>root+'/course/'+encodeURIComponent(code);
-function AcademyCourseDashboard({code}){
+const academySections=[
+ ['overview','Dashboard'],['curriculum','Curriculum & lessons'],['learners','Learners & progress'],
+ ['assessments','Assignments & reviews'],['certificates','Certificates'],['reports','Reports'],['settings','Settings']
+];
+function AcademyCourseDashboard({code,section='overview',viewer}){
  const item=ACADEMY_COURSES.find(c=>c.code===code);
- if(!item)return <main className="canopyManager wca"><p>Course not found.</p><button className="wca-button" onClick={()=>go(root)}>Return to Courses</button></main>;
+ const [records,setRecords]=useState(null),[loading,setLoading]=useState(false),[error,setError]=useState('');
+ const validSection=academySections.some(([key])=>key===section);
+ const [courseId,setCourseId]=useState(null);
+ useEffect(()=>{
+  if(!item||!validSection||section==='overview'||section==='curriculum'||section==='settings'){setRecords(null);setCourseId(null);return;}
+  let active=true;setLoading(true);setError('');setRecords(null);setCourseId(null);
+  const apiSection=section==='reports'?'reports':section;
+  getCourseAdminWorkspace({p_section:apiSection,p_query:'',p_status:'all',p_country:'all',p_course:null,p_from:null,p_to:null,p_page:0},viewer.session).then(async first=>{
+   if(!active)return;
+   const matched=(first?.courses||[]).find(c=>String(c.code||c.course_code||'').toUpperCase()===item.code||String(c.title||'').trim().toLowerCase()===item.title.toLowerCase());
+   if(!matched){setRecords({notConfigured:true});return;}
+   setCourseId(matched.id);
+   const scoped=await getCourseAdminWorkspace({p_section:apiSection,p_query:'',p_status:'all',p_country:'all',p_course:matched.id,p_from:null,p_to:null,p_page:0},viewer.session);
+   if(active)setRecords(scoped);
+  }).catch(e=>{if(active)setError(e.message||'Unable to load course operations')}).finally(()=>{if(active)setLoading(false)});
+  return()=>{active=false};
+ },[item?.code,section,viewer.session?.access_token]);
+ if(!item)return <main className="canopyManager wca"><h1>Course not found</h1><button className="wca-button" onClick={()=>go(root)}>Back to Academy</button></main>;
+ const here=courseDashboardPath(item.code);
+ const rows=records?.rows||[];
  return <main className="canopyManager wca">
-  <header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE · ACADEMY / {item.code}</span><h1>{item.title}</h1><p>Dedicated course operations · self-paced, not a cohort</p></div><button type="button" className="wca-button" onClick={()=>go(root)}>All courses</button></header>
-  <section className="wca-queue-list" aria-label="Course curriculum"><h2>Curriculum workspace</h2><p>Six proposed modules. Lesson and assessment readiness must be confirmed against published course records.</p>{item.modules.map((name,i)=><div key={name} style={{display:'flex',gap:14,alignItems:'center',padding:'15px 18px',background:'#fff',border:'1px solid #e3eae3',borderRadius:12,marginTop:8}}><span style={{fontWeight:800,color:'#2b644c'}}>{String(i+1).padStart(2,'0')}</span><span>{name}</span></div>)}</section>
-  <section className="wca-queue-list" aria-label="Course operations" style={{marginTop:26}}><h2>Operational workspaces</h2><p>Use the authorised Academy queues. Course-specific counts and submissions will only appear when the backend provides verified course-linked records; no fabricated totals are displayed.</p>{[['Course catalogue','catalog'],['Learners and progress','learners'],['Assessment submissions','assessments'],['Certificates','certificates'],['Reports and audit','reports']].map(([label,section])=><button type="button" key={section} onClick={()=>go(root+'/'+section)}><BookOpen size={18}/><span>{label}</span><ArrowRight size={16}/></button>)}</section>
+  <header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE ACADEMY · {item.code}</span><h1>{item.title}</h1><p>Independent technical course workspace</p></div><button type="button" className="wca-button" onClick={()=>go(root)}>All Academy courses</button></header>
+  <nav aria-label={item.title+' administration'} style={{display:'flex',flexWrap:'wrap',gap:9,margin:'0 0 24px'}}>
+   {academySections.map(([key,title])=><button type="button" key={key} aria-current={section===key?'page':undefined} onClick={()=>go(here+(key==='overview'?'':'/'+key))} style={{border:'1px solid #d8e5db',borderRadius:10,padding:'12px 15px',background:section===key?'#124b37':'#fff',color:section===key?'#fff':'#234b39',fontWeight:700,cursor:'pointer'}}>{title}</button>)}
+  </nav>
+  {!validSection?<p>That section is not available for this course.</p>:section==='overview'?<>
+   <section className="wca-queue-list"><h2>Course operations</h2><p>This dashboard belongs to {item.code}. Select a section to manage its records; historical cohorts and archived courses remain separate.</p>
+    {academySections.filter(([key])=>key!=='overview').map(([key,title])=><button type="button" key={key} onClick={()=>go(here+'/'+key)}><BookOpen size={18}/><span>{title}</span><ArrowRight size={16}/></button>)}
+   </section>
+   <section className="wca-queue-list" style={{marginTop:24}}><h2>Curriculum</h2><p>{item.modules.length} proposed modules. Lesson publication and completion data are not assumed.</p>{item.modules.map((name,i)=><div key={name} style={{display:'flex',gap:14,padding:'14px 16px',marginTop:8,border:'1px solid #e2eae4',borderRadius:12,background:'#fff'}}><strong>{String(i+1).padStart(2,'0')}</strong><span>{name}</span></div>)}</section>
+  </>:section==='curriculum'?<section className="wca-queue-list"><h2>Curriculum & lessons</h2><p>Course-specific module plan. Detailed lesson authoring will be connected to the approved course records, without copying cohort lessons.</p>{item.modules.map((name,i)=><div key={name} style={{display:'flex',gap:14,padding:'15px 18px',marginTop:9,background:'#fff',border:'1px solid #e3eae3',borderRadius:12}}><strong>{String(i+1).padStart(2,'0')}</strong><span>{name}</span></div>)}</section>:section==='settings'?<section className="wca-queue-list"><h2>{item.title} settings</h2><p>Course identity: {item.code}. Publishing, fees, enrolment rules and certificates are not changed from this page until the corresponding course record and approved controls are connected.</p></section>:<section className="wca-queue-list" aria-live="polite"><h2>{academySections.find(([key])=>key===section)?.[1]}</h2>
+   {loading?<p>Loading course-specific records…</p>:error?<p role="alert">{error}</p>:records?.notConfigured?<p>No linked course record for {item.code} has been verified in the Academy database. This workspace will not show another course's learners, submissions or reports.</p>:courseId?<><p>{Number(records?.total||0)} records associated with this course. Results are scoped to its verified course ID.</p>{rows.length?<div className="wca-table-wrap"><table className="wca-table"><thead><tr><th>Record</th><th>Status</th><th>Received</th></tr></thead><tbody>{rows.map((row,i)=><tr key={row.id||i}><td>{row.title||row.name||'Course record'}</td><td><Badge value={row.status}/></td><td>{date(row.record_date)}</td></tr>)}</tbody></table></div>:<p>No records for this course in the current results.</p>}</>:<p>Course records are not available.</p>}
+  </section>}
  </main>;
 }
 function AcademyCourseSelector(){return <section aria-label="Four Academy course dashboards" style={{background:'#fff',border:'1px solid #e0e9df',borderRadius:20,padding:'20px 24px',margin:'0 0 25px'}}><label htmlFor="academy-course-dashboard" style={{display:'block',fontWeight:800,marginBottom:9}}>Course dashboards</label><select id="academy-course-dashboard" value="" onChange={e=>e.target.value&&go(courseDashboardPath(e.target.value))} style={{width:'100%',maxWidth:600,minHeight:48,padding:'10px 14px',border:'1px solid #cdded2',borderRadius:12,background:'#fff',color:'#18352d'}}><option value="">Select a technical course</option>{ACADEMY_COURSES.map(c=><option key={c.code} value={c.code}>{c.code} · {c.title}</option>)}</select><p style={{fontSize:12,color:'#62776b',margin:'10px 0 0'}}>Each course opens its own curriculum and operations dashboard. Existing archived course records are preserved.</p></section>}
@@ -84,7 +116,7 @@ export default function CourseAdminWorkspace({viewer,path}){
  const statuses=[...new Set([...(sections[section]||[]),...Object.keys(data?.status_counts||{})])];
  const changed=search.trim()!==query;const unavailable=loading||changed||busy;const total=Number(data?.total||0),last=Math.max(0,Math.ceil(total/10)-1);
  const setFilter=(setter,value)=>{setter(value);reset()};
- return section==='course'?<AcademyCourseDashboard code={decodeURIComponent(path.split('/')[5]||'')}/>:<main className="canopyManager wca"><header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE · ACADEMY OPERATIONS</span><h1>{sectionNames[section]||'Course workspace'}</h1><p>Manage academic review, course readiness and learner records through existing authorised workflows.</p></div>{valid&&<button type="button" className="wca-button" disabled={unavailable} onClick={()=>setRevision(n=>n+1)}><RefreshCw size={15}/> Refresh</button>}</header>
+ return section==='course'?<AcademyCourseDashboard code={decodeURIComponent(path.split('/')[5]||'')} section={path.split('/')[6]||'overview'} viewer={viewer}/>:<main className="canopyManager wca"><header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE · ACADEMY OPERATIONS</span><h1>{sectionNames[section]||'Course workspace'}</h1><p>Manage academic review, course readiness and learner records through existing authorised workflows.</p></div>{valid&&<button type="button" className="wca-button" disabled={unavailable} onClick={()=>setRevision(n=>n+1)}><RefreshCw size={15}/> Refresh</button>}</header>
  {error&&<div className="wca-alert" role="alert">{/permission denied for schema private/i.test(error)?<><strong>Course administration is temporarily unavailable.</strong><p>The course administration database function cannot access a protected schema. Retrying will not resolve this until the database function's privileges are reviewed by an authorised maintainer. No course records have been changed by this request.</p><details><summary>Technical details</summary><code>{error}</code></details></>:<>{error} <button type="button" className="wca-button" onClick={()=>setRevision(n=>n+1)}>Retry</button></>}</div>}{notice&&<p className="wca-notice" role="status">{notice}</p>}
  {section==='overview'&&<AcademyCourseSelector/>}
  {!valid?<button className="wca-button" type="button" onClick={()=>go(root)}>Return to overview</button>:section==='overview'?<><Overview data={data}/>{loading&&<p role="status">Loading course totals…</p>}</>:<>
