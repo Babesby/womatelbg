@@ -534,7 +534,8 @@ const manager=canManageCanopy(viewer);
   [academyCourseBase+'/settings','Settings',ShieldCheck],['/canopy/manage/courses','All Academy courses',GraduationCap]
  ]:null;
  const coursesLearnerSurface=route()==='/canopy/test/courses'||(viewer?.profile?.role!=='admin'&&(route()==='/canopy/courses'||route().startsWith('/canopy/courses/')));
- const academyLearnerItems=[['/canopy/test/courses','Courses Academy',GraduationCap],['/canopy/courses','Course library',BookOpen],['/canopy/profile','My account',UserRound]];
+ const [academyTab,setAcademyTab]=useState('home');
+ const academyLearnerItems=[['home','Home',Home],['courses','My courses',BookOpen],['explore','Explore courses',Search],['library','My library',BookMarked],['tracker','Learning tracker',BarChart3],['certificates','Certificates',Award]];
  const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/courses','Courses tester',ClipboardCheck],['/canopy/test/feedback','Feedback',MessageSquare]]:staffItems);
  const items=!courseAdmin&&viewer?.staffAccess&&viewer?.cohortStaff?.some(a=>a.status==='active')?[['/canopy/cohort-staff','Asia 2027 staff workspace',Globe2],...baseItems]:baseItems;
  return <><aside
@@ -566,7 +567,7 @@ const manager=canManageCanopy(viewer);
     </div>}
 
   <nav id="canopy-workspace-nav" aria-label={manager?'WOMATE admin navigation':'Canopy navigation'}>
-   {coursesLearnerSurface?<>{academyLearnerItems.filter(([p])=>p!=='/canopy/courses'||!tester).map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}</>:manager&&courseAdmin?<>{(academyCourseItems||courseItems).map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}</>:manager?<CanopyAdminNavigation items={items} path={route()} onNavigate={p=>{go(p);setOpen(false)}}/>:(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
+   {coursesLearnerSurface?<>{academyLearnerItems.map(([p,n,I])=><button key={p} aria-current={academyTab===p?'page':undefined} className={academyTab===p?'active':''} onClick={()=>{setAcademyTab(p);window.dispatchEvent(new CustomEvent('womate:academy-section',{detail:{section:p}}));setOpen(false)}}><I size={18}/><span>{n}</span></button>)}</>:manager&&courseAdmin?<>{(academyCourseItems||courseItems).map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}</>:manager?<CanopyAdminNavigation items={items} path={route()} onNavigate={p=>{go(p);setOpen(false)}}/>:(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
      {items.filter(([p])=>p==='/canopy/classroom'||p==='/canopy/notifications').map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}
      {[
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],
