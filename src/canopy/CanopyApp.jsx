@@ -1736,18 +1736,18 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(path==='/canopy/profile')content=<Profile key={viewer?.user?.id} viewer={viewer} onReload={load}/>;
  else{const match=path.match(/^\/canopy\/course\/she-leads\/([^/]+)\/([^/]+)$/);if(match){const[,moduleId,last]=match;content=last==='quiz'?<Quiz moduleId={moduleId} session={viewer.session} reload={load} tester={tester}/>:<Lesson moduleId={moduleId} lessonId={last} progress={progress} session={viewer.session} reload={load} tester={tester}/>}else content=tester?<TesterDashboard viewer={viewer} progress={progress} submissions={submissions}/>:<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>}
  const workspaceSwitcher=viewer?.profile?.role==='admin'?<CanopyAdminCohortBar header session={viewer.session} coursePath={path} cohorts={adminCohorts} value={selectedAdminCohort?.cohort_key||adminCohortKey}
-    coursesActive={(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))||path==='/canopy/courses'||path.startsWith('/canopy/courses/')}
+    coursesActive={(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))||path==='/canopy/test/courses'||path==='/canopy/courses'||path.startsWith('/canopy/courses/')}
     onCourses={go}
     onChange={key=>{selectAdminCohort(key);if(!path.startsWith('/canopy/manage')||(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/')))go('/canopy/manage')}}/>
   :tester&&!viewer.selectionPreviewCohort?<CanopyAdminCohortBar header tester session={viewer.session} coursePath={path} cohorts={CANOPY_TESTER_WORKSPACES} value={testerCohortKey}
-    coursesActive={path==='/canopy/courses'||path.startsWith('/canopy/courses/')||path==='/canopy/expert-studio'}
+    coursesActive={path==='/canopy/test/courses'||path==='/canopy/courses'||path.startsWith('/canopy/courses/')||path==='/canopy/expert-studio'}
     onCourses={go}
     onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key)||key===testerCohortKey)return;setCanopyTesterCohort(key);setTesterSelection(key);const shared=['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/alumni-checkin','/canopy/canvas','/canopy/opportunity-board','/canopy/funding','/canopy/profile','/canopy/notifications'];if(!shared.includes(path))go(path.startsWith('/canopy/course/she-leads/')?'/canopy/course/she-leads':'/canopy/classroom')}}/>
   :null;
  const independentCoursesSurface=path==='/canopy/test/courses'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
  if(independentCoursesSurface&&viewer?.profile?.role==='admin'){
   return <><Helmet><title>Courses Academy administration | WOMATE</title></Helmet>
-   <LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={null} notificationCohort={null} workspaceSwitcher={null}>{content}</LearnerShell>
+   <LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={null} notificationCohort={null} workspaceSwitcher={workspaceSwitcher}>{content}</LearnerShell>
   </>;
  }
  if(independentCoursesSurface){
