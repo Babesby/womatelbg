@@ -531,7 +531,7 @@ const manager=canManageCanopy(viewer);
   [academyCourseBase,'Dashboard',BarChart3],[academyCourseBase+'/curriculum','Curriculum & lessons',BookOpen],
   [academyCourseBase+'/learners','Learners & progress',UsersRound],[academyCourseBase+'/assessments','Assignments & reviews',ClipboardCheck],
   [academyCourseBase+'/certificates','Certificates',Award],[academyCourseBase+'/reports','Reports',BarChart3],
-  [academyCourseBase+'/settings','Settings',ShieldCheck],['/canopy/manage/courses','All Academy courses',GraduationCap]
+  [academyCourseBase+'/settings','Settings',ShieldCheck]
  ]:null;
  const coursesLearnerSurface=route()==='/canopy/test/courses'||(viewer?.profile?.role!=='admin'&&(route()==='/canopy/courses'||route().startsWith('/canopy/courses/')));
  const [academyTab,setAcademyTab]=useState('home');
