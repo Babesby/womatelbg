@@ -268,3 +268,22 @@ html[data-canopy-theme="dark"] .wcl-preview-weeks article{background:#102b27;bor
 .es27-builder-fieldset{min-width:0;margin:0;padding:0;border:0;width:100%}.es27 .es27-form{width:100%;max-width:none}.es27 .es27-visual-studio{container-type:inline-size}.es27 .es27-stage{min-height:420px}.es27 .es27-inspector{padding:12px;border:1px solid var(--canopy-line,#d6e5db);border-radius:8px}.es27 .es27-nav{border-bottom:1px solid var(--canopy-line,#d6e5db)}@container(max-width:620px){.es27 .es27-studio-grid{grid-template-columns:minmax(0,1fr)}}
 
 .wcl-admin{min-width:0}.wcl-admin-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}.wcl-admin-metrics button,.wcl-admin-record{border:1px solid #81958a66;border-radius:8px;background:transparent;color:inherit;text-align:left;padding:16px;min-width:0}.wcl-admin-metrics button{display:grid;gap:12px;cursor:pointer}.wcl-admin-metrics strong{font-size:28px}.wcl-admin-metrics span{display:flex;align-items:center;gap:6px;font-size:12px}.wcl-admin-tools,.wcl-admin-actions{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0}.wcl-admin-tools label{flex:1 1 180px}.wcl-admin label{display:grid;gap:6px;font-size:13px}.wcl-admin input,.wcl-admin select,.wcl-admin textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid #81958a88;border-radius:6px;padding:10px}.wcl-admin button:not(.wcl-admin-metrics button){font:inherit;border:1px solid #81958a88;border-radius:6px;padding:10px 14px;background:transparent;color:inherit;cursor:pointer}.wcl-admin button:disabled{opacity:.5;cursor:not-allowed}.wcl-admin-record{margin:8px 0}.wcl-admin-record summary{display:flex;justify-content:space-between;align-items:start;gap:16px;cursor:pointer}.wcl-admin-record summary div{min-width:0}.wcl-admin-record summary small{display:block;margin-top:5px;overflow-wrap:anywhere}.wcl-admin-record summary span{font-size:12px;white-space:nowrap}.wcl-admin-detail{border-top:1px solid #81958a55;margin-top:14px;padding-top:12px;overflow-wrap:anywhere}.wcl-admin-detail p{white-space:pre-wrap;line-height:1.65}.wcl-admin-actions{align-items:center}.wcl-admin-actions button:first-child{background:#073b39;color:white}@media(max-width:600px){.wcl-admin-record summary{flex-wrap:wrap}.wcl-admin-tools{align-items:stretch}.wcl-admin-tools label{flex-basis:100%}}
+
+
+/* WOMATE Courses learner experience: isolated to course-specific classes. */
+.wcl-library .wcl-resume{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.9fr);gap:24px;align-items:center;margin-top:24px;padding:clamp(22px,3vw,36px);border-radius:20px;background:#e8f4eb;border:1px solid #cfe3d5;color:#133d31}
+.wcl-resume small{font-size:11px;letter-spacing:.14em;font-weight:800;color:#25664d}
+.wcl-resume h2{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.03em;margin:9px 0}
+.wcl-resume p{font-size:14px;line-height:1.65;max-width:560px;color:#3f6252}
+.wcl-resume-actions{display:grid;gap:9px}
+.wcl-resume-actions button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:12px 16px;text-align:left;background:#fff;color:#174937;border:1px solid #b8d5c3;border-radius:12px;cursor:pointer;font:inherit;font-weight:700}
+.wcl-library-state{padding:24px;border:1px solid #d1e2d5;border-radius:14px;background:#f2f8f3;color:#205341;line-height:1.6}
+.wcl-progress-track{height:9px;border-radius:99px;background:#ffffff4d;max-width:450px;margin-top:16px;overflow:hidden}
+.wcl-progress-track span{display:block;height:100%;background:#c6ff52;border-radius:99px;transition:width .2s ease}
+.wcl-root :is(.wcl-resume-actions button,.wcl-outline button,.wcl-back,.wcl-primary):focus-visible{outline:3px solid #d6a126;outline-offset:3px}
+html[data-canopy-theme="dark"] .wcl-library .wcl-resume{background:#16372d;border-color:#3b6654;color:#eef9f1}
+html[data-canopy-theme="dark"] .wcl-resume :is(h2,small){color:#eef9f1}
+html[data-canopy-theme="dark"] .wcl-resume p{color:#c5d9ce}
+html[data-canopy-theme="dark"] .wcl-resume-actions button{background:#204a39;border-color:#46765c;color:#fff}
+@media(max-width:780px){.wcl-library .wcl-resume{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.wcl-progress-track span{transition:none}}
