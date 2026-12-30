@@ -376,3 +376,8 @@ html[data-canopy-theme="dark"] .es27 .es27-studio-intro-mark{background:#26523c;
 @media(max-width:1150px){.wcl-library .wcl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){.wcl-library .wcl-hero{min-height:0;padding:32px 25px}.wcl-library .wcl-hero:after{right:-150px;top:-60px}.wcl-library .wcl-hero-art{display:none}.wcl-library .wcl-grid{grid-template-columns:1fr}.wcl-library .wcl-card{min-height:0}.wcl-library .wcl-course-art{min-height:112px}.wcl-library .wcl-card-copy{padding:22px}.wcl-library .wcl-library-heading{align-items:start}.wcl-library .wcl-section{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){.wcl-library .wcl-card{transition:none}.wcl-library .wcl-card:hover{transform:none}}
+
+/* WOMATE Academy course CTA — centred lemon/cyan-green */
+.wcl-library .wcl-card-copy>button{align-self:center;justify-content:center;text-align:center;width:min(100%,260px);margin:22px auto 0;padding:13px 22px;min-height:46px;background:#c6ff52;color:#073b39;border:1px solid #c6ff52;border-radius:999px;font-weight:800;transition:background-color .15s ease,transform .15s ease}
+.wcl-library .wcl-card-copy>button:hover{background:#b7f33c;transform:translateY(-1px)}
+html[data-canopy-theme="dark"] .wcl-library .wcl-card-copy>button{background:#c6ff52;color:#073b39;border-color:#c6ff52}
