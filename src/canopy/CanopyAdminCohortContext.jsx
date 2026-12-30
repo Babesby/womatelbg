@@ -58,7 +58,7 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
     ['WMC-511','AI for Climate Action'],['WMC-521','Python for Climate Data Science'],
     ['WMC-531','GIS and Remote Sensing'],['WMC-541','Carbon Accounting and GHG Reporting']
   ].map(([code,title])=>({path:'/canopy/manage/courses/course/'+code,title:code+' · '+title}));
-  const courseOptions=tester?[]:academyOptions;
+  const courseOptions=tester?[]:[{path:'/canopy/manage/courses/administration',title:'Course administration'},...academyOptions];
   const selectedAcademy=courseOptions.find(c=>coursePath===c.path||coursePath.startsWith(c.path+'/'));
   const courseValue=coursesActive?(selectedAcademy?.path||(tester&&coursePath==='/canopy/test/courses'?'/canopy/test/courses':'')):activeSegment==='segment'?'cohort:'+selected.cohort_key:'';
   return <section className={'canopyScopeSwitcher'+(header?' canopyScopeSwitcherHeader':tester?' canopyScopeSwitcherTester':'')} aria-label={tester?'Switch tester workspace':'Switch programme or cohort'}>
