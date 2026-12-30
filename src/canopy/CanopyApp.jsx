@@ -523,9 +523,9 @@ const manager=canManageCanopy(viewer);
  if(viewer?.profile?.role==='admin'&&selectedAdminKey==='she-leads-asia-c1-2027')managerItems.push(['/canopy/manage/mission-mentorship','Mission mentorship',Heart]);
  const staffRole=viewer?.staffAccess?.role;
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
- const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/')); 
- const courseItems=[['/canopy/manage/courses','Overview',BarChart3],['/canopy/manage/courses/applications','Instructor applications',UsersRound],['/canopy/manage/courses/proposals','Course proposals',FileText],['/canopy/manage/courses/catalog','Course management',BookOpen],['/canopy/manage/courses/masterclasses','Masterclass review',BookMarked],['/canopy/manage/courses/assessments','Assessment review',ClipboardCheck],['/canopy/manage/courses/learners','Learners & enrolments',UsersRound],['/canopy/manage/courses/certificates','Certificates',Award],['/canopy/manage/courses/reports','Reports & analytics',BarChart3],['/canopy/manage/courses/settings','Course settings',ShieldCheck],['/canopy/courses','Course library',GraduationCap]];
- const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/feedback','Feedback',MessageSquare]]:staffItems);
+ const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/')||route()==='/canopy/test/courses'); 
+ const courseItems=[['/canopy/manage/courses','Overview',BarChart3],['/canopy/manage/courses/applications','Instructor applications',UsersRound],['/canopy/manage/courses/proposals','Course proposals',FileText],['/canopy/manage/courses/catalog','Course management',BookOpen],['/canopy/manage/courses/masterclasses','Masterclass review',BookMarked],['/canopy/manage/courses/assessments','Assessment review',ClipboardCheck],['/canopy/manage/courses/learners','Learners & enrolments',UsersRound],['/canopy/manage/courses/certificates','Certificates',Award],['/canopy/manage/courses/reports','Reports & analytics',BarChart3],['/canopy/manage/courses/settings','Course settings',ShieldCheck],['/canopy/courses','Course library',GraduationCap],['/canopy/test/courses','Courses tester',ClipboardCheck]];
+ const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/courses','Courses tester',ClipboardCheck],['/canopy/test/feedback','Feedback',MessageSquare]]:staffItems);
  const items=!courseAdmin&&viewer?.staffAccess&&viewer?.cohortStaff?.some(a=>a.status==='active')?[['/canopy/cohort-staff','Asia 2027 staff workspace',Globe2],...baseItems]:baseItems;
  return <><aside
  id="canopy-navigation-drawer"
@@ -562,7 +562,7 @@ const manager=canManageCanopy(viewer);
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],
        ['Community & opportunities',UsersRound,['/canopy/portfolio','/canopy/opportunities','/canopy/opportunity-board','/canopy/funding','/canopy/talent','/canopy/talent/collaborations']],
        ['Graduation & alumni',GraduationCap,['/canopy/graduation','/canopy/certificate','/canopy/graduate-opportunities','/canopy/alumni-checkin']],
-       ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/feedback','/canopy/test/mission-closed']]
+       ['Support & extras',ShieldCheck,['/canopy/help','/canopy/canvas','/canopy/test/courses','/canopy/test/feedback','/canopy/test/mission-closed']]
      ].map(([label,Icon,paths])=>{
        const children=items.filter(([p])=>paths.includes(p));
        const locked=(label==='Community & opportunities'&&learnerGates.communityLocked)||(label==='Graduation & alumni'&&learnerGates.graduationLocked);
@@ -583,7 +583,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
 
  const manager=canManageCanopy(viewer);
  const staff=isAnyCanopyStaff(viewer);
- const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/'));
+ const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/')||route()==='/canopy/test/courses');
  const tester=isCanopyTester(viewer);
  const name=viewer?.profile?.full_name||viewer?.user?.user_metadata?.full_name||viewer?.user?.email?.split('@')[0]||(staff?'WOMATE':'Learner');
  const initials=String(name||'C').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
