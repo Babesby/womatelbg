@@ -67,7 +67,7 @@ export default function CourseAdminWorkspace({viewer,path}){
  const statuses=[...new Set([...(sections[section]||[]),...Object.keys(data?.status_counts||{})])];
  const changed=search.trim()!==query;const unavailable=loading||changed||busy;const total=Number(data?.total||0),last=Math.max(0,Math.ceil(total/10)-1);
  const setFilter=(setter,value)=>{setter(value);reset()};
- return <main className="canopyManager wca"><header className="wca-heading"><h1>{sectionNames[section]||'Course workspace'}</h1>{valid&&<button type="button" className="wca-button" disabled={unavailable} onClick={()=>setRevision(n=>n+1)}><RefreshCw size={15}/> Refresh</button>}</header>
+ return <main className="canopyManager wca"><header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE · ACADEMY OPERATIONS</span><h1>{sectionNames[section]||'Course workspace'}</h1><p>Manage academic review, course readiness and learner records through existing authorised workflows.</p></div>{valid&&<button type="button" className="wca-button" disabled={unavailable} onClick={()=>setRevision(n=>n+1)}><RefreshCw size={15}/> Refresh</button>}</header>
  {error&&<div className="wca-alert" role="alert">{error} <button type="button" className="wca-button" onClick={()=>setRevision(n=>n+1)}>Retry</button></div>}{notice&&<p className="wca-notice" role="status">{notice}</p>}
  {!valid?<button className="wca-button" type="button" onClick={()=>go(root)}>Return to overview</button>:section==='overview'?<><Overview data={data}/>{loading&&<p role="status">Loading course totals…</p>}</>:<>
  <section className="wca-list" aria-label={sectionNames[section]}>
