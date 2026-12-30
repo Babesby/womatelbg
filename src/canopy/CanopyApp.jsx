@@ -89,6 +89,7 @@ const CanopyTalentFinance = canopyDeferred(() => import('./CanopyTalentFinance')
 const CanopyAdmissionsAdmin = canopyDeferred(() => import('./CanopyAdmissionsAdmin'));
 const CanopyStaffWorkspace = canopyDeferred(() => import('./CanopyStaffWorkspace'));
 const CanopyCourses = canopyDeferred(() => import('./CanopyCourses'));
+const CanopyCourseTester = canopyDeferred(() => import('./CanopyCourseTester'));
 const Canopy2027AdminWorkspace = canopyDeferred(() => import('./Canopy2027AdminWorkspace'));
 const CanopyGraduatePlacementAdmin = canopyDeferred(() => import('./CanopyGraduatePlacementAdmin'));
 
@@ -1631,8 +1632,8 @@ if(__womatePreviewPath||__womateStaffWorkspacePath||__womateLiveProgrammeManager
   />;
 }
 if((learnerNavigationGates.communityLocked&&CANOPY_COMMUNITY_ROUTES.has(path))||(learnerNavigationGates.graduationLocked&&CANOPY_GRADUATION_ROUTES.has(path)))return <CanopyRedirect to="/canopy/classroom" replace/>;
-const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(viewer);const staffRole=viewer?.staffAccess?.role;const tester=isCanopyTester(viewer);const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
- if(manager&&!path.startsWith('/canopy/manage')&&!path.startsWith('/canopy/courses/')&&!(viewer?.profile?.role==='admin'&&path==='/canopy/courses')&&!['/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to="/canopy/manage"/>
+const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(viewer);const staffRole=viewer?.staffAccess?.role;const tester=isCanopyTester(viewer);const courseTesterPath=path==='/canopy/test/courses';const legacyAdmin=['manager','admin'].includes(viewer?.profile?.role);
+ if(manager&&!courseTesterPath&&!path.startsWith('/canopy/manage')&&!path.startsWith('/canopy/courses/')&&!(viewer?.profile?.role==='admin'&&path==='/canopy/courses')&&!['/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to="/canopy/manage"/>
  if(operational){const home=staffRole==='programme_operations'?'/canopy/operations':staffRole==='module_coordinator'?'/canopy/coordinator':'/canopy/fellow';if(![home,'/canopy/profile','/canopy/notifications','/canopy/team-access'].includes(path))return <CanopyRedirect to={home}/>}
  if((path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))&&viewer?.profile?.role!=='admin')return <main className="canopyManager"><h1>Administrator access required.</h1><button type="button" className="canopyPrimary" onClick={()=>go(manager?'/canopy/manage':'/canopy/classroom')}>Return to workspace</button></main>;
  const selectedAdminCohort=viewer?.profile?.role==='admin'?(adminCohorts.find(x=>x.cohort_key===adminCohortKey)||null):null;
@@ -1645,7 +1646,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  // Never default a new or unassociated learner to the historical workspace.
  const hasHistoricalAssociation=viewer.enrollments?.some(e=>['active','paused','withdrawn'].includes(e.status))||viewer.cohorts?.some(c=>Number(c.cohort_year)<2027&&['active','paused','withdrawn'].includes(c.membership_status));
  if(!manager&&!operational&&!tester&&path==='/canopy/onboarding')return <><Helmet><title>Welcome to Canopy | WOMATE</title></Helmet><CanopyAdmissionsOnboarding viewer={viewer}/></>;
- const independentRoute=path==='/canopy/onboarding'||path==='/canopy/team-access'||path==='/canopy/profile'||path==='/canopy/notifications'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
+ const independentRoute=courseTesterPath||path==='/canopy/onboarding'||path==='/canopy/team-access'||path==='/canopy/profile'||path==='/canopy/notifications'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
  if(!tester&&!manager&&!operational&&!runtimeCohort&&!hasHistoricalAssociation&&!independentRoute){
    return <CanopyRedirect to="/canopy/onboarding" replace/>;
  }
@@ -1659,7 +1660,9 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  } else if(!manager&&!operational&&path==='/canopy/onboarding'){
     content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
 
-  } else if(tester&&path==='/canopy/test/celebration-asia'){
+  } else if(courseTesterPath){
+   content=(tester||viewer?.profile?.role==='admin')?<CanopyCourseTester/>:<main className="canopyDashboard"><h1>Courses tester access required.</h1><p>This independent simulation is available only to authorised testers and administrators.</p></main>;
+ } else if(tester&&path==='/canopy/test/celebration-asia'){
     if(testerCohortKey!=='she-leads-asia-c1-2027')return <CanopyRedirect to="/canopy/classroom" replace/>;
     content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={testerCohortKey} membershipStatus="active" path={path} tester/>;
  } else if(tester&&path==='/canopy/test/feedback-2026'){
