@@ -1744,5 +1744,21 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     onCourses={go}
     onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key)||key===testerCohortKey)return;setCanopyTesterCohort(key);setTesterSelection(key);const shared=['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/alumni-checkin','/canopy/canvas','/canopy/opportunity-board','/canopy/funding','/canopy/profile','/canopy/notifications'];if(!shared.includes(path))go(path.startsWith('/canopy/course/she-leads/')?'/canopy/course/she-leads':'/canopy/classroom')}}/>
   :null;
+ const independentCoursesSurface=path==='/canopy/test/courses'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
+ if(independentCoursesSurface){
+  return <><Helmet><title>{path==='/canopy/test/courses'?'Courses tester':'Courses Academy'} | WOMATE</title></Helmet>
+   <div className="womate-independent-courses" style={{minHeight:'100vh',background:'#f7faf6'}}>
+    <header style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,flexWrap:'wrap',padding:'16px clamp(16px,4vw,56px)',background:'#fff',borderBottom:'1px solid #dce7de'}}>
+     <a href="/courses" style={{fontWeight:800,color:'#114b39',textDecoration:'none'}}>WOMATE · COURSES</a>
+     <nav aria-label="Courses navigation" style={{display:'flex',gap:20,flexWrap:'wrap'}}>
+      <a href="/canopy/courses">Learner workspace</a>
+      {(tester||viewer?.profile?.role==='admin')&&<a href="/canopy/test/courses">Tester preview</a>}
+      <a href="/canopy/profile">My account</a>
+     </nav>
+    </header>
+    {content}
+   </div>
+  </>;
+ }
  return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={selectedAdminCohort} notificationCohort={viewer?.profile?.role==='admin'?adminCohortKey:(tester?testerCohortKey:(runtimeCohort?.cohort_key||'2026'))} workspaceSwitcher={workspaceSwitcher}><React.Fragment key={tester?testerCohortKey:undefined}>{content}</React.Fragment></LearnerShell>{learnerRuntimeCohort&&['active','completed'].includes(learnerRuntimeCohort.membership_status)&&['she-leads-asia-c1-2027','she-leads-climate-c3-2027'].includes(learnerRuntimeCohort.cohort_key)&&<GraduationFeedbackGate key={learnerRuntimeCohort.cohort_key+':'+viewer.user.id} viewer={viewer} cohortKey={learnerRuntimeCohort.cohort_key}/>}</>
 }
