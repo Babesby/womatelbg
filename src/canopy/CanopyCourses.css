@@ -338,3 +338,41 @@ html[data-canopy-theme="dark"] .es27 .es27-course-status{background:#26523c;colo
 html[data-canopy-theme="dark"] .es27 .es27-studio-intro-mark{background:#26523c;color:#e9f6ed}
 @media(max-width:780px){.es27 .es27-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.es27 .es27-studio-intro-mark{display:none}}
 @media(max-width:480px){.es27 .es27-stats{grid-template-columns:1fr 1fr;gap:8px}.es27 .es27-stats>div{padding:14px}.es27 .es27-course-record{padding:15px}.es27 .es27-nav button{flex:1 1 42%}}
+
+
+/* Courses Academy C03 — isolated learner visual system; existing cohort CSS unchanged. */
+.wcl-library{--wcl-teal:#0a4638;--wcl-lime:#d8ef94;--wcl-ink:#18352d;--wcl-line:#e3eae3;--wcl-muted:#66786d;color:var(--wcl-ink);max-width:1480px}
+.wcl-library .wcl-hero{background:#0a4638;border-radius:26px;padding:clamp(30px,4.5vw,64px);min-height:310px;display:flex;align-items:center;justify-content:space-between;gap:40px;box-shadow:none}
+.wcl-library .wcl-hero:after{width:230px;height:230px;right:clamp(45px,8vw,150px);top:35px;border:1px solid #ffffff38;box-shadow:0 0 0 31px #ffffff09,0 0 0 64px #ffffff06}
+.wcl-library .wcl-hero h1{font-size:clamp(36px,4.3vw,60px);line-height:1.06;max-width:680px;letter-spacing:-.055em;margin:14px 0 15px}
+.wcl-library .wcl-hero p{font-size:clamp(14px,1.2vw,16px);line-height:1.7;max-width:550px;color:#d6e5dc}
+.wcl-library .wcl-hero small{color:#c9e7ac;letter-spacing:.15em}
+.wcl-library .wcl-hero a{background:#d8ef94;color:#143f2f;min-height:45px;padding:12px 21px;box-shadow:none;border:1px solid #d8ef94}
+.wcl-library .wcl-hero a:hover{background:#e6f6b7}
+.wcl-library .wcl-hero-art{z-index:1;flex-shrink:0}
+.wcl-library .wcl-section{padding:clamp(28px,4vw,46px) 0}
+.wcl-library .wcl-library-heading{align-items:end;gap:16px}
+.wcl-library .wcl-library-heading h2{font-size:clamp(27px,3vw,39px);letter-spacing:-.045em;line-height:1.12;margin:0}
+.wcl-library .wcl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wcl-library .wcl-card{border:1px solid var(--wcl-line);border-radius:22px;padding:0;overflow:hidden;min-width:0;min-height:365px;background:#fff;box-shadow:0 3px 16px #193d2807;transition:transform .18s ease,box-shadow .18s ease}
+.wcl-library .wcl-card:hover{transform:translateY(-3px);box-shadow:0 13px 32px #193d2812}
+.wcl-library .wcl-course-art{min-height:130px;position:relative;overflow:hidden;background:#e0ebe1;color:#174938;display:flex;align-items:center;justify-content:center}
+.wcl-library .wcl-course-art:after{content:'';position:absolute;width:115px;height:115px;border:1px solid currentColor;opacity:.16;border-radius:50%;box-shadow:0 0 0 24px #ffffff45,0 0 0 48px #ffffff25}
+.wcl-library .wcl-art-1{background:#e9e3ef;color:#4c4166}
+.wcl-library .wcl-art-2{background:#dfeaf0;color:#335c73}
+.wcl-library .wcl-course-art svg{z-index:1}
+.wcl-library .wcl-course-art span{position:absolute;top:18px;right:19px;font-size:12px;font-weight:800;opacity:.7}
+.wcl-library .wcl-card-copy{display:flex;flex-direction:column;flex:1;padding:24px}
+.wcl-library .wcl-card small{font-size:10px;color:#50725f;letter-spacing:.11em;line-height:1.5}
+.wcl-library .wcl-card h3{font-size:clamp(21px,2vw,27px);line-height:1.2;letter-spacing:-.04em;margin:12px 0 9px}
+.wcl-library .wcl-card p{font-size:13px;line-height:1.65;margin:0;color:#64776b}
+.wcl-library .wcl-card button{border:1px solid #d2e2d6;background:#f8fbf8;border-radius:999px;padding:11px 18px;min-height:44px;margin-top:auto;align-self:flex-start}
+.wcl-library .wcl-card button:hover{background:#0a4638;color:#fff;border-color:#0a4638}
+.wcl-library .wcl-library-tools :is(input,select){border:1px solid #d6e3d9;border-radius:12px;background:#fff;min-height:46px}
+.wcl-library .wcl-library-tools :is(input,select):focus-visible,.wcl-library :is(button,a):focus-visible{outline:3px solid #a4d4ae;outline-offset:3px}
+.wcl-library .wcl-resume{background:#f0f5eb;border:1px solid #dae8d5;border-radius:22px}
+.wcl-library .wcl-note{background:#f2f6ef;border:1px solid #e0eadc;border-radius:16px;padding:17px 20px}
+.wcl-library .wcl-note p{font-size:12px;line-height:1.65;color:#4b6655}
+@media(max-width:1150px){.wcl-library .wcl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.wcl-library .wcl-hero{min-height:0;padding:32px 25px}.wcl-library .wcl-hero:after{right:-150px;top:-60px}.wcl-library .wcl-hero-art{display:none}.wcl-library .wcl-grid{grid-template-columns:1fr}.wcl-library .wcl-card{min-height:0}.wcl-library .wcl-course-art{min-height:112px}.wcl-library .wcl-card-copy{padding:22px}.wcl-library .wcl-library-heading{align-items:start}.wcl-library .wcl-section{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){.wcl-library .wcl-card{transition:none}.wcl-library .wcl-card:hover{transform:none}}
