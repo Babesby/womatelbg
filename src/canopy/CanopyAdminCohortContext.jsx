@@ -58,7 +58,7 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
     ['WMC-511','AI for Climate Action'],['WMC-521','Python for Climate Data Science'],
     ['WMC-531','GIS and Remote Sensing'],['WMC-541','Carbon Accounting and GHG Reporting']
   ].map(([code,title])=>({path:'/canopy/manage/courses/course/'+code,title:code+' · '+title}));
-  const courseOptions=[...academyOptions,...catalog.courses.map(c=>({path:'/canopy/courses/'+encodeURIComponent(c.slug),title:c.title}))];
+  const courseOptions=tester?[]:[...academyOptions,...catalog.courses.map(c=>({path:'/canopy/courses/'+encodeURIComponent(c.slug),title:c.title}))];
   const courseValue=coursesActive?(coursePath.startsWith('/canopy/manage/courses/')?(courseOptions.some(c=>c.path===coursePath)?coursePath:'/canopy/manage/courses'):['/canopy/courses','/canopy/manage/courses','/canopy/test/courses',...courseOptions.map(c=>c.path)].includes(coursePath)?coursePath:''):activeSegment==='segment'?'cohort:'+selected.cohort_key:'';
   return <section className={'canopyScopeSwitcher'+(header?' canopyScopeSwitcherHeader':tester?' canopyScopeSwitcherTester':'')} aria-label={tester?'Switch tester workspace':'Switch programme or cohort'}>
     {!header&&<div className="canopyScopeHeading"><strong>{tester?'Tester workspace':'Switch workspace'}</strong>{!tester&&selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>}
@@ -74,13 +74,13 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
             else if(target)onCourses?.(target);
           }}>
             <option value="" disabled>Choose course</option>
-            <option value="/canopy/courses">Course library</option>
+            {!tester&&<option value="/canopy/courses">Course library</option>}
             {!tester&&<option value="/canopy/manage/courses">Course administration</option>}
             <option value="/canopy/test/courses">Courses tester</option>
-            {courseOptions.map(c=><option key={c.path} value={c.path}>{c.title}</option>)}
+            {!tester&&courseOptions.map(c=><option key={c.path} value={c.path}>{c.title}</option>)}
             {catalog.loading&&<option disabled value="loading-courses">Loading courses…</option>}
             {catalog.error&&<option disabled value="unavailable-courses">Course list unavailable</option>}
-            {programmes.length>0&&<optgroup label="Other programmes">{programmes.map(c=><option key={c.cohort_key} value={'cohort:'+c.cohort_key}>{cohortOptionLabel(c)}</option>)}</optgroup>}
+            {!tester&&programmes.length>0&&<optgroup label="Other programmes">{programmes.map(c=><option key={c.cohort_key} value={'cohort:'+c.cohort_key}>{cohortOptionLabel(c)}</option>)}</optgroup>}
           </select>
           <ChevronDown size={16} aria-hidden="true"/>
         </div>
