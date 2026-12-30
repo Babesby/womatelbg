@@ -85,7 +85,7 @@ function AcademyCourseDashboard({code,section='overview',viewer}){
  const here=courseDashboardPath(item.code);
  const rows=records?.rows||[];
  return <main className="canopyManager wca">
-  <header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE ACADEMY · {item.code}</span><h1>{item.title}</h1><p>Independent technical course workspace</p></div><button type="button" className="wca-button" onClick={()=>go(root)}>All Academy courses</button></header>
+  <header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE ACADEMY · {item.code}</span><h1>{item.title}</h1><p>Independent technical course workspace</p></div></header>
   <nav aria-label={item.title+' administration'} style={{display:'flex',flexWrap:'wrap',gap:9,margin:'0 0 24px'}}>
    {academySections.map(([key,title])=><button type="button" key={key} aria-current={section===key?'page':undefined} onClick={()=>go(here+(key==='overview'?'':'/'+key))} style={{border:'1px solid #d8e5db',borderRadius:10,padding:'12px 15px',background:section===key?'#124b37':'#fff',color:section===key?'#fff':'#234b39',fontWeight:700,cursor:'pointer'}}>{title}</button>)}
   </nav>
@@ -99,15 +99,15 @@ function AcademyCourseDashboard({code,section='overview',viewer}){
   </section>}
  </main>;
 }
-function AcademyTechnicalCatalogue({settings=false}){
- return <section className="wca-queue-list" aria-label={settings?'Technical course settings':'Technical course catalogue'}>
-  <h2>{settings?'Technical course configuration':'Four priority technical courses'}</h2>
-  <p>{settings?'Open the dedicated settings for each Academy course. Existing archived records are retained without being used as active technical courses.':'The Academy is being rebuilt around the four approved technical pathways. Course-specific lesson publication and enrolment remain subject to verified records.'}</p>
+function AcademyTechnicalCatalogue({settings=false,reports=false}){
+ return <section className="wca-queue-list" aria-label={settings?'Technical course settings':reports?'Technical course reports':'Technical course catalogue'}>
+  <h2>{settings?'Technical course configuration':reports?'Course-specific reporting':'Four priority technical courses'}</h2>
+  <p>{settings?'Open the dedicated settings for each Academy course. Existing archived records are retained without being used as active technical courses.':reports?'Select a technical course to inspect its verified, course-specific reporting. Archived historical courses are excluded from the active reporting view.':'The Academy is being rebuilt around the four approved technical pathways. Course-specific lesson publication and enrolment remain subject to verified records.'}</p>
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,260px),1fr))',gap:15,marginTop:20}}>
    {ACADEMY_COURSES.map(c=><article key={c.code} style={{padding:24,border:'1px solid #dbe7dd',borderRadius:18,background:'#fff',display:'flex',flexDirection:'column',gap:12}}>
     <small style={{color:'#49765c',fontWeight:800,letterSpacing:'.09em'}}>{c.code}</small><h3 style={{margin:0,fontSize:22,lineHeight:1.25}}>{c.title}</h3>
     <p style={{margin:0,fontSize:13,color:'#65786b'}}>{c.modules.length} proposed modules · workspace configured</p>
-    <button className="wca-button" type="button" style={{marginTop:'auto'}} onClick={()=>go(courseDashboardPath(c.code)+(settings?'/settings':''))}>{settings?'Open course settings':'Open course workspace'} <ArrowRight size={16}/></button>
+    <button className="wca-button" type="button" style={{marginTop:'auto'}} onClick={()=>go(courseDashboardPath(c.code)+(settings?'/settings':reports?'/reports':''))}>{settings?'Open course settings':reports?'Open course reports':'Open course workspace'} <ArrowRight size={16}/></button>
    </article>)}
   </div>
   <p style={{marginTop:20,fontSize:12,color:'#66786d'}}>Archived historical courses have not been deleted or repurposed. This view does not imply that all four courses are published or accepting enrolments.</p>
@@ -133,7 +133,7 @@ export default function CourseAdminWorkspace({viewer,path}){
  return section==='course'?<AcademyCourseDashboard code={decodeURIComponent(path.split('/')[5]||'')} section={path.split('/')[6]||'overview'} viewer={viewer}/>:<main className="canopyManager wca"><header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE · ACADEMY OPERATIONS</span><h1>{sectionNames[section]||'Course workspace'}</h1><p>Manage academic review, course readiness and learner records through existing authorised workflows.</p></div>{valid&&<button type="button" className="wca-button" disabled={unavailable} onClick={()=>setRevision(n=>n+1)}><RefreshCw size={15}/> Refresh</button>}</header>
  {error&&<div className="wca-alert" role="alert">{/permission denied for schema private/i.test(error)?<><strong>Course administration is temporarily unavailable.</strong><p>The course administration database function cannot access a protected schema. Retrying will not resolve this until the database function's privileges are reviewed by an authorised maintainer. No course records have been changed by this request.</p><details><summary>Technical details</summary><code>{error}</code></details></>:<>{error} <button type="button" className="wca-button" onClick={()=>setRevision(n=>n+1)}>Retry</button></>}</div>}{notice&&<p className="wca-notice" role="status">{notice}</p>}
  {section==='overview'&&<AcademyCourseSelector/>}
- {!valid?<button className="wca-button" type="button" onClick={()=>go(root)}>Return to overview</button>:section==='overview'?<><Overview data={data}/>{loading&&<p role="status">Loading course totals…</p>}</>:['catalog','settings'].includes(section)?<AcademyTechnicalCatalogue settings={section==='settings'}/>:<>
+ {!valid?<button className="wca-button" type="button" onClick={()=>go(root)}>Return to overview</button>:section==='overview'?<><Overview data={data}/>{loading&&<p role="status">Loading course totals…</p>}</>:['catalog','settings','reports'].includes(section)?<AcademyTechnicalCatalogue settings={section==='settings'} reports={section==='reports'}/>:<>
  <section className="wca-list" aria-label={sectionNames[section]}>
  <div className="wca-list-head"><strong>{data?total.toLocaleString():'—'} matching {section==='applications'?'applications':'records'}</strong><span>{data?data.overall_total.toLocaleString()+' total':''}</span></div>
  <div className="wca-status-tabs" aria-label="Filter by status">{['all',...statuses].map(value=><button key={value} type="button" disabled={busy} aria-pressed={status===value} onClick={()=>setFilter(setStatus,value)}>{value==='all'?'All':label(value)} <b>{data?(value==='all'?Object.values(data.status_counts||{}).reduce((a,b)=>a+Number(b),0):data.status_counts?.[value]||0):'—'}</b></button>)}</div>
