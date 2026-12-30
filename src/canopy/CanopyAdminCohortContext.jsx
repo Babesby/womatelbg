@@ -60,7 +60,7 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
   ].map(([code,title])=>({path:'/canopy/manage/courses/course/'+code,title:code+' · '+title}));
   const courseOptions=tester?[]:academyOptions;
   const selectedAcademy=courseOptions.find(c=>coursePath===c.path||coursePath.startsWith(c.path+'/'));
-  const courseValue=coursesActive?(selectedAcademy?.path||(coursePath.startsWith('/canopy/manage/courses/')?'/canopy/manage/courses':['/canopy/courses','/canopy/manage/courses','/canopy/test/courses'].includes(coursePath)?coursePath:'')):activeSegment==='segment'?'cohort:'+selected.cohort_key:'';
+  const courseValue=coursesActive?(selectedAcademy?.path||(tester&&coursePath==='/canopy/test/courses'?'/canopy/test/courses':'')):activeSegment==='segment'?'cohort:'+selected.cohort_key:'';
   return <section className={'canopyScopeSwitcher'+(header?' canopyScopeSwitcherHeader':tester?' canopyScopeSwitcherTester':'')} aria-label={tester?'Switch tester workspace':'Switch programme or cohort'}>
     {!header&&<div className="canopyScopeHeading"><strong>{tester?'Tester workspace':'Switch workspace'}</strong>{!tester&&selected&&!coursesActive&&<small>{Number(selected.member_count||0)} member{Number(selected.member_count||0)===1?'':'s'}</small>}</div>}
     <div className="canopyScopeGrid">
@@ -75,12 +75,10 @@ export function CanopyAdminCohortBar({cohorts=[],value,onChange,onCourses,course
             else if(target)onCourses?.(target);
           }}>
             <option value="" disabled>Choose course</option>
-            {!tester&&<option value="/canopy/courses">Course library</option>}
-            {!tester&&<option value="/canopy/manage/courses">Course administration</option>}
-            <option value="/canopy/test/courses">Courses tester</option>
+            {tester&&<option value="/canopy/test/courses">Courses tester</option>}
             {!tester&&courseOptions.map(c=><option key={c.path} value={c.path}>{c.title}</option>)}
-            {catalog.loading&&<option disabled value="loading-courses">Loading courses…</option>}
-            {catalog.error&&<option disabled value="unavailable-courses">Course list unavailable</option>}
+
+
 
           </select>
           <ChevronDown size={16} aria-hidden="true"/>
