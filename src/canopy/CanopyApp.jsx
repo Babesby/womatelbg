@@ -1745,6 +1745,11 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     onChange={key=>{if(!CANOPY_TESTER_COHORTS.has(key)||key===testerCohortKey)return;setCanopyTesterCohort(key);setTesterSelection(key);const shared=['/canopy/classroom','/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/portfolio','/canopy/opportunities','/canopy/resources','/canopy/help','/canopy/graduation','/canopy/certificate','/canopy/alumni-checkin','/canopy/canvas','/canopy/opportunity-board','/canopy/funding','/canopy/profile','/canopy/notifications'];if(!shared.includes(path))go(path.startsWith('/canopy/course/she-leads/')?'/canopy/course/she-leads':'/canopy/classroom')}}/>
   :null;
  const independentCoursesSurface=path==='/canopy/test/courses'||path==='/canopy/courses'||path.startsWith('/canopy/courses/');
+ if(independentCoursesSurface&&viewer?.profile?.role==='admin'){
+  return <><Helmet><title>Courses Academy administration | WOMATE</title></Helmet>
+   <LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={null} notificationCohort={null} workspaceSwitcher={null}>{content}</LearnerShell>
+  </>;
+ }
  if(independentCoursesSurface){
   return <><Helmet><title>{path==='/canopy/test/courses'?'Courses tester':'Courses Academy'} | WOMATE</title></Helmet>
    <div className="womate-independent-courses" style={{minHeight:'100vh',background:'#f7faf6'}}>
