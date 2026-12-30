@@ -1737,7 +1737,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
  else if(path==='/canopy/resources')content=<Resources/>;
  else if(path==='/canopy/profile')content=<Profile key={viewer?.user?.id} viewer={viewer} onReload={load}/>;
  else{const match=path.match(/^\/canopy\/course\/she-leads\/([^/]+)\/([^/]+)$/);if(match){const[,moduleId,last]=match;content=last==='quiz'?<Quiz moduleId={moduleId} session={viewer.session} reload={load} tester={tester}/>:<Lesson moduleId={moduleId} lessonId={last} progress={progress} session={viewer.session} reload={load} tester={tester}/>}else content=tester?<TesterDashboard viewer={viewer} progress={progress} submissions={submissions}/>:<Dashboard viewer={viewer} progress={progress} submissions={submissions}/>}
- const workspaceSwitcher=viewer?.profile?.role==='admin'?<CanopyAdminCohortBar header session={viewer.session} coursePath={path} cohorts={adminCohorts} value={selectedAdminCohort?.cohort_key||adminCohortKey}
+ const workspaceSwitcher=viewer?.profile?.role==='admin'?<CanopyAdminCohortBar header tester={path==='/canopy/test/courses'} session={viewer.session} coursePath={path} cohorts={adminCohorts} value={selectedAdminCohort?.cohort_key||adminCohortKey}
     coursesActive={(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/'))||path==='/canopy/test/courses'||path==='/canopy/courses'||path.startsWith('/canopy/courses/')}
     onCourses={go}
     onChange={key=>{selectAdminCohort(key);if(!path.startsWith('/canopy/manage')||(path==='/canopy/manage/courses'||path.startsWith('/canopy/manage/courses/')))go('/canopy/manage')}}/>
