@@ -287,3 +287,22 @@ html[data-canopy-theme="dark"] .wcl-resume p{color:#c5d9ce}
 html[data-canopy-theme="dark"] .wcl-resume-actions button{background:#204a39;border-color:#46765c;color:#fff}
 @media(max-width:780px){.wcl-library .wcl-resume{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.wcl-progress-track span{transition:none}}
+
+
+/* Course classroom: reference-informed, no new learning data or access paths. */
+.wcl-lesson-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid #d9e8df;color:#37634f;font-size:13px;font-weight:750}
+.wcl-lesson-navigation>div{display:flex;flex-wrap:wrap;gap:8px}
+.wcl-lesson-navigation button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border-radius:10px;border:1px solid #b8d5c4;background:#fff;color:#174c39;font:inherit;cursor:pointer}
+.wcl-lesson-navigation button:disabled{opacity:.45;cursor:not-allowed}
+.wcl-lesson-jump{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.wcl-lesson-jump a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:999px;background:#e7f2e9;color:#18533e;font-size:12px;font-weight:750;text-decoration:none}
+.wcl-lesson-jump a:hover{text-decoration:underline}
+.wcl-lesson :is(.wcl-lesson-navigation button,.wcl-lesson-jump a):focus-visible{outline:3px solid #d6a126;outline-offset:3px}
+.wcl-outline button[aria-current="step"]{font-weight:800;box-shadow:inset 3px 0 0 #c6ff52}
+.wcl-content{min-width:0}
+.wcl-content .wcl-lesson{max-width:100%}
+.wcl-lesson :is(#wcl-lesson-content,#wcl-lesson-activity,#wcl-lesson-resources){scroll-margin-top:80px}
+html[data-canopy-theme="dark"] .wcl-lesson-navigation{border-color:#3a5e50;color:#c9e4d2}
+html[data-canopy-theme="dark"] .wcl-lesson-navigation button{background:#173b30;border-color:#4a705a;color:#eff9f1}
+html[data-canopy-theme="dark"] .wcl-lesson-jump a{background:#214d3b;color:#e9f6ed}
+@media(max-width:650px){.wcl-lesson-navigation{align-items:stretch}.wcl-lesson-navigation>div{width:100%}.wcl-lesson-navigation button{flex:1}.wcl-lesson-jump a{flex:1;justify-content:center}}
