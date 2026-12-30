@@ -142,7 +142,7 @@ import {CanopyAdminCohortBar,CanopyAdminCohortSafeHold,LEGACY_CANOPY_COHORT} fro
 import {isPost2026RuntimeCohort} from './canopyCohortRuntime2027';
 import {getCanopy2027Curriculum} from './canopyCurricula2027';
 import {getCohortWorkspace} from './canopyLearningApi';
-import{LogIn,ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ChevronLeft,ChevronDown,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PanelLeftClose,PanelLeftOpen,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Pause,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
+import{Home,Search,LogIn,ArrowLeft,ArrowRight,BookOpen,Check,ChevronRight,ChevronLeft,ChevronDown,ClipboardCheck,Clock,FileText,GraduationCap,Leaf,Lock,LogOut,Menu,PanelLeftClose,PanelLeftOpen,PlayCircle,Sparkles,UserRound,X,BookMarked,UsersRound,PenLine,TrendingUp,Eye,EyeOff,MessageSquare,ShieldAlert,Award,BarChart3,Bell,Moon,Sun,Globe2,Mail,ShieldCheck,BriefcaseBusiness,Handshake,Heart,Volume2,Pause,Square,Camera,Trash2,CalendarDays} from 'lucide-react';
 import'./canopy.css';
 import {LessonHero,LessonStepper,ProgressiveLesson} from './CanopyLessonFocus';
 import{CANOPY_BRAND,modules,resources}from'./canopyData';
