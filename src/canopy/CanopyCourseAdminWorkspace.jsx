@@ -86,9 +86,6 @@ function AcademyCourseDashboard({code,section='overview',viewer}){
  const rows=records?.rows||[];
  return <main className="canopyManager wca">
   <header className="wca-heading"><div className="wca-heading-copy"><span className="wca-eyebrow">WOMATE ACADEMY · {item.code}</span><h1>{item.title}</h1><p>Independent technical course workspace</p></div></header>
-  <nav aria-label={item.title+' administration'} style={{display:'flex',flexWrap:'wrap',gap:9,margin:'0 0 24px'}}>
-   {academySections.map(([key,title])=><button type="button" key={key} aria-current={section===key?'page':undefined} onClick={()=>go(here+(key==='overview'?'':'/'+key))} style={{border:'1px solid #d8e5db',borderRadius:10,padding:'12px 15px',background:section===key?'#124b37':'#fff',color:section===key?'#fff':'#234b39',fontWeight:700,cursor:'pointer'}}>{title}</button>)}
-  </nav>
   {!validSection?<p>That section is not available for this course.</p>:section==='overview'?<>
    <section className="wca-queue-list"><h2>Course operations</h2><p>This dashboard belongs to {item.code}. Select a section to manage its records; historical cohorts and archived courses remain separate.</p>
     {academySections.filter(([key])=>key!=='overview').map(([key,title])=><button type="button" key={key} onClick={()=>go(here+'/'+key)}><BookOpen size={18}/><span>{title}</span><ArrowRight size={16}/></button>)}
