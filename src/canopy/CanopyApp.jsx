@@ -523,8 +523,10 @@ const manager=canManageCanopy(viewer);
  if(viewer?.profile?.role==='admin'&&selectedAdminKey==='she-leads-asia-c1-2027')managerItems.push(['/canopy/manage/mission-mentorship','Mission mentorship',Heart]);
  const staffRole=viewer?.staffAccess?.role;
  const staffItems=staffRole==='programme_operations'?[['/canopy/operations','Operations',ClipboardCheck],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='module_coordinator'?[['/canopy/coordinator','My module',BookOpen],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:staffRole==='learning_fellow'?[['/canopy/fellow','Learning experience',Sparkles],['/canopy/notifications','Notifications',Bell],['/canopy/profile','Profile',UserRound]]:learnerItems;
- const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/')||route()==='/canopy/test/courses'); 
+ const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')); 
  const courseItems=[['/canopy/manage/courses','Overview',BarChart3],['/canopy/manage/courses/applications','Instructor applications',UsersRound],['/canopy/manage/courses/proposals','Course proposals',FileText],['/canopy/manage/courses/catalog','Course management',BookOpen],['/canopy/manage/courses/masterclasses','Masterclass review',BookMarked],['/canopy/manage/courses/assessments','Assessment review',ClipboardCheck],['/canopy/manage/courses/learners','Learners & enrolments',UsersRound],['/canopy/manage/courses/certificates','Certificates',Award],['/canopy/manage/courses/reports','Reports & analytics',BarChart3],['/canopy/manage/courses/settings','Course settings',ShieldCheck],['/canopy/courses','Course library',GraduationCap],['/canopy/test/courses','Courses tester',ClipboardCheck]];
+ const coursesLearnerSurface=route()==='/canopy/test/courses'||route()==='/canopy/courses'||route().startsWith('/canopy/courses/');
+ const academyLearnerItems=[['/canopy/test/courses','Courses Academy',GraduationCap],['/canopy/courses','Course library',BookOpen],['/canopy/profile','My account',UserRound]];
  const baseItems=manager?(courseAdmin?courseItems:managerItems):(tester?[...learnerItems,['/canopy/test/courses','Courses tester',ClipboardCheck],['/canopy/test/feedback','Feedback',MessageSquare]]:staffItems);
  const items=!courseAdmin&&viewer?.staffAccess&&viewer?.cohortStaff?.some(a=>a.status==='active')?[['/canopy/cohort-staff','Asia 2027 staff workspace',Globe2],...baseItems]:baseItems;
  return <><aside
@@ -556,7 +558,7 @@ const manager=canManageCanopy(viewer);
     </div>}
 
   <nav id="canopy-workspace-nav" aria-label={manager?'WOMATE admin navigation':'Canopy navigation'}>
-   {manager&&courseAdmin?<>{courseItems.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}</>:manager?<CanopyAdminNavigation items={items} path={route()} onNavigate={p=>{go(p);setOpen(false)}}/>:(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
+   {coursesLearnerSurface?<>{academyLearnerItems.filter(([p])=>p!=='/canopy/courses'||!tester).map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}</>:manager&&courseAdmin?<>{courseItems.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}</>:manager?<CanopyAdminNavigation items={items} path={route()} onNavigate={p=>{go(p);setOpen(false)}}/>:(isCanopyOperationsStaff(viewer)?items.map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>):<>
      {items.filter(([p])=>p==='/canopy/classroom'||p==='/canopy/notifications').map(([p,n,I])=><button key={p} aria-current={route()===p?'page':undefined} className={route()===p?'active':''} onClick={()=>{go(p);setOpen(false)}}><I size={18}/><span>{n}</span></button>)}
      {[
        ['Learning',BookOpen,['/canopy/course/she-leads','/canopy/assignments','/canopy/progress','/canopy/schedule','/canopy/resources']],
@@ -583,7 +585,7 @@ function LearnerShell({viewer,progress,children,onReload,learnerGates,adminCohor
 
  const manager=canManageCanopy(viewer);
  const staff=isAnyCanopyStaff(viewer);
- const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/')||route()==='/canopy/courses'||route().startsWith('/canopy/courses/')||route()==='/canopy/test/courses');
+ const courseAdmin=viewer?.profile?.role==='admin'&&(route()==='/canopy/manage/courses'||route().startsWith('/canopy/manage/courses/'));
  const tester=isCanopyTester(viewer);
  const name=viewer?.profile?.full_name||viewer?.user?.user_metadata?.full_name||viewer?.user?.email?.split('@')[0]||(staff?'WOMATE':'Learner');
  const initials=String(name||'C').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
@@ -1661,7 +1663,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
     content=<CanopyAdmissionsOnboarding viewer={viewer}/>;
 
   } else if(courseTesterPath){
-   content=(tester||viewer?.profile?.role==='admin')?<CanopyCourseTester/>:<main className="canopyDashboard"><h1>Courses tester access required.</h1><p>This independent simulation is available only to authorised testers and administrators.</p></main>;
+   content=(tester||viewer?.profile?.role==='admin')?<CanopyCourseTester embedded/>:<main className="canopyDashboard"><h1>Courses tester access required.</h1><p>This independent simulation is available only to authorised testers and administrators.</p></main>;
  } else if(tester&&path==='/canopy/test/celebration-asia'){
     if(testerCohortKey!=='she-leads-asia-c1-2027')return <CanopyRedirect to="/canopy/classroom" replace/>;
     content=<CanopyCohortParticipantRuntime viewer={viewer} cohortKey={testerCohortKey} membershipStatus="active" path={path} tester/>;
@@ -1748,18 +1750,7 @@ const manager=canManageCanopy(viewer);const operational=isCanopyOperationsStaff(
 
  if(independentCoursesSurface){
   return <><Helmet><title>{path==='/canopy/test/courses'?'Courses tester':'Courses Academy'} | WOMATE</title></Helmet>
-   <div className="womate-independent-courses" style={{minHeight:'100vh',background:'#f7faf6'}}>
-    <header style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,flexWrap:'wrap',padding:'16px clamp(16px,4vw,56px)',background:'#fff',borderBottom:'1px solid #dce7de'}}>
-     <a href="/courses" style={{fontWeight:800,color:'#114b39',textDecoration:'none'}}>WOMATE · COURSES</a>
-     <nav aria-label="Courses navigation" style={{display:'flex',gap:20,flexWrap:'wrap'}}>
-      <a href="/canopy/courses">Course library</a>
-      {viewer?.profile?.role==='admin'&&<a href="/canopy/manage/courses">Course administration</a>}
-      {(tester||viewer?.profile?.role==='admin')&&<a href="/canopy/test/courses">Tester preview</a>}
-      <a href="/canopy/profile">My account</a>
-     </nav>
-    </header>
-    {content}
-   </div>
+   <LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={null} notificationCohort={null} workspaceSwitcher={workspaceSwitcher}>{content}</LearnerShell>
   </>;
  }
  return <><Helmet><title>{isAnyCanopyStaff(viewer)?'Canopy Operations':'My Canopy'} | WOMATE</title></Helmet><CanopyLearningGuide path={path} viewer={viewer}/><LearnerShell viewer={viewer} progress={progress} learnerGates={learnerNavigationGates} adminCohort={selectedAdminCohort} notificationCohort={viewer?.profile?.role==='admin'?adminCohortKey:(tester?testerCohortKey:(runtimeCohort?.cohort_key||'2026'))} workspaceSwitcher={workspaceSwitcher}><React.Fragment key={tester?testerCohortKey:undefined}>{content}</React.Fragment></LearnerShell>{learnerRuntimeCohort&&['active','completed'].includes(learnerRuntimeCohort.membership_status)&&['she-leads-asia-c1-2027','she-leads-climate-c3-2027'].includes(learnerRuntimeCohort.cohort_key)&&<GraduationFeedbackGate key={learnerRuntimeCohort.cohort_key+':'+viewer.user.id} viewer={viewer} cohortKey={learnerRuntimeCohort.cohort_key}/>}</>
